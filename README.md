@@ -17,3 +17,7 @@ Dr. Ahmet Şengül
 ## v0.3.0: tek kabuk
 - Alt menü: Başucu (kartlar ve hesaplayıcılar), Vaka (nöbet simülasyonu), Akademi, Ben (kayıtlar, ayarlar, kaynaklar).
 - Ortak tasarım: shell.css (renk, yazı tipi, menü). Yazı tipleri ilk açılıştan sonra çevrimdışı da gelir.
+
+## v0.4.0: güncellik ve hata bildir
+- Her kart ve hesaplayıcıda güncellik rozeti: kılavuz yılı ve son kontrol tarihi. Yeşil: kılavuz en fazla 3 yaşında ve kontrol 6 aydan yeni; sarı: kılavuz 4-5 yaşında ya da kontrol 6-12 ay; kırmızı: daha eski. İsteğe bağlı alanlar: kaynakta `year`, kartta `checked`.
+- Hata bildir: tür, bölüm ve not; cihazda saklanır (Ben > Bildirimlerim), paylaş, kopyala ya da GitHub kaydı olarak gönderilir.

@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const view = $("#view");
   const state = { route: "", calc: {}, q: "", cat: "" };
-  const SHELL = "0.3.0";
+  const SHELL = "0.4.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -21,6 +21,109 @@
   const card = id => D.cards.find(c => c.id === id);
   const calc = id => D.calcs.find(c => c.id === id);
   const catName = id => (D.cats.find(c => c.id === id) || {}).name || "";
+
+  // ---------- güncellik ----------
+  const AYLAR = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"];
+  function trDate(t) {
+    const m = String(t || "").toLocaleLowerCase("tr").match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);
+    if (!m) return null; const ay = AYLAR.indexOf(m[2]); return ay < 0 ? null : new Date(+m[3], ay, +m[1]);
+  }
+  const shortDate = d => d ? d.getDate() + " " + AYLAR[d.getMonth()].slice(0, 3).replace(/^./, x => x.toLocaleUpperCase("tr")) + " " + d.getFullYear() : "bilinmiyor";
+  const srcYear = k => { const s = D.sources[k]; if (!s) return null; if (s.year) return +s.year; const m = (s.name + " " + s.ref).match(/\b(19|20)\d{2}\b/); return m ? +m[0] : null; };
+  // Seviye: ok (yeşil), warn (sarı), old (kırmızı). Kural: kılavuz yaşı ve son kontrolden geçen gün.
+  function fresh(item) {
+    const y = srcYear(item.src), d = trDate(item.checked || D.checked), now = new Date();
+    const age = y ? now.getFullYear() - y : null;
+    const days = d ? Math.floor((now - d) / 864e5) : null;
+    let lvl = "ok", why = [];
+    if (age == null) { lvl = "warn"; why.push("Kılavuz yılı bilinmiyor."); }
+    else if (age > 5) { lvl = "old"; why.push(`Kılavuz ${age} yaşında; yenisi yayımlanmış olabilir.`); }
+    else if (age >= 4) { lvl = "warn"; why.push(`Kılavuz ${age} yaşında; yenisi çıkmış mı bakılmalı.`); }
+    if (days == null) { if (lvl === "ok") lvl = "warn"; why.push("Son kontrol tarihi yok."); }
+    else if (days > 365) { lvl = "old"; why.push(`Son kontrolün üzerinden ${days} gün geçti.`); }
+    else if (days > 180) { if (lvl === "ok") lvl = "warn"; why.push(`Son kontrolün üzerinden ${days} gün geçti.`); }
+    const label = { ok: "Güncel", warn: "Gözden geçir", old: "Eski olabilir" }[lvl];
+    return { lvl, label, year: y, age, date: d, days, why };
+  }
+  const freshBadge = item => { const f = fresh(item); return `<button type="button" class="fresh ${f.lvl}" data-fresh="${esc(item.id)}"><i></i>${esc(f.label)} · ${f.year || "?"} kılavuzu · kontrol ${esc(shortDate(f.date))}</button>`; };
+  function freshSheet(item, type) {
+    const f = fresh(item), s = D.sources[item.src] || {};
+    const o = sheet(`<h2>Bu bilgi ne kadar güncel?</h2>
+      <p><span class="fresh ${f.lvl} big"><i></i>${esc(f.label)}</span></p>
+      <ul class="facts"><li><b>Kılavuz:</b> ${esc(s.name || "bilinmiyor")}${f.year ? ` (${f.year})` : ""}</li><li><b>Son kontrol:</b> ${esc(shortDate(f.date))}${f.days != null ? `, ${f.days} gün önce` : ""}</li></ul>
+      ${f.why.length ? `<p>${esc(f.why.join(" "))}</p>` : `<p>Kılavuz son 3 yıl içinde yayımlandı ve içerik son 6 ayda kontrol edildi.</p>`}
+      <p class="mut small">Yeşil: kılavuz en fazla 3 yaşında ve son 6 ayda kontrol edildi. Sarı: kılavuz 4-5 yaşında ya da kontrol 6-12 ay önce. Kırmızı: kılavuz 5 yaşından eski ya da kontrol 1 yıldan eski.</p>
+      <div class="row"><button class="btn ghost" type="button" data-act="report">Yeni kılavuz çıktı, bildir</button><button class="btn" type="button" data-act="close">Tamam</button></div>`);
+    o.querySelector('[data-act="report"]').addEventListener("click", () => { o.remove(); reportSheet(type, item, "Eski bilgi / yeni kılavuz"); });
+  }
+  function bindFresh(type, item) { view.querySelectorAll("[data-fresh]").forEach(b => b.addEventListener("click", () => freshSheet(item, type))); }
+
+  // ---------- alttan açılan pencere ----------
+  function sheet(inner) {
+    const o = document.createElement("div");
+    o.className = "overlay";
+    o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${inner}</div>`;
+    o.addEventListener("click", e => { if (e.target === o || (e.target.dataset && e.target.dataset.act === "close")) o.remove(); });
+    document.body.appendChild(o);
+    return o;
+  }
+  function toast(t) {
+    const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.textContent = t;
+    document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+  }
+
+  // ---------- hata bildir ----------
+  const TURLER = ["Yanlış bilgi", "Doz veya hesap hatası", "Eski bilgi / yeni kılavuz", "Eksik bilgi", "Yazım veya görünüm", "Öneri"];
+  const REPO_ISSUE = "https://github.com/snglxahmet-coder/acilx/issues/new";
+  function reportText(r) {
+    return ["AcilX hata bildirimi", "Sayfa: " + r.title + " (#" + r.page + ")", r.section ? "Bölüm: " + r.section : "", "Tür: " + r.type,
+      "Not: " + (r.note || "-"), "Kaynak: " + (r.file || "-"), "Sürüm: içerik " + D.version + ", uygulama " + SHELL + ", " + new Date(r.at).toLocaleString("tr-TR")].filter(Boolean).join("\n");
+  }
+  function reportSheet(type, item, presetType) {
+    const sections = type === "kart" ? (item.sections || []).map(x => x.h.replace(/\s*\[.*\]$/, "")) : [];
+    const o = sheet(`<h2>Hata bildir</h2>
+      <p class="mut small">${esc(item.title)}</p>
+      <form id="rf">
+        <fieldset class="chips"><legend>Ne tür bir sorun?</legend>${TURLER.map((t, i) => `<label><input type="radio" name="tur" value="${esc(t)}" ${(presetType ? t === presetType : i === 0) ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</fieldset>
+        ${sections.length ? `<label class="fld">Hangi bölüm?<select id="rsec"><option value="">Tüm kart</option>${sections.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>` : ""}
+        <label class="fld">Ne yanlış, doğrusu ne olmalı?<textarea id="rnote" rows="4" maxlength="1000" placeholder="Örnek: Tabloda tenekteplaz dozu 75 yaş üstü için yarıya inmemiş görünüyor."></textarea></label>
+        <p class="warnbox small">Hasta adı, protokol numarası ya da kimlik bilgisi yazma.</p>
+        <div class="row"><button class="btn ghost" type="button" data-act="close">Vazgeç</button><button class="btn" type="submit">Kaydet</button></div>
+      </form>`);
+    o.querySelector("#rf").addEventListener("submit", e => {
+      e.preventDefault();
+      const src = D.sources[item.src] || {};
+      const r = { id: Date.now().toString(36), at: Date.now(), page: (type === "kart" ? "kart-" : "hesap-") + item.id, title: item.title,
+        type: (o.querySelector('input[name="tur"]:checked') || {}).value || TURLER[0], section: o.querySelector("#rsec") ? o.querySelector("#rsec").value : "",
+        note: o.querySelector("#rnote").value.trim(), file: src.file || "", sent: false };
+      const all = store.get("reports", []); all.unshift(r); store.set("reports", all.slice(0, 50));
+      o.remove(); sendSheet(r);
+    });
+  }
+  function sendSheet(r) {
+    const txt = reportText(r);
+    const gh = REPO_ISSUE + "?title=" + encodeURIComponent("[" + r.type + "] " + r.title) + "&body=" + encodeURIComponent(txt);
+    const o = sheet(`<h2>Bildirim kaydedildi</h2>
+      <p>Bu cihazda, Ben sekmesindeki Bildirimlerim listesinde duruyor. AcilX ekibine ulaşması için gönder:</p>
+      <pre class="report">${esc(txt)}</pre>
+      <div class="stack">
+        ${navigator.share ? `<button class="btn" type="button" data-act="share">Paylaş (WhatsApp, mesaj…)</button>` : ""}
+        <button class="btn ${navigator.share ? "ghost" : ""}" type="button" data-act="copy">Metni kopyala</button>
+        <a class="btn ghost" href="${esc(gh)}" target="_blank" rel="noopener" data-act="gh">GitHub'da kayıt aç (herkese açık)</a>
+        <button class="btn ghost" type="button" data-act="close">Sonra</button>
+      </div>`);
+    const mark = () => { const all = store.get("reports", []); const x = all.find(a => a.id === r.id); if (x) { x.sent = true; store.set("reports", all); } };
+    const sh = o.querySelector('[data-act="share"]');
+    if (sh) sh.addEventListener("click", () => navigator.share({ title: "AcilX hata bildirimi", text: txt }).then(() => { mark(); o.remove(); toast("Paylaşıldı"); }).catch(() => {}));
+    o.querySelector('[data-act="copy"]').addEventListener("click", () => {
+      const done = () => { mark(); toast("Kopyalandı"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => toast("Kopyalanamadı; metni seçip kopyala"));
+      else toast("Kopyalanamadı; metni seçip kopyala");
+    });
+    o.querySelector('[data-act="gh"]').addEventListener("click", mark);
+    return o;
+  }
+  const flagBtn = () => `<button class="flag" type="button" id="flag">⚑ Hata bildir</button>`;
   const plain = c => norm([c.title, c.tags, c.lead, ...(c.sections || []).map(s => s.h + " " + (s.items || []).join(" ") + " " + (s.html || ""))].join(" "));
   const index = D.cards.map(c => ({ type: "kart", id: c.id, text: plain(c), c }))
     .concat(D.calcs.map(c => ({ type: "hesap", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc), c })));
@@ -29,7 +132,8 @@
     const href = "#" + type + "-" + c.id;
     const ic = type === "kart" ? c.title.slice(0, 2) : "∑";
     const sub = type === "kart" ? catName(c.cat) + " · " + srcName(c.src) : (c.desc || "");
-    return `<a class="item" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}</b><span>${esc(sub)}</span></span><span class="go">›</span></a>`;
+    const f = fresh(c);
+    return `<a class="item" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
   }
 
   // ---------- görünümler ----------
@@ -96,16 +200,19 @@
     const s = D.sources[c.src], s2 = c.src2 && D.sources[c.src2];
     view.innerHTML = `
       <div class="card-h"><div><p class="mut small" style="margin:6px 0 0">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div>
-      <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}<span class="src">Kontrol: ${esc(D.checked)}</span></div>
+      <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}</div>
+      ${freshBadge(c)}
       <p class="lead">${c.lead}</p>
       ${c.calc ? `<div class="calls">${c.calc.map(k => `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}</div>` : ""}
       <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
       ${c.sections.map((x, i) => `<details id="s${i}" ${i < 2 ? "open" : ""}><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
+      <div class="flagrow">${flagBtn()}<span class="mut small">Yanlış ya da eski bir şey gördüysen bildir; her bildirim kartı düzeltmek için okunur.</span></div>
       <footer>${esc(s.ref)}. Köşeli parantezler kılavuzdaki tablo, şekil veya bölümü gösterir; öneri düzeyi (Sınıf/Kanıt) parantez içinde.</footer>`;
     view.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => {
       e.preventDefault(); const d = $("#s" + a.dataset.sec); d.open = true; d.scrollIntoView({ block: "start" });
     }));
-    bindStar(); labelTables();
+    bindStar(); labelTables(); bindFresh("kart", c);
+    $("#flag").addEventListener("click", () => reportSheet("kart", c));
   }
 
   // ---------- hesaplayıcılar ----------
@@ -258,10 +365,11 @@
     const s = D.sources[c.src];
     view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Hesaplayıcı</p><h1>${esc(c.title)}</h1></div>${starBtn("hesap:" + id)}</div>
       <span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>
+      ${freshBadge(c)}
       <p class="mut">${esc(c.desc)}</p>
       <form class="calc" id="cf">${C.form}</form>
       <div class="result" id="out" aria-live="polite"></div>
-      <button class="btn ghost" type="button" id="reset">Temizle</button>`;
+      <div class="row"><button class="btn ghost" type="button" id="reset">Temizle</button>${flagBtn()}</div>`;
     const f = $("#cf"), out = $("#out");
     const saved = state.calc[id] || {};
     f.querySelectorAll("input").forEach(i => {
@@ -286,7 +394,8 @@
     f.addEventListener("input", run); f.addEventListener("change", run);
     f.addEventListener("submit", e => e.preventDefault());
     $("#reset").addEventListener("click", () => { f.reset(); run(); });
-    run(); bindStar();
+    run(); bindStar(); bindFresh("hesap", c);
+    $("#flag").addEventListener("click", () => reportSheet("hesap", c));
   }
 
   function calcs() {
@@ -303,10 +412,13 @@
   function ben(focus) {
     const f = store.get("favs", []);
     const rows = f.map(k => { const [t, id] = k.split(":"); const c = t === "kart" ? card(id) : calc(id); return c ? itemHTML(t, c) : ""; }).join("");
-    const used = Object.values(D.sources);
+    const used = Object.entries(D.sources);
+    const reps = store.get("reports", []);
     view.innerHTML = `<h1>Ben</h1>
       <h2 id="kayitli">Kaydettiklerim</h2>
       ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</div>`}
+      <h2 id="bildirimler">Bildirimlerim</h2>
+      ${reps.length ? `<div class="list">${reps.map(r => `<div class="item rep"><span class="ic">⚑</span><span><b>${esc(r.title)}</b><span>${esc(r.type)} · ${esc(new Date(r.at).toLocaleDateString("tr-TR"))} · ${r.sent ? "gönderildi" : "gönderilmedi"}</span>${r.note ? `<span>${esc(r.note.slice(0, 120))}</span>` : ""}</span><span class="acts"><button type="button" class="mini" data-rsend="${esc(r.id)}">Gönder</button><button type="button" class="mini" data-rdel="${esc(r.id)}" aria-label="Sil">Sil</button></span></div>`).join("")}</div>` : `<div class="empty">Henüz bildirim yok. Bir kartta ya da hesaplayıcıda ⚑ Hata bildir'e dokununca burada durur.</div>`}
       <h2 id="ayarlar">Ayarlar</h2>
       <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
       <h2 id="hakkinda">AcilX</h2>
@@ -314,7 +426,7 @@
       <ul class="pillars">${PILLARS.map(([b, t]) => `<li><span><b>${esc(b)}</b><span>${esc(t)}</span></span></li>`).join("")}</ul>
       <h2 id="kaynaklar">Kaynaklar</h2>
       <p class="mut">Her bilgi aşağıdaki kılavuzlardan alınır; web'den bilgi eklenmez.</p>
-      <div class="list">${used.map(s => `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.file)} · ${esc(s.ref)}</span></span></div>`).join("")}</div>
+      <div class="list">${used.map(([k, s]) => { const f = fresh({ src: k }); return `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.file)} · ${esc(s.ref)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i></div>`; }).join("")}</div>
       ${D.queue && D.queue.length ? `<h2>Sırada bekleyen kılavuzlar</h2><div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(String(q).replace(/\.pdf$/, "").replace(/_/g, " "))}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>` : ""}
       <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
@@ -322,6 +434,8 @@
       const order = ["", "dark", "light"]; const cur = store.get("theme", "");
       store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
     });
+    view.querySelectorAll("[data-rsend]").forEach(b => b.addEventListener("click", () => { const r = store.get("reports", []).find(x => x.id === b.dataset.rsend); if (r) { const o = sendSheet(r); o.addEventListener("click", () => setTimeout(() => { if (!o.isConnected) ben("bildirimler"); }, 0)); } }));
+    view.querySelectorAll("[data-rdel]").forEach(b => b.addEventListener("click", () => { store.set("reports", store.get("reports", []).filter(x => x.id !== b.dataset.rdel)); ben("bildirimler"); }));
     bindStar();
     if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: "start" }); }
   }
@@ -342,17 +456,18 @@
     const h = (location.hash || "#ara").slice(1);
     state.route = h; snap();
     document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
-    const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak")) ? "ben" : "ara";
+    const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler") ? "ben" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
     if (h === "ara") home();
     else if (h === "hesapla") calcs();
     else if (h === "ben") ben();
     else if (h === "kayitli") ben("kayitli");
     else if (h === "kaynaklar") ben("kaynaklar");
+    else if (h === "bildirimler") ben("bildirimler");
     else if (h.startsWith("kart-")) showCard(h.slice(5));
     else if (h.startsWith("hesap-")) showCalc(h.slice(6));
     else notFound();
-    if (h !== "kayitli" && h !== "kaynaklar") window.scrollTo(0, 0);
+    if (h !== "kayitli" && h !== "kaynaklar" && h !== "bildirimler") window.scrollTo(0, 0);
   }
 
   // ---------- çevrimdışı durumu ----------
