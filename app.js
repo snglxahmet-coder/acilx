@@ -204,6 +204,36 @@
     }
   };
 
+  CALC["stemi-litik"] = {
+    form: `<fieldset><legend>Hasta</legend>
+      <div class="num"><input id="lkg" type="number" inputmode="decimal" min="20" max="250" step="1" placeholder="kg" aria-label="Kilo (kg)"><span class="mut">kg</span></div>
+      <div class="num"><input id="lyas" type="number" inputmode="numeric" min="18" max="110" step="1" placeholder="yaş" aria-label="Yaş"><span class="mut">yaş</span></div>
+      ${box("lkr", "KrKl &lt; 30 mL/dk")}</fieldset>
+      <div class="warnbox small">Önce mutlak kontrendikasyonları kontrol et (AKS kartı, Tablo 14). Fibrinolitik, PCI gecikmesi &gt;120 dakika ve semptom &lt;12 saat olduğunda verilir.</div>`,
+    run(v) {
+      const kg = parseFloat(v.lkg), age = parseFloat(v.lyas);
+      if (!kg) return { big: "Kilo gir", text: "Tenekteplaz ve alteplaz dozu kiloya göre hesaplanır." };
+      const tnk = kg < 60 ? 30 : kg < 70 ? 35 : kg < 80 ? 40 : kg < 90 ? 45 : 50;
+      const r1 = x => Math.round(x * 10) / 10;
+      const alt = kg >= 67 ? "15 mg bolus → 50 mg 30 dakikada → 35 mg 60 dakikada (toplam 100 mg)"
+        : `15 mg bolus → ${r1(Math.min(0.75 * kg, 50))} mg 30 dakikada → ${r1(Math.min(0.5 * kg, 35))} mg 60 dakikada`;
+      let enox, clop;
+      if (v.lkr) enox = `${r1(kg)} mg SC 24 saatte bir (KrKl &lt;30, yaştan bağımsız)`;
+      else if (!age) enox = "Yaşı gir";
+      else if (age < 75) enox = `30 mg IV bolus, 15 dk sonra ${r1(Math.min(kg, 100))} mg SC 12 saatte bir (ilk 2 doz en çok 100 mg)`;
+      else enox = `Bolus yok, ${r1(Math.min(0.75 * kg, 75))} mg SC 12 saatte bir (ilk 2 doz en çok 75 mg)`;
+      clop = !age ? "Yaşı gir" : age <= 75 ? "300 mg yükleme, sonra 75 mg/gün" : "Yüklemesiz 75 mg/gün";
+      return { big: `Tenekteplaz ${tnk} mg`, text: "Tek IV bolus.",
+        html: `<table class="stack"><thead><tr><th>İlaç</th><th>Doz</th></tr></thead><tbody>
+          <tr><td>Alteplaz (alternatif)</td><td>${alt}</td></tr>
+          <tr><td>Enoksaparin</td><td>${enox}</td></tr>
+          <tr><td>Klopidogrel</td><td>${clop}</td></tr>
+          <tr><td>Aspirin</td><td>162–325 mg çiğnetilerek</td></tr></tbody></table>
+          <p class="small mut">Kaynak: 2025 ACC/AHA AKS, Tablo 7, 10 ve 13.</p>`,
+        link: ["aks", "AKS kartını aç"] };
+    }
+  };
+
   CALC["perikardit-doz"] = {
     form: `<fieldset><legend>Hasta</legend><div class="num"><input id="kg" type="number" inputmode="decimal" min="20" max="250" step="1" placeholder="kg" aria-label="Kilo (kg)"><span class="mut">kg</span></div>
       ${box("rf", "Ağır böbrek yetmezliği")}${box("asp", "Zaten aspirin alıyor ya da iskemik kalp hastası")}</fieldset>`,

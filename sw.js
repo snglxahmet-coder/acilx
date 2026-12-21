@@ -1,6 +1,6 @@
 /* AcilX service worker: uygulama dosyalarını önbelleğe alır, internetsiz açılır.
    İçerik güncellenince VERSION'ı artır. */
-const VERSION = "acilx-0.1.0";
+const VERSION = "acilx-0.2.0";
 const FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

@@ -3,14 +3,16 @@
    Her kartın "src" alanı kaynak dosyayı, köşeli parantezler kılavuzdaki tablo/şekil/bölümü gösterir.
    Son kontrol: 19 Aralık 2026. */
 window.ACILX = {
-  version: "0.1.0",
-  checked: "19 Aralık 2026",
+  version: "0.2.0",
+  checked: "21 Aralık 2026",
 
   sources: {
     E03: { name: "2025 ESC Miyokardit ve Perikardit Kılavuzu", file: "E03_ESC_MyoPericarditis_2025.pdf", ref: "Eur Heart J 2025;46(40):3952" },
     G05: { name: "2026 AHA/ACC Akut Pulmoner Emboli Kılavuzu", file: "G05_AHA-ACC_PE_2026.pdf", ref: "Circulation 2026;153:e977–e1051" },
     G05b: { name: "2026 PE kılavuzu: acil hekimi için 8 mesaj", file: "G05b_PE_2026_EDsummary.pdf", ref: "AHA, Şubat 2026" },
-    G06: { name: "ACEP 2025 Klinik Politika: Akut Aort Diseksiyonu", file: "G06_ACEP_AorticDissection_2025.pdf", ref: "Ann Emerg Med 2025;86(1)" }
+    G06: { name: "ACEP 2025 Klinik Politika: Akut Aort Diseksiyonu", file: "G06_ACEP_AorticDissection_2025.pdf", ref: "Ann Emerg Med 2025;86(1)" },
+    G03: { name: "2025 ACC/AHA Akut Koroner Sendrom Kılavuzu", file: "G03_ACC-AHA_ACS_2025.pdf", ref: "Circulation 2025;151:e771–e862" },
+    G01: { name: "2021 AHA/ACC Göğüs Ağrısı Kılavuzu", file: "G01_AHA-ACC_ChestPain_2021.pdf", ref: "Circulation 2021;144:e368–e454" }
   },
 
   cats: [
@@ -219,6 +221,105 @@ window.ACILX = {
           "D-dimer'i aort diseksiyonu düşünülmeyen hastalarda gelişigüzel istemek gereksiz tetkik getirir."
         ]}
       ]
+    },
+    {
+      id: "aks",
+      title: "Akut koroner sendrom: ilk saat",
+      cat: "kardiyo",
+      src: "G03",
+      tags: "aks akut koroner sendrom stemi nstemi nste-aks miyokard infarktüsü mi aspirin tikagrelor prasugrel klopidogrel heparin enoksaparin fondaparinuks tenekteplaz alteplaz fibrinolitik tromboliz pci oksijen nitrogliserin morfin fentanil",
+      lead: "EKG 10 dakikada; STEMI'de ilk temastan balona 90 dakika, transferde 120 dakika. Aşılamıyorsa ve 12 saatten kısa sürdüyse fibrinolitik.",
+      calc: ["stemi-litik"],
+      sections: [
+        { h: "İlk değerlendirme [Bölüm 3.1.2]", items: [
+          "Şüphede <b>EKG 10 dakika içinde</b> çekilir ve yorumlanır (1).",
+          "İlk EKG tanısal değilse seri EKG; özellikle şüphe yüksekse, semptom sürüyorsa ya da hasta kötüleşiyorsa (1).",
+          "Troponin olabildiğince erken, tercihen <b>hs-cTn</b>. İlk değer tanısal değilse tekrar: hs-cTn'de <b>1–2 saat</b>, konvansiyonel cTn'de 3–6 saat (1)."
+        ]},
+        { h: "STEMI'de reperfüzyon [Bölüm 5.2, 5.3]", items: [
+          "<b>PCI merkezi:</b> semptom &lt;12 saatte primer PCI; ilk tıbbi temastan cihaza ≤90 dakika (1).",
+          "<b>PCI olmayan merkez:</b> ilk temastan cihaza ≤120 dakikada ulaşılabiliyorsa ya da fibrinolitik kontrendikeyse transfer (1).",
+          "Semptom &lt;12 saat ve PCI gecikmesi &gt;120 dakika bekleniyorsa, kontrendikasyon yoksa <b>fibrinolitik</b> (1). Sonra rutin anjiyografi için PCI merkezine transfer.",
+          "12–24 saat arası STEMI'de primer PCI veya PCI için transfer makul (2a). &gt;24 saatte süren iskemi ya da hayatı tehdit eden aritmi varsa PCI makul (2a).",
+          "Kardiyojenik şokta semptom süresinden bağımsız acil revaskülarizasyon (1).",
+          "Yalnızca ST çökmesinde, gerçek posterior STEMI düşünülmüyorsa fibrinolitik verilmez (3: Zarar)."
+        ]},
+        { h: "NSTE-AKS'de zamanlama [Bölüm 6.1]", items: [
+          "Dirençli angina, hemodinamik ya da elektriksel instabilite: <b>acil invaziv strateji</b> (hastane yatışından itibaren &lt;2 saat) (1).",
+          "Yüksek iskemik riskte erken invaziv (24 saat içinde) makul (2a).",
+          "Anjiyografi &gt;24 saat sonra planlanıyorsa erken klopidogrel ya da tikagrelor düşünülebilir (2b)."
+        ]},
+        { h: "Antiplatelet dozları [Tablo 7]", html:
+          "<table class='stack'><thead><tr><th>İlaç</th><th>Yükleme</th><th>İdame</th></tr></thead><tbody>" +
+          "<tr><td>Aspirin</td><td>162–325 mg oral, çiğnetilerek (zaten aspirin alana da)</td><td>75–100 mg/gün</td></tr>" +
+          "<tr><td>Tikagrelor</td><td>180 mg</td><td>90 mg günde 2 kez</td></tr>" +
+          "<tr><td>Prasugrel (PCI yapılacak)</td><td>60 mg</td><td>10 mg/gün; &lt;60 kg veya ≥75 yaşta 5 mg</td></tr>" +
+          "<tr><td>Klopidogrel</td><td>300 veya 600 mg</td><td>75 mg/gün</td></tr>" +
+          "<tr><td>Klopidogrel + fibrinolitik</td><td>≤75 yaş 300 mg; &gt;75 yaş yüklemesiz 75 mg</td><td>75 mg/gün</td></tr>" +
+          "</tbody></table><p>PCI yapılacak hastada tikagrelor veya prasugrel klopidogrele tercih edilir. Tikagrelorla aspirin ≤100 mg/gün.</p>"
+        },
+        { h: "Parenteral antikoagülan [Tablo 10]", items: [
+          "<b>UFH:</b> 60 IU/kg bolus (en çok 4000 IU), 12 IU/kg/sa infüzyon (en çok 1000 IU/sa); aPTT 60–80 sn (fibrinolitikle 50–70 sn).",
+          "<b>Enoksaparin:</b> 1 mg/kg SC 12 saatte bir; KrKl &lt;30'da 1 mg/kg/gün.",
+          "<b>Enoksaparin + fibrinolitik:</b> &lt;75 yaş 30 mg IV bolus, 15 dk sonra 1 mg/kg SC 12 saatte bir (ilk 2 doz en çok 100 mg); ≥75 yaş bolussuz 0,75 mg/kg SC 12 saatte bir (ilk 2 doz en çok 75 mg).",
+          "<b>Fondaparinuks:</b> 2,5 mg SC/gün; KrKl &lt;30'da kontrendike; PCI desteği için kullanılmaz (kateter trombozu)."
+        ]},
+        { h: "Fibrinolitik [Tablo 13, Tablo 14]", items: [
+          "Fibrine özgü ajanlar tercih edilir. <b>Tenekteplaz</b> tek bolus, kiloya göre: &lt;60 kg 30 mg; 60–69 kg 35 mg; 70–79 kg 40 mg; 80–89 kg 45 mg; ≥90 kg 50 mg.",
+          "<b>Alteplaz</b> (90 dk): ≥67 kg 15 mg bolus + 30 dakikada 50 mg + 60 dakikada 35 mg. &lt;67 kg 15 mg bolus + 0,75 mg/kg (en çok 50 mg) 30 dakikada + 0,5 mg/kg (en çok 35 mg) 60 dakikada.",
+          "<b>Reteplaz:</b> 30 dakika arayla iki 10 ünite IV bolus.",
+          "<b>Mutlak kontrendikasyon:</b> herhangi bir İKK öyküsü; yapısal serebrovasküler lezyon; intrakraniyal malignite; 3 ayda iskemik inme (4,5 saat içindeki akut inme hariç); aort diseksiyonu şüphesi; aktif kanama veya kanama diyatezi (menstrüasyon hariç); 3 ayda ciddi kapalı kafa veya yüz travması; 2 ayda intrakraniyal veya intraspinal cerrahi; tedaviye yanıtsız ağır hipertansiyon (SKB &gt;180 veya DKB &gt;110).",
+          "<b>Göreceli:</b> kronik kötü kontrollü hipertansiyon, başvuruda SKB &gt;180 veya DKB &gt;110, &gt;3 ay önce iskemik inme, demans, travmatik veya &gt;10 dk KPR, 3 haftada majör cerrahi, 2–4 haftada iç kanama, bası yapılamayan damar girişi, gebelik, aktif peptik ülser, oral antikoagülan."
+        ]},
+        { h: "Destek tedavisi [Bölüm 4.1, 4.2, Tablo 6]", items: [
+          "SpO2 &lt;%90 ise oksijen ile ≥%90 hedeflenir (1). <b>SpO2 ≥%90'da rutin oksijen önerilmez</b> (3: Yarar yok).",
+          "<b>Nitrogliserin SL</b> 0,3–0,4 mg, 5 dakikada bir, en çok 3 doz; SKB ≥90 olmalı. IV 10 µg/dk ile başla, titre et.",
+          "Nitrat verme: sağ ventrikül infarktı şüphesi, SKB &lt;90 ya da bazalden &gt;30 mmHg düşüş; son 24 saatte sildenafil/vardenafil, 48 saatte tadalafil, 12 saatte avanafil.",
+          "Dirençli ağrıda <b>morfin</b> 2–4 mg IV (5–15 dakikada tekrar, toplam 10 mg'a kadar) veya <b>fentanil</b> 25–50 µg IV (100 µg'a kadar). Oral P2Y12 etkisini geciktirebilir.",
+          "Aspirin dışı NSAİİ'den kaçın (artmış MACE)."
+        ]},
+        { h: "Arrest sonrası [Bölüm 3.2]", items: [
+          "ROSC sonrası STEMI'de uyanık ya da iyi prognozlu komadaki hastaya primer PCI (1).",
+          "Komada, kötü prognozlu ve STEMI'li hastada bireysel karar (2b).",
+          "Komada, stabil ve STEMI'siz hastada <b>acil anjiyografi önerilmez</b> (3: Yarar yok)."
+        ]}
+      ]
+    },
+
+    {
+      id: "gogus-agrisi",
+      title: "Göğüs ağrısına yaklaşım",
+      cat: "kardiyo",
+      src: "G01",
+      src2: "G03",
+      tags: "göğüs ağrısı angina heart skoru edacs adapt timi hs-troponin düşük risk taburcu ayırıcı tanı",
+      lead: "Önce hayatı tehdit eden nedeni bul ya da dışla; sonra yapılandırılmış bir yolakla düşük riski tanımla.",
+      sections: [
+        { h: "On ana mesajdan acile dair olanlar", items: [
+          "Göğüs ağrısı yalnız göğüste değil: göğüs, omuz, kol, boyun, sırt, üst karın veya çenede baskı, sıkışma, rahatsızlık; nefes darlığı ve halsizlik de angina eşdeğeri.",
+          "Biyobelirteç tanısında <b>yüksek duyarlıklı troponin</b> tercih edilir.",
+          "Kadınlarda bulantı ve nefes darlığı gibi eşlik eden semptomlar daha sık, ama baskın semptom yine göğüs ağrısı.",
+          "“Atipik” yerine “kardiyak olmayan” de; atipik yanıltıcı bir tanımdır.",
+          "Düşük riskli hastada acil koroner test gerekmez; risk yapılandırılmış yolakla belirlenir."
+        ]},
+        { h: "Düşük risk tanımı (&lt;%1 30 günlük ölüm/MACE) [Tablo 8]", items: [
+          "<b>Tek hs-cTn:</b> başvuruda hs-cTn saptama sınırının ya da “çok düşük” eşiğin altında ve semptom en az 3 saattir var.",
+          "<b>hs-cTn + delta:</b> 0. saat değeri ve 1 ya da 2 saatlik değişim, ikisi de assay'in “düşük” eşiğinin altında.",
+          "<b>HEART yolağı:</b> HEART skoru ≤3 ve başlangıç ile seri troponin 99. persentilin altında.",
+          "<b>EDACS</b> ≤16, <b>ADAPT</b> TIMI 0 (mADAPT TIMI 0/1), her biri seri troponin 99. persentilin altında."
+        ]},
+        { h: "Troponin tekrarı", items: [
+          "2021 göğüs ağrısı kılavuzu: hs-cTn 1–3 saat, konvansiyonel cTn 3–6 saat sonra.",
+          "2025 AKS kılavuzu bu aralığı hs-cTn için <b>1–2 saat</b> olarak güncelledi; yenisini esas al."
+        ]},
+        { h: "Muayenede ipuçları [Tablo 4]", items: [
+          "<b>AKS:</b> terleme, takipne, taşikardi, hipotansiyon, raller, S3, MY üfürümü; komplike olmayan olguda muayene normal olabilir.",
+          "<b>PE:</b> taşikardi + dispne hastaların %90'ından fazlasında; inspirasyonla ağrı.",
+          "<b>Aort diseksiyonu:</b> şiddetli ani ağrı + nabız farkı + grafide geniş mediasten birlikteyse olasılık %80'in üstünde; nabız farkı hastaların %30'unda.",
+          "<b>Özofagus rüptürü:</b> kusma, cilt altı amfizem, pnömotoraks.",
+          "<b>Perikardit:</b> ateş, plöritik ve sırtüstü artan ağrı, frotman."
+        ]}
+      ]
     }
   ],
 
@@ -227,12 +328,13 @@ window.ACILX = {
     { id: "pe-kategori", title: "PE kategorisi (AHA/ACC 2026)", cat: "skor", src: "G05", tags: "pe kategori aha acc 2026 c1 c2 c3 d1 d2 e1 e2 tromboliz", desc: "Bulguları seç, kategori ve ileri tedavi önerisi çıksın." },
     { id: "addrs", title: "ADD-RS", cat: "skor", src: "G06", tags: "add-rs aort diseksiyonu d-dimer", desc: "Aort diseksiyonu risk skoru ve sonraki adım." },
     { id: "perikardit-tani", title: "Perikardit tanı sınıfı", cat: "skor", src: "E03", tags: "perikardit tanı kesin olası", desc: "Klinik tablo + ek kriter sayısı." },
+    { id: "stemi-litik", title: "STEMI fibrinolitik ve antikoagülan dozu", cat: "skor", src: "G03", tags: "tenekteplaz alteplaz enoksaparin klopidogrel fibrinolitik doz stemi", desc: "Kilo ve yaşa göre tenekteplaz, alteplaz, enoksaparin ve klopidogrel." },
     { id: "perikardit-doz", title: "Perikardit ilk tedavi dozları", cat: "skor", src: "E03", tags: "kolşisin kolsisin prednizon doz kilo", desc: "Kilo ve böbrek durumuna göre kolşisin ve prednizon." }
   ],
 
   /* Klasörde olup henüz karta dönüşmemiş kaynaklar (sıradaki işler) */
   queue: [
-    "G01_AHA-ACC_ChestPain_2021.pdf", "G02_ACC_ECDP_2022.pdf", "G03_ACC-AHA_ACS_2025.pdf", "E01_ESC_ACS_2023.pdf",
+    "G02_ACC_ECDP_2022.pdf", "E01_ESC_ACS_2023.pdf",
     "G04_UDMI5_2026.pdf", "E02_ESC_Aortic_2024.pdf", "G07_ACC-AHA_Aortic_2022.pdf", "G08_ATLS11.pdf",
     "G09_BTS_Pleural_2023.pdf", "G10_WSES_Esophageal_2019.pdf", "G11_FoCUS_2014.pdf"
   ]
