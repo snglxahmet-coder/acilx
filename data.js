@@ -16,8 +16,11 @@ window.ACILX = {
     W25m: { name: "WHO 2025 menenjit pratik el kitabı", file: "02b_WHO_2025_Menenjit_Pratik_El_Kitabi.pdf", ref: "WHO, 2025 (ISBN 978-92-4-012102-7)", year: 2025 },
     W25: { name: "WHO 2025 menenjit tanı, tedavi ve bakım kılavuzu", file: "02a_WHO_2025_Menenjit_Kilavuzu.pdf", ref: "WHO, 2025 (ISBN 978-92-4-010804-2)", year: 2025 },
     N24: { name: "NICE NG240: bakteriyel menenjit ve meningokok hastalığı", file: "01_NICE_NG240_2024_Bakteriyel_Menenjit_Meningokok.pdf", ref: "NICE, 19 Mart 2024", year: 2024 },
-    ABN12: { name: "ABN/BIA yetişkin viral ensefalit kılavuzu (özet belge)", file: "06_UK_2012_Yetiskin_Viral_Ensefalit_ABN_BIA.pdf", ref: "J Infect 2012;64:347 (Ulusal Ensefalit Grubu özeti)", year: 2012 },
-    W22: { name: "WHO 2022 kriptokok hastalığı kılavuzu", file: "07a_WHO_2022_Kriptokok_Kilavuzu.pdf", ref: "WHO, 2022", year: 2022 }
+    ABN12: { name: "ABN/BIA yetişkin viral ensefalit kılavuzu (özet belge)", file: "06b_UK_2012_Viral_Ensefalit_Encephalitis_Society_Ozet.pdf", ref: "J Infect 2012;64:347 (Ulusal Ensefalit Grubu özeti)", year: 2012 },
+    W22: { name: "WHO 2022 kriptokok hastalığı kılavuzu", file: "07a_WHO_2022_Kriptokok_Kilavuzu.pdf", ref: "WHO, 2022", year: 2022 },
+    ESCM24: { name: "ESCMID 2024 beyin apsesi kılavuzu", file: "04_ESCMID_2024_Beyin_Apsesi_Bodilsen.pdf", ref: "Clin Microbiol Infect 2024;30:66–89 (düzeltme: 2024;30:698)", year: 2024 },
+    IDSA17: { name: "IDSA 2017 sağlık hizmeti ilişkili ventrikülit ve menenjit kılavuzu", file: "05_IDSA_2017_Saglik_Hizmeti_Iliskili_Ventrikulit_Menenjit.pdf", ref: "Clin Infect Dis 2017;64:e34–e65", year: 2017 },
+    ESC19: { name: "2019 ESC akut pulmoner emboli kılavuzu", file: "08_ESC_2019_Akut_Pulmoner_Emboli.pdf", ref: "Eur Heart J 2020;41:543–603", year: 2019 }
   },
 
   cats: [
@@ -137,12 +140,12 @@ window.ACILX = {
 
     {
       id: "sss-enf",
-      title: "SSS enfeksiyonları: menenjit ve ensefalit",
+      title: "SSS enfeksiyonları: menenjit, ensefalit, beyin apsesi",
       cat: "enf",
       src: "W25m",
       src2: "N24",
       checked: "21 Aralık 2026",
-      tags: "menenjit meningokok pnömokok listeria ensefalit hsv herpes asiklovir seftriakson ampisilin amoksisilin vankomisin deksametazon lomber ponksiyon lp bos beyin omurilik sıvısı bt profilaksi siprofloksasin rifampisin tüberküloz tb kriptokok amfoterisin flusitozin flukonazol sss enfeksiyonu",
+      tags: "menenjit meningokok pnömokok listeria ensefalit hsv herpes asiklovir seftriakson ampisilin amoksisilin vankomisin deksametazon lomber ponksiyon lp bos beyin omurilik sıvısı bt profilaksi siprofloksasin rifampisin tüberküloz tb kriptokok amfoterisin flusitozin flukonazol sss enfeksiyonu beyin apsesi metronidazol ventrikülit şant eksternal ventriküler dren evd nöroşirürji sefepim meropenem",
       lead: "Bakteriyel menenjit şüphesinde kan kültürünü al ve antibiyotiği ilk saatte başlat. BT ya da LP için antibiyotik ve deksametazon bekletilmez.",
       sections: [
         { h: "30 saniyede", items: [
@@ -210,8 +213,24 @@ window.ACILX = {
           "<b>Kriptokok menenjiti (ileri HIV) indüksiyonu:</b> lipozomal amfoterisin B 10 mg/kg tek doz + 14 gün flusitozin 25 mg/kg 6 saatte bir + flukonazol 1200 mg/gün. Sonra flukonazol 400–800 mg/gün 8 hafta, ardından 200 mg/gün. [Şekil 13]",
           "Kriptokokta açılış basıncını ölç; ≥25 cmH2O artmış sayılır. Terapötik LP ile &lt;20 cmH2O'ya ya da çok yüksekse yarıya indir (genelde 20–30 mL). Rutin steroid önerilmez. [W22]"
         ]},
-        { h: "Bu kartta henüz yok", items: [
-          "Beyin apsesi, şant ya da drene bağlı ventrikülit ve menenjit: kaynak kılavuzlar (ESCMID 2024, IDSA 2017) klasöre girince eklenecek."
+        { h: "Beyin apsesi [ESCM24]", items: [
+          "Görüntüleme: DWI/ADC ve kontrastlı T1 içeren <b>beyin MR</b> (güçlü). MR yoksa kontrastlı BT. [Soru 1]",
+          "Ağır hastalık yoksa (sepsis, rüptür riski, herniasyon tehdidi yok) ve cerrahi makul sürede, tercihen radyolojik tanıdan sonraki <b>24 saat içinde</b> yapılabilecekse antimikrobiyal aspirasyon ya da eksizyona kadar bekletilebilir (koşullu). Ağır hastada beklenmez. [Soru 2]",
+          "Mümkün olan her hastada en kısa sürede nöroşirürjik aspirasyon ya da eksizyon (güçlü; toksoplazmoz hariç). [Soru 4]",
+          "<b>Toplumdan edinilmiş:</b> 3. kuşak sefalosporin + metronidazol (güçlü). Alternatif meropenem. Kronik süpüratif otitte psödomonas riski için seftazidim düşün. [Tablo 4]",
+          "<b>Ağır immünsüpresyon</b> (organ nakli, aktif kemoterapi ya da biyolojik tedavi, hematolojik malignite): yukarıdakine vorikonazol + TMP-SMX eklenir (koşullu). [Tablo 4]",
+          "<b>Nöroşirürji sonrası:</b> meropenem + vankomisin ya da linezolid (koşullu). [Tablo 4]",
+          "Süre: aspire edilen ya da konservatif izlenen apsede toplam 6–8 hafta IV; eksizyon yapıldıysa 4 hafta düşünülebilir. 6 hafta IV sonrası rutin oral konsolidasyon önerilmez. [Soru 6, 8]",
+          "Perifokal ödeme bağlı ağır bulgu ya da herniasyon tehdidinde kortikosteroid (güçlü). Rutin antiepileptik profilaksisi önerilmez (koşullu). [Soru 9, 10]",
+          "Dozlar kılavuzun ek tablosunda (Tablo S10); bu ek klasörde yok, karta doz yazılmadı."
+        ]},
+        { h: "Şant, dren ve nöroşirürji sonrası ventrikülit ve menenjit [IDSA17]", items: [
+          "Kuşku: yakın zamanda travma ya da nöroşirürji sonrası yeni baş ağrısı, ateş, meningeal irritasyon, nöbet ya da bilinç bozulması (güçlü). Eksternal drende yeni ya da kötüleşen bilinç bozukluğu enfeksiyon düşündürür. [Öneri 8, 10]",
+          "BOS hücre, glukoz ve protein enfeksiyonu güvenle gösteremez ya da dışlayamaz; negatif Gram boyası enfeksiyonu dışlamaz. BOS kültürü tanının temelidir; ilk kültür negatifse en az 10 gün bekletilir. [Öneri 13–17]",
+          "Ventriküloatriyal şantta kan kültürü önerilir. Nörogörüntüleme önerilir; tercih gadolinyumlu ve difüzyonlu MR. VP şant ve karın bulgusunda batın USG ya da BT. [Öneri 20, 34–36]",
+          "<b>Ampirik:</b> vankomisin + antipsödomonal beta-laktam (sefepim, seftazidim ya da meropenem), seçim yerel duyarlılığa göre (güçlü). Ağır erişkinde aralıklı dozda vankomisin çukur düzeyi 15–20 µg/mL. Beta-laktam anafilaksisi ve meropenem kullanılamıyorsa gram negatif için aztreonam ya da siprofloksasin. [Öneri 37–39]",
+          "Erişkin günlük doz (aralık, saat), normal böbrek ve karaciğer: vankomisin 30–60 mg/kg (8–12); sefepim 6 g (8); seftazidim 6 g (8); meropenem 6 g (8). [Tablo 2]",
+          "Enfekte şant tamamen çıkarılır, yerine eksternal ventriküler dren konur ve IV tedavi verilir (güçlü). Enfekte dren de çıkarılır. [Öneri 62–63]"
         ]}
       ]
     },
@@ -222,7 +241,7 @@ window.ACILX = {
       cat: "pulmoner",
       src: "G05",
       src2: "G05b",
-      tags: "pulmoner emboli pte pe tromboliz alteplaz tenekteplaz antikoagülan lmwh doak d-dimer kategori spesi pesi hestia bova pert ecmo şok laktat esc 2019 orta-yüksek orta-düşük masif submasif norepinefrin hfnc clot-in-transit kateter",
+      tags: "pulmoner emboli pte pe tromboliz streptokinaz ürokinaz kontrendikasyon hızlı rejim arrest alteplaz tenekteplaz antikoagülan lmwh doak d-dimer kategori spesi pesi hestia bova pert ecmo şok laktat esc 2019 orta-yüksek orta-düşük masif submasif norepinefrin hfnc clot-in-transit kateter",
       lead: "AHA/ACC 2026 A–E kategorileri en ağır klinik, laboratuvar ve görüntüleme bulgusuna göre seçilir; hasta izlemde kategori değiştirebilir.",
       calc: ["pe-kategori", "spesi"],
       sections: [
@@ -259,6 +278,19 @@ window.ACILX = {
           "</tbody></table>" +
           "<p>İki sistem birebir örtüşmez. ESC orta-yüksek için troponin ve RV birlikte gerekir; AHA C3 için RV anormalliği + troponin <b>veya</b> BNP yeter. RV anormal, troponin normal, BNP yüksek hasta ESC'de orta-düşük, AHA'da C3'tür.</p>" +
           "<p>Normal SKB ile hipoperfüzyon (laktat yüksek, AKI) ESC'de yüksek risk tanımına girmez; AHA'da D2'dir.</p>"
+        },
+        { h: "ESC 2019: trombolitik rejim ve kontrendikasyonlar [ESC19 Tablo 10]", html:
+          "<table class='stack'><thead><tr><th>İlaç</th><th>Rejim</th></tr></thead><tbody>" +
+          "<tr><td>rtPA (alteplaz)</td><td>100 mg, 2 saatte</td></tr>" +
+          "<tr><td>rtPA hızlı rejim</td><td>0,6 mg/kg, 15 dakikada (en çok 50 mg). Resmi onaylı değil; kardiyak arrest gibi aşırı hemodinamik instabilitede kullanılır.</td></tr>" +
+          "<tr><td>Streptokinaz</td><td>250 000 IU yükleme 30 dk, sonra 100 000 IU/sa 12–24 saat. Hızlı: 1,5 milyon IU 2 saatte</td></tr>" +
+          "<tr><td>Ürokinaz</td><td>4400 IU/kg yükleme 10 dk, sonra 4400 IU/kg/sa 12–24 saat. Hızlı: 3 milyon IU 2 saatte</td></tr>" +
+          "</tbody></table>" +
+          "<p><b>Mutlak kontrendikasyon:</b> hemorajik inme ya da kaynağı bilinmeyen inme öyküsü; son 6 ayda iskemik inme; SSS neoplazmı; son 3 haftada majör travma, cerrahi ya da kafa travması; kanama diyatezi; aktif kanama.</p>" +
+          "<p><b>Göreceli kontrendikasyon:</b> son 6 ayda TİA; oral antikoagülan; gebelik ya da doğum sonrası ilk hafta; basılamayan ponksiyon yeri; travmatik resüsitasyon; refrakter hipertansiyon (SKB &gt;180 mmHg); ileri karaciğer hastalığı; enfektif endokardit; aktif peptik ülser.</p>" +
+          "<p>Alteplaz infüzyonu sırasında UFH sürdürülebilir; streptokinaz ve ürokinaz infüzyonunda kesilir. Tenekteplaz, reteplaz ve desmoteplaz PE için onaylı değil. [Bölüm 6.3.1]</p>" +
+          "<p>ESC 2019 önerileri: yüksek riskte sistemik tromboliz (I B); tromboliz kontrendike ya da başarısızsa cerrahi embolektomi (I C) ya da kateter tedavisi (IIa C). Antikoagülan altında hemodinamik bozulmada kurtarma trombolizi (I B). Orta ve düşük riskte rutin primer sistemik tromboliz önerilmez (III B). [Bölüm 6.6–6.7]</p>" +
+          "<p>PE'ye bağlı olduğu düşünülen arrestte tromboliz düşünülmeli; litik verildikten sonra KPR sonlandırmadan önce en az 60–90 dk sürdürülür. [Bölüm 6.1.4]</p>"
         },
         { h: "İleri tedavi [Tablo 7]", html:
           "<table class='stack'><thead><tr><th>Kategori</th><th>Sistemik litik</th><th>Kateter litik</th><th>Mekanik trombektomi</th><th>Cerrahi</th></tr></thead><tbody>" +
