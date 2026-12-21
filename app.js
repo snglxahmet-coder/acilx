@@ -5,7 +5,7 @@
   const view = $("#view");
   const state = { route: "", calc: {}, algo: {}, q: "", cat: "" };
   const ALG = window.ACILX_ALGOS || [];
-  const SHELL = "0.5.0";
+  const SHELL = "0.6.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -60,6 +60,69 @@
     o.querySelector('[data-act="report"]').addEventListener("click", () => { o.remove(); reportSheet(type, item, "Eski bilgi / yeni kılavuz"); });
   }
   function bindFresh(type, item) { view.querySelectorAll("[data-fresh]").forEach(b => b.addEventListener("click", () => freshSheet(item, type))); }
+
+  // ---------- hasta modu ----------
+  // Kimlik bilgisi tutulmaz: yalnız kilo, yaş ve böbrek durumu; bu cihazda, 12 saat sonra kendiliğinden silinir.
+  const PT_TTL = 12 * 36e5;
+  const PT_MAP = { lkg: "kg", kg: "kg", lyas: "yas", lkr: "krkl30" };
+  const PT_DERIVED = { sp1: p => p.yas ? p.yas > 80 : null };
+  function patient() {
+    const p = store.get("hasta", null);
+    if (!p) return null;
+    if (Date.now() - (p.at || 0) > PT_TTL) { forgetPatient(); return null; }
+    return p;
+  }
+  // Hasta silinince hesaplayıcılarda kalan kilo, yaş ve böbrek alanları da silinir.
+  function forgetPatient() {
+    store.set("hasta", null);
+    Object.values(state.calc).forEach(v => { Object.keys(PT_MAP).concat(Object.keys(PT_DERIVED)).forEach(k => delete v[k]); });
+    snap();
+  }
+  function setPatient(p) {
+    const clean = { kg: +p.kg > 0 ? +p.kg : null, yas: +p.yas > 0 ? +p.yas : null, krkl30: !!p.krkl30 };
+    store.set("hasta", clean.kg || clean.yas || clean.krkl30 ? Object.assign(clean, { at: Date.now() }) : null);
+  }
+  const ptSummary = p => [p.kg ? p.kg + " kg" : "", p.yas ? p.yas + " yaş" : "", p.krkl30 ? "KrKl <30" : ""].filter(Boolean).join(" · ");
+  function patientBar() {
+    const p = patient();
+    if (!p) return `<div class="ptbar empty"><button type="button" data-pt="edit">+ Hasta gir <span>kilo ve yaş bir kez girilir, tüm doz hesaplarına geçer</span></button></div>`;
+    const left = Math.max(0, Math.round((PT_TTL - (Date.now() - p.at)) / 36e5));
+    return `<div class="ptbar"><button type="button" data-pt="edit"><span class="lbl">Hasta</span><b>${esc(ptSummary(p))}</b><span>${left} saat sonra silinir</span></button><button type="button" class="mini" data-pt="clear">Temizle</button></div>`;
+  }
+  function bindPatient(after) {
+    view.querySelectorAll('[data-pt="edit"]').forEach(b => b.addEventListener("click", () => patientSheet(after)));
+    view.querySelectorAll('[data-pt="clear"]').forEach(b => b.addEventListener("click", () => { forgetPatient(); toast("Hasta bilgisi silindi"); after(); }));
+  }
+  function patientSheet(after) {
+    const p = patient() || {};
+    const o = sheet(`<h2>Hasta</h2>
+      <form id="ptf">
+        <label class="fld">Kilo<div class="num"><input id="ptkg" type="number" inputmode="decimal" min="20" max="250" step="1" value="${p.kg || ""}" placeholder="kg"><span class="mut">kg</span></div></label>
+        <label class="fld">Yaş<div class="num"><input id="ptyas" type="number" inputmode="numeric" min="18" max="110" step="1" value="${p.yas || ""}" placeholder="yaş"><span class="mut">yaş</span></div></label>
+        <label class="opt"><input type="checkbox" id="ptkr" ${p.krkl30 ? "checked" : ""}><span>KrKl &lt; 30 mL/dk</span></label>
+        <p class="mut small">İsim, protokol ya da kimlik bilgisi girilmez. Bilgiler yalnız bu cihazda durur ve 12 saat sonra kendiliğinden silinir.</p>
+        <div class="row"><button class="btn ghost" type="button" data-act="close">Vazgeç</button><button class="btn" type="submit">Kaydet</button></div>
+      </form>`);
+    o.querySelector("#ptf").addEventListener("submit", e => {
+      e.preventDefault();
+      const kg = parseFloat(o.querySelector("#ptkg").value), yas = parseFloat(o.querySelector("#ptyas").value);
+      if ((kg && (kg < 20 || kg > 250)) || (yas && (yas < 18 || yas > 110))) { toast("Kilo 20–250, yaş 18–110 arasında olmalı"); return; }
+      setPatient({ kg, yas, krkl30: o.querySelector("#ptkr").checked });
+      o.remove(); after();
+    });
+    const first = o.querySelector("#ptkg"); if (first && first.focus) first.focus();
+  }
+  // Hesaplayıcıdaki eşleşen alanları hastadan doldurur; doldurulan alanların listesini döner.
+  function applyPatient(form) {
+    const p = patient(); if (!p) return [];
+    const done = [];
+    form.querySelectorAll("input").forEach(i => {
+      const k = PT_MAP[i.id];
+      if (k && p[k] != null && p[k] !== "") { if (i.type === "checkbox") i.checked = !!p[k]; else i.value = p[k]; i.classList.add("fromPt"); done.push(k); }
+      else if (PT_DERIVED[i.id]) { const d = PT_DERIVED[i.id](p); if (d != null) { i.checked = d; i.closest("label") && i.closest("label").classList.add("fromPt"); done.push("yas"); } }
+    });
+    return [...new Set(done)];
+  }
 
   // ---------- alttan açılan pencere ----------
   function sheet(inner) {
@@ -147,6 +210,7 @@
     view.innerHTML = `
       <h1>Ne arıyorsun?</h1>
       <nav class="seg" aria-label="Başucu bölümleri"><a href="#ara" aria-current="page">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla">Hesaplayıcılar</a></nav>
+      ${patientBar()}
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
       <div class="cats" role="group" aria-label="Kategoriler">
@@ -154,7 +218,7 @@
         ${D.cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${esc(c.name)}</button>`).join("")}
       </div>
       <div id="res"></div>
-      ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.map(r => { const [t, id] = r.split(":"); const c = t === "kart" ? card(id) : calc(id); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
+      ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.map(r => { const [t, c] = byKey(r); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
       <footer>Kaynaklar yalnızca senin Drive kılavuz klasörün. Son kontrol: ${esc(D.checked)}. AcilX eğitim amaçlıdır; klinik kararın yerine geçmez.</footer>`;
     const q = $("#q");
     q.value = state.q;
@@ -166,7 +230,7 @@
       else if (state.cat) hits = hits.filter(h => h.c.cat === state.cat);
       if (t) { const words = t.split(/\s+/); hits = hits.filter(h => words.every(w => h.text.includes(w))); }
       $("#res").innerHTML = hits.length
-        ? `<h2>${t ? hits.length + " sonuç" : "Kartlar ve hesaplayıcılar"}</h2><div class="list">${hits.map(h => itemHTML(h.type, h.c)).join("")}</div>`
+        ? `<h2>${t ? hits.length + " sonuç" : "Kartlar, algoritmalar ve hesaplayıcılar"}</h2><div class="list">${hits.map(h => itemHTML(h.type, h.c)).join("")}</div>`
         : `<div class="empty">Bu aramayla eşleşen kart yok. Konu henüz eklenmemiş olabilir; Kaynaklar sekmesinde sıradakileri görebilirsin.</div>`;
     };
     q.addEventListener("input", draw);
@@ -175,7 +239,7 @@
       view.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
       draw();
     }));
-    draw();
+    draw(); bindPatient(home);
   }
 
   function pushRecent(key) {
@@ -367,7 +431,9 @@
     if (!c || !C) return notFound();
     pushRecent("hesap:" + id);
     const s = D.sources[c.src];
+    const usesPt = /id="(lkg|kg|lyas|lkr|sp1)"/.test(C.form);
     view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Hesaplayıcı</p><h1>${esc(c.title)}</h1></div>${starBtn("hesap:" + id)}</div>
+      ${usesPt ? patientBar() : ""}
       <span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>
       ${freshBadge(c)}
       <p class="mut">${esc(c.desc)}</p>
@@ -383,6 +449,8 @@
       else if (i.type === "checkbox") i.checked = !!saved[key];
       else i.value = saved[key];
     });
+    const filled = usesPt ? applyPatient(f) : [];
+    if (filled.length) f.insertAdjacentHTML("afterbegin", `<p class="ptnote small">${filled.map(k => ({ kg: "Kilo", yas: "Yaş", krkl30: "Böbrek durumu" })[k]).join(", ")} hastadan alındı. Burada değiştirirsen hasta kaydı da güncellenir.</p>`);
     const run = () => {
       const v = {};
       f.querySelectorAll("input").forEach(i => {
@@ -396,9 +464,16 @@
       labelTables();
     };
     f.addEventListener("input", run); f.addEventListener("change", run);
+    const syncPt = e => {
+      const k = PT_MAP[e.target.id]; if (!k) return;
+      const p = patient() || {};
+      p[k] = e.target.type === "checkbox" ? e.target.checked : parseFloat(e.target.value) || null;
+      setPatient(p); const bar = view.querySelector(".ptbar"); if (bar) { bar.outerHTML = patientBar(); bindPatient(() => showCalc(id)); }
+    };
+    f.addEventListener("change", syncPt);
     f.addEventListener("submit", e => e.preventDefault());
     $("#reset").addEventListener("click", () => { f.reset(); run(); });
-    run(); bindStar(); bindFresh("hesap", c);
+    run(); bindStar(); bindFresh("hesap", c); bindPatient(() => showCalc(id));
     $("#flag").addEventListener("click", () => reportSheet("hesap", c));
   }
 
@@ -437,6 +512,7 @@
       const r = n.fn ? n.fn(w.v) : n;
       body = `<div class="result algo-res ${r.tone || "info"}" aria-live="polite"><p class="step">Sonuç</p><div class="big">${esc(r.title)}</div><p>${r.text}</p>
         ${r.steps && r.steps.length ? `<ul>${r.steps.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${r.html || ""}
+        ${(r.calc || []).some(k => CALC[k] && /id="(lkg|kg|lyas|lkr|sp1)"/.test(CALC[k].form)) && patient() ? `<p class="ptnote small">Hesaplayıcı bu hastanın bilgileriyle açılır: ${esc(ptSummary(patient()))}.</p>` : ""}
         ${(r.calc || []).length || (r.cards || []).length ? `<div class="calls">${(r.calc || []).map(k => calc(k) ? `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>` : "").join("")}${(r.cards || []).map(k => card(k) ? `<a class="btn ghost" href="#kart-${k}">${esc(card(k).title)} ›</a>` : "").join("")}</div>` : ""}
         ${r.ref ? `<p class="small mut">Kaynak: ${esc(s.name || "")}, ${esc(r.ref)}</p>` : ""}</div>`;
     } else {
@@ -447,6 +523,7 @@
     view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma</p><h1>${esc(a.title)}</h1></div>${starBtn("algo:" + aid)}</div>
       <span class="src">Kaynak: ${esc(s.name || a.src)} · ${esc(s.file || "")}</span>
       ${freshBadge(a)}
+      ${patientBar()}
       ${a.note ? `<div class="warnbox small">${esc(a.note)}</div>` : ""}
       ${w.trail.length ? `<ol class="trail">${w.trail.map((t, i) => `<li><button type="button" data-back="${i}"><span>${esc(t.q)}</span><b>${esc(t.a)}</b></button></li>`).join("")}</ol>` : ""}
       ${body}
@@ -463,11 +540,12 @@
     if ($("#aback")) $("#aback").addEventListener("click", () => go(path.slice(0, -1)));
     if ($("#areset")) $("#areset").addEventListener("click", () => go([]));
     $("#flag").addEventListener("click", () => reportSheet("algo", a));
-    bindStar(); bindFresh("algo", a); labelTables();
+    bindStar(); bindFresh("algo", a); labelTables(); bindPatient(() => showAlgo(aid));
   }
 
   function calcs() {
-    view.innerHTML = `<h1>Hesaplayıcılar</h1><nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+    view.innerHTML = `<h1>Hesaplayıcılar</h1>${patientBar()}<nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+    bindPatient(calcs);
   }
 
   const PILLARS = [

@@ -25,3 +25,7 @@ Dr. Ahmet Şengül
 ## v0.5.0: etkileşimli algoritmalar
 - algos.js: soru soru ilerleyen akışlar (göğüs ağrısı ilk ayrım ve düşük risk, STEMI reperfüzyon, aort diseksiyonu şüphesi, PE kategori ve ileri tedavi). Her adım kartlardaki kılavuz önerilerine dayanır; yeni tıbbi bilgi önce karta girer.
 - Başucu'nda Kartlar / Algoritmalar / Hesaplayıcılar seçici; kartlardan algoritmaya bağlantı; verilen cevaplara dokunup o adıma dönme.
+
+## v0.6.0: hasta modu
+- Kilo, yaş ve KrKl <30 bir kez girilir; doz hesaplayıcıları (STEMI fibrinolitik, perikardit dozu) ve sPESI'nin yaş maddesi kendiliğinden dolar. Hesaplayıcıda değiştirilen değer hasta kaydını da günceller.
+- Kimlik bilgisi alınmaz. Kayıt yalnız cihazda durur ve 12 saat sonra (ya da Temizle ile) hesaplayıcılardaki değerlerle birlikte silinir.
