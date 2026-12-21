@@ -34,3 +34,7 @@ Dr. Ahmet Şengül
 - Vaka debrifinginde "Başucu'nda çalış": ilgili algoritma, kart ve hesaplayıcı; kılavuzdan sapan karar sayısıyla. Kartı olmayan vakada bunu açıkça yazar.
 - Kart ve algoritma ekranında "▶ Vaka" düğmesi; vaka.html#vaka-<id> o vakayı başlatır (kilitliyse uyarıyla ana ekrana döner).
 - Eşleşme tek yerde: algos.js içindeki ACILX_VAKA.
+
+## v0.8.0: Sınav ve AcilX Pro
+- Sınav sekmesi (alt menüde 5. sekme): sorular.js'teki asistan sınavı düzeyinde sorular (ilk 16 soru, 7 karttan). Konu seçimi, 10 soruluk test, süreli mod (soru başı 75 sn), yanlışlarım, konu istatistiği. Şıklar her gösterimde karışır. Her soru açıklamasında kaynak bölümü ve karta bağlantı; soru bildirimi.
+- AcilX Pro: ücretsiz = kartlar, hesaplayıcılar, günde 10 soru, ilk iki vaka, göğüs ağrısı algoritması; Pro = sınırsız soru, tüm vakalar, tüm algoritmalar. Ödeme altyapısı yokken kilitler yalnız Ben > "Kilitleri önizle" açıkken görünür.

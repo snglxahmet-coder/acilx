@@ -6,9 +6,14 @@
   const state = { route: "", calc: {}, algo: {}, q: "", cat: "" };
   const ALG = window.ACILX_ALGOS || [];
   const VAKA = window.ACILX_VAKA || {};
+  const SQ = window.ACILX_SORULAR || [];
+  const PRO = window.ACILX_PRO || { free: { sinavGunluk: 10, vakaAcik: 2, algoAcik: [] }, ozellikler: [], ucretsiz: [] };
+  // Ödeme altyapısı yok: kilitler yalnız "Kilitleri önizle" açıkken görünür; açık değilse herkes Pro gibi kullanır.
+  const locksOn = () => !!store.get("kilitOnizle", false);
+  const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.7.0";
+  const SHELL = "0.8.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -203,7 +208,8 @@
     const ic = type === "kart" ? c.title.slice(0, 2) : type === "algo" ? "⇢" : "∑";
     const sub = type === "kart" ? catName(c.cat) + " · " + srcName(c.src) : (c.desc || "");
     const f = fresh(c);
-    return `<a class="item" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
+    const lock = type === "algo" && locksOn() && !store.get("pro", false) && !(PRO.free.algoAcik || []).includes(c.id);
+    return `<a class="item${lock ? " locked" : ""}" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}${lock ? ' <em class="probadge">Pro</em>' : ""}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
   }
 
   // ---------- görünümler ----------
@@ -505,6 +511,10 @@
     const a = algo(aid);
     if (!a) return notFound();
     pushRecent("algo:" + aid);
+    if (!isPro() && !(PRO.free.algoAcik || []).includes(aid)) {
+      view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma · Pro</p><h1>${esc(a.title)}</h1></div></div><p class="mut">${esc(a.desc)}</p>${proBox("Bu algoritma AcilX Pro'da.")}`;
+      bindPro(); return;
+    }
     let path = state.algo[aid] || [];
     const w = walk(a, path);
     if (w.ok < path.length) { path = path.slice(0, w.ok); state.algo[aid] = path; }
@@ -547,6 +557,107 @@
     bindStar(); bindFresh("algo", a); labelTables(); bindPatient(() => showAlgo(aid));
   }
 
+  // ---------- AcilX Pro ----------
+  function proBox(lead) {
+    const ilgi = store.get("proIlgi", false);
+    return `<div class="probox"><p class="step">AcilX Pro</p><h2>${esc(lead)}</h2>
+      <ul>${PRO.ozellikler.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="mut small">Ücretsiz kalanlar: ${esc(PRO.ucretsiz.join(", "))}.</p>
+      <p class="mut small">Pro henüz satışta değil; fiyat belirlenmedi.</p>
+      <button class="btn${ilgi ? " ghost" : ""}" type="button" data-pro="ilgi">${ilgi ? "İlgin kaydedildi" : "Satışa çıkınca haber ver"}</button></div>`;
+  }
+  function bindPro() {
+    view.querySelectorAll('[data-pro="ilgi"]').forEach(b => b.addEventListener("click", () => { store.set("proIlgi", true); b.textContent = "İlgin kaydedildi"; b.classList.add("ghost"); toast("Bu cihazda kaydedildi; satış başlayınca uygulamada duyurulur"); }));
+  }
+
+  // ---------- Sınav: soru bankası ----------
+  const sq = id => SQ.find(q => q.id === id);
+  const today = () => new Date().toISOString().slice(0, 10);
+  const sDB = () => store.get("sinav", { q: {}, day: "", n: 0 });
+  function sSave(db) { store.set("sinav", db); }
+  function dailyLeft() { const db = sDB(); return isPro() ? Infinity : Math.max(0, PRO.free.sinavGunluk - (db.day === today() ? db.n : 0)); }
+  function sinav() {
+    const db = sDB(), seen = Object.keys(db.q).filter(id => sq(id)), right = seen.filter(id => db.q[id].last === 1).length;
+    const wrong = seen.filter(id => db.q[id].last === 0);
+    const topics = [...new Set(SQ.map(q => q.card))].filter(id => card(id));
+    const tsel = state.sTopic || "";
+    const left = dailyLeft();
+    view.innerHTML = `<h1>Sınav</h1>
+      <p class="mut">Asistan sınavı düzeyinde sorular. Her soru bir karttaki kılavuz bilgisine dayanır ve açıklamasında kaynağı yazar.</p>
+      <div class="stats3"><div><b>${seen.length}/${SQ.length}</b><span>çözülen</span></div><div><b>${seen.length ? Math.round(100 * right / seen.length) : 0}%</b><span>son cevapta doğru</span></div><div><b>${wrong.length}</b><span>yanlışlarım</span></div></div>
+      <h2>Konu</h2>
+      <div class="cats" role="group" aria-label="Konular"><button type="button" data-t="" aria-pressed="${!tsel}">Tümü</button>${topics.map(t => `<button type="button" data-t="${t}" aria-pressed="${tsel === t}">${esc(card(t).title.split(":")[0])}</button>`).join("")}</div>
+      <div class="stack">
+        <button class="btn" type="button" id="sgo">10 soruluk test başlat</button>
+        <button class="btn ghost" type="button" id="swr" ${wrong.length ? "" : "disabled"}>Yanlışlarımı çöz${wrong.length ? ` (${wrong.length})` : ""}</button>
+        <label class="opt"><input type="checkbox" id="stimed" ${state.sTimed ? "checked" : ""}><span>Süreli çöz<small>Soru başına 75 saniye</small></span></label>
+      </div>
+      ${left !== Infinity ? `<p class="mut small">Bugün kalan ücretsiz soru: ${left}</p>` : ""}
+      <h2>Konulara göre</h2>
+      <div class="list">${topics.map(t => { const qs = SQ.filter(q => q.card === t), s2 = qs.filter(q => db.q[q.id]), r2 = s2.filter(q => db.q[q.id].last === 1).length;
+        return `<div class="item"><span class="ic">${esc(card(t).title.slice(0, 2))}</span><span><b>${esc(card(t).title)}</b><span>${s2.length}/${qs.length} çözüldü${s2.length ? ` · %${Math.round(100 * r2 / s2.length)} doğru` : ""}</span></span><span class="bar"><i style="width:${s2.length ? Math.round(100 * r2 / s2.length) : 0}%"></i></span></div>`; }).join("")}</div>
+      <footer>Soru bankası büyüdükçe konular eklenecek. Yanlış bulduğun soruyu açıklamasındaki ⚑ ile bildirebilirsin.</footer>`;
+    view.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { state.sTopic = b.dataset.t; sinav(); }));
+    $("#stimed").addEventListener("change", e => { state.sTimed = e.target.checked; });
+    const pick = (pool) => {
+      // önce hiç çözülmemiş, sonra yanlış, sonra en eski çözülen
+      const score = q => { const r = db.q[q.id]; return r ? (r.last === 0 ? 1 : 2) + (r.at || 0) / 1e14 : 0; };
+      return pool.slice().sort((a, b) => score(a) - score(b) || Math.random() - .5).slice(0, 10).map(q => q.id);
+    };
+    $("#sgo").addEventListener("click", () => { const pool = SQ.filter(q => !tsel || q.card === tsel); startQuiz(pick(pool)); });
+    $("#swr").addEventListener("click", () => startQuiz(wrong.slice(0, 10)));
+  }
+  function startQuiz(ids) {
+    if (!ids.length) return;
+    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Sınav</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><a href="#sinav">Sınav'a dön</a></p>`; bindPro(); return; }
+    state.quiz = { ids, i: 0, ans: [], timed: !!state.sTimed };
+    quizStep();
+  }
+  let qTimer = null;
+  function quizStep() {
+    clearInterval(qTimer);
+    const Z = state.quiz; if (!Z) return sinav();
+    if (Z.i >= Z.ids.length) return quizEnd();
+    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Sınav</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><button class="btn ghost" type="button" id="qend">Şimdiye kadarki sonucu gör</button></p>`; bindPro(); $("#qend").addEventListener("click", quizEnd); return; }
+    const q = sq(Z.ids[Z.i]);
+    // Şıklar her gösterimde karışır; doğru cevabın yeri ezberlenmesin.
+    const perm = [0, 1, 2, 3, 4].slice(0, q.opts.length).sort(() => Math.random() - .5);
+    const shownAns = perm.indexOf(q.ans);
+    view.innerHTML = `<div class="quizbar"><span class="step">Soru ${Z.i + 1}/${Z.ids.length}</span>${Z.timed ? `<span class="timer" id="qt">75</span>` : ""}<button type="button" class="mini" id="qx">Bitir</button></div>
+      <div class="qcard"><p class="mut small">${esc(card(q.card) ? card(q.card).title : "")}</p><h2 class="stem">${esc(q.stem)}</h2>
+      <div class="opts" id="qo">${perm.map((k, i) => `<button type="button" class="opt" data-a="${i}"><b><span class="lt">${"ABCDE"[i]}</span> ${esc(q.opts[k])}</b></button>`).join("")}</div></div>
+      <div id="qexp"></div>`;
+    const answer = i => {
+      clearInterval(qTimer);
+      const ok = i === shownAns;
+      Z.ans.push({ id: q.id, a: i, ok, letter: "ABCDE"[shownAns] });
+      const db = sDB(); const r = db.q[q.id] || { n: 0, ok: 0 };
+      r.n++; if (ok) r.ok++; r.last = ok ? 1 : 0; r.at = Date.now(); db.q[q.id] = r;
+      if (db.day !== today()) { db.day = today(); db.n = 0; } db.n++; sSave(db);
+      view.querySelectorAll("[data-a]").forEach(b => { const k = +b.dataset.a; b.disabled = true; if (k === shownAns) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+      $("#qexp").innerHTML = `<div class="result algo-res ${ok ? "ok" : "bad"}"><div class="big">${i < 0 ? "Süre doldu" : ok ? "Doğru" : "Yanlış"}</div><p>Doğru cevap: <b>${"ABCDE"[shownAns]}) ${esc(q.opts[q.ans])}</b>. ${esc(q.exp)}</p><p class="small mut">Kaynak: ${esc(q.ref)}</p>
+        <div class="calls">${card(q.card) ? `<a class="btn ghost" href="#kart-${q.card}">Kartı aç ›</a>` : ""}<button class="flag" type="button" id="qflag">⚑ Soruyu bildir</button></div></div>
+        <button class="btn" type="button" id="qn" style="width:100%">${Z.i + 1 < Z.ids.length ? "Sonraki soru" : "Sonucu gör"}</button>`;
+      $("#qn").addEventListener("click", () => { Z.i++; quizStep(); window.scrollTo(0, 0); });
+      $("#qflag").addEventListener("click", () => reportSheet("soru", { id: q.id, title: "Soru " + q.id + " (" + (card(q.card) ? card(q.card).title : "") + ")", src: card(q.card) ? card(q.card).src : "" }));
+      const e = $("#qexp"); if (e.scrollIntoView) e.scrollIntoView({ block: "nearest" });
+    };
+    view.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => answer(+b.dataset.a)));
+    $("#qx").addEventListener("click", quizEnd);
+    if (Z.timed) { let t = 75; qTimer = setInterval(() => { t--; const el = $("#qt"); if (!el) return clearInterval(qTimer); el.textContent = t; el.classList.toggle("low", t <= 15); if (t <= 0) answer(-1); }, 1000); }
+  }
+  function quizEnd() {
+    clearInterval(qTimer);
+    const Z = state.quiz; state.quiz = null;
+    if (!Z || !Z.ans.length) return sinav();
+    const n = Z.ans.length, k = Z.ans.filter(a => a.ok).length;
+    const wrongA = Z.ans.filter(a => !a.ok), wrong = wrongA.map(a => sq(a.id));
+    view.innerHTML = `<h1>Sonuç</h1><div class="result algo-res ${k / n >= .8 ? "ok" : k / n >= .5 ? "warn" : "bad"}"><div class="big">${k}/${n} doğru</div><p>%${Math.round(100 * k / n)}</p></div>
+      ${wrong.length ? `<h2>Gözden geçir</h2><div class="list">${wrong.map(q => `<a class="item" href="#kart-${q.card}"><span class="ic">✕</span><span><b>${esc(q.stem.slice(0, 90))}…</b><span>Doğru cevap: ${esc(q.opts[q.ans])} · ${esc(card(q.card) ? card(q.card).title : "")}</span></span><span class="go">›</span></a>`).join("")}</div>` : `<p>Hepsi doğru.</p>`}
+      <div class="stack">${wrong.length ? `<button class="btn" type="button" id="rw">Yanlışları tekrar çöz</button>` : ""}<a class="btn ghost" href="#sinav">Sınav'a dön</a></div>`;
+    const rw = $("#rw"); if (rw) rw.addEventListener("click", () => startQuiz(wrong.map(q => q.id)));
+  }
+
   function calcs() {
     view.innerHTML = `<h1>Hesaplayıcılar</h1>${patientBar()}<nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
     bindPatient(calcs);
@@ -569,6 +680,9 @@
       ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</div>`}
       <h2 id="bildirimler">Bildirimlerim</h2>
       ${reps.length ? `<div class="list">${reps.map(r => `<div class="item rep"><span class="ic">⚑</span><span><b>${esc(r.title)}</b><span>${esc(r.type)} · ${esc(new Date(r.at).toLocaleDateString("tr-TR"))} · ${r.sent ? "gönderildi" : "gönderilmedi"}</span>${r.note ? `<span>${esc(r.note.slice(0, 120))}</span>` : ""}</span><span class="acts"><button type="button" class="mini" data-rsend="${esc(r.id)}">Gönder</button><button type="button" class="mini" data-rdel="${esc(r.id)}" aria-label="Sil">Sil</button></span></div>`).join("")}</div>` : `<div class="empty">Henüz bildirim yok. Bir kartta ya da hesaplayıcıda ⚑ Hata bildir'e dokununca burada durur.</div>`}
+      <h2 id="pro">AcilX Pro</h2>
+      ${store.get("pro", false) ? `<p>Pro açık.</p>` : proBox("Sınava hazırlık ve tüm vakalar Pro'da.")}
+      <label class="opt"><input type="checkbox" id="kilit" ${locksOn() ? "checked" : ""}><span>Kilitleri önizle<small>Ücretsiz kullanıcının göreceği kilitleri gösterir. Ödeme açılana kadar kapalıyken her şey açık.</small></span></label>
       <h2 id="ayarlar">Ayarlar</h2>
       <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
       <h2 id="hakkinda">AcilX</h2>
@@ -580,6 +694,8 @@
       ${D.queue && D.queue.length ? `<h2>Sırada bekleyen kılavuzlar</h2><div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(String(q).replace(/\.pdf$/, "").replace(/_/g, " "))}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>` : ""}
       <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
+    bindPro();
+    $("#kilit").addEventListener("change", e => { store.set("kilitOnizle", e.target.checked); toast(e.target.checked ? "Kilitler görünüyor" : "Kilitler kapalı"); });
     $("#theme").addEventListener("click", () => {
       const order = ["", "dark", "light"]; const cur = store.get("theme", "");
       store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
@@ -606,11 +722,13 @@
     const h = (location.hash || "#ara").slice(1);
     state.route = h; snap();
     document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
-    const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler") ? "ben" : "ara";
+    const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler" || h === "pro") ? "ben" : h === "sinav" ? "sinav" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
     if (h === "ara") home();
     else if (h === "hesapla") calcs();
     else if (h === "algoritmalar") algos();
+    else if (h === "sinav") { clearInterval(qTimer); state.quiz = null; sinav(); }
+    else if (h === "pro") ben("pro");
     else if (h.startsWith("algo-")) showAlgo(h.slice(5));
     else if (h === "ben") ben();
     else if (h === "kayitli") ben("kayitli");
@@ -619,7 +737,7 @@
     else if (h.startsWith("kart-")) showCard(h.slice(5));
     else if (h.startsWith("hesap-")) showCalc(h.slice(6));
     else notFound();
-    if (h !== "kayitli" && h !== "kaynaklar" && h !== "bildirimler") window.scrollTo(0, 0);
+    if (h !== "kayitli" && h !== "kaynaklar" && h !== "bildirimler" && h !== "pro") window.scrollTo(0, 0);
   }
 
   // ---------- çevrimdışı durumu ----------

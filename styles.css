@@ -163,3 +163,27 @@ pre.report{white-space:pre-wrap;font-family:"JetBrains Mono",ui-monospace,monosp
 .ptnote{color:var(--acc);margin:0 0 8px}
 input.fromPt,label.fromPt{box-shadow:0 0 0 2px var(--soft)}
 .fld .num{margin-top:6px}
+
+/* v0.8: Sınav ve AcilX Pro */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats3 div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats3 b{display:block;font:700 22px/1.1 "JetBrains Mono",ui-monospace,monospace;color:var(--acc)}
+.stats3 span{font-size:13px;color:var(--mut)}
+.item .bar{margin-left:auto;flex:none;width:64px;height:6px;border-radius:3px;background:var(--s2);overflow:hidden;align-self:center}
+.item .bar i{display:block;height:100%;background:var(--acc)}
+.quizbar{display:flex;align-items:center;gap:10px;margin:8px 0}
+.quizbar .mini{margin-left:auto}
+.timer{font:700 18px "JetBrains Mono",ui-monospace,monospace;color:var(--acc)}
+.timer.low{color:var(--bad)}
+.stem{font-size:18px;font-weight:600;line-height:1.45}
+.opt .lt{display:inline-flex;width:26px;height:26px;border-radius:8px;align-items:center;justify-content:center;background:var(--s1);border:1px solid var(--line);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;margin-right:6px}
+.opt.right{border-color:var(--acc);background:var(--soft)}
+.opt.wrong{border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt:disabled:not(.right):not(.wrong){opacity:.6}
+.probox{background:var(--s1);border:1px solid var(--acc);border-radius:18px;padding:16px;margin:12px 0}
+.probox h2{margin:4px 0 8px;font-size:19px}
+.probox ul{padding-left:20px;margin:8px 0}
+.probadge{font-style:normal;font-size:11px;font-weight:800;color:var(--acc-ink);background:var(--acc);border-radius:6px;padding:1px 6px;vertical-align:middle;margin-left:4px}
+.item.locked{opacity:.8}
+.btn[disabled]{opacity:.5}

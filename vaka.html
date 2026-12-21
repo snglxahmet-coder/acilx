@@ -150,6 +150,7 @@ body:not(.run){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <div class="sheet" id="sheet"><div id="sheetIn"></div></div>
 <script src="data.js"></script>
 <script src="algos.js"></script>
+<script src="sorular.js"></script>
 <script>
 {
 /* ---------- Vakalar: içerik Drive "Kılavuzlar ve Özetler 2026" klasöründeki Türkçe özetlere dayanır ---------- */
@@ -435,8 +436,8 @@ function home(){
  <p>Monitör canlı, süre işliyor. Kararların hastayı değiştirir; hatanı vakanın içinde düzeltirsin. Tempo seninle birlikte ayarlanır: iyi gidersen vaka sertleşir, zorlanırsan nefes alırsın.</p>
  <div class="mini"><div><small>Nabız</small><span id="m1">112</span></div><div><small>SpO2</small><span id="m2">89</span></div><div><small>KB</small><span id="m3">96/60</span></div></div></section>
  <div class="toggles"><button class="pill" id="tTrain" aria-pressed="${S.set.train}">Eğitim modu: süresiz</button><button class="pill" id="tSound" aria-pressed="${S.set.sound}">Alarm sesi</button></div>
- <div class="cases">${CASES.map((c,i)=>{const p=S.prog[c.id];const lock=!S.open&&i>0&&!S.prog[CASES[i-1].id];
-  return `<button class="case" data-i="${i}" ${lock?'disabled aria-label="Kilitli: önceki vakayı bitir"':''}><span class="n">${lock?'⌀':i+1}</span><span><h3>${esc(c.title)}</h3><p>${esc(c.set)} · ${esc(c.src)}</p><span class="pips">${[1,2,3,4,5].map(k=>`<i class="${k<=c.diff?'on':''}"></i>`).join('')}</span></span><span class="best">${p?p.best+'%':''}<small>${p?'en iyi uyum':lock?'kilitli':'yeni'}</small></span></button>`}).join('')}</div>
+ <div class="cases">${CASES.map((c,i)=>{const p=S.prog[c.id];const pro=proLock(i);const lock=pro||(!S.open&&i>0&&!S.prog[CASES[i-1].id]);
+  return `<button class="case" data-i="${i}" ${lock?`disabled aria-label="${pro?'AcilX Pro':'Kilitli: önceki vakayı bitir'}"`:''}><span class="n">${lock?'⌀':i+1}</span><span><h3>${esc(c.title)}</h3><p>${esc(c.set)} · ${esc(c.src)}</p><span class="pips">${[1,2,3,4,5].map(k=>`<i class="${k<=c.diff?'on':''}"></i>`).join('')}</span></span><span class="best">${p?p.best+'%':''}<small>${p?'en iyi uyum':pro?'Pro':lock?'kilitli':'yeni'}</small></span></button>`}).join('')}</div>
  <p class="foot">Vakalar kurgusaldır. Doğru cevaplar ve açıklamalar yalnızca Drive'daki "Kılavuzlar ve Özetler 2026" klasöründeki Türkçe kılavuz özetlerine dayanır; her geri bildirimde bölüm numarası yazar. Eğitim amaçlıdır, hasta başında kurum protokolün geçerlidir.</p>
  ${S.open?'':'<button class="link" id="unlock">Tüm vakaları aç</button>'}`;
  app.querySelectorAll('.case').forEach(b=>b.onclick=()=>start(+b.dataset.i));
@@ -614,6 +615,9 @@ function paint(al){
 }
 function stop(){if(tick){clearInterval(tick);tick=null}}
 
+/* ---------- AcilX Pro kilidi (yalnız "Kilitleri önizle" açıkken) ---------- */
+function proLock(i){try{const on=JSON.parse(localStorage.getItem('acilx:kilitOnizle')||'false'),pro=JSON.parse(localStorage.getItem('acilx:pro')||'false');const P=window.ACILX_PRO||{free:{vakaAcik:2}};return on&&!pro&&i>=P.free.vakaAcik}catch(e){return false}}
+
 /* ---------- Başucu bağlantıları ---------- */
 function study(id,missed){
  const L=(window.ACILX_VAKA||{})[id],D=window.ACILX||{cards:[],calcs:[]},A=window.ACILX_ALGOS||[];
@@ -667,10 +671,10 @@ function boot(d){
  load();
  if(d&&d.prog){S.prog=d.prog;S.set=Object.assign(S.set,d.set||{});S.open=!!d.open}
  const want=(location.hash.match(/^#vaka-([a-z]+)$/)||[])[1],wi=want?CASES.findIndex(c=>c.id===want):-1;
- const unlocked=i=>S.open||i===0||!!S.prog[CASES[i-1].id];
+ const unlocked=i=>!proLock(i)&&(S.open||i===0||!!S.prog[CASES[i-1].id]);
  if(d&&d.run&&CASES[d.run.ci]){start(d.run.ci,{...d.run,hist:{hr:[],sbp:[],spo2:[],rr:[]}});}
  else if(wi>=0&&unlocked(wi)){try{history.replaceState(null,'',location.pathname)}catch(e){}start(wi);}
- else{home();if(wi>=0){const h=app.querySelector('.hero');if(h)h.insertAdjacentHTML('beforebegin',`<p class="lockmsg">“${esc(CASES[wi].title)}” vakası kilitli. Önceki vakaları bitir ya da aşağıdan tüm vakaları aç.</p>`);}}
+ else{home();if(wi>=0){const h=app.querySelector('.hero');if(h)h.insertAdjacentHTML('beforebegin',(proLock(wi)?`<p class="lockmsg">“${esc(CASES[wi].title)}” vakası AcilX Pro'da.</p>`:`<p class="lockmsg">“${esc(CASES[wi].title)}” vakası kilitli. Önceki vakaları bitir ya da aşağıdan tüm vakaları aç.</p>`));}}
 }
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
 }
@@ -678,6 +682,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
 <nav class="tabs" aria-label="Ana menü">
   <a href="index.html#ara" data-tab="ara"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 20V6M9 9h6M9 13h4"/></svg>Başucu</a>
   <a href="vaka.html" data-tab="vaka"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Vaka</a>
+  <a href="index.html#sinav" data-tab="sinav"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m8 13 2.5 2.5L16 10"/></svg>Sınav</a>
   <a href="akademi.html" data-tab="akademi"><svg viewBox="0 0 24 24"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Akademi</a>
   <a href="index.html#ben" data-tab="ben"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Ben</a>
 </nav>
