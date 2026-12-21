@@ -12,13 +12,19 @@ window.ACILX = {
     G05b: { name: "2026 PE kılavuzu: acil hekimi için 8 mesaj", file: "G05b_PE_2026_EDsummary.pdf", ref: "AHA, Şubat 2026" },
     G06: { name: "ACEP 2025 Klinik Politika: Akut Aort Diseksiyonu", file: "G06_ACEP_AorticDissection_2025.pdf", ref: "Ann Emerg Med 2025;86(1)" },
     G03: { name: "2025 ACC/AHA Akut Koroner Sendrom Kılavuzu", file: "G03_ACC-AHA_ACS_2025.pdf", ref: "Circulation 2025;151:e771–e862" },
-    G01: { name: "2021 AHA/ACC Göğüs Ağrısı Kılavuzu", file: "G01_AHA-ACC_ChestPain_2021.pdf", ref: "Circulation 2021;144:e368–e454" }
+    G01: { name: "2021 AHA/ACC Göğüs Ağrısı Kılavuzu", file: "G01_AHA-ACC_ChestPain_2021.pdf", ref: "Circulation 2021;144:e368–e454" },
+    W25m: { name: "WHO 2025 menenjit pratik el kitabı", file: "02b_WHO_2025_Menenjit_Pratik_El_Kitabi.pdf", ref: "WHO, 2025 (ISBN 978-92-4-012102-7)", year: 2025 },
+    W25: { name: "WHO 2025 menenjit tanı, tedavi ve bakım kılavuzu", file: "02a_WHO_2025_Menenjit_Kilavuzu.pdf", ref: "WHO, 2025 (ISBN 978-92-4-010804-2)", year: 2025 },
+    N24: { name: "NICE NG240: bakteriyel menenjit ve meningokok hastalığı", file: "01_NICE_NG240_2024_Bakteriyel_Menenjit_Meningokok.pdf", ref: "NICE, 19 Mart 2024", year: 2024 },
+    ABN12: { name: "ABN/BIA yetişkin viral ensefalit kılavuzu (özet belge)", file: "06_UK_2012_Yetiskin_Viral_Ensefalit_ABN_BIA.pdf", ref: "J Infect 2012;64:347 (Ulusal Ensefalit Grubu özeti)", year: 2012 },
+    W22: { name: "WHO 2022 kriptokok hastalığı kılavuzu", file: "07a_WHO_2022_Kriptokok_Kilavuzu.pdf", ref: "WHO, 2022", year: 2022 }
   },
 
   cats: [
     { id: "kardiyo", name: "Kardiyoloji", hint: "Göğüs ağrısı, perikardit, aort" },
     { id: "pulmoner", name: "Pulmoner", hint: "Pulmoner emboli" },
     { id: "resus", name: "Resüsitasyon", hint: "Şok, tamponad" },
+    { id: "enf", name: "Enfeksiyon", hint: "Menenjit, ensefalit" },
     { id: "skor", name: "Skor ve hesaplayıcı", hint: "sPESI, ADD-RS, PE kategorisi" }
   ],
 
@@ -125,6 +131,87 @@ window.ACILX = {
           "Stabil hastada triaj skoru (Şekil 12): şekil yazısına göre &gt;6 puan acil perikardiyosentezi düşündürür. Kılavuzun şekil kutusunda ≥6 yazıyor; bu tutarsızlık kılavuzun kendisinde.",
           "Sık nedenler sırasıyla: malignite, iyatrojenik/travma, perikardit, tüberküloz. [Tablo 8]",
           "Perikardiyosentez planlanıyorsa CRP'yi işlemden önce al. [Bölüm 11.7.3]"
+        ]}
+      ]
+    },
+
+    {
+      id: "sss-enf",
+      title: "SSS enfeksiyonları: menenjit ve ensefalit",
+      cat: "enf",
+      src: "W25m",
+      src2: "N24",
+      checked: "21 Aralık 2026",
+      tags: "menenjit meningokok pnömokok listeria ensefalit hsv herpes asiklovir seftriakson ampisilin amoksisilin vankomisin deksametazon lomber ponksiyon lp bos beyin omurilik sıvısı bt profilaksi siprofloksasin rifampisin tüberküloz tb kriptokok amfoterisin flusitozin flukonazol sss enfeksiyonu",
+      lead: "Bakteriyel menenjit şüphesinde kan kültürünü al ve antibiyotiği ilk saatte başlat. BT ya da LP için antibiyotik ve deksametazon bekletilmez.",
+      sections: [
+        { h: "30 saniyede", items: [
+          "IV antibiyotik şüphe anında, hastaneye gelişten sonraki <b>1 saat içinde</b> (kan örneği ve güvenliyse LP sonrası). [N24 1.6.3]",
+          "LP güvenliyse ve antibiyotiği belirgin geciktirmeyecekse antibiyotikten önce yapılır; yapılamıyorsa antibiyotik beklemez. [N24 1.4.9, 1.6.2]",
+          "<b>LP öncesi rutin BT yok.</b> BT gerekenler: yer kaplayan lezyon riski, yeni fokal nörolojik bulgu (nöbet ve postür dahil), anormal pupil yanıtı, GKS ≤9 ya da ilerleyen bilinç kaybı. Önce kan, antibiyotik ve stabilizasyon, sonra görüntüleme. [N24 1.4.6–1.4.8]",
+          "LP yapılmaz: yaygın ya da hızla yayılan purpura, girişim yerinde enfeksiyon, yukarıdaki kafa içi basınç bulguları. Havayolu, solunum, şok, kontrolsüz nöbet ve kanama riski önce düzeltilir. [N24 1.4.11–1.4.12]",
+          "LP'den hemen önce kan şekeri ölçülür (BOS/kan glukoz oranı için). [N24 1.4.13]",
+          "HSV ensefaliti kuvvetle düşünülmüyorsa rutin asiklovir verilmez. [N24 1.6.7]"
+        ]},
+        { h: "Ampirik tedavi: erişkin dozları [Şekil 12, Tablo 11]", html:
+          "<table class='stack'><thead><tr><th>İlaç</th><th>Erişkin (çocuk)</th><th>Ne zaman</th></tr></thead><tbody>" +
+          "<tr><td>Seftriakson IV</td><td>2 g, 12 saatte bir (50 mg/kg)</td><td>Tüm şüpheli bakteriyel menenjit</td></tr>" +
+          "<tr><td>ya da Sefotaksim IV</td><td>2 g, 4–6 saatte bir (50 mg/kg)</td><td>Seftriakson yerine</td></tr>" +
+          "<tr><td>+ Deksametazon IV</td><td>10 mg, 6 saatte bir (0,15 mg/kg, en çok 10 mg)</td><td>Bakteriyel menenjit kuvvetle düşünülüyorsa, ilk antibiyotik dozuyla</td></tr>" +
+          "<tr><td>+ Ampisilin ya da amoksisilin IV</td><td>2 g, 4 saatte bir (50 mg/kg)</td><td>≥1 Listeria risk faktörü</td></tr>" +
+          "<tr><td>+ Vankomisin IV</td><td>15–20 mg/kg, 8–12 saatte bir (çocukta 6–8 saatte bir)</td><td>Pnömokokta penisilin ya da 3. kuşak direncinin yüksek olduğu bölgeler</td></tr>" +
+          "</tbody></table>" +
+          "<p><b>Listeria risk faktörleri [W25]:</b> &gt;60 yaş, gebelik, immünsüpresif tedavi, organ nakli, malignite, ileri HIV, diyabet, son dönem böbrek hastalığı, siroz, alkol kullanım bozukluğu.</p>" +
+          "<p>Dozlar normal böbrek ve karaciğer işlevi içindir. Seftriakson kalsiyum içeren solüsyonlarla geçimsizdir. [Tablo 11; N24 1.6]</p>"
+        },
+        { h: "Deksametazon [N24 1.8; Bölüm 7.5]", items: [
+          "3 aydan büyük, kuvvetle şüpheli ya da kesin bakteriyel menenjitte IV deksametazon. [N24 1.8.1]",
+          "İlk antibiyotik dozuyla ya da hemen öncesinde; antibiyotik deksametazon için bekletilmez. Antibiyotikten sonra <b>12 saatten az</b> geçtiyse hemen ver; 12 saati aştıysa enfeksiyon uzmanıyla karar ver. [N24 1.8.5]",
+          "Pnömokok ya da Hib çıkarsa devam, <b>en çok 4 gün</b>. Diğer etkenlerde ve BOS bakteriyel menenjite uymuyorsa kes. [N24 1.8.3; Bölüm 7.5]",
+          "Meningokok hastalığında rutin steroid yok; yüksek doz vazoaktife yanıtsız meningokoksik septik şokta düşük doz replasman düşünülebilir. [N24 1.8.6–1.8.7]",
+          "Serebral sıtma dışlanmadıysa ya da kriptokok menenjiti olası ise (ileri HIV) steroid verilmez. [Şekil 12 dipnotu]"
+        ]},
+        { h: "Etkene göre tedavi süresi [Tablo 10; N24 1.6]", html:
+          "<table class='stack'><thead><tr><th>Etken</th><th>WHO 2025</th><th>NICE 2024</th></tr></thead><tbody>" +
+          "<tr><td>S. pneumoniae</td><td>10–14 gün</td><td>10 gün</td></tr>" +
+          "<tr><td>N. meningitidis</td><td>5–7 gün</td><td>5 gün</td></tr>" +
+          "<tr><td>H. influenzae</td><td>7–10 gün</td><td>7 gün; iyileşmediyse 10</td></tr>" +
+          "<tr><td>S. agalactiae (GBS)</td><td>14–21 gün</td><td>14 gün</td></tr>" +
+          "<tr><td>L. monocytogenes</td><td>21 gün (ampisilin, amoksisilin ya da penisilin G)</td><td>21 gün amoksisilin ya da ampisilin; ilk 7 gün ko-trimoksazol eklemek için uzmana danış</td></tr>" +
+          "<tr><td>Gram negatif basil</td><td>14–21 gün</td><td>21 gün</td></tr>" +
+          "<tr><td>Etken bulunamadı</td><td>7 gün (klinik iyileşme varsa)</td><td>10 gün (BOS bakteriyel, kültür ve PCR negatif) [N24 1.6.9]</td></tr>" +
+          "</tbody></table>"
+        },
+        { h: "BOS yorumu [Şekil 5]", html:
+          "<table class='stack'><thead><tr><th>Bulgu</th><th>Bakteriyel</th><th>Viral</th><th>Tüberküloz</th><th>Kriptokok (HIV)</th></tr></thead><tbody>" +
+          "<tr><td>Açılış basıncı (normal 8–20 cmH2O)</td><td>↑/↑↑</td><td>N/↑</td><td>↑/↑↑</td><td>↑↑</td></tr>" +
+          "<tr><td>Hücre (normal &lt;5/mm³)</td><td>↑↑, nötrofil</td><td>↑/↑↑, lenfosit</td><td>↑/↑↑, lenfosit</td><td>N/↑, lenfosit</td></tr>" +
+          "<tr><td>BOS/kan glukozu (normal 0,4–0,7)</td><td>↓↓</td><td>Normal</td><td>↓/↓↓</td><td>N/↓</td></tr>" +
+          "<tr><td>Protein (normal 0,15–0,45 g/L)</td><td>↑↑</td><td>N/↑</td><td>↑/↑↑</td><td>N/↑</td></tr>" +
+          "</tbody></table>" +
+          "<p>Önceden başlanan antibiyotik BOS testlerinin tanı değerini düşürür; yenidoğan, HIV ve yaşlıda bulgular silikleşir.</p>"
+        },
+        { h: "Meningokok temaslı profilaksisi [Bölüm 8.2, Tablo 14]", items: [
+          "<b>Yakın temaslı:</b> hastanın belirtilerinden önceki 7 gün ile etkili tedavinin ilk 24 saati arasında &gt;8 saat, &lt;1 m yakın temas ya da ağız salgısına doğrudan maruziyet (öpüşme, ağızdan ağıza solunum, endotrakeal entübasyon).",
+          "<b>Seftriakson</b> 250 mg IM tek doz (çocuk ve yenidoğan 125 mg) ya da <b>siprofloksasin</b> 500 mg PO tek doz (çocuk 20 mg/kg, en çok 500 mg; yenidoğanda verilmez).",
+          "Gebede siprofloksasin yerine seftriakson.",
+          "İkisi kullanılamıyorsa rifampisin 600 mg PO, 12 saatte bir, 2 gün (çocuk 10 mg/kg, yenidoğan 5 mg/kg).",
+          "Olabildiğince erken; maruziyetten 14 günden sonra yararı yok denecek kadar azdır."
+        ]},
+        { h: "HSV ensefaliti [ABN/BIA 2012 özeti]", items: [
+          "Şüphede mümkün olan en kısa sürede LP. Beyin kayması düşündüren kontrendikasyon varsa önce BT; BT gerekmiyorsa LP'den sonra BT ya da MR. Antikoagüle hastada LP öncesi tersine çevir.",
+          "<b>Asiklovir IV 10 mg/kg, günde 3 kez:</b> BOS ya da görüntüleme viral ensefaliti düşündürüyorsa, sonuçlar gecikecekse <b>kabulden sonra 6 saat içinde</b>, hasta kötüleşiyorsa hemen. İlk BOS normal olsa da şüphe sürüyorsa başla. Böbrek yetmezliğinde doz azalt.",
+          "Kanıtlanmış HSV ensefalitinde 14–21 gün IV; sonunda LP ile PCR negatifliğini göster. İmmünsüprese hastada en az 21 gün.",
+          "Kesmek için: başka tanı konduysa ya da 24–48 saat arayla iki negatif PCR ve MR HSV'ye özgü değilse ya da belirtilerden 72 saatten sonra bir negatif PCR, bilinç normal, MR normal ve BOS lökositi &lt;5/mm³ ise.",
+          "Rutin kortikosteroid yok. VZV ensefalitinde asiklovir 10–15 mg/kg günde 3 kez."
+        ]},
+        { h: "Tüberküloz ve kriptokok menenjiti [Bölüm 7.8, Şekil 13; W22]", items: [
+          "<b>TB menenjiti (erişkin):</b> 2 ay izoniazid, rifampisin, pirazinamid, etambutol; ardından 7–10 ay izoniazid ve rifampisin (toplam 9–12 ay). Deksametazon 0,4 mg/kg/gün, 6–8 haftada her hafta azaltılarak. [Bölüm 7.8]",
+          "<b>Kriptokok menenjiti (ileri HIV) indüksiyonu:</b> lipozomal amfoterisin B 10 mg/kg tek doz + 14 gün flusitozin 25 mg/kg 6 saatte bir + flukonazol 1200 mg/gün. Sonra flukonazol 400–800 mg/gün 8 hafta, ardından 200 mg/gün. [Şekil 13]",
+          "Kriptokokta açılış basıncını ölç; ≥25 cmH2O artmış sayılır. Terapötik LP ile &lt;20 cmH2O'ya ya da çok yüksekse yarıya indir (genelde 20–30 mL). Rutin steroid önerilmez. [W22]"
+        ]},
+        { h: "Bu kartta henüz yok", items: [
+          "Beyin apsesi, şant ya da drene bağlı ventrikülit ve menenjit: kaynak kılavuzlar (ESCMID 2024, IDSA 2017) klasöre girince eklenecek."
         ]}
       ]
     },
