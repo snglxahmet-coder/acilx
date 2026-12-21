@@ -135,7 +135,7 @@ window.ACILX = {
       cat: "pulmoner",
       src: "G05",
       src2: "G05b",
-      tags: "pulmoner emboli pte pe tromboliz alteplaz antikoagülan lmwh doak d-dimer kategori spesi pesi hestia bova pert ecmo şok laktat",
+      tags: "pulmoner emboli pte pe tromboliz alteplaz tenekteplaz antikoagülan lmwh doak d-dimer kategori spesi pesi hestia bova pert ecmo şok laktat esc 2019 orta-yüksek orta-düşük masif submasif norepinefrin hfnc clot-in-transit kateter",
       lead: "AHA/ACC 2026 A–E kategorileri en ağır klinik, laboratuvar ve görüntüleme bulgusuna göre seçilir; hasta izlemde kategori değiştirebilir.",
       calc: ["pe-kategori", "spesi"],
       sections: [
@@ -163,6 +163,16 @@ window.ACILX = {
           "</tbody></table>" +
           "<p><b>R eki:</b> C'de hipoksemi, takipne veya O2 ihtiyacı; D'de &gt;6 L/dk nazal kanül veya rezervuarlı maske; E'de NIV veya invaziv ventilasyon (ör. C3R, D2R).</p>"
         },
+        { h: "ESC 2019 ile karşılaştırma [Tablo 5]", html:
+          "<table class='stack'><thead><tr><th>ESC 2019</th><th>Tanım</th></tr></thead><tbody>" +
+          "<tr><td>Düşük</td><td>Skor yüksek değil (PESI I–II veya sPESI 0) ve görüntülemede RV normal</td></tr>" +
+          "<tr><td>Orta-düşük</td><td>Skor yüksek (PESI III–IV veya sPESI ≥1); troponin ve RV disfonksiyonundan <b>hiçbiri ya da yalnız biri</b> pozitif</td></tr>" +
+          "<tr><td>Orta-yüksek</td><td>Skor yüksek; troponin <b>ve</b> görüntülemede RV disfonksiyonu birlikte pozitif</td></tr>" +
+          "<tr><td>Yüksek</td><td>Hemodinamik instabilite</td></tr>" +
+          "</tbody></table>" +
+          "<p>İki sistem birebir örtüşmez. ESC orta-yüksek için troponin ve RV birlikte gerekir; AHA C3 için RV anormalliği + troponin <b>veya</b> BNP yeter. RV anormal, troponin normal, BNP yüksek hasta ESC'de orta-düşük, AHA'da C3'tür.</p>" +
+          "<p>Normal SKB ile hipoperfüzyon (laktat yüksek, AKI) ESC'de yüksek risk tanımına girmez; AHA'da D2'dir.</p>"
+        },
         { h: "İleri tedavi [Tablo 7]", html:
           "<table class='stack'><thead><tr><th>Kategori</th><th>Sistemik litik</th><th>Kateter litik</th><th>Mekanik trombektomi</th><th>Cerrahi</th></tr></thead><tbody>" +
           "<tr><td>A–C1</td><td>3: Zarar</td><td>3: Yarar yok</td><td>3: Yarar yok</td><td>3: Yarar yok</td></tr>" +
@@ -176,16 +186,25 @@ window.ACILX = {
         { h: "Acil serviste [öneri tabloları]", items: [
           "C1–E1'de parenteral seçim LMWH (UFH'ye tercih); oral seçim DOAK (VKA'ya tercih). Sınıf 1.",
           "D2–E2'de vazopresör ve/veya inotrop (1). Norepinefrin ilk seçenek; normotansif şokta (D2) ilk ajan dobutamin olabilir.",
+          "Norepinefrin ≤15 µg/dk'da PVR'yi pek etkilemez; üstünde PVR'yi artırabilir. Dozu artırmak yerine ikinci vazopresör (vazopressin, fenilefrin) eklenir. [Bölüm 4.2.2]",
+          "C2–E'de inhale pulmoner vazodilatör düşünülebilir (2b). [Bölüm 4.2.2]",
+          "Orta-ağır hipoksemide standart nazal kanül yerine ısıtılmış HFNC yararlı olabilir (2a). [Bölüm 4.2.3]",
           "D1–D2'de preload düşük görünüyorsa küçük sıvı bolusu (≤500 mL) düşünülebilir (2b); büyük hacim RV'yi bozar.",
-          "Entübasyon şartsa vazopresör ve ECMO hazırlığıyla yapılır.",
+          "C–E'de sedasyonla entübasyon gerekiyorsa vazopresör, inotrop ve/veya VA-ECMO hazır olmalı (1). [Bölüm 4.2.3]",
+          "C3–E2'de sağ atriyum veya RV'de serbest yüzen trombüs (clot-in-transit) varsa tek başına antikoagülan yerine ileri tedavi makul (2a). [Bölüm 4.4]",
+          "C3–D hastası hemodinamik olarak stabilse ileri tedavi verebilen merkeze sevk düşünülebilir (2b). [Bölüm 4.1.3]",
+          "C3'te OAB &gt;80 mmHg klinik kötüleşme riskinin düşük olduğunu gösterebilir. [Bölüm 3.2.2]",
           "C–E'de PERT önerilir (1). E2'de VA-ECMO makul (2a).",
           "Antikoagüle hastaya rutin IVC filtresi zararlı (3: Zarar).",
           "E hastası stabilize edilmeden başka merkeze transfer edilmez (3: Zarar).",
-          "Alteplaz 100 mg, 2 saatte en sık kullanılan rejim; düşük doz sistemik litik kanamayı azaltmak için düşünülebilir (2b)."
+          "Alteplaz 100 mg, 2 saatte en sık kullanılan rejim; düşük doz sistemik litik kanamayı azaltmak için düşünülebilir (2b). Bir çalışmada 50 mg, 100 mg ile benzer etkinlik ve daha iyi güvenlik gösterdi. [Bölüm 4.4.1]",
+          "Tenekteplaz PE için FDA onaylı değil; çalışmalarda denendi. [Bölüm 4.4.1]",
+          "Kateter yönlendirmeli litikte pulmoner arter başına standart doz alteplaz 5–10 mg; &lt;5 mg önerilmez (3: Yarar yok). [Bölüm 4.4.2]"
         ]},
         { h: "Tuzaklar", items: [
           "Troponin yüksekliği tek başına tromboliz endikasyonu değil; C2'de sistemik litik zararlı.",
           "C2 = RV anormal <b>veya</b> biyobelirteç; \"RV disfonksiyonu var\" diye kısaltmak yanlış.",
+          "E'de sistemik litik 2a'dır, Sınıf 1 değil.",
           "SKB normal ama laktat yüksek ve böbrek bozuluyorsa hasta D2'dir.",
           "Antifosfolipid sendromunda VKA; gebelikte LMWH/UFH (DOAK ve varfarin zararlı)."
         ]}
