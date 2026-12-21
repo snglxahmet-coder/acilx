@@ -1,0 +1,15 @@
+# AcilX
+
+Acil tıp nöbet başucu uygulaması: kılavuz kaynaklı hap bilgi kartları ve skor/doz hesaplayıcıları. Telefonda ana ekrana eklenebilen, internetsiz çalışan bir web uygulaması (PWA).
+
+- **Kartlar:** perikardit ve miyokardit, kardiyak tamponad, pulmoner emboli (AHA/ACC 2026), aort diseksiyonu (ADD-RS)
+- **Hesaplayıcılar:** sPESI, AHA/ACC 2026 PE kategorisi, ADD-RS, perikardit tanı sınıfı, perikardit ilk tedavi dozları
+- **Kaynaklar:** 2025 ESC Miyokardit ve Perikardit, 2026 AHA/ACC Akut PE, ACEP 2025 Aort Diseksiyonu klinik politikası
+
+AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez.
+
+## Güncelleme
+
+İçerik `data.js` içinde. Dosyalar değişince `sw.js` içindeki `VERSION` artırılır; telefonlar bir sonraki açılışta yeni sürümü alır.
+
+Dr. Ahmet Şengül

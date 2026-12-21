@@ -1,0 +1,354 @@
+/* AcilX uygulama mantığı: arama, kartlar, hesaplayıcılar, kaydedilenler, çevrimdışı. */
+{
+  const D = window.ACILX;
+  const $ = (s, r = document) => r.querySelector(s);
+  const view = $("#view");
+  const state = { route: "", calc: {}, q: "", cat: "" };
+
+  // ---------- küçük depolama (olmayabilir) ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("acilx:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("acilx:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // ---------- yardımcılar ----------
+  const norm = s => (s || "").toLocaleLowerCase("tr").replace(/<[^>]+>/g, " ")
+    .replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const srcName = k => D.sources[k] ? D.sources[k].name : k;
+  const card = id => D.cards.find(c => c.id === id);
+  const calc = id => D.calcs.find(c => c.id === id);
+  const catName = id => (D.cats.find(c => c.id === id) || {}).name || "";
+  const plain = c => norm([c.title, c.tags, c.lead, ...(c.sections || []).map(s => s.h + " " + (s.items || []).join(" ") + " " + (s.html || ""))].join(" "));
+  const index = D.cards.map(c => ({ type: "kart", id: c.id, text: plain(c), c }))
+    .concat(D.calcs.map(c => ({ type: "hesap", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc), c })));
+
+  function itemHTML(type, c) {
+    const href = "#" + type + "-" + c.id;
+    const ic = type === "kart" ? c.title.slice(0, 2) : "∑";
+    const sub = type === "kart" ? catName(c.cat) + " · " + srcName(c.src) : (c.desc || "");
+    return `<a class="item" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}</b><span>${esc(sub)}</span></span><span class="go">›</span></a>`;
+  }
+
+  // ---------- görünümler ----------
+  function home() {
+    const favs = store.get("favs", []);
+    const recent = store.get("recent", []);
+    view.innerHTML = `
+      <h1>Ne arıyorsun?</h1>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
+      <div class="cats" role="group" aria-label="Kategoriler">
+        <button type="button" data-cat="" aria-pressed="${!state.cat}">Tümü</button>
+        ${D.cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${esc(c.name)}</button>`).join("")}
+      </div>
+      <div id="res"></div>
+      ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.map(r => { const [t, id] = r.split(":"); const c = t === "kart" ? card(id) : calc(id); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
+      <footer>Kaynaklar yalnızca senin Drive kılavuz klasörün. Son kontrol: ${esc(D.checked)}. AcilX eğitim amaçlıdır; klinik kararın yerine geçmez.</footer>`;
+    const q = $("#q");
+    q.value = state.q;
+    const draw = () => {
+      state.q = q.value; snap();
+      const t = norm(q.value).trim();
+      let hits = index;
+      if (state.cat === "skor") hits = hits.filter(h => h.type === "hesap");
+      else if (state.cat) hits = hits.filter(h => h.c.cat === state.cat);
+      if (t) { const words = t.split(/\s+/); hits = hits.filter(h => words.every(w => h.text.includes(w))); }
+      $("#res").innerHTML = hits.length
+        ? `<h2>${t ? hits.length + " sonuç" : "Kartlar ve hesaplayıcılar"}</h2><div class="list">${hits.map(h => itemHTML(h.type, h.c)).join("")}</div>`
+        : `<div class="empty">Bu aramayla eşleşen kart yok. Konu henüz eklenmemiş olabilir; Kaynaklar sekmesinde sıradakileri görebilirsin.</div>`;
+    };
+    q.addEventListener("input", draw);
+    view.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
+      state.cat = b.dataset.cat;
+      view.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      draw();
+    }));
+    draw();
+  }
+
+  function pushRecent(key) {
+    const r = store.get("recent", []).filter(x => x !== key);
+    r.unshift(key); store.set("recent", r.slice(0, 5));
+  }
+
+  function starBtn(key) {
+    const on = store.get("favs", []).includes(key);
+    return `<button class="star" type="button" data-fav="${key}" aria-pressed="${on}" aria-label="Kaydet">${on ? "★" : "☆"}</button>`;
+  }
+  function bindStar() {
+    const b = $("[data-fav]", view); if (!b) return;
+    b.addEventListener("click", () => {
+      const k = b.dataset.fav; let f = store.get("favs", []);
+      f = f.includes(k) ? f.filter(x => x !== k) : [k, ...f];
+      store.set("favs", f);
+      const on = f.includes(k); b.setAttribute("aria-pressed", on); b.textContent = on ? "★" : "☆";
+    });
+  }
+
+  function showCard(id) {
+    const c = card(id);
+    if (!c) return notFound();
+    pushRecent("kart:" + id);
+    const s = D.sources[c.src], s2 = c.src2 && D.sources[c.src2];
+    view.innerHTML = `
+      <div class="card-h"><div><p class="mut small" style="margin:6px 0 0">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div>
+      <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}<span class="src">Kontrol: ${esc(D.checked)}</span></div>
+      <p class="lead">${c.lead}</p>
+      ${c.calc ? `<div class="calls">${c.calc.map(k => `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}</div>` : ""}
+      <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
+      ${c.sections.map((x, i) => `<details id="s${i}" ${i < 2 ? "open" : ""}><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
+      <footer>${esc(s.ref)}. Köşeli parantezler kılavuzdaki tablo, şekil veya bölümü gösterir; öneri düzeyi (Sınıf/Kanıt) parantez içinde.</footer>`;
+    view.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault(); const d = $("#s" + a.dataset.sec); d.open = true; d.scrollIntoView({ block: "start" });
+    }));
+    bindStar(); labelTables();
+  }
+
+  // ---------- hesaplayıcılar ----------
+  const CALC = {};
+  const box = (id, label, sub) => `<label class="opt"><input type="checkbox" id="${id}"><span>${label}${sub ? `<small>${sub}</small>` : ""}</span></label>`;
+  const radio = (name, val, label, sub) => `<label class="opt"><input type="radio" name="${name}" id="${name}-${val}" value="${val}"><span>${label}${sub ? `<small>${sub}</small>` : ""}</span></label>`;
+
+  CALC.spesi = {
+    form: `<fieldset><legend>Her biri 1 puan</legend>
+      ${box("sp1", "Yaş &gt; 80")}${box("sp2", "Kanser")}${box("sp3", "Kronik kalp veya akciğer hastalığı")}
+      ${box("sp4", "Nabız ≥ 110/dk")}${box("sp5", "Sistolik basınç &lt; 100 mmHg")}${box("sp6", "SaO2 &lt; %90")}</fieldset>`,
+    run(v) {
+      const n = ["sp1", "sp2", "sp3", "sp4", "sp5", "sp6"].filter(k => v[k]).length;
+      return { big: "sPESI " + n, text: n === 0
+        ? "Düşük şiddet skoru. Semptomatik hastada Kategori B; RV ve biyobelirteç de normalse ayaktan tedaviye uygunluk değerlendirilebilir."
+        : "Yüksek şiddet skoru (≥1): Kategori C. Alt kategori için RV ve biyobelirteçlere bak.",
+        link: ["pe-kategori", "PE kategorisine geç"] };
+    }
+  };
+
+  CALC["pe-kategori"] = {
+    form: `<fieldset><legend>1. Hemodinami (en ağırını seç)</legend>
+      ${radio("hd", "e2", "Refrakter kardiyojenik şok ya da 30 dk resüsitasyonda ROSC yok", "SCAI D–E")}
+      ${radio("hd", "e1", "Kalıcı veya tekrarlayan hipotansiyon, kardiyojenik şok", "SCAI C")}
+      ${radio("hd", "d", "Geçici hipotansiyon", "SKB &lt;90 ya da &gt;40 mmHg düşüş; &lt;15 dk süren veya sıvıya yanıtlı")}
+      ${radio("hd", "n", "Normotansif")}</fieldset>
+      <fieldset><legend>2. Hipoperfüzyon bulgusu</legend>
+      ${box("hp", "Var", "Laktat &gt;2 mmol/L, AKI, idrar &lt;0,5 mL/kg/sa, mental değişiklik, KI &lt;2,2, OAB &lt;60, şok skorunda artış")}</fieldset>
+      <fieldset><legend>3. Normotansif hastada</legend>
+      ${radio("sy", "a", "Asemptomatik, rastlantısal PE")}
+      ${radio("sy", "low", "Semptomatik, düşük şiddet skoru", "PESI ≤85, sPESI 0 veya Bova ≤4")}
+      ${radio("sy", "high", "Semptomatik, yüksek şiddet skoru", "PESI &gt;85, sPESI ≥1 veya Bova &gt;4")}
+      ${box("rv", "RV anormal (EKO veya BT)")}${box("bm", "Troponin veya BNP yüksek")}</fieldset>
+      <fieldset><legend>4. Solunum (R eki)</legend>
+      ${box("r", "Var", "C: hipoksemi, takipne veya O2 ihtiyacı · D: &gt;6 L/dk nazal kanül ya da rezervuarlı maske · E: NIV veya invaziv ventilasyon")}</fieldset>`,
+    run(v) {
+      const T = {
+        "A": ["3: Zarar", "3: Yarar yok", "3: Yarar yok", "3: Yarar yok"], "B": ["3: Zarar", "3: Yarar yok", "3: Yarar yok", "3: Yarar yok"],
+        "C1": ["3: Zarar", "3: Yarar yok", "3: Yarar yok", "3: Yarar yok"], "C2": ["3: Zarar", "2b", "2b", "3: Yarar yok"],
+        "C3": ["2b", "2b", "2b", "3: Yarar yok"], "D1": ["2b", "2b", "2b", "2b"], "D2": ["2b", "2b", "2b", "2b"],
+        "E1": ["2a", "2a", "2a", "2a"], "E2": ["2a", "Uygulanmaz", "Uygulanmaz", "3: Yarar yok (mekanik destek yoksa)"]
+      };
+      let k = "", note = "";
+      if (v.hd === "e2") k = "E2";
+      else if (v.hd === "e1") k = "E1";
+      else if (v.hd === "d") k = v.hp ? "D2" : "D1";
+      else if (v.hp) { k = "D2"; note = "Kılavuz D2'yi geçici hipotansiyonla birlikte tanımlar, ama metindeki örnek hastada SKB normal, OAB düşük ve kreatinin yükseliyor. Hipoperfüzyon bulgusu olan normotansif hastayı D2 kabul et."; }
+      else if (v.hd === "n") {
+        if (v.rv && v.bm) k = "C3";
+        else if (v.rv || v.bm) k = "C2";
+        else if (v.sy === "high") k = "C1";
+        else if (v.sy === "low") k = "B";
+        else if (v.sy === "a") k = "A";
+        if ((v.rv || v.bm) && v.sy !== "high") note = "Şiddet skoru düşük ama RV veya biyobelirteç anormal: kategori en ağır bulguya göre seçildi.";
+      }
+      if (!k) return { big: "—", text: "Hemodinamiyi ve normotansif hastada klinik tabloyu seç." };
+      const R = v.r && /^[CDE]/.test(k) ? "R" : "";
+      const t = T[k];
+      const extra = { A: "Asemptomatik hasta acilden güvenle taburcu edilebilir.", B: "Erken taburculuk genelde önerilir; Hestia, PESI veya sPESI ile uygunluğu değerlendir.",
+        C1: "Yatış. Laktat ölç.", C2: "Yatış, laktat, PERT. Sistemik litik zararlı.", C3: "Yatış, laktat, PERT. OAB &gt;80 mmHg kötüleşme riskinin düşük olduğunu gösterir; ilk 24–72 saat en riskli dönem.",
+        D1: "PERT, laktat. Küçük sıvı bolusu (≤500 mL) düşünülebilir.", D2: "Vazopresör ve/veya inotrop (1); normotansif şokta dobutamin ilk ajan olabilir.",
+        E1: "İleri tedavilerin hepsi makul (2a). Stabilize edilmeden transfer etme.", E2: "Sistemik litik ve VA-ECMO makul (2a)." }[k];
+      return { big: "Kategori " + k + R, text: extra, html:
+        `<table><thead><tr><th>Sistemik litik</th><th>Kateter litik</th><th>Trombektomi</th><th>Cerrahi</th></tr></thead><tbody><tr>${t.map(x => `<td>${x}</td>`).join("")}</tr></tbody></table>` +
+        (/^[CDE]/.test(k) ? "<p class='small mut'>C–E: derin sedasyon ve mekanik ventilasyondan kaçın; entübasyon şartsa vazopresör ve ECMO hazırlığıyla.</p>" : "") +
+        (note ? `<div class="warnbox small">${note}</div>` : ""), link: ["pe", "PE kartını aç"] };
+    }
+  };
+
+  CALC.addrs = {
+    form: `<fieldset><legend>Her biri 1 puan</legend>
+      ${box("a1", "Yüksek riskli durum", "Marfan, ailede aort hastalığı, bilinen aort kapak hastalığı, yakın zamanda aort girişimi, bilinen torasik anevrizma")}
+      ${box("a2", "Yüksek riskli ağrı", "Göğüs, sırt veya karın ağrısı: ani başlangıçlı, şiddetli ya da yırtılır tarzda")}
+      ${box("a3", "Yüksek riskli muayene", "Perfüzyon defisiti (nabız veya basınç farkı, ağrıyla fokal nörolojik defisit), ağrıyla yeni aort yetmezliği üfürümü, hipotansiyon veya şok")}</fieldset>
+      <fieldset><legend>Düşük riskte</legend>${box("fc", "POCUS'ta doğrudan bulgu var", "İntimal flep, intramural hematom (&gt;5 mm), penetran ülser")}</fieldset>`,
+    run(v) {
+      const n = ["a1", "a2", "a3"].filter(k => v[k]).length;
+      if (n >= 2) return { big: "ADD-RS " + n + " · yüksek risk", text: "Doğrudan BT anjiyografi.", link: ["aort", "Aort kartını aç"] };
+      if (v.fc) return { big: "ADD-RS " + n + " · düşük risk", text: "POCUS'ta doğrudan bulgu var: D-dimer'i atla, doğrudan ileri görüntüleme (BTA, MR veya TEE). [Level C]", link: ["aort", "Aort kartını aç"] };
+      return { big: "ADD-RS " + n + " · düşük risk", text: "Yüksek duyarlıklı D-dimer iste. &lt;500 ng/mL FEU ise aort diseksiyonu ileri görüntüleme olmadan dışlanabilir [Level B]; ≥500 ise BTA düşün.", link: ["aort", "Aort kartını aç"] };
+    }
+  };
+
+  CALC["perikardit-tani"] = {
+    form: `<fieldset><legend>Klinik tablo</legend>${box("kt", "Var", "Göğüs ağrısı, aritmi, kalp yetmezliği veya önlenmiş ani kardiyak ölüm")}</fieldset>
+      <fieldset><legend>Perikardit ek kriterleri</legend>
+      ${box("k1", "Perikardiyal frotman")}${box("k2", "EKG: PR çökmesi veya yaygın ST elevasyonu")}${box("k3", "CRP yüksek")}
+      ${box("k4", "Yeni/artan efüzyon ya da KMR'de perikardiyal ödem veya LGE")}</fieldset>
+      <fieldset><legend>Miyokard tutulumu</legend>${box("tr", "Troponin yüksek")}${box("lv", "Yeni sol ventrikül disfonksiyonu")}</fieldset>`,
+    run(v) {
+      const n = ["k1", "k2", "k3", "k4"].filter(k => v[k]).length;
+      if (!v.kt) return { big: "Olası değil", text: "Klinik tablo yoksa perikardit tanı sınıfı kullanılmaz." };
+      let big = n > 1 ? "Kesin perikardit" : n === 1 ? "Olası perikardit" : "Olası değil";
+      let text = n > 1 ? "Klinik tablo + " + n + " ek kriter. Önce AKS'yi dışla, sonra riski belirle." : n === 1 ? "Klinik tablo + 1 ek kriter. KMR klinik kriterlerle tanı konamayan perikarditte önerilir (I/B)." : "Yalnızca klinik tablo var.";
+      if (n > 1 && v.tr) { big = v.lv ? "Perimiyokardit" : "Miyoperikardit"; text = v.lv ? "Kesin perikardit + troponin + yeni sol ventrikül disfonksiyonu: miyokardit gibi yönet." : "Kesin perikardit + troponin, yeni sol ventrikül disfonksiyonu yok: perikardit gibi tedavi et."; }
+      if (v.k2) text += " EKG değişikliği miyokard tutulumunu düşündürür; troponin ve EKO'ya bak.";
+      return { big, text, link: ["perikardit", "Perikardit kartını aç"] };
+    }
+  };
+
+  CALC["perikardit-doz"] = {
+    form: `<fieldset><legend>Hasta</legend><div class="num"><input id="kg" type="number" inputmode="decimal" min="20" max="250" step="1" placeholder="kg" aria-label="Kilo (kg)"><span class="mut">kg</span></div>
+      ${box("rf", "Ağır böbrek yetmezliği")}${box("asp", "Zaten aspirin alıyor ya da iskemik kalp hastası")}</fieldset>`,
+    run(v) {
+      const kg = parseFloat(v.kg);
+      const low = (kg && kg < 70) || v.rf;
+      const col = low ? "Kolşisin 0,5 mg günde 1 kez" : "Kolşisin 0,5 mg günde 2 kez";
+      const ns = v.asp ? "Aspirin 750–1000 mg günde 3 kez, 1–2 hafta" : "İbuprofen 600–800 mg günde 3 kez, 1–2 hafta";
+      const pr = kg ? `Prednizon (yalnız seçilmiş hastada): ${Math.round(kg * 0.2)}–${Math.round(kg * 0.5)} mg/gün (0,2–0,5 mg/kg)` : "Prednizon (yalnız seçilmiş hastada): 0,2–0,5 mg/kg/gün";
+      return { big: col, text: (kg || v.rf ? "" : "Kilo girilmedi; ≥70 kg ve böbrek normal varsayıldı. ") + "İlk atakta en az 3 ay (3–6 ay).",
+        html: `<ul class="small"><li>${ns} + PPI</li><li>${pr}, 2–4 hafta, aylar içinde yavaş azalt</li><li>Orta-ağır böbrek yetmezliğinde aspirin/NSAİİ dozu ayarlanır veya steroid kullanılır.</li></ul>`,
+        link: ["perikardit", "Perikardit kartını aç"] };
+    }
+  };
+
+  function showCalc(id) {
+    const c = calc(id), C = CALC[id];
+    if (!c || !C) return notFound();
+    pushRecent("hesap:" + id);
+    const s = D.sources[c.src];
+    view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Hesaplayıcı</p><h1>${esc(c.title)}</h1></div>${starBtn("hesap:" + id)}</div>
+      <span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>
+      <p class="mut">${esc(c.desc)}</p>
+      <form class="calc" id="cf">${C.form}</form>
+      <div class="result" id="out" aria-live="polite"></div>
+      <button class="btn ghost" type="button" id="reset">Temizle</button>`;
+    const f = $("#cf"), out = $("#out");
+    const saved = state.calc[id] || {};
+    f.querySelectorAll("input").forEach(i => {
+      const key = i.type === "radio" ? i.name : i.id;
+      if (!(key in saved)) return;
+      if (i.type === "radio") i.checked = saved[key] === i.value;
+      else if (i.type === "checkbox") i.checked = !!saved[key];
+      else i.value = saved[key];
+    });
+    const run = () => {
+      const v = {};
+      f.querySelectorAll("input").forEach(i => {
+        if (i.type === "radio") { if (i.checked) v[i.name] = i.value; }
+        else if (i.type === "checkbox") v[i.id] = i.checked;
+        else v[i.id] = i.value;
+      });
+      state.calc[id] = v; snap();
+      const r = C.run(v);
+      out.innerHTML = `<div class="big">${esc(r.big)}</div><p>${r.text}</p>${r.html || ""}${r.link ? `<p><a href="#kart-${r.link[0]}">${esc(r.link[1])} ›</a></p>` : ""}`;
+      labelTables();
+    };
+    f.addEventListener("input", run); f.addEventListener("change", run);
+    f.addEventListener("submit", e => e.preventDefault());
+    $("#reset").addEventListener("click", () => { f.reset(); run(); });
+    run(); bindStar();
+  }
+
+  function calcs() {
+    view.innerHTML = `<h1>Hesapla</h1><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+  }
+
+  function favs() {
+    const f = store.get("favs", []);
+    const rows = f.map(k => { const [t, id] = k.split(":"); const c = t === "kart" ? card(id) : calc(id); return c ? itemHTML(t, c) : ""; }).join("");
+    view.innerHTML = `<h1>Kaydettiklerim</h1><p class="mut">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</p>
+      ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Henüz kaydettiğin bir şey yok.</div>`}`;
+  }
+
+  function sources() {
+    const used = Object.values(D.sources);
+    view.innerHTML = `<h1>Kaynaklar</h1>
+      <p class="mut">AcilX'teki her bilgi aşağıdaki kılavuzlardan alınır. Web'den bilgi eklenmez; eksik konu için kılavuz Drive klasörüne yüklenir.</p>
+      <h2>Kartlarda kullanılanlar</h2>
+      <div class="list">${used.map(s => `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.file)} · ${esc(s.ref)}</span></span></div>`).join("")}</div>
+      <h2>Klasörde, sırada bekleyenler</h2>
+      <div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(q.replace(/\.pdf$/, "").replace(/_/g, " "))}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>
+      <h2>Hakkında</h2>
+      <p>AcilX ${esc(D.version)} · Dr. Ahmet Şengül. Son içerik kontrolü: ${esc(D.checked)}.</p>
+      <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
+      <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>`;
+    $("#theme").addEventListener("click", () => {
+      const order = ["", "dark", "light"]; const cur = store.get("theme", "");
+      const next = order[(order.indexOf(cur) + 1) % 3]; store.set("theme", next); applyTheme(); sources();
+    });
+  }
+  const themeLabel = () => ({ "": "Sistem", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
+  function applyTheme() { const t = store.get("theme", ""); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+
+  function notFound() { view.innerHTML = `<div class="empty">Bu sayfa bulunamadı. <a href="#ara">Aramaya dön</a></div>`; }
+
+  function labelTables() {
+    view.querySelectorAll("table.stack, .result table").forEach(t => {
+      const heads = [...t.querySelectorAll("thead th")].map(th => th.textContent);
+      t.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((td, i) => { if (!td.dataset.l) td.dataset.l = heads[i] || ""; }));
+    });
+  }
+
+  // ---------- yönlendirme ----------
+  function route() {
+    const h = (location.hash || "#ara").slice(1);
+    state.route = h; snap();
+    document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
+    const tab = h.startsWith("hesap") ? "hesapla" : h.startsWith("kayit") ? "kayitli" : h.startsWith("kaynak") ? "kaynaklar" : "ara";
+    const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
+    if (h === "ara") home();
+    else if (h === "hesapla") calcs();
+    else if (h === "kayitli") favs();
+    else if (h === "kaynaklar") sources();
+    else if (h.startsWith("kart-")) showCard(h.slice(5));
+    else if (h.startsWith("hesap-")) showCalc(h.slice(6));
+    else notFound();
+    if (!h.startsWith("kart-") || !document.activeElement || document.activeElement === document.body) window.scrollTo(0, 0);
+  }
+
+  // ---------- çevrimdışı durumu ----------
+  function net() {
+    const c = $("#net"); const on = navigator.onLine !== false;
+    c.classList.toggle("off", !on); c.lastChild.textContent = on ? " Çevrimiçi" : " Çevrimdışı";
+  }
+
+  // ---------- ilk açılış uyarısı ----------
+  function disclaimer() {
+    if (store.get("ok", false)) return;
+    const o = document.createElement("div");
+    o.className = "overlay";
+    o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Başlamadan önce</h2>
+      <p>AcilX nöbette hızlı hatırlatma ve eğitim içindir. Bilgiler güncel kılavuzlardan alınır ve her kartta kaynağı yazar, ama klinik kararın yerine geçmez.</p>
+      <p class="mut small">Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve kurum protokolünü kontrol et.</p>
+      <button class="btn" type="button" id="ok" style="width:100%">Anladım</button></div>`;
+    document.body.appendChild(o);
+    $("#ok").addEventListener("click", () => { store.set("ok", true); o.remove(); });
+  }
+
+  // ---------- sayfa yenilense de durum kalsın (claude.ai önizlemesi) ----------
+  function snap() { try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ calc: state.calc, q: state.q, cat: state.cat })); } catch (e) {} }
+
+  function start(d) {
+    if (d && d.calc) { state.calc = d.calc; state.q = d.q || ""; state.cat = d.cat || ""; }
+    applyTheme();
+    addEventListener("hashchange", route);
+    addEventListener("online", net); addEventListener("offline", net);
+    net(); route(); disclaimer();
+    // Service worker: yalnız kendi alan adında barındırıldığında çalışır (claude.ai önizlemesinde çalışmaz, sorun değil).
+    try {
+      if ("serviceWorker" in navigator && window.top === window && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    } catch (e) {}
+  }
+  try {
+    const hot = window.claude && window.claude.hot;
+    if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
+  } catch (e) { start({}); }
+}
