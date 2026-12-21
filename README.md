@@ -29,3 +29,8 @@ Dr. Ahmet Şengül
 ## v0.6.0: hasta modu
 - Kilo, yaş ve KrKl <30 bir kez girilir; doz hesaplayıcıları (STEMI fibrinolitik, perikardit dozu) ve sPESI'nin yaş maddesi kendiliğinden dolar. Hesaplayıcıda değiştirilen değer hasta kaydını da günceller.
 - Kimlik bilgisi alınmaz. Kayıt yalnız cihazda durur ve 12 saat sonra (ya da Temizle ile) hesaplayıcılardaki değerlerle birlikte silinir.
+
+## v0.7.0: Vaka ve Başucu bağlantısı
+- Vaka debrifinginde "Başucu'nda çalış": ilgili algoritma, kart ve hesaplayıcı; kılavuzdan sapan karar sayısıyla. Kartı olmayan vakada bunu açıkça yazar.
+- Kart ve algoritma ekranında "▶ Vaka" düğmesi; vaka.html#vaka-<id> o vakayı başlatır (kilitliyse uyarıyla ana ekrana döner).
+- Eşleşme tek yerde: algos.js içindeki ACILX_VAKA.

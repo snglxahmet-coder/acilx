@@ -127,6 +127,14 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
 .dec li{margin:6px 0;font-size:14px;color:#d3e5d9}
 .dec li span{display:block;color:var(--mut);font-size:12px}
 .haps ul{margin:6px 0 0;padding-left:18px}
+.study{background:var(--pan);border:1px solid var(--gd);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.study h3{font-size:17px;margin-bottom:4px}
+.lockmsg{border-left:4px solid var(--amb);background:var(--pan);padding:8px 12px;border-radius:0 12px 12px 0;margin:0 0 12px}
+.study .links{display:grid;gap:8px;margin-top:8px}
+.study .lk{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
+.study .lk .i{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--g);background:rgba(34,224,122,.12)}
+.study .lk b{display:block}
+.study .lk small{display:block;color:var(--mut);font-size:13px}
 .haps li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body:not(.run){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -140,6 +148,8 @@ body:not(.run){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <div class="flash" id="flash"></div>
 <div class="app" id="app"><div class="top"><div class="wm"><span class="lg">Acil<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 44 L14 44 L38 0 L26 0 Z"/><path d="M2 0 L14 0 L38 44 L26 44 Z"/></svg></span><small>Vaka</small></div></div><p class="sub">Yükleniyor…</p></div>
 <div class="sheet" id="sheet"><div id="sheetIn"></div></div>
+<script src="data.js"></script>
+<script src="algos.js"></script>
 <script>
 {
 /* ---------- Vakalar: içerik Drive "Kılavuzlar ve Özetler 2026" klasöründeki Türkçe özetlere dayanır ---------- */
@@ -604,6 +614,21 @@ function paint(al){
 }
 function stop(){if(tick){clearInterval(tick);tick=null}}
 
+/* ---------- Başucu bağlantıları ---------- */
+function study(id,missed){
+ const L=(window.ACILX_VAKA||{})[id],D=window.ACILX||{cards:[],calcs:[]},A=window.ACILX_ALGOS||[];
+ const cards=L?L.cards.map(k=>D.cards.find(c=>c.id===k)).filter(Boolean):[];
+ const algos=L?L.algos.map(k=>A.find(a=>a.id===k)).filter(Boolean):[];
+ const calcs=L?L.calcs.map(k=>D.calcs.find(c=>c.id===k)).filter(Boolean):[];
+ const n=cards.length+algos.length+calcs.length;
+ const lead=missed?`${missed} kararın kılavuzdan saptı. Aynı konuyu Başucu'nda gözden geçir:`:"Aynı konu Başucu'nda:";
+ return `<section class="study"><h3>Başucu'nda çalış</h3>${n?`<p class="sub">${lead}</p><div class="links">${
+  algos.map(a=>`<a class="lk" href="index.html#algo-${a.id}"><span class="i">⇢</span><span><b>${esc(a.title)}</b><small>Algoritma: kararları adım adım yeniden yürü</small></span></a>`).join('')+
+  cards.map(c=>`<a class="lk" href="index.html#kart-${c.id}"><span class="i">${esc(c.title.slice(0,2))}</span><span><b>${esc(c.title)}</b><small>Kart: dozlar, eşikler, kaynak bölümleri</small></span></a>`).join('')+
+  calcs.map(c=>`<a class="lk" href="index.html#hesap-${c.id}"><span class="i">∑</span><span><b>${esc(c.title)}</b><small>Hesaplayıcı</small></span></a>`).join('')}</div>`
+  :`<p class="sub">Bu konunun Başucu kartı henüz yok; kılavuz karta dönüştürüldüğünde burada görünecek.</p>`}</section>`;
+}
+
 /* ---------- debrifing ---------- */
 function debrief(){
  stop();
@@ -620,6 +645,7 @@ function debrief(){
  <section class="curve"><h3>Gerilim eğrin</h3><span class="sub">Alarmlar ve süre baskısından hesaplandı. Noktalar kararlarını gösterir.</span><svg id="cv" role="img" aria-label="Vaka boyunca gerilim eğrisi"></svg></section>
  <section class="dec"><h3>Kararların</h3><ol>${R.log.map(l=>`<li>${l.pts>=100?'✓':l.pts>=50?'↺':'✕'} ${esc(l.q)}<span>${esc(l.ph)} · ${l.pts} puan · ${esc(l.src)}</span></li>`).join('')}</ol></section>
  <section class="haps"><h3>Hap bilgi</h3><ul>${c.haps.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><p class="src">Kaynak: ${esc(c.src)} · Drive, Kılavuzlar ve Özetler 2026</p></section>
+ ${study(c.id,R.log.filter(l=>l.pts<100).length)}
  <div class="btns"><button class="btn2" id="again">Tekrar oyna</button>${nextI>=0?`<button class="go" id="nx" style="margin-top:0">Sonraki vaka</button>`:`<button class="go" id="hm" style="margin-top:0">Nöbet bitti</button>`}</div>`;
  const runCopy=R;R=null;snap();document.body.classList.remove("run");
  $('#ex').onclick=home;$('#again').onclick=()=>start(runCopy.ci);
@@ -640,8 +666,11 @@ if(hot&&hot.snapshot){hot.snapshot(()=>({prog:S.prog,set:S.set,open:S.open,run:R
 function boot(d){
  load();
  if(d&&d.prog){S.prog=d.prog;S.set=Object.assign(S.set,d.set||{});S.open=!!d.open}
+ const want=(location.hash.match(/^#vaka-([a-z]+)$/)||[])[1],wi=want?CASES.findIndex(c=>c.id===want):-1;
+ const unlocked=i=>S.open||i===0||!!S.prog[CASES[i-1].id];
  if(d&&d.run&&CASES[d.run.ci]){start(d.run.ci,{...d.run,hist:{hr:[],sbp:[],spo2:[],rr:[]}});}
- else home();
+ else if(wi>=0&&unlocked(wi)){try{history.replaceState(null,'',location.pathname)}catch(e){}start(wi);}
+ else{home();if(wi>=0){const h=app.querySelector('.hero');if(h)h.insertAdjacentHTML('beforebegin',`<p class="lockmsg">“${esc(CASES[wi].title)}” vakası kilitli. Önceki vakaları bitir ya da aşağıdan tüm vakaları aç.</p>`);}}
 }
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
 }

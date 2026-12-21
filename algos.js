@@ -164,3 +164,13 @@ window.ACILX_ALGOS = [
     }
   }
 ];
+
+/* Vaka ↔ Başucu bağlantıları: vaka.html debrifinginde ilgili kart, algoritma ve hesaplayıcı;
+   kart ve algoritma ekranında ilgili vaka. Var olmayan kart ya da algoritma gösterilmez. */
+window.ACILX_VAKA = {
+  stemi: { title: "İlçede gece", set: "STEMI, PKG'siz hastane", cards: ["aks"], algos: ["stemi"], calcs: ["stemi-litik"] },
+  pe: { title: "Sağ kalp", set: "Akut PE", cards: ["pe"], algos: ["pe"], calcs: ["pe-kategori", "spesi"] },
+  koah: { title: "Nefesi tükenen", set: "KOAH alevlenmesi", cards: [], algos: [], calcs: [] },
+  inme: { title: "Saat işliyor", set: "Akut iskemik inme", cards: [], algos: [], calcs: [] },
+  travma: { title: "Kırmızı alan", set: "Çoklu travma, hemorajik şok", cards: [], algos: [], calcs: [] }
+};

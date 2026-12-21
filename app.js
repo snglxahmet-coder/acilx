@@ -5,7 +5,10 @@
   const view = $("#view");
   const state = { route: "", calc: {}, algo: {}, q: "", cat: "" };
   const ALG = window.ACILX_ALGOS || [];
-  const SHELL = "0.6.0";
+  const VAKA = window.ACILX_VAKA || {};
+  const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
+  const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
+  const SHELL = "0.7.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -271,7 +274,7 @@
       <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}</div>
       ${freshBadge(c)}
       <p class="lead">${c.lead}</p>
-      ${(c.calc || []).length || ALG.some(a => a.card === id) ? `<div class="calls">${ALG.filter(a => a.card === id).map(a => `<a class="btn" href="#algo-${a.id}">⇢ ${esc(a.title)}</a>`).join("")}${(c.calc || []).map(k => `<a class="btn ghost" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}</div>` : ""}
+      ${(c.calc || []).length || ALG.some(a => a.card === id) || vakaFor("cards", id).length ? `<div class="calls">${ALG.filter(a => a.card === id).map(a => `<a class="btn" href="#algo-${a.id}">⇢ ${esc(a.title)}</a>`).join("")}${(c.calc || []).map(k => `<a class="btn ghost" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}${vakaBtns("cards", id)}</div>` : ""}
       <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
       ${c.sections.map((x, i) => `<details id="s${i}" ${i < 2 ? "open" : ""}><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
       <div class="flagrow">${flagBtn()}<span class="mut small">Yanlış ya da eski bir şey gördüysen bildir; her bildirim kartı düzeltmek için okunur.</span></div>
@@ -528,7 +531,8 @@
       ${w.trail.length ? `<ol class="trail">${w.trail.map((t, i) => `<li><button type="button" data-back="${i}"><span>${esc(t.q)}</span><b>${esc(t.a)}</b></button></li>`).join("")}</ol>` : ""}
       ${body}
       <div class="row">${path.length ? `<button class="btn ghost" type="button" id="aback">‹ Geri</button><button class="btn ghost" type="button" id="areset">Baştan</button>` : ""}${flagBtn()}</div>
-      ${card(a.card) ? `<p class="small"><a href="#kart-${a.card}">${esc(card(a.card).title)} kartını aç ›</a></p>` : ""}`;
+      ${card(a.card) ? `<p class="small"><a href="#kart-${a.card}">${esc(card(a.card).title)} kartını aç ›</a></p>` : ""}
+      ${vakaFor("algos", aid).length ? `<div class="calls">${vakaBtns("algos", aid)}</div>` : ""}`;
     const go = p => { state.algo[aid] = p; snap(); showAlgo(aid, true); const q = $("#qc") || view.querySelector(".algo-res"); if (q && q.scrollIntoView) q.scrollIntoView({ block: "nearest" }); };
     view.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => {
       const o = n.opts[+b.dataset.opt];
