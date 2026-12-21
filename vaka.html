@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AcilX Vaka</title>
+<meta name="claude:search" content="Acil hekimleri için telefonda tek elle oynanan vaka simülasyon oyunu. Canlı değişen vital bulgular, karar sayacı, sürpriz kötüleşmeler ve kılavuz kaynaklı geri bildirimle beş acil vakayı yönetirsin. Koyu monitör zemini ve fosfor yeşili ekran; oyuncunun temposuna göre zorluk ayarlanır. Vaka simülasyonu, klinik karar oyunu, acil tıp eğitimi.">
+<meta name="theme-color" content="#050605">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AcilX">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="shell.css">
+<style>
+:root{color-scheme:dark;--bg:#050605;--pan:#0b100d;--pan2:#101813;--line:#1d2b22;--g:#22e07a;--gd:#178c4e;--ink:#ecf5ee;--mut:#8ea597;--red:#ff5a52;--amb:#ffb020;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 14px 18px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+.wm{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.wm b{color:var(--g);font-weight:700;font-size:1.12em;-webkit-text-stroke:.6px var(--g)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sub{color:var(--mut);font-size:14px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:var(--pan);min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.pill[aria-pressed=true]{border-color:var(--g);color:var(--g)}
+.hero{background:radial-gradient(120% 90% at 0% 0%,#0f2a1b 0,var(--pan) 60%);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero h1{font-size:34px;margin:6px 0 8px}
+.hero p{margin:0;color:var(--mut);max-width:40ch}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.mini div{background:#06100a;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mini small{display:block;color:var(--mut);font-size:12px}
+.mini span{font:700 22px "JetBrains Mono",monospace;color:var(--g)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.cases{display:grid;gap:10px}
+.case{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:76px}
+.case:not([disabled]):hover{border-color:var(--gd)}
+.case[disabled]{opacity:.45;cursor:not-allowed}
+.case .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace;background:#0a1a10;color:var(--g);border:1px solid var(--gd)}
+.case h3{font-size:18px}
+.case p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.pips{display:flex;gap:3px;margin-top:6px}
+.pips i{width:14px;height:5px;border-radius:3px;background:var(--line)}
+.pips i.on{background:var(--g)}
+.best{font:700 15px "JetBrains Mono",monospace;color:var(--g);text-align:right}
+.best small{display:block;font:400 11px Inter;color:var(--mut)}
+.foot{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.45}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px 0;font-size:12px}
+/* game */
+.gbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gbar .x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan);font-size:20px;flex:none}
+.gbar h2{font-size:17px}
+.gbar .ph{font-size:13px;color:var(--mut)}
+.tempo{margin-left:auto;font-size:12px;color:var(--mut);text-align:right;flex:none}
+.tempo b{display:block;font:700 13px "JetBrains Mono",monospace;color:var(--g)}
+.mon{background:#030704;border:1px solid var(--line);border-radius:var(--r);padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vt{border-radius:10px;padding:8px 10px;background:#07110b;border:1px solid #11211a;position:relative;overflow:hidden}
+.vt small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.vt .v{font:700 30px/1.1 "JetBrains Mono",monospace;color:var(--g);transition:color .3s}
+.vt .v sub{font-size:13px;vertical-align:baseline;color:var(--mut);margin-left:3px}
+.vt canvas{position:absolute;right:6px;bottom:6px;width:52%;height:26px;opacity:.85}
+.vt.al{border-color:var(--red);animation:al 1s steps(2) infinite}
+.vt.al .v{color:var(--red)}
+.vt.wa .v{color:var(--amb)}
+@keyframes al{50%{background:#2a0a09}}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--mut)}
+.chip b{color:var(--ink);font-weight:600}
+.scene{margin:10px 0 0;background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.scene .s{margin:0;color:var(--ink)}
+.data{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.data li{font-size:14px;padding-left:14px;position:relative;color:#cfe3d6;animation:fi .4s both}
+.data li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--g)}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.timer{height:6px;border-radius:3px;background:var(--line);margin:12px 0 0;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--g);width:100%;transition:width .25s linear}
+.timer.hot i{background:var(--red)}
+.timer.off{visibility:hidden}
+.q{margin:12px 0 8px;font:700 19px/1.25 "Space Grotesk",sans-serif}
+.opts{display:grid;gap:8px;margin-top:auto}
+.opt{text-align:left;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;border:1px solid var(--gd);display:grid;place-items:center;font:700 12px "JetBrains Mono",monospace;color:var(--g);margin-top:1px}
+.opt[aria-pressed=true]{border-color:var(--g);background:#0d2016}
+.opt[aria-pressed=true] .k{background:var(--g);color:#04130a}
+.opt[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.opt.st,.opt.st[aria-pressed=true]{text-decoration:line-through;opacity:.5;border-color:var(--line);background:var(--pan2)}
+.opt.st .k{background:none;color:var(--red);border-color:var(--red)}
+.opt.keep{border-color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.go{margin-top:8px;width:100%;min-height:52px;border-radius:12px;border:0;background:var(--g);color:#04130a;font-weight:700;font-size:16px}
+.go[disabled]{opacity:.35}
+.hint{background:none;border:1px dashed var(--gd);color:var(--g);border-radius:12px;min-height:44px;margin-top:8px;width:100%;font-size:14px}
+/* sheet */
+.sheet{position:fixed;inset:auto 0 0 0;z-index:5;display:flex;justify-content:center;pointer-events:none}
+.sheet>div{pointer-events:auto;width:100%;max-width:520px;background:#0a120d;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px 18px;max-height:78vh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px #000a}
+.sheet.on>div{transform:none}
+.sheet h3{font-size:21px;display:flex;gap:10px;align-items:center}
+.sheet .ok{color:var(--g)}.sheet .bad{color:var(--red)}.sheet .mid{color:var(--amb)}
+.fb{margin:8px 0 0;color:#d6e8dc}
+.rows{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.rows li{font-size:14px;border-left:3px solid var(--line);padding:2px 0 2px 10px;color:#cfe0d5}
+.rows li.y{border-color:var(--g)}.rows li.n{border-color:var(--red)}
+.rows li b{color:var(--ink)}
+.src{margin-top:10px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px}
+.btn2{min-height:50px;border-radius:12px;border:1px solid var(--gd);background:transparent;color:var(--g);font-weight:700}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 0 var(--red);transition:box-shadow .2s}
+.flash.on{box-shadow:inset 0 0 0 6px var(--red)}
+/* debrief */
+.out{border-radius:var(--r);padding:18px;border:1px solid var(--line);background:var(--pan);margin-bottom:12px}
+.out h1{font-size:30px;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:#07110b;border:1px solid var(--line);border-radius:10px;padding:10px}
+.stats b{display:block;font:700 24px "JetBrains Mono",monospace;color:var(--g)}
+.stats small{color:var(--mut);font-size:12px}
+.curve{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.curve h3,.dec h3,.haps h3{font-size:17px;margin-bottom:4px}
+.curve svg{width:100%;height:120px;display:block;margin-top:6px}
+.dec,.haps{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.dec ol{margin:6px 0 0;padding-left:20px}
+.dec li{margin:6px 0;font-size:14px;color:#d3e5d9}
+.dec li span{display:block;color:var(--mut);font-size:12px}
+.haps ul{margin:6px 0 0;padding-left:18px}
+.haps li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body:not(.run){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wm{display:inline-flex;align-items:baseline;gap:8px}
+.wm .lg{font:900 22px Inter,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.wm .lg svg{height:.72em;width:auto;margin-left:.04em}.wm .lg path{fill:var(--g)}
+.wm small{font:600 14px Inter,sans-serif;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<div class="app" id="app"><div class="top"><div class="wm"><span class="lg">Acil<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 44 L14 44 L38 0 L26 0 Z"/><path d="M2 0 L14 0 L38 44 L26 44 Z"/></svg></span><small>Vaka</small></div></div><p class="sub">Yükleniyor…</p></div>
+<div class="sheet" id="sheet"><div id="sheetIn"></div></div>
+<script>
+{
+/* ---------- Vakalar: içerik Drive "Kılavuzlar ve Özetler 2026" klasöründeki Türkçe özetlere dayanır ---------- */
+const SRC={
+ gold:'GOLD 2026 Türkçe özet (acil)',
+ inme:'2026 AHA/ASA akut iskemik inme Türkçe özet',
+ aks:'2025 ACC/AHA/ACEP AKS kılavuzu, acil özeti',
+ atls:'ATLS 11 Türkçe özet',
+ pe:'2026 AHA/ACC akut PE Türkçe özet'
+};
+const CASES=[
+{id:'koah',title:'Nefesi tükenen',set:'KOAH alevlenmesi',diff:1,src:SRC.gold,
+ brief:'68 yaşında erkek. Bilinen KOAH, LABA+LAMA kullanıyor. 3 gündür artan nefes darlığı, balgam miktarı ve pürülansı artmış. Ateş yok.',
+ v:{hr:108,sbp:148,dbp:86,rr:28,spo2:84},chips:[['Ateş','37,4 °C'],['GKS','15']],
+ nodes:[
+ {ph:'Triaj',t:26,s:'Oda havasında SpO2 %84, konuşurken cümle bölüyor.',q:'İlk oksijen yaklaşımın?',src:'§3.4 tedavi yeri kararı, §3.2 yatan hasta sınıflaması',
+  win:{spo2:90,hr:104,rr:26},
+  o:[['Rezervuarlı maske 15 L/dk, SpO2 %100 hedefle',0,'Kontrolsüz yüksek akım KOAH hastasında hiperkapniyi derinleştirebilir. GOLD hipoksemide kontrollü oksijen ve kan gazı öneriyor.'],
+     ['Venturi maske ile kontrollü oksijen, kan gazı gönder',1,'Hipoksemide kontrollü oksijen başlanır, kan gazı NIV gerekip gerekmediğini gösterir. Solunum yetmezliği yoksa Venturi %24-35 ile hipoksemi düzelir.'],
+     ['Oksijeni bekle, önce akciğer grafisi',0,'Hipoksemik hastada oksijen beklemez. Pnömoni, PE, kalp yetmezliği ve pnömotoraks araştırması tedaviyle paralel yürür.'],
+     ['Nazal kanül 6 L/dk, kan gazına gerek yok',0,'Gaz değişimi bozulmuşsa ventilasyon ihtiyacı kan gazı olmadan değerlendirilemez; ciddi olguda altın standart arter kan gazı.']]},
+ {ph:'Tedavi',t:22,s:'Kontrollü oksijen başladı. Ralleri yok, yaygın ronküs ve ekspiryum uzaması var.',q:'Bronkodilatörü nasıl verirsin?',src:'§3.5 bronkodilatörler',
+  win:{hr:102,rr:25},
+  o:[['Salbutamol + ipratropium, oksijenle çalışan nebülizatörle 8 L/dk',0,'Oksijenle çalışan nebülizasyon PaCO2 artışı riski taşır. GOLD hava kaynaklı nebülizasyonu öneriyor.'],
+     ['SABA ± kısa etkili antikolinerjik, hava kaynaklı nebül, saatte bir doz × 2-3',1,'İlk basamak inhale SABA ± kısa etkili antikolinerjik; hava kaynaklı nebül, sonra yanıta göre 2-4 saatte bir.'],
+     ['IV aminofilin yükleme + idame',0,'Metilksantinler yan etki profili nedeniyle önerilmiyor.'],
+     ['Sürekli yüksek doz salbutamol nebülü',0,'Yüksek doz SABA\'dan kaçınılır; saatte bir doz × 2-3 yeterli.']]},
+ {ph:'Kan gazı',t:20,alarm:1,enter:{rr:32,hr:118,spo2:87,sbp:156},s:'20. dakika. Hasta yorgun, aksesuar kaslar çalışıyor.',d:['pH 7,29','PaCO2 62 mmHg','PaO2 58 mmHg'],q:'Sıradaki adım?',src:'§3.6, Şekil 4.8 NIV endikasyonları',
+  win:{rr:26,hr:108,spo2:90},
+  o:[['NIV başla',1,'Solunumsal asidoz (PaCO2 ≥45 ve pH <7,35) tek başına NIV endikasyonu. NIV ilk ventilasyon modu: başarı %80-85, mortalite ve entübasyonu azaltır.'],
+     ['Hemen RSI ve invaziv ventilasyon',0,'İnvaziv ventilasyon artık ilk basamak değil; NIV başarısızlığında kurtarma tedavisi. Kurtarma entübasyonu alan hastada morbidite ve mortalite daha yüksek.'],
+     ['Yalnız yüksek akımlı nazal oksijenle izle',0,'Hiperkapnik solunum yetmezliğinde ERS, kontrendikasyon yoksa NIV\'i HFNT\'ye tercih ediyor. HFNT, NIV tolere edilemezse seçenek.'],
+     ['Oksijeni kapat, CO2 düşsün',0,'PaO2 58 iken oksijeni kesmek ağır hipoksemiye yol açar.']]},
+ {ph:'Order',t:30,type:'multi',s:'NIV altında hasta biraz rahatladı.',q:'Order\'a ne yazarsın? Doğru olanların hepsini seç.',src:'§3.5 glukokortikoid, antibiyotik ve adjuvan tedavi',
+  o:[['Prednizon eşdeğeri 40 mg/gün, 5 gün',1,'Önerilen kür; daha uzunu pnömoni ve mortalite riskini artırıyor.'],
+     ['Antibiyotik başla',1,'Dispne + balgam hacmi + pürülans artışı ve NIV gereksinimi: üç ayrı gerekçe.'],
+     ['Metilprednizolon 14 gün, azaltarak',0,'Uzun kür daha iyi değil; 5 gün yeterli.'],
+     ['Antibiyotik kararını prokalsitonine göre ver',0,'GOLD prokalsitonin bazlı protokolleri önermiyor; YBÜ\'de daha yüksek mortaliteyle ilişkili bulunmuş.'],
+     ['Tromboemboli profilaksisi',1,'Yatan KOAH hastasında PE oranı %5,9\'a kadar bildirilmiş.']]},
+ {ph:'2. saat',t:16,alarm:1,cond:'flow',enter:{hr:128,rr:34,spo2:85,sbp:160},s:'Hasta ajite, maskeyi sürekli çekiyor; sedasyonla kontrol edilemiyor.',d:['pH 7,21','PaCO2 78 mmHg'],q:'NIV\'in 2. saati. Ne yaparsın?',src:'§3.6, Şekil 4.9 invaziv ventilasyon endikasyonları',
+  win:{hr:100,rr:18,spo2:94,sbp:130},
+  o:[['Entübasyon ve invaziv ventilasyon',1,'NIV toleransının olmaması ve sedasyonla kontrol edilemeyen ajitasyon invaziv ventilasyon endikasyonu. KOAH\'ta ventilasyon mortalitesi KOAH dışı nedenlere göre daha düşük.'],
+     ['NIV\'e devam, 2 saat sonra yeni kan gazı',0,'pH kötüleşiyor ve hasta NIV\'i tolere etmiyor; beklemek kurtarma entübasyonunu daha riskli yapar.'],
+     ['Yüksek akımlı nazal oksijene geç',0,'Kötüleşen asidoz ve ajitasyonda HFNT, NIV başarısızlığını çözmez.'],
+     ['KOAH tanısı nedeniyle YBÜ\'ye almadan izle',0,'Kılavuz, haksız prognostik kötümserliği açıkça bir sorun olarak gösteriyor. Hastanın isteği ve tablonun geri dönüşlülüğü belirler.']]},
+ {ph:'2. saat',t:20,cond:'calm',enter:{hr:96,rr:22,spo2:91},s:'Hasta rahat, konuşabiliyor.',d:['pH 7,34','PaCO2 52 mmHg'],q:'NIV ile toparlanıyor. NIV\'i ne zaman kesersin?',src:'§3.6 NIV',
+  win:{hr:92,rr:20,spo2:92},
+  o:[['En az 4 saat desteksiz solunumu tolere edince doğrudan',1,'Weaning periyoduna gerek yok.'],
+     ['48 saat boyunca kademeli azaltarak',0,'Toleransı olan hastada kademeli weaning gerekmiyor.'],
+     ['pH normale döner dönmez, tolerans izlemeden',0,'Kesmeden önce en az 4 saat desteksiz tolerans görülmeli.'],
+     ['Taburculuğa kadar her gece sürsün',0,'Akut NIV, hasta desteksiz tolere edince kesilir.']]},
+ {ph:'Taburculuk',t:22,s:'Üçüncü gün, servis taburculuğu planlıyor.',d:['Eozinofil 180 hücre/µL','LABA+LAMA kullanırken alevlendi'],q:'İdame tedavi ne olmalı?',src:'§2.2 ICS kararı, §3.7 taburculuk',
+  win:{hr:86,rr:18,spo2:93},
+  o:[['Aynı tedaviye devam',0,'Bu bir tedavi boşluğu; yatan hastaların dörtte birinden fazlası yetersiz idameyle taburcu ediliyor.'],
+     ['LABA+LAMA+ICS\'ye çık, 1 ay içinde kontrol',1,'LABA+LAMA alırken alevlenen ve eozinofili ≥100 olan hastada ICS eklenir. Erken takip yeniden yatışı azaltıyor.'],
+     ['LABA+ICS\'ye geç',0,'LAMA\'sız LABA+ICS artık teşvik edilmiyor; ICS endikasyonunda üçlü tercih ediliyor.'],
+     ['Teofilin ekle',0,'Metilksantinler önerilmiyor.']]}
+ ],
+ haps:['Hipoksemide kontrollü oksijen ve kan gazı','Nebül hava kaynaklı, oksijenle değil','PaCO2 ≥45 ve pH <7,35 tek başına NIV endikasyonu','Prednizon 40 mg × 5 gün, uzatma','LABA+LAMA altında alevlenme + eozinofil ≥100: üçlü tedavi']},
+
+{id:'inme',title:'Saat işliyor',set:'Akut iskemik inme',diff:2,src:SRC.inme,
+ brief:'71 yaşında kadın. Son normal görülme 08:10, şimdi 09:25. Sağ hemipleji ve global afazi, NIHSS 17. 70 kg. Antikoagülan kullanmıyor, öncesinde bağımsız (mRS 0).',
+ v:{hr:88,sbp:205,dbp:112,rr:18,spo2:96},chips:[['Glukoz','168'],['Son normal','75 dk önce']],
+ nodes:[
+ {ph:'Görüntüleme',t:22,s:'İnme ekibi hazır, hasta sedyede.',q:'İlk görüntüleme planın?',src:'§3.1 IVT için görüntüleme, §3.2 EVT için görüntüleme',
+  o:[['Kontrastsız BT + BT anjiyo birlikte, kreatinini beklemeden',1,'Şüpheli LVO\'da vasküler görüntüleme kreatinin için geciktirilmez (COR 1, B-NR). CTA/CTP sonrası AKİ %3, diyaliz %0,07.'],
+     ['Kontrastsız BT; CTA için kreatinin sonucunu bekle',0,'Kreatinin beklemek yalnız zaman kaybettirir (COR 1, B-NR).'],
+     ['Önce MR ile mikrokanama taraması',0,'Bilinmeyen mikrokanama yükünde MR beklenmeden IVT verilir (COR 1, B-NR).'],
+     ['BT perfüzyon şart, sonra trombolitik kararı',0,'Çok modaliteli görüntüleme IVT\'yi geciktirmemeli; 0-6 saatte NCCT + CTA yeterli.']]},
+ {ph:'Kan basıncı',t:20,alarm:1,s:'Görüntüler geldi.',d:['BT: kanama yok, ASPECTS 8','CTA: sol M1 oklüzyonu'],q:'KB 205/112. Trombolitikten önce ne yaparsın?',src:'§4.1 kan basıncı yönetimi',
+  win:{sbp:178,dbp:100},
+  o:[['KB\'yi 185/110\'un altına indir, sonra IVT',1,'Tedaviye uygunluk eşiği 185/110 (COR 1, B-NR).'],
+     ['SKB\'yi agresif şekilde 140\'ın altına çek',0,'Agresif düşürmenin ek faydası yok; uygunluk eşiği 185/110.'],
+     ['KB yüksek, IVT kontrendike; yalnız trombektomi',0,'Yüksek KB düşürülebilir; eşiğin altına inince IVT verilir.'],
+     ['KB\'ye dokunma, IVT\'yi hemen ver',0,'KB 185/110 altına inmeden IVT başlanamaz.']]},
+ {ph:'Tromboliz',t:28,type:'multi',s:'KB 178/100. Hemşire ilacı hazırlamak için seni bekliyor.',q:'Hangileri kabul edilebilir? Hepsini seç.',src:'§5.1-5.2 trombolitik, §7.1 aspirin',
+  win:{hr:84},
+  o:[['Tenekteplaz 0,25 mg/kg = 17,5 mg, tek bolus',1,'Alteplazla eşdeğer kabul ediliyor (COR 1, A).'],
+     ['Alteplaz 0,9 mg/kg = 63 mg; %10 bolus, kalanı 60 dk',1,'Tenekteplazla eşdeğer (COR 1, A).'],
+     ['Tenekteplaz 0,4 mg/kg',0,'Önerilmiyor (3: No Benefit, A); NOR-TEST 2 erken durduruldu.'],
+     ['IV aspirini trombolitikle eşzamanlı ver',0,'IV aspirin IVT başlangıcından önceki 90 dakikada veya eşzamanlı verilmez.'],
+     ['Pıhtılaşma testlerini beklemeden başla',1,'Anormallik şüphesi yoksa makul (2a, B-NR).']]},
+ {ph:'Trombektomi',t:20,s:'Trombolitik verildi.',q:'Trombektomi kararı?',src:'§6.1 ön dolaşım EVT',
+  o:[['Endike: M1, 6 saat içinde, NIHSS ≥6, mRS 0-1, ASPECTS 3-10',1,'COR 1, A. IVT trombektomiyi geciktirmez.'],
+     ['IVT yanıtını 1 saat izle, sonra karar ver',0,'LVO\'da EVT standart tedavi; IVT sonrasını beklemek zaman kaybı.'],
+     ['Perfüzyon görüntüleme olmadan trombektomi yapılmaz',0,'0-6 saatte NCCT + CTA yeterli.'],
+     ['ASPECTS 8, trombektomiye gerek yok',0,'ASPECTS 3-10 aralığı zaten trombektomi lehine.']]},
+ {ph:'İnfüzyon sonrası',t:16,alarm:1,cond:'flow',enter:{sbp:194,dbp:108,hr:92},s:'Trombolitikten 30 dakika sonra, anjiyo ekibi yolda.',q:'KB 194/108. Ne yaparsın?',src:'§4.1 üç eşik',
+  win:{sbp:172,dbp:96,hr:86},
+  o:[['Antihipertansifle 180/105 altında tut, ölçüm sıklığını artır',1,'IVT sırasında ve sonraki 24 saatte izlem eşiği 180/105.'],
+     ['140\'ın altına in, kanamayı azaltır',0,'Fonksiyonel sonucu iyileştirmiyor (3: No Benefit).'],
+     ['220/120\'ye kadar tolere et',0,'Bu eşik reperfüzyon tedavisi almamış hasta için.'],
+     ['Sadece izle, ölçüm sıklığı aynı kalsın',0,'180/105 aşıldıysa ölçüm sıklığı artar ve tedavi edilir.']]},
+ {ph:'İnfüzyon sonrası',t:20,cond:'calm',enter:{sbp:172,dbp:96},s:'KB 172/96, nörolojik tablo sabit.',q:'Trombolitik sonrası ilk 24 saatte KB izlem eşiği hangisi?',src:'§4.1 üç eşik',
+  o:[['185/110',0,'Bu, IVT verilebilmesi için inilmesi gereken uygunluk eşiği.'],
+     ['180/105',1,'İnfüzyon sırasında ve sonraki 24 saatte bu değer aşılırsa tedavi edilir.'],
+     ['140/90',0,'Bu kadar agresif hedefin ek faydası yok.'],
+     ['220/120',0,'Reperfüzyon almamış hasta için eşik.']]},
+ {ph:'Trombektomi sonrası',t:20,s:'Trombektomi başarılı.',d:['mTICI 3 rekanalizasyon','Glukoz 262 mg/dL','SKB 168'],q:'Yoğun bakım order\'ında hangisi doğru?',src:'§4.1 KB, §4.3 glukoz',
+  win:{sbp:160,dbp:88,hr:80},
+  o:[['SKB <140, glukoz 80-130 hedefle',0,'Başarılı trombektomi sonrası agresif SKB <140 zararlı (3: Harm); 80-130 glukoz hedefi önerilmiyor (SHINE).'],
+     ['SKB\'yi agresif düşürme; glukozu 140-180 aralığında tut',1,'Glukoz 140-180 (2a); başarılı reperfüzyon sonrası agresif KB düşürmeden kaçınılır.'],
+     ['SKB <120, glukoz 140-180',0,'<120 hedefi erken nörolojik kötüleşme ve dizabiliteyi artırdı.'],
+     ['Profilaktik hipotermi ve glukoz 80-130',0,'Normotermik hastada indüklenmiş hipotermi önerilmiyor; 80-130 hedefi de önerilmiyor.']]}
+ ],
+ haps:['Şüpheli LVO\'da CTA için kreatinin beklenmez','IVT öncesi 185/110, sonrası 24 saat 180/105','Tenekteplaz 0,25 mg/kg (maks 25 mg); 0,4 yanlış','M1, 6 saat, NIHSS ≥6, ASPECTS 3-10: trombektomi','Başarılı trombektomi sonrası SKB <140 zararlı; glukoz 140-180']},
+
+{id:'stemi',title:'İlçede gece',set:'STEMI, PKG\'siz hastane',diff:3,src:SRC.aks,
+ brief:'58 yaşında erkek. 50 dakikadır baskı tarzı göğüs ağrısı ve terleme. PKG olmayan ilçe hastanesindesin; en yakın PKG merkezine tahmini ilk temastan cihaza süre 150 dakika. İnme, kanama ve yakın cerrahi öyküsü yok.',
+ v:{hr:56,sbp:102,dbp:64,rr:20,spo2:96},chips:[['Ağrı','50 dk'],['PKG\'ye','150 dk']],
+ nodes:[
+ {ph:'EKG',t:32,type:'ddx',s:'İlk EKG 6. dakikada çekildi.',d:['DII, DIII, aVF: ST yükselmesi','V1-V3: ST çökmesi, V2\'de belirgin R'],q:'Elenenlerin üstünü çiz, kalan tanıyı bırak.',src:'§2.2 STEMI ekivalanları, §2.2.3 posterior MI',
+  o:[['İnferior STEMI, posterior uzanım',1,'V1-V3 çökmesi ve belirgin R, posterior duvarın ayna görüntüsü olabilir; V7-V9 çekilir.'],
+     ['Anterior iskemi, NSTE-AKS gibi yönet',0,'Posterior tutulumu NSTE sanmak reperfüzyonu geciktirir.'],
+     ['Perikardit',0,'Bölgesel ST yükselmesi + karşı derivasyonlarda çökme perikardite uymaz.'],
+     ['Wellens sendromu',0,'Kılavuz Wellens\'i STEMI ekivalanı saymıyor; bu tabloda aktif ST yükselmesi var.'],
+     ['Erken repolarizasyon',0,'Aktif ağrı ve karşılıklı değişiklikler benign varyanta uymaz.']]},
+ {ph:'İlk 10 dakika',t:30,type:'multi',s:'Akciğerler temiz, boyun venleri hafif dolgun.',q:'Şimdi ne yaparsın? Doğru olanların hepsini seç.',src:'§3.1 oksijen, §3.2 nitrat ve analjezi, §3.3.1 aspirin, §2.2.3',
+  win:{hr:60},
+  o:[['Aspirin 162-325 mg yükleme, çiğnet',1,'COR 1, A.'],
+     ['Rutin 4 L/dk nazal oksijen',0,'SpO2 ≥%90\'da rutin oksijen önerilmez (3: Fayda Yok, A).'],
+     ['IV nitrogliserin infüzyonu',0,'Şüpheli sağ ventrikül enfarktüsünde IV nitrattan kaçınılır.'],
+     ['V7-V9 posterior derivasyonları çek',1,'V1-V3 çökmesinde posterior STEMI için önerilir.'],
+     ['Ağrıya rutin 4 mg morfin',0,'Opiyat yalnız dirençli ağrıda; oral P2Y12 etkisini geciktirebilir, iskemiyi maskeler.']]},
+ {ph:'Reperfüzyon',t:20,alarm:1,s:'V7-V9\'da ST yükselmesi var.',q:'PKG\'ye tahmini 150 dk, ağrı 55. dakikada, kontrendikasyon yok. Kararın?',src:'§4.1 PPKG mi fibrinolitik mi',
+  win:{hr:66,sbp:108},
+  o:[['Fibrinolitik ver, ardından PKG merkezine transfer',1,'Öngörülen süre >120 dk ve semptom <12 saat: fibrinolitik (COR 1, A), sonra farmakoinvaziv yol.'],
+     ['Fibrinolitik vermeden PKG merkezine transfer',0,'≤120 dk öngörülseydi doğruydu; 150 dk\'da fibrinolitik mortaliteyi azaltır.'],
+     ['Troponin sonucuna göre karar ver',0,'STEMI EKG ile konur. PPKG\'de her 30 dk gecikme 1 yıllık mortalite riskini %7,5 artırıyor.'],
+     ['Sabah elektif anjiyo planla',0,'STEMI\'de reperfüzyon beklemez.']]},
+ {ph:'Antiplatelet',t:18,s:'Fibrinolitik hazırlanıyor.',q:'Fibrinolitikle birlikte hangi P2Y12 inhibitörü?',src:'§3.3.2 oral P2Y12',
+  o:[['Klopidogrel',1,'Fibrinolitikle yönetilen STEMI\'de eşzamanlı klopidogrel (COR 1, A).'],
+     ['Prasugrel',0,'Fibrinolitik stratejide önerilen ajan klopidogrel. Prasugrel ayrıca inme/TİA öyküsünde zararlı.'],
+     ['Tikagrelor',0,'Fibrinolitik stratejide kılavuzun önerdiği ajan klopidogrel.'],
+     ['P2Y12 gerekmez, aspirin yeter',0,'Tüm AKS\'de aspirine ek oral P2Y12 (COR 1, A).']]},
+ {ph:'Kritik an',t:16,alarm:1,cond:'flow',enter:{hr:112,sbp:92,dbp:58},s:'Fibrinolitikten 75 dakika sonra ağrı sürüyor.',d:['ST yükselmesinde gerileme <%50'],q:'Ne yaparsın?',src:'§4.3 fibrinolitik sonrası',
+  win:{hr:80,sbp:110},
+  o:[['Beklemeden kurtarma PKG\'si için sevk',1,'Başarısız reperfüzyonda acil anjiyografi + kurtarma PKG\'si (COR 1, A).'],
+     ['İkinci doz fibrinolitik',0,'Başarısız reperfüzyonda yol kurtarma PKG\'si.'],
+     ['2-24 saat içinde rutin anjiyo için bekle',0,'Bu, başarılı reperfüzyondaki yol.'],
+     ['Morfin titre et, izle',0,'Opiyatla iskemiyi maskelemek yerine revaskülarizasyon hedeflenir.']]},
+ {ph:'Reperfüzyon',t:20,cond:'calm',enter:{hr:72,sbp:118},s:'60. dakika: ağrı geçti.',d:['ST yükselmesi >%50 geriledi'],q:'Başarılı reperfüzyon. Sonraki plan?',src:'§4.3 farmakoinvaziv strateji',
+  o:[['2-24 saat içinde erken rutin anjiyografi',1,'Farmakoinvaziv strateji konservatif izleme üstün (COR 1, A).'],
+     ['Anjiyografi gerekmez, medikal izle',0,'Başarılı reperfüzyonda da erken rutin anjiyografi önerilir.'],
+     ['Hemen ikinci fibrinolitik',0,'Reperfüzyon başarılı; ek litik gerekmez.'],
+     ['3 ay sonra efor testi',0,'Erken anjiyografi atlanmaz.']]},
+ {ph:'Transfer',t:22,s:'Ambulans hazır, KB 104/66.',q:'Transfer öncesi notlardan hangisi YANLIŞ?',src:'§3.2 nitrat tablosu, §3.3.2, §2.4',
+  win:{hr:70,sbp:110},
+  o:[['IV nitrogliserinde SKB <90 ya da bazalden >30 mmHg düşüşte kaçın',0,'Bu not doğru.'],
+     ['Son 24 saatte sildenafil aldıysa nitrat verme',0,'Bu not doğru (tadalafilde 48 saat).'],
+     ['İnme veya TİA öyküsü varsa prasugrel tercih et',1,'Yanlış not: inme/TİA öyküsünde prasugrel zararlı (3: Zarar, B-R).'],
+     ['Kardiyojenik şok gelişirse mekanik destek sunan merkeze yönlendir',0,'Bu not doğru.']]}
+ ],
+ haps:['V1-V3 ST çökmesi: posterior STEMI olabilir, V7-V9 çek','SpO2 ≥%90\'da rutin oksijen yok','PKG\'ye >120 dk ve <12 saat: fibrinolitik','Fibrinolitikle P2Y12 olarak klopidogrel','Litik sonrası 60-90 dk\'da gerileme <%50: kurtarma PKG\'si']},
+
+{id:'travma',title:'Kırmızı alan',set:'Çoklu travma, hemorajik şok',diff:4,src:SRC.atls,
+ brief:'34 yaşında erkek, motosiklet kazası. Sağ uylukta açık yaradan pulsatil kanama, pelvis ağrısı. Olay 25 dakika önce.',
+ v:{hr:134,sbp:84,dbp:52,rr:28,spo2:94},chips:[['GKS','14'],['Olay','25 dk önce']],
+ nodes:[
+ {ph:'Birincil bakı',t:15,alarm:1,s:'Sedye kapıdan giriyor, çarşaf kan içinde.',q:'İlk hamlen?',src:'§2.1 x: ölümcül dış kanama',
+  win:{hr:128,sbp:88},
+  o:[['Uyluğa direkt bası, gerekirse turnike',1,'xABCDE: hayatı tehdit eden dış kanama havayolundan önce. Turnike hastanede de ilk basamak seçenek.'],
+     ['RSI ile havayolunu güvenceye al',0,'Havayolu açık, GKS 14; masif dış kanama varken öncelik x.'],
+     ['Ayakta pelvis grafisi',0,'Önce kanama kontrolü.'],
+     ['2 L kristaloid bolus',0,'Kristaloid ilk basamak değil; kan gelene kadar yalnız köprü sıvısı.']]},
+ {ph:'Pelvis',t:18,s:'Turnike sonrası uyluk kanaması durdu.',d:['Pelvik kompresyonda instabilite','Üretral meatusta kan'],q:'Sıradaki doğru adım?',src:'§7.4 pelvik kırık, §8 GÜ travma',
+  win:{hr:124,sbp:90},
+  o:[['Hemen pelvik binder',1,'Hemodinamik instabilite + pelvik instabilite: binder pelvik hacmi azaltıp tamponad sağlar.'],
+     ['Pelvisi tekrar tekrar sıkıştırıp stabiliteyi doğrula',0,'Pıhtıyı bozup kanamayı artırır; tek nazik değerlendirme yeter.'],
+     ['Foley sonda tak, idrar çıkışını izle',0,'Meatusta kan: kör Foley yasak, önce retrograd üretrogram.'],
+     ['BT\'ye götür',0,'Hemodinamik olarak instabil hasta BT\'ye gitmez.']]},
+ {ph:'Hasar kontrolü',t:28,type:'multi',s:'Kan bankası arıyor.',q:'Resüsitasyon order\'ı: doğru olanların hepsini seç.',src:'§3 hasar kontrol resüsitasyonu, §6.1',
+  win:{hr:116,sbp:90},
+  o:[['Masif transfüzyon protokolü, 1:1:1',1,'Erken MTP; dengeli oran veya düşük titreli O Rh(-) tam kan.'],
+     ['TXA 1 g bolus + 1 g infüzyon',1,'Majör kanamada ilk 3 saat içinde; olay 25 dk önce.'],
+     ['İzin verilen hipotansiyon',1,'Kanama kontrol edilene kadar KB tam normale çıkarılmaz.'],
+     ['Kan gelene kadar 2 L kristaloid',0,'Büyük hacim pıhtıyı yıkar, dilüsyonel koagülopati yapar.'],
+     ['Isıtılmış ürün/sıvı ve battaniyeyle hipotermiyi önle',1,'Hipotermi + koagülopati + asidoz: ölümcül üçlü.'],
+     ['KB\'yi hemen normale çıkar',0,'Kanama kontrolü olmadan normotansiyon hedeflenmez.']]},
+ {ph:'Şok nedeni',t:32,type:'ddx',alarm:1,enter:{sbp:82,hr:126},s:'Binder ve iki ünite sonrası hâlâ SKB 82.',d:['Trakea orta hatta, solunum sesleri bilateral eşit','FAST: perikard ve batın negatif','Sinüs taşikardisi, ekstremiteler soğuk'],q:'Elenenlerin üstünü çiz, kalan nedeni bırak.',src:'§5 dolaşım, §8.1, §8.3 FAST',
+  win:{sbp:86},
+  o:[['Pelvik / retroperitoneal kanama',1,'Negatif FAST retroperitoneal kanamayı dışlamaz.'],
+     ['Tansiyon pnömotoraks',0,'Trakea orta hatta, solunum sesleri eşit.'],
+     ['Kardiyak tamponad',0,'Subksifoid FAST negatif.'],
+     ['Nörojenik şok',0,'Taşikardi ve soğuk ekstremite nörojenik şoka uymaz.'],
+     ['Künt kardiyak yaralanma',0,'Sinüs taşikardisi dışında ritim ya da ST değişikliği yok.']]},
+ {ph:'Kanama kontrolü',t:20,s:'Pelvik kaynaklı instabilite sürüyor.',q:'Hangisi?',src:'§7.4, §8.4 laparotomi, §8.5 REBOA',
+  win:{hr:108,sbp:96,dbp:60},
+  o:[['Merkezin olanağına göre anjiyoembolizasyon, preperitoneal paketleme, eksternal fiksasyon ya da REBOA',1,'Devam eden pelvik kanamada kontrol seçenekleri bunlar.'],
+     ['Tüm vücut BT ile haritala',0,'İnstabil hasta BT\'ye gitmez.'],
+     ['Acil laparotomi',0,'Laparotomi instabilite + pozitif FAST ya da batın kaynağı şüphesinde; burada kaynak pelvik.'],
+     ['Kristaloide devam, yanıtı izle',0,'Kristaloid köprüdür; kanama kontrolünün yerini tutmaz.']]},
+ {ph:'Ani kötüleşme',t:14,alarm:1,cond:'flow',enter:{spo2:80,sbp:64,dbp:40,hr:146,rr:36},s:'Anjiyoya çıkmadan önce satürasyon düştü.',d:['Sol hemitoraksta solunum sesi yok','Boyun venleri dolgun'],q:'Ne yaparsın?',src:'§8.1 ölümcül altılı',
+  win:{spo2:94,sbp:94,hr:112,rr:24},
+  o:[['Hemen iğne dekompresyonu, 5. aralık ön-orta aksiller hat',1,'Tansiyon pnömotoraks klinik tanı; görüntüleme beklenmez.'],
+     ['Önce akciğer grafisi',0,'Tansiyon pnömotoraksta grafi beklenmez.'],
+     ['Yalnız 2. aralık midklaviküler hat',0,'ATLS 10\'dan beri tercih 5. aralık ön aksiller; göğüs duvarı ince, başarısızlık düşük.'],
+     ['Önce entübe et, sonra bak',0,'Gecikmeden dekompresyon gerekir; pozitif basınç tabloyu ağırlaştırır.']]},
+ {ph:'Devir',t:20,cond:'calm',s:'Anjiyografiye transfer ediliyor.',q:'S-xABCDE-BAR devrinde "x" basamağında ne söylenir?',src:'§6.3 transfer iletişimi',
+  win:{hr:110,sbp:96},
+  o:[['Turnike, pelvik binder, MTP durumu, devam eden kanama',1,'x basamağı ölümcül kanamayı ve yapılanları aktarır.'],
+     ['Havayolu açıklığı ve tüp boyutu',0,'Bu A basamağı.'],
+     ['GKS ve pupiller',0,'Bu D basamağı.'],
+     ['Özgeçmiş ve antikoagülan kullanımı',0,'Bu B (Background) basamağı.']]}
+ ],
+ haps:['Ölümcül dış kanama havayolundan önce: x','Pelvik instabilite + şok: binder, tekrarlı kompresyon yok','Meatusta kan varsa kör Foley yok','MTP 1:1:1, TXA 3 saat içinde 1 g + 1 g, kristaloid köprü','Negatif FAST retroperitoneal kanamayı dışlamaz']},
+
+{id:'pe',title:'Sağ kalp',set:'Akut PE, son vaka',diff:5,src:SRC.pe,
+ brief:'52 yaşında kadın. 3 hafta önce diz protezi. Evde ani nefes darlığı ve senkop. Göğüs ağrısı sırta yayılmıyor.',
+ v:{hr:124,sbp:96,dbp:62,rr:30,spo2:88},chips:[['Laktat','3,1'],['Kanama riski','düşük']],
+ nodes:[
+ {ph:'Ayırıcı tanı',t:32,type:'ddx',s:'Yatak başı bilgiler geldi.',d:['POCUS: RV dilate, perikardiyal efüzyon yok','Nabızlar eşit, ağrı sırta yayılmıyor','Ateş yok','EKG: sinüs taşikardisi, ST yükselmesi yok'],q:'Elenenlerin üstünü çiz, kalan tanıyı bırak.',src:'§1.1 klinik değerlendirme',
+  o:[['Akut pulmoner emboli',1,'Ani başlangıç, senkop, hipoksi, RV dilatasyonu ve yakın ortopedik cerrahi.'],
+     ['Kardiyak tamponad',0,'Perikardiyal efüzyon yok.'],
+     ['Aort diseksiyonu',0,'Nabızlar eşit, sırta yayılan ağrı yok.'],
+     ['STEMI',0,'EKG\'de ST yükselmesi yok.'],
+     ['Septik şok',0,'Ateş yok; ani başlangıç ve RV dilatasyonu başka yönü gösteriyor.']]},
+ {ph:'Görüntüleme gecikiyor',t:20,s:'BT anjiyo 40 dakika dolu.',q:'Kanama riski düşük. Şimdi ne yaparsın?',src:'§3.2.1 antikoagülasyon, §3.3 IVC filtresi, §3.4.1',
+  win:{hr:120},
+  o:[['Görüntülemeyi beklemeden terapötik antikoagülasyon (LMWH)',1,'Kategori C2 ve üstü şüphesinde görüntüleme gecikirse makul (2a, C-EO); parenteralde LMWH, UFH\'ye tercih (COR 1).'],
+     ['BT\'yi bekle, antikoagülan verme',0,'Düşük kanama riskinde beklemek gereksiz risk.'],
+     ['Hemen sistemik tromboliz',0,'Kategori henüz belli değil; A1-C2\'de litik zararlı (3: Zarar).'],
+     ['IVC filtresi planla',0,'Antikoagüle edilebilen hastada rutin filtre zararlı (3: Zarar, A).']]},
+ {ph:'Kategori',t:28,alarm:1,s:'BT anjiyo ve laboratuvar geldi.',d:['Her iki ana pulmoner arterde trombüs','RV/LV 1,3; troponin ve BNP yüksek','Acilde SKB 84\'e düştü, 250 mL sıvıyla 12 dakikada 96\'ya çıktı','Laktat 3,1 mmol/L'],q:'AHA/ACC akut PE kategorisi?',src:'§2 klinik kategoriler (A-E)',
+  win:{sbp:98},
+  o:[['C3',0,'C3\'te hipotansiyon ve hipoperfüzyon yok.'],
+     ['D1',0,'D1\'de geçici hipotansiyon var ama hipoperfüzyon yok; burada laktat >2.'],
+     ['D2',1,'Geçici hipotansiyon (<15 dk, sıvıya yanıtlı) + hipoperfüzyon (laktat >2).'],
+     ['E1',0,'E1\'de tekrarlayan ya da kalıcı hipotansiyon, kardiyojenik şok var.']]},
+ {ph:'D2 planı',t:30,type:'multi',s:'Hasta şimdilik normotansif.',q:'Doğru olanların hepsini seç.',src:'§3.4 ileri yönetim, §3.4.1, §3.1.3, §3.2.3',
+  win:{hr:116},
+  o:[['PE müdahale ekibini (PERT) aktive et',1,'Kategori C-E\'de COR 1.'],
+     ['Sistemik tromboliz Sınıf 1 endikasyon, hemen ver',0,'D1-2\'de sistemik litik 2b: düşünülebilir, kesin endikasyon değil.'],
+     ['Kanama riski kabul edilebilirse litik, kateterle tromboliz ya da trombektomi düşünülebilir',1,'D1-2\'de bu seçenekler 2b.'],
+     ['Stabilken ileri tedavi için üst merkeze transfer düşünülebilir',1,'C3-D\'de 2b; kategori E\'de stabilize etmeden transfer zararlı.'],
+     ['Oksijenasyon için derin sedasyon + entübasyon',0,'Endike değilse derin sedasyon ve mekanik ventilasyon zararlı (3: Zarar).']]},
+ {ph:'Hipoksi',t:16,alarm:1,cond:'flow',enter:{spo2:83,rr:34,hr:130},s:'Nazal kanüle rağmen satürasyon düşüyor, hasta yoruluyor.',q:'Şimdi ne yaparsın?',src:'§3.2.3 sedasyon ve ventilasyon',
+  win:{spo2:91,rr:28,hr:124},
+  o:[['Isıtılmış yüksek akımlı nazal kanül; entübasyon gerekirse vazopressör hazır',1,'HFNC oksijenasyonu iyileştirir (2a). Entübasyonda hemodinamik destek hazır olmalı (COR 1).'],
+     ['Hemen RSI, propofol bolus',0,'Pozitif basınç ve sedasyon RV ön yükünü düşürüp ani kollapsa yol açabilir.'],
+     ['Nazal kanülde kal, izle',0,'Orta-ağır hipoksede HFNC standart kanüle göre daha iyi.'],
+     ['Diüretik ver',0,'RV ön yüke bağımlı; diüretik yeri yok.']]},
+ {ph:'Çöküş',t:24,type:'multi',alarm:1,enter:{sbp:70,dbp:40,hr:138,spo2:86},s:'Norepinefrine rağmen SKB 70. Tekrarlayan hipotansiyon: kategori E1.',q:'Kabul edilebilir olanların hepsini seç.',src:'§3.2.2, §3.4.1-3.4.2, §3.1.3',
+  win:{sbp:100,dbp:62,hr:108,spo2:93,rr:24},
+  o:[['Vazopressör ve/veya inotropa devam',1,'D2-E2 kardiyojenik şokta COR 1.'],
+     ['Sistemik tromboliz: alteplaz 100 mg, 2 saatte',1,'E1-2\'de kabul edilebilir kanama riskinde 2a.'],
+     ['Merkezde varsa kateter yönlendirmeli tromboliz',1,'E1\'de 2a; kanama riskini azaltmak için tercih edilebilir.'],
+     ['Stabilize etmeden üst merkeze transfer',0,'Kategori E\'de zararlı (3: Zarar, C-EO).'],
+     ['Yalnız antikoagülasyonla izle',0,'E1\'de reperfüzyon tedavisi mantıklı (2a).']]},
+ {ph:'Arrest',t:14,alarm:1,cond:'flow',enter:{sbp:0,dbp:0,hr:118,spo2:70},s:'Litik hazırlanırken monitörde ritim var, nabız yok.',q:'Nabızsız elektriksel aktivite. Trombolitik rejimi?',src:'§3.4.1 doz rejimleri ve kontrendikasyon notu',
+  win:{sbp:92,dbp:56,hr:112,spo2:92},
+  o:[['Hızlandırılmış alteplaz 0,6 mg/kg (maks 50 mg), 15 dakikada',1,'Arrest ve peri-arrestte tercih edilebilecek hızlı rejim. ROSC sağlandı.'],
+     ['Standart 100 mg, 2 saatte',0,'Arrestte hızlı rejim tercih edilebilir.'],
+     ['Düşük doz 50 mg, 2 saatte',0,'Kanama riskini azaltmak için düşünülür; arrestte hız öncelikli.'],
+     ['Arrestte litik kontrendike',0,'Kategori E\'de relatif kontrendikasyonlar mutlak kadar bağlayıcı sayılmayabilir; mutlak listede travmatik/uzamış KPR var, bu hasta öyle değil.']]}
+ ],
+ haps:['Görüntüleme gecikirse, kanama riski düşükse antikoagülasyon (LMWH)','Geçici hipotansiyon + laktat >2: D2','D\'de litik 2b, E\'de 2a; A1-C2\'de litik zararlı','PE\'de entübasyon öncesi vazopressör hazır, derin sedasyondan kaçın','Kategori E stabilize edilmeden transfer edilmez']}
+];
+
+/* ---------- durum ---------- */
+const VKEYS=[['hr','Nabız','/dk'],['bp','KB','mmHg'],['spo2','SpO2','%'],['rr','Solunum','/dk']];
+let S={prog:{},set:{train:false,sound:false},open:false};
+let R=null; // aktif vaka
+let tick=null, sheetCb=null;
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('acilx-nobet',JSON.stringify({prog:S.prog,set:S.set,open:S.open}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('acilx-nobet')||'null');if(d){S.prog=d.prog||{};S.set=Object.assign(S.set,d.set||{});S.open=!!d.open}}catch(e){}}
+
+/* ---------- ses ve titreşim ---------- */
+let ac=null;
+function beep(f=880,d=.12){if(!S.set.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function flash(){const f=$('#flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),350)}
+
+/* ---------- ana ekran ---------- */
+function home(){
+ stop();R=null;snap();document.body.classList.remove("run");
+ const done=CASES.filter(c=>S.prog[c.id]).length;
+ app.innerHTML=`<div class="top"><div class="wm"><span class="lg">Acil<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 44 L14 44 L38 0 L26 0 Z"/><path d="M2 0 L14 0 L38 44 L26 44 Z"/></svg></span><small>Vaka</small></div><span class="sub">${done}/5 vaka</span></div>
+ <section class="hero"><span class="sub">Vaka simülasyonu</span><h1>Nöbet başlıyor.</h1>
+ <p>Monitör canlı, süre işliyor. Kararların hastayı değiştirir; hatanı vakanın içinde düzeltirsin. Tempo seninle birlikte ayarlanır: iyi gidersen vaka sertleşir, zorlanırsan nefes alırsın.</p>
+ <div class="mini"><div><small>Nabız</small><span id="m1">112</span></div><div><small>SpO2</small><span id="m2">89</span></div><div><small>KB</small><span id="m3">96/60</span></div></div></section>
+ <div class="toggles"><button class="pill" id="tTrain" aria-pressed="${S.set.train}">Eğitim modu: süresiz</button><button class="pill" id="tSound" aria-pressed="${S.set.sound}">Alarm sesi</button></div>
+ <div class="cases">${CASES.map((c,i)=>{const p=S.prog[c.id];const lock=!S.open&&i>0&&!S.prog[CASES[i-1].id];
+  return `<button class="case" data-i="${i}" ${lock?'disabled aria-label="Kilitli: önceki vakayı bitir"':''}><span class="n">${lock?'⌀':i+1}</span><span><h3>${esc(c.title)}</h3><p>${esc(c.set)} · ${esc(c.src)}</p><span class="pips">${[1,2,3,4,5].map(k=>`<i class="${k<=c.diff?'on':''}"></i>`).join('')}</span></span><span class="best">${p?p.best+'%':''}<small>${p?'en iyi uyum':lock?'kilitli':'yeni'}</small></span></button>`}).join('')}</div>
+ <p class="foot">Vakalar kurgusaldır. Doğru cevaplar ve açıklamalar yalnızca Drive'daki "Kılavuzlar ve Özetler 2026" klasöründeki Türkçe kılavuz özetlerine dayanır; her geri bildirimde bölüm numarası yazar. Eğitim amaçlıdır, hasta başında kurum protokolün geçerlidir.</p>
+ ${S.open?'':'<button class="link" id="unlock">Tüm vakaları aç</button>'}`;
+ app.querySelectorAll('.case').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+ $('#tTrain').onclick=e=>{S.set.train=!S.set.train;e.currentTarget.setAttribute('aria-pressed',S.set.train);save();snap()};
+ $('#tSound').onclick=e=>{S.set.sound=!S.set.sound;e.currentTarget.setAttribute('aria-pressed',S.set.sound);if(S.set.sound)beep(660);save();snap()};
+ const u=$('#unlock');if(u)u.onclick=()=>{S.open=true;save();home()};
+ let k=0;tick=setInterval(()=>{k++;const a=$('#m1'),b=$('#m2'),c=$('#m3');if(!a)return;a.textContent=112+Math.round(Math.sin(k/3)*4+Math.random()*2);b.textContent=89+Math.round(Math.sin(k/5)*1.5);c.textContent=(96+Math.round(Math.sin(k/4)*3))+'/'+(60+Math.round(Math.random()*2))},900);
+ window.scrollTo(0,0);
+}
+
+/* ---------- oyun motoru ---------- */
+function start(ci,resume){
+ stop();document.body.classList.add("run");
+ const c=CASES[ci];
+ const v={hr:c.v.hr,sbp:c.v.sbp,dbp:c.v.dbp,rr:c.v.rr,spo2:c.v.spo2};
+ R=resume||{ci,ni:-1,f:0,v,tg:{...v},hist:{hr:[],sbp:[],spo2:[],rr:[]},log:[],ten:[],marks:[],t0:Date.now(),streak:0,best:0};
+ if(resume){R.hist={hr:[],sbp:[],spo2:[],rr:[]};R.ten=R.ten||[];}
+ if(!resume){briefScreen();}else{R.ni--;next();}
+}
+function briefScreen(){
+ const c=CASES[R.ci];
+ app.innerHTML=`<div class="gbar"><button class="x" id="ex" aria-label="Çık">×</button><div><h2>${esc(c.title)}</h2><div class="ph">${esc(c.set)}</div></div></div>
+ <section class="out"><span class="sub">Vaka ${R.ci+1} · zorluk ${c.diff}/5</span><h1 style="margin-top:6px">${esc(c.title)}</h1><p class="fb">${esc(c.brief)}</p>
+ <div class="stats"><div><b>${c.v.hr}</b><small>nabız</small></div><div><b>${c.v.sbp}/${c.v.dbp}</b><small>KB</small></div><div><b>%${c.v.spo2}</b><small>SpO2</small></div></div>
+ <p class="src">Kaynak: ${esc(c.src)} · Drive, Kılavuzlar ve Özetler 2026</p></section>
+ <p class="sub">${S.set.train?'Eğitim modu açık: süre yok, vital bulgular yine değişir.':'Her kararda süre var. Süre biterse hasta kötüleşir.'} Yanlış cevapta açıklamayı okursun ve aynı soruyu tekrar denersin.</p>
+ <button class="go" id="go" style="margin-top:auto">Hastayı al</button>`;
+ $('#ex').onclick=home;$('#go').onclick=()=>{beep(520);next()};
+}
+function cond(n){if(!n.cond)return true;return n.cond==='flow'?R.f>=0.5:R.f<0.5}
+function next(){
+ const c=CASES[R.ci];
+ do{R.ni++}while(R.ni<c.nodes.length&&!cond(c.nodes[R.ni]));
+ if(R.ni>=c.nodes.length){return debrief()}
+ const n=c.nodes[R.ni];
+ if(n.enter)Object.assign(R.tg,n.enter);
+ R.tries=0;R.sel=new Set();R.dis=new Set();R.hinted=false;
+ R.node=n;R.total=S.set.train?0:Math.round(n.t*(1-0.12*R.f));R.left=R.total;R.paused=false;R.nt0=Date.now();
+ if(n.alarm){beep(990,.18);setTimeout(()=>beep(990,.18),260);buzz([120,80,120]);flash()}
+ render();snap();
+ if(!tick)tick=setInterval(loop,250);
+}
+function render(){
+ const c=CASES[R.ci],n=R.node,ty=n.type||'choice';
+ const tempo=R.f>=1?'yoğun':R.f<=-1?'sakin':'dengeli';
+ const opts=n.o.map((o,i)=>{
+  const pressed=R.sel.has(i);const dis=R.dis.has(i);
+  const cls=ty==='ddx'?(pressed?'opt st':'opt'):'opt';
+  return `<button class="${cls}" data-i="${i}" aria-pressed="${pressed}" ${dis?'disabled':''}><span class="k">${ty==='ddx'?(pressed?'✕':'○'):String.fromCharCode(65+i)}</span><span>${esc(o[0])}</span></button>`}).join('');
+ app.innerHTML=`<div class="gbar"><button class="x" id="ex" aria-label="Vakadan çık">×</button><div><h2>${esc(c.title)}</h2><div class="ph">${esc(n.ph)} · ${R.ni+1}. karar</div></div><div class="tempo">tempo<b>${tempo}</b></div></div>
+ <div class="mon" id="mon">${VKEYS.map(([k,l,u])=>`<div class="vt" id="vt-${k}"><small><span>${l}</span><span>${u}</span></small><div class="v" id="v-${k}">--</div><canvas id="c-${k}" width="120" height="30"></canvas></div>`).join('')}
+ <div class="chips">${c.chips.map(x=>`<span class="chip">${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div></div>
+ <div class="scene"><p class="s">${esc(n.s)}</p>${n.d?`<ul class="data">${n.d.map((x,i)=>`<li style="animation-delay:${i*0.35}s">${esc(x)}</li>`).join('')}</ul>`:''}</div>
+ <div class="timer ${R.total?'':'off'}" id="tm"><i id="tmi"></i></div>
+ <div class="q">${esc(n.q)}</div>
+ <div class="opts">${opts}</div>
+ ${ty!=='choice'?`<button class="go" id="ok">${ty==='ddx'?'Kalan tanıyı onayla':'Order\'ı onayla'}</button>`:''}
+ ${(R.f<=-1&&!R.hinted&&ty==='choice'&&!S.set.train)||(S.set.train&&!R.hinted&&ty==='choice')?'<button class="hint" id="hint">İpucu: bir yanlışı ele</button>':''}`;
+ $('#ex').onclick=()=>{if(R)home()};
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ const ok=$('#ok');if(ok)ok.onclick=submitMulti;
+ const h=$('#hint');if(h)h.onclick=()=>{const w=n.o.map((o,i)=>i).filter(i=>!n.o[i][1]&&!R.dis.has(i));if(w.length){R.dis.add(w[Math.floor(Math.random()*w.length)]);R.hinted=true;render()}};
+ paint();
+}
+function pick(i){
+ const n=R.node,ty=n.type||'choice';
+ if(R.paused)return;
+ if(ty==='choice'){answer(i);return}
+ R.sel.has(i)?R.sel.delete(i):R.sel.add(i);
+ const b=app.querySelector(`.opt[data-i="${i}"]`);if(b){b.setAttribute('aria-pressed',R.sel.has(i));if(ty==='ddx'){b.classList.toggle('st',R.sel.has(i));b.querySelector('.k').textContent=R.sel.has(i)?'✕':'○'}}
+ beep(700,.04);
+}
+function applyGood(n){const w=n.win||{};for(const k in w)R.tg[k]=w[k];if(!n.win){R.tg.hr-=3;R.tg.spo2=Math.min(99,R.tg.spo2+1)}}
+function applyBad(mult=1){R.tg.hr+=8*mult;R.tg.sbp-=7*mult;R.tg.dbp-=4*mult;R.tg.spo2=Math.max(70,R.tg.spo2-3*mult);R.tg.rr+=3*mult;flash();buzz(200);beep(330,.25)}
+function elapsed(){return (Date.now()-R.nt0)/1000}
+function answer(i,timeout){
+ const n=R.node,c=CASES[R.ci];
+ R.paused=true;
+ const good=!timeout&&n.o[i][1]===1;
+ const fast=R.total&&R.left>R.total*0.5;
+ let pts=0,title,cls,body;
+ if(good){
+  pts=R.tries===0?100:50;
+  R.f=Math.min(2,R.f+(R.tries===0?(fast?1:0.5):0));
+  R.streak=R.tries===0?R.streak+1:0;R.best=Math.max(R.best,R.streak);
+  applyGood(n);beep(1200,.08);
+  title=R.tries===0?'Doğru karar':'Düzeltildi';cls=R.tries===0?'ok':'mid';
+  body=`<p class="fb">${esc(n.o[i][2])}</p>`;
+  logIt(n,pts,n.o[i][0]);
+  sheet(`<h3 class="${cls}">${R.tries===0?'✓':'↺'} ${title}</h3>${body}<p class="src">Kaynak: ${esc(c.src)} · ${esc(n.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{next()});
+  return;
+ }
+ R.f=Math.max(-2,R.f-1);R.streak=0;
+ applyBad(timeout?1.2:1);
+ if(timeout){
+  const ci=n.o.findIndex(o=>o[1]===1);
+  logIt(n,0,'Süre doldu');
+  sheet(`<h3 class="bad">⏱ Süre doldu</h3><p class="fb">Hasta beklerken kötüleşti. Doğru karar: <b>${esc(n.o[ci][0])}</b>.</p><p class="fb">${esc(n.o[ci][2])}</p><p class="src">Kaynak: ${esc(c.src)} · ${esc(n.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{applyGood(n);next()});
+  return;
+ }
+ R.tries++;R.dis.add(i);
+ sheet(`<h3 class="bad">✕ Bu hastayı kötüleştirdi</h3><p class="fb">${esc(n.o[i][2])}</p><p class="src">Kaynak: ${esc(c.src)} · ${esc(n.src)}</p><div class="btns"><button class="go" id="sgo">Tekrar dene</button></div>`,()=>{
+  R.paused=false;
+  if(R.total){R.total=Math.max(8,Math.round(R.total*0.6));R.left=R.total}
+  render();
+ });
+}
+function submitMulti(){
+ const n=R.node,c=CASES[R.ci],ty=n.type;
+ if(R.paused)return;
+ R.paused=true;
+ let hit=0,miss=0,wrong=0,need=0;
+ const rows=n.o.map((o,i)=>{
+  const sel=R.sel.has(i);
+  if(ty==='ddx'){ // seçilen = üstü çizilen
+   const shouldStrike=o[1]===0;
+   if(shouldStrike){need++;if(sel)hit++;else miss++}else if(sel)wrong++;
+   const right=shouldStrike===sel;
+   return `<li class="${right?'y':'n'}"><b>${shouldStrike?'Elenir':'Kalan tanı'}: ${esc(o[0])}.</b> ${esc(o[2])}</li>`;
+  }
+  if(o[1]===1){need++;if(sel)hit++;else miss++}else if(sel)wrong++;
+  const right=(o[1]===1)===sel;
+  return `<li class="${right?'y':'n'}"><b>${o[1]?'Doğru':'Yanlış'}: ${esc(o[0])}.</b> ${esc(o[2])}</li>`;
+ }).join('');
+ const pts=Math.max(0,Math.round(100*(hit-wrong)/need));
+ const perfect=pts===100&&miss===0;
+ if(perfect){R.f=Math.min(2,R.f+(R.total&&R.left>R.total*0.4?1:0.5));R.streak++;R.best=Math.max(R.best,R.streak);applyGood(n);beep(1200,.08)}
+ else if(pts>=50){R.streak=0;applyGood(n);applyBad(0.4)}
+ else{R.f=Math.max(-2,R.f-1);R.streak=0;applyBad(1)}
+ logIt(n,pts,perfect?'tam':pts+'%');
+ sheet(`<h3 class="${perfect?'ok':pts>=50?'mid':'bad'}">${perfect?'✓ Tam isabet':pts>=50?'↺ Kısmen doğru':'✕ Eksik ve hatalı'}</h3><ul class="rows">${rows}</ul><p class="src">Kaynak: ${esc(c.src)} · ${esc(n.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{if(!perfect&&pts<50)applyGood(n);next()});
+}
+function logIt(n,pts,what){R.log.push({ph:n.ph,q:n.q,pts,what,src:n.src,sec:Math.round(elapsed())});R.marks.push({x:R.ten.length,ok:pts>=100?2:pts>=50?1:0})}
+function sheet(html,cb){
+ const s=$('#sheet'),i=$('#sheetIn');i.innerHTML=html;s.classList.add('on');sheetCb=cb;
+ const g=$('#sgo');g.focus({preventScroll:true});g.onclick=()=>{s.classList.remove('on');const f=sheetCb;sheetCb=null;f&&f()};
+}
+function loop(){
+ if(!R||!R.node)return;
+ // vital bulgular hedefe doğru akar
+ const v=R.v,t=R.tg,k=0.09;
+ for(const x of ['hr','sbp','dbp','rr','spo2']){v[x]+=(t[x]-v[x])*k+(Math.random()-.5)*(x==='spo2'?0.4:x==='rr'?0.5:1.2)}
+ v.spo2=Math.min(100,Math.max(50,v.spo2));
+ for(const x of ['hr','sbp','spo2','rr']){const h=R.hist[x];h.push(v[x]);if(h.length>60)h.shift()}
+ // süre
+ if(R.total&&!R.paused){R.left-=0.25;if(R.left<=0){R.left=0;answer(-1,true)}}
+ // gerilim
+ const al=alarms();const press=R.total&&!R.paused?1-R.left/R.total:0;
+ const ten=Math.min(1,0.15+0.17*al.n+0.35*press+(R.node.alarm?0.15:0));
+ R.tq=(R.tq||0)+1;if(R.tq%4===0)R.ten.push(+ten.toFixed(2));
+ paint(al);
+ if(R.tq%40===0)snap();
+}
+function alarms(){
+ const v=R.v,a={};
+ a.hr=v.hr>130||v.hr<45?2:v.hr>110||v.hr<55?1:0;
+ a.bp=v.sbp<90||v.sbp>200?2:v.sbp<100||v.sbp>180?1:0;
+ a.spo2=v.spo2<88?2:v.spo2<92?1:0;
+ a.rr=v.rr>30||v.rr<8?2:v.rr>24?1:0;
+ a.n=['hr','bp','spo2','rr'].filter(k=>a[k]===2).length;return a;
+}
+function paint(al){
+ if(!R)return;al=al||alarms();
+ const v=R.v,set=(id,txt)=>{const e=document.getElementById(id);if(e)e.innerHTML=txt};
+ const pulseless=R.tg.sbp<=0&&v.sbp<25;
+ set('v-hr',Math.round(v.hr));
+ set('v-bp',pulseless?'--/--':Math.max(0,Math.round(v.sbp))+'<sub>/'+Math.max(0,Math.round(v.dbp))+'</sub>');
+ set('v-spo2',pulseless?'--':Math.round(v.spo2));
+ set('v-rr',Math.round(v.rr));
+ for(const k of ['hr','bp','spo2','rr']){const e=document.getElementById('vt-'+k);if(e){e.classList.toggle('al',al[k]===2||(pulseless&&k!=='rr'&&k!=='hr'));e.classList.toggle('wa',al[k]===1)}}
+ const map={hr:'hr',bp:'sbp',spo2:'spo2',rr:'rr'};
+ for(const k in map){const cv=document.getElementById('c-'+k);if(!cv)continue;const h=R.hist[map[k]];const g=cv.getContext('2d');g.clearRect(0,0,120,30);if(h.length<2)continue;const mn=Math.min(...h),mx=Math.max(...h),rg=Math.max(4,mx-mn);g.strokeStyle=al[k]===2?'#ff5a52':'#22e07a';g.lineWidth=1.6;g.beginPath();h.forEach((y,i)=>{const X=i/(59)*120,Y=27-(y-mn)/rg*24;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()}
+ const tm=document.getElementById('tmi'),tb=document.getElementById('tm');
+ if(tm&&R.total){tm.style.width=(R.left/R.total*100)+'%';tb.classList.toggle('hot',R.left/R.total<0.3);if(!R.paused&&R.left/R.total<0.3&&Math.round(R.left*4)%4===0)beep(1400,.03)}
+}
+function stop(){if(tick){clearInterval(tick);tick=null}}
+
+/* ---------- debrifing ---------- */
+function debrief(){
+ stop();
+ const c=CASES[R.ci];
+ const n=R.log.length||1;
+ const score=Math.round(R.log.reduce((a,b)=>a+b.pts,0)/n);
+ const avg=Math.round(R.log.reduce((a,b)=>a+b.sec,0)/n);
+ const out=score>=80?['Stabil, devredildi','Hasta senin kararlarınla toparlandı.','ok']:score>=55?['Toparlandı, zor bir nöbet','Hasta kurtuldu ama birkaç karar zaman ve fizyoloji kaybettirdi.','mid']:['Kötüleşti','Bu hasta yoğun bakımda zor günler geçirecek. Kılavuz notlarına bir göz atıp tekrar dene.','bad'];
+ const p=S.prog[c.id];S.prog[c.id]={best:Math.max(score,p?p.best:0),plays:(p?p.plays:0)+1};save();
+ const nextI=R.ci+1<CASES.length?R.ci+1:-1;
+ app.innerHTML=`<div class="gbar"><button class="x" id="ex" aria-label="Ana ekran">×</button><div><h2>Debrifing</h2><div class="ph">${esc(c.title)} · ${esc(c.set)}</div></div></div>
+ <section class="out"><span class="sub">Sonuç</span><h1 class="${out[2]}" style="color:var(${out[2]==='ok'?'--g':out[2]==='mid'?'--amb':'--red'})">${out[0]}</h1><p class="fb">${out[1]}</p>
+ <div class="stats"><div><b>${score}%</b><small>kılavuz uyumu</small></div><div><b>${R.best}</b><small>en uzun seri</small></div><div><b>${S.set.train?'—':avg+' sn'}</b><small>ort. karar süresi</small></div></div></section>
+ <section class="curve"><h3>Gerilim eğrin</h3><span class="sub">Alarmlar ve süre baskısından hesaplandı. Noktalar kararlarını gösterir.</span><svg id="cv" role="img" aria-label="Vaka boyunca gerilim eğrisi"></svg></section>
+ <section class="dec"><h3>Kararların</h3><ol>${R.log.map(l=>`<li>${l.pts>=100?'✓':l.pts>=50?'↺':'✕'} ${esc(l.q)}<span>${esc(l.ph)} · ${l.pts} puan · ${esc(l.src)}</span></li>`).join('')}</ol></section>
+ <section class="haps"><h3>Hap bilgi</h3><ul>${c.haps.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><p class="src">Kaynak: ${esc(c.src)} · Drive, Kılavuzlar ve Özetler 2026</p></section>
+ <div class="btns"><button class="btn2" id="again">Tekrar oyna</button>${nextI>=0?`<button class="go" id="nx" style="margin-top:0">Sonraki vaka</button>`:`<button class="go" id="hm" style="margin-top:0">Nöbet bitti</button>`}</div>`;
+ const runCopy=R;R=null;snap();document.body.classList.remove("run");
+ $('#ex').onclick=home;$('#again').onclick=()=>start(runCopy.ci);
+ const nx=$('#nx');if(nx)nx.onclick=()=>start(nextI);const hm=$('#hm');if(hm)hm.onclick=home;
+ const svg=$('#cv');
+ const draw=()=>{const W=svg.clientWidth||320,H=120,d=runCopy.ten.length?runCopy.ten:[0.2,0.2];const X=i=>8+i/(Math.max(1,d.length-1))*(W-16),Y=y=>H-10-y*(H-24);
+  const pts=d.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1)).join(' ');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<line x1="8" x2="${W-8}" y1="${Y(.75)}" y2="${Y(.75)}" stroke="#3a1a18" stroke-dasharray="3 4"/><text x="${W-8}" y="${Y(.75)-4}" fill="#8ea597" font-size="11" text-anchor="end">kaygı</text><line x1="8" x2="${W-8}" y1="${Y(.25)}" y2="${Y(.25)}" stroke="#1d2b22" stroke-dasharray="3 4"/><text x="${W-8}" y="${Y(.25)+13}" fill="#8ea597" font-size="11" text-anchor="end">sıkılma</text><polyline points="${pts}" fill="none" stroke="#22e07a" stroke-width="2"/>`+runCopy.marks.map(m=>{const i=Math.min(d.length-1,m.x);return `<circle cx="${X(i)}" cy="${Y(d[i]??.2)}" r="4.5" fill="${m.ok===2?'#22e07a':m.ok===1?'#ffb020':'#ff5a52'}" stroke="#050605" stroke-width="1.5"/>`}).join('')};
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+ window.scrollTo(0,0);
+}
+
+/* ---------- kayıt / sürüm geçişi ---------- */
+function snap(){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot){hot.snapshot(()=>({prog:S.prog,set:S.set,open:S.open,run:R&&R.node?{ci:R.ci,ni:R.ni,f:R.f,v:R.v,tg:R.tg,log:R.log,marks:R.marks,ten:R.ten.slice(-200),streak:R.streak,best:R.best,t0:R.t0}:null}))}
+function boot(d){
+ load();
+ if(d&&d.prog){S.prog=d.prog;S.set=Object.assign(S.set,d.set||{});S.open=!!d.open}
+ if(d&&d.run&&CASES[d.run.ci]){start(d.run.ci,{...d.run,hist:{hr:[],sbp:[],spo2:[],rr:[]}});}
+ else home();
+}
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
+}
+</script>
+<nav class="tabs" aria-label="Ana menü">
+  <a href="index.html#ara" data-tab="ara"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 20V6M9 9h6M9 13h4"/></svg>Başucu</a>
+  <a href="vaka.html" data-tab="vaka"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Vaka</a>
+  <a href="akademi.html" data-tab="akademi"><svg viewBox="0 0 24 24"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Akademi</a>
+  <a href="index.html#ben" data-tab="ben"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Ben</a>
+</nav>
+<script>document.querySelector('nav.tabs a[data-tab="vaka"]').setAttribute("aria-current","page")</script>
+<script>try{if("serviceWorker"in navigator&&window.top===window&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
+</body>
+</html>

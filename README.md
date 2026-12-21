@@ -13,3 +13,7 @@ AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün
 İçerik `data.js` içinde. Dosyalar değişince `sw.js` içindeki `VERSION` artırılır; telefonlar bir sonraki açılışta yeni sürümü alır.
 
 Dr. Ahmet Şengül
+
+## v0.3.0: tek kabuk
+- Alt menü: Başucu (kartlar ve hesaplayıcılar), Vaka (nöbet simülasyonu), Akademi, Ben (kayıtlar, ayarlar, kaynaklar).
+- Ortak tasarım: shell.css (renk, yazı tipi, menü). Yazı tipleri ilk açılıştan sonra çevrimdışı da gelir.

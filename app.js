@@ -4,6 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const view = $("#view");
   const state = { route: "", calc: {}, q: "", cat: "" };
+  const SHELL = "0.3.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -37,6 +38,7 @@
     const recent = store.get("recent", []);
     view.innerHTML = `
       <h1>Ne arıyorsun?</h1>
+      <nav class="seg" aria-label="Başucu bölümleri"><a href="#ara" aria-current="page">Kartlar</a><a href="#hesapla">Hesaplayıcılar</a></nav>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
       <div class="cats" role="group" aria-label="Kategoriler">
@@ -288,32 +290,40 @@
   }
 
   function calcs() {
-    view.innerHTML = `<h1>Hesapla</h1><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+    view.innerHTML = `<h1>Hesaplayıcılar</h1><nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
   }
 
-  function favs() {
+  const PILLARS = [
+    ["Hız anında hafıza desteği", "Saniyelerin önemli olduğu anlarda bilgi eksikliğinden ya da unutmaktan doğan açığı kapatmak."],
+    ["Bilimsel çalışma grupları", "Hızlı teknolojik gelişmelere ayak uyduran, üreten araştırma ekipleri kurmak."],
+    ["Yapay zeka ajanlarıyla çalışmak", "Literatürü takip etmek, bilgiyi güncel tutmak ve hekime hızla sunmak."],
+    ["İnsana odaklanmak", "Hekimin zihnini bilgi yükünden hafifletip hasta bakımına ayırdığı gücü artırmak."],
+    ["Her gün daha iyi", "Hatalardan ders çıkarmak ve sürekli gelişmek."]
+  ];
+  function ben(focus) {
     const f = store.get("favs", []);
     const rows = f.map(k => { const [t, id] = k.split(":"); const c = t === "kart" ? card(id) : calc(id); return c ? itemHTML(t, c) : ""; }).join("");
-    view.innerHTML = `<h1>Kaydettiklerim</h1><p class="mut">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</p>
-      ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Henüz kaydettiğin bir şey yok.</div>`}`;
-  }
-
-  function sources() {
     const used = Object.values(D.sources);
-    view.innerHTML = `<h1>Kaynaklar</h1>
-      <p class="mut">AcilX'teki her bilgi aşağıdaki kılavuzlardan alınır. Web'den bilgi eklenmez; eksik konu için kılavuz Drive klasörüne yüklenir.</p>
-      <h2>Kartlarda kullanılanlar</h2>
+    view.innerHTML = `<h1>Ben</h1>
+      <h2 id="kayitli">Kaydettiklerim</h2>
+      ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</div>`}
+      <h2 id="ayarlar">Ayarlar</h2>
+      <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
+      <h2 id="hakkinda">AcilX</h2>
+      <p class="mission">Doğru ve güncel bilgiyi, en çok gerektiği anda hekime ulaştırmak.</p>
+      <ul class="pillars">${PILLARS.map(([b, t]) => `<li><span><b>${esc(b)}</b><span>${esc(t)}</span></span></li>`).join("")}</ul>
+      <h2 id="kaynaklar">Kaynaklar</h2>
+      <p class="mut">Her bilgi aşağıdaki kılavuzlardan alınır; web'den bilgi eklenmez.</p>
       <div class="list">${used.map(s => `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.file)} · ${esc(s.ref)}</span></span></div>`).join("")}</div>
-      <h2>Klasörde, sırada bekleyenler</h2>
-      <div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(q.replace(/\.pdf$/, "").replace(/_/g, " "))}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>
-      <h2>Hakkında</h2>
-      <p>AcilX ${esc(D.version)} · Dr. Ahmet Şengül. Son içerik kontrolü: ${esc(D.checked)}.</p>
+      ${D.queue && D.queue.length ? `<h2>Sırada bekleyen kılavuzlar</h2><div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(String(q).replace(/\.pdf$/, "").replace(/_/g, " "))}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>` : ""}
       <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
-      <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>`;
+      <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
     $("#theme").addEventListener("click", () => {
       const order = ["", "dark", "light"]; const cur = store.get("theme", "");
-      const next = order[(order.indexOf(cur) + 1) % 3]; store.set("theme", next); applyTheme(); sources();
+      store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
     });
+    bindStar();
+    if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: "start" }); }
   }
   const themeLabel = () => ({ "": "Sistem", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
   function applyTheme() { const t = store.get("theme", ""); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
@@ -332,16 +342,17 @@
     const h = (location.hash || "#ara").slice(1);
     state.route = h; snap();
     document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
-    const tab = h.startsWith("hesap") ? "hesapla" : h.startsWith("kayit") ? "kayitli" : h.startsWith("kaynak") ? "kaynaklar" : "ara";
+    const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak")) ? "ben" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
     if (h === "ara") home();
     else if (h === "hesapla") calcs();
-    else if (h === "kayitli") favs();
-    else if (h === "kaynaklar") sources();
+    else if (h === "ben") ben();
+    else if (h === "kayitli") ben("kayitli");
+    else if (h === "kaynaklar") ben("kaynaklar");
     else if (h.startsWith("kart-")) showCard(h.slice(5));
     else if (h.startsWith("hesap-")) showCalc(h.slice(6));
     else notFound();
-    if (!h.startsWith("kart-") || !document.activeElement || document.activeElement === document.body) window.scrollTo(0, 0);
+    if (h !== "kayitli" && h !== "kaynaklar") window.scrollTo(0, 0);
   }
 
   // ---------- çevrimdışı durumu ----------
