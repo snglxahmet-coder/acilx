@@ -3,8 +3,9 @@
   const D = window.ACILX;
   const $ = (s, r = document) => r.querySelector(s);
   const view = $("#view");
-  const state = { route: "", calc: {}, q: "", cat: "" };
-  const SHELL = "0.4.0";
+  const state = { route: "", calc: {}, algo: {}, q: "", cat: "" };
+  const ALG = window.ACILX_ALGOS || [];
+  const SHELL = "0.5.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -20,6 +21,8 @@
   const srcName = k => D.sources[k] ? D.sources[k].name : k;
   const card = id => D.cards.find(c => c.id === id);
   const calc = id => D.calcs.find(c => c.id === id);
+  const algo = id => ALG.find(a => a.id === id);
+  const byKey = k => { const [t, id] = k.split(":"); return [t, t === "kart" ? card(id) : t === "algo" ? algo(id) : calc(id)]; };
   const catName = id => (D.cats.find(c => c.id === id) || {}).name || "";
 
   // ---------- güncellik ----------
@@ -93,7 +96,7 @@
     o.querySelector("#rf").addEventListener("submit", e => {
       e.preventDefault();
       const src = D.sources[item.src] || {};
-      const r = { id: Date.now().toString(36), at: Date.now(), page: (type === "kart" ? "kart-" : "hesap-") + item.id, title: item.title,
+      const r = { id: Date.now().toString(36), at: Date.now(), page: type + "-" + item.id, title: item.title,
         type: (o.querySelector('input[name="tur"]:checked') || {}).value || TURLER[0], section: o.querySelector("#rsec") ? o.querySelector("#rsec").value : "",
         note: o.querySelector("#rnote").value.trim(), file: src.file || "", sent: false };
       const all = store.get("reports", []); all.unshift(r); store.set("reports", all.slice(0, 50));
@@ -126,11 +129,12 @@
   const flagBtn = () => `<button class="flag" type="button" id="flag">⚑ Hata bildir</button>`;
   const plain = c => norm([c.title, c.tags, c.lead, ...(c.sections || []).map(s => s.h + " " + (s.items || []).join(" ") + " " + (s.html || ""))].join(" "));
   const index = D.cards.map(c => ({ type: "kart", id: c.id, text: plain(c), c }))
+    .concat(ALG.map(c => ({ type: "algo", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc + " algoritma akış"), c })))
     .concat(D.calcs.map(c => ({ type: "hesap", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc), c })));
 
   function itemHTML(type, c) {
     const href = "#" + type + "-" + c.id;
-    const ic = type === "kart" ? c.title.slice(0, 2) : "∑";
+    const ic = type === "kart" ? c.title.slice(0, 2) : type === "algo" ? "⇢" : "∑";
     const sub = type === "kart" ? catName(c.cat) + " · " + srcName(c.src) : (c.desc || "");
     const f = fresh(c);
     return `<a class="item" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
@@ -142,7 +146,7 @@
     const recent = store.get("recent", []);
     view.innerHTML = `
       <h1>Ne arıyorsun?</h1>
-      <nav class="seg" aria-label="Başucu bölümleri"><a href="#ara" aria-current="page">Kartlar</a><a href="#hesapla">Hesaplayıcılar</a></nav>
+      <nav class="seg" aria-label="Başucu bölümleri"><a href="#ara" aria-current="page">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla">Hesaplayıcılar</a></nav>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
       <div class="cats" role="group" aria-label="Kategoriler">
@@ -203,7 +207,7 @@
       <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}</div>
       ${freshBadge(c)}
       <p class="lead">${c.lead}</p>
-      ${c.calc ? `<div class="calls">${c.calc.map(k => `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}</div>` : ""}
+      ${(c.calc || []).length || ALG.some(a => a.card === id) ? `<div class="calls">${ALG.filter(a => a.card === id).map(a => `<a class="btn" href="#algo-${a.id}">⇢ ${esc(a.title)}</a>`).join("")}${(c.calc || []).map(k => `<a class="btn ghost" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}</div>` : ""}
       <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
       ${c.sections.map((x, i) => `<details id="s${i}" ${i < 2 ? "open" : ""}><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
       <div class="flagrow">${flagBtn()}<span class="mut small">Yanlış ya da eski bir şey gördüysen bildir; her bildirim kartı düzeltmek için okunur.</span></div>
@@ -398,8 +402,72 @@
     $("#flag").addEventListener("click", () => reportSheet("hesap", c));
   }
 
+  // ---------- etkileşimli algoritmalar ----------
+  function algos() {
+    view.innerHTML = `<h1>Algoritmalar</h1><nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar" aria-current="page">Algoritmalar</a><a href="#hesapla">Hesaplayıcılar</a></nav><p class="mut">Soru soru ilerle; her adım kartlardaki kılavuz önerilerine dayanır.</p><div class="list">${ALG.map(a => itemHTML("algo", a)).join("")}</div>`;
+  }
+  function walk(a, path) {
+    const v = {}, trail = [];
+    const apply = (set, add) => {
+      if (set) Object.assign(v, typeof set === "function" ? set(v) : set);
+      if (add) for (const k in add) v[k] = (v[k] || 0) + add[k];
+    };
+    let id = a.start, guard = 0;
+    const resolve = () => { while (a.nodes[id] && a.nodes[id].route && guard++ < 50) { apply(a.nodes[id].set); id = a.nodes[id].route(v); } };
+    let ok = 0;
+    for (const st of path) {
+      resolve(); const n = a.nodes[id];
+      if (!n || n.end || st.n !== id || !n.opts[st.o] || !n.opts[st.o].go) break;
+      const o = n.opts[st.o]; apply(o.set, o.add); trail.push({ q: n.q, a: o.l }); id = o.go; ok++;
+    }
+    resolve();
+    return { v, id, node: a.nodes[id], trail, ok };
+  }
+  function showAlgo(aid, keepScroll) {
+    const a = algo(aid);
+    if (!a) return notFound();
+    pushRecent("algo:" + aid);
+    let path = state.algo[aid] || [];
+    const w = walk(a, path);
+    if (w.ok < path.length) { path = path.slice(0, w.ok); state.algo[aid] = path; }
+    const n = w.node || {};
+    const s = D.sources[a.src] || {};
+    let body;
+    if (n.end) {
+      const r = n.fn ? n.fn(w.v) : n;
+      body = `<div class="result algo-res ${r.tone || "info"}" aria-live="polite"><p class="step">Sonuç</p><div class="big">${esc(r.title)}</div><p>${r.text}</p>
+        ${r.steps && r.steps.length ? `<ul>${r.steps.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${r.html || ""}
+        ${(r.calc || []).length || (r.cards || []).length ? `<div class="calls">${(r.calc || []).map(k => calc(k) ? `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>` : "").join("")}${(r.cards || []).map(k => card(k) ? `<a class="btn ghost" href="#kart-${k}">${esc(card(k).title)} ›</a>` : "").join("")}</div>` : ""}
+        ${r.ref ? `<p class="small mut">Kaynak: ${esc(s.name || "")}, ${esc(r.ref)}</p>` : ""}</div>`;
+    } else {
+      body = `<div class="qcard" id="qc"><p class="step">Adım ${w.trail.length + 1}</p><h2>${esc(n.q || "")}</h2>${n.hint ? `<p class="mut">${esc(n.hint)}</p>` : ""}
+        <div class="opts">${(n.opts || []).map((o, i) => `<button type="button" class="opt" data-opt="${i}"><b>${esc(o.l)}</b>${o.sub ? `<span>${esc(o.sub)}</span>` : ""}${o.card ? `<span class="to">Karta git ›</span>` : o.algo ? `<span class="to">Algoritmaya geç ›</span>` : ""}</button>`).join("")}</div>
+        ${n.ref ? `<p class="small mut">${esc(n.ref)}</p>` : ""}</div>`;
+    }
+    view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma</p><h1>${esc(a.title)}</h1></div>${starBtn("algo:" + aid)}</div>
+      <span class="src">Kaynak: ${esc(s.name || a.src)} · ${esc(s.file || "")}</span>
+      ${freshBadge(a)}
+      ${a.note ? `<div class="warnbox small">${esc(a.note)}</div>` : ""}
+      ${w.trail.length ? `<ol class="trail">${w.trail.map((t, i) => `<li><button type="button" data-back="${i}"><span>${esc(t.q)}</span><b>${esc(t.a)}</b></button></li>`).join("")}</ol>` : ""}
+      ${body}
+      <div class="row">${path.length ? `<button class="btn ghost" type="button" id="aback">‹ Geri</button><button class="btn ghost" type="button" id="areset">Baştan</button>` : ""}${flagBtn()}</div>
+      ${card(a.card) ? `<p class="small"><a href="#kart-${a.card}">${esc(card(a.card).title)} kartını aç ›</a></p>` : ""}`;
+    const go = p => { state.algo[aid] = p; snap(); showAlgo(aid, true); const q = $("#qc") || view.querySelector(".algo-res"); if (q && q.scrollIntoView) q.scrollIntoView({ block: "nearest" }); };
+    view.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => {
+      const o = n.opts[+b.dataset.opt];
+      if (o.card) location.hash = "#kart-" + o.card;
+      else if (o.algo) { state.algo[o.algo] = []; location.hash = "#algo-" + o.algo; }
+      else go(path.concat([{ n: w.id, o: +b.dataset.opt }]));
+    }));
+    view.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => go(path.slice(0, +b.dataset.back))));
+    if ($("#aback")) $("#aback").addEventListener("click", () => go(path.slice(0, -1)));
+    if ($("#areset")) $("#areset").addEventListener("click", () => go([]));
+    $("#flag").addEventListener("click", () => reportSheet("algo", a));
+    bindStar(); bindFresh("algo", a); labelTables();
+  }
+
   function calcs() {
-    view.innerHTML = `<h1>Hesaplayıcılar</h1><nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+    view.innerHTML = `<h1>Hesaplayıcılar</h1><nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
   }
 
   const PILLARS = [
@@ -411,7 +479,7 @@
   ];
   function ben(focus) {
     const f = store.get("favs", []);
-    const rows = f.map(k => { const [t, id] = k.split(":"); const c = t === "kart" ? card(id) : calc(id); return c ? itemHTML(t, c) : ""; }).join("");
+    const rows = f.map(k => { const [t, c] = byKey(k); return c ? itemHTML(t, c) : ""; }).join("");
     const used = Object.entries(D.sources);
     const reps = store.get("reports", []);
     view.innerHTML = `<h1>Ben</h1>
@@ -460,6 +528,8 @@
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
     if (h === "ara") home();
     else if (h === "hesapla") calcs();
+    else if (h === "algoritmalar") algos();
+    else if (h.startsWith("algo-")) showAlgo(h.slice(5));
     else if (h === "ben") ben();
     else if (h === "kayitli") ben("kayitli");
     else if (h === "kaynaklar") ben("kaynaklar");
@@ -490,10 +560,10 @@
   }
 
   // ---------- sayfa yenilense de durum kalsın (claude.ai önizlemesi) ----------
-  function snap() { try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ calc: state.calc, q: state.q, cat: state.cat })); } catch (e) {} }
+  function snap() { try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ calc: state.calc, algo: state.algo, q: state.q, cat: state.cat })); } catch (e) {} }
 
   function start(d) {
-    if (d && d.calc) { state.calc = d.calc; state.q = d.q || ""; state.cat = d.cat || ""; }
+    if (d && d.calc) { state.calc = d.calc; state.algo = d.algo || {}; state.q = d.q || ""; state.cat = d.cat || ""; }
     applyTheme();
     addEventListener("hashchange", route);
     addEventListener("online", net); addEventListener("offline", net);

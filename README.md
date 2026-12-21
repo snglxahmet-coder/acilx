@@ -21,3 +21,7 @@ Dr. Ahmet Şengül
 ## v0.4.0: güncellik ve hata bildir
 - Her kart ve hesaplayıcıda güncellik rozeti: kılavuz yılı ve son kontrol tarihi. Yeşil: kılavuz en fazla 3 yaşında ve kontrol 6 aydan yeni; sarı: kılavuz 4-5 yaşında ya da kontrol 6-12 ay; kırmızı: daha eski. İsteğe bağlı alanlar: kaynakta `year`, kartta `checked`.
 - Hata bildir: tür, bölüm ve not; cihazda saklanır (Ben > Bildirimlerim), paylaş, kopyala ya da GitHub kaydı olarak gönderilir.
+
+## v0.5.0: etkileşimli algoritmalar
+- algos.js: soru soru ilerleyen akışlar (göğüs ağrısı ilk ayrım ve düşük risk, STEMI reperfüzyon, aort diseksiyonu şüphesi, PE kategori ve ileri tedavi). Her adım kartlardaki kılavuz önerilerine dayanır; yeni tıbbi bilgi önce karta girer.
+- Başucu'nda Kartlar / Algoritmalar / Hesaplayıcılar seçici; kartlardan algoritmaya bağlantı; verilen cevaplara dokunup o adıma dönme.
