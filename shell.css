@@ -8,3 +8,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);background:transparent}
 nav.tabs a[aria-current=page] svg{stroke:var(--gold)}
 
 body.run nav.tabs{display:none}
+
+:root[data-palette=sade]{--bg:#F4F4F2;--s1:#FFFFFF;--s2:#ECECE9;--ink:#1F1F1E;--mut:#6B6B67;--line:#E2E1DD;--acc:#1F1F1E;--acc-ink:#FFFFFF;--soft:#ECECE9;--gold:#8A8984;--band:#FFFFFF;--band-ink:#1F1F1E;--x:#1F1F1E}
+@media (prefers-color-scheme:dark){:root[data-palette=sade]:not([data-theme=light]){--bg:#191918;--s1:#222221;--s2:#2A2A28;--ink:#ECEBE6;--mut:#A3A29D;--line:#33332F;--acc:#ECEBE6;--acc-ink:#191918;--soft:#2A2A28;--gold:#8E8D88;--band:#222221;--band-ink:#ECEBE6;--x:#ECEBE6}}
+:root[data-palette=sade][data-theme=dark]{--bg:#191918;--s1:#222221;--s2:#2A2A28;--ink:#ECEBE6;--mut:#A3A29D;--line:#33332F;--acc:#ECEBE6;--acc-ink:#191918;--soft:#2A2A28;--gold:#8E8D88;--band:#222221;--band-ink:#ECEBE6;--x:#ECEBE6}

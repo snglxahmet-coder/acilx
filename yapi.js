@@ -1,8 +1,8 @@
 /* AcilX Başucu düzeni: iki giriş.
-   1) Semptoma göre yaklaşım: hastanın başvuru yakınması.
-   2) Sistemlere göre: AcilX'in kendi konu düzeni (organ sistemi ve konu alanı).
-   Bir kart birden çok grupta olabilir. Var olmayan kart, algoritma ya da hesaplayıcı gösterilmez.
-   "yakinda": plan sırasında olan ama henüz kartı olmayan konular (günlük plandan). */
+   1) Konular (sistem): kitap bölüm sırasıyla 14 bölüm; her kart yalnız bir bölümde.
+   2) Yakınmalar (semptom): hastanın başvuru yakınmasına göre kısa yol; kart birden çok yakınmada olabilir.
+   Var olmayan kart, algoritma ya da hesaplayıcı gösterilmez. Boş bölüm gösterilmez.
+   "yakinda": plan sırasında olan ama henüz kartı olmayan konular. */
 window.ACILX_YAPI = {
   semptom: [
     { id: "gogus", ad: "Göğüs ağrısı", ikon: "♥",
@@ -24,32 +24,21 @@ window.ACILX_YAPI = {
     { id: "travma", ad: "Travma", ikon: "✚", algos: [], cards: ["travma", "fast", "psa", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak"], calcs: [] }
   ],
   sistem: [
-    { id: "prehospital", ad: "Hastane öncesi acil bakım", algos: [], cards: [], calcs: [] },
-    { id: "afet", ad: "Afet ve kitlesel olaylar", algos: [], cards: [], calcs: [] },
-    { id: "resus", ad: "Resüsitasyon, şok ve sıvı-elektrolit", algos: [], cards: ["tasiaritmi", "sepsis", "bradikardi", "travma", "anafilaksi", "elektrolit", "txa", "antikoag", "travmatik-sok"], calcs: [] },
-    { id: "arrest", ad: "Arrest, havayolu ve girişimler", algos: [], cards: ["arrest", "rsi", "gebe-resus", "oksijen", "cocuk-resus", "ani-kardiyak-olum"], calcs: [], yakinda: ["Kardiyoversiyon ve pacing"] },
-    { id: "analjezi", ad: "Ağrı, anestezi ve sedasyon", algos: [], cards: ["psa", "akut-agri"], calcs: [] },
-    { id: "yara", ad: "Yara bakımı", algos: [], cards: [], calcs: [] },
-    { id: "kardiyo", ad: "Kardiyoloji", algos: ["gogus", "stemi", "pe"], cards: ["gogus-agrisi", "aks", "perikardit", "tamponad", "pe", "tasiaritmi", "bradikardi", "dalblok", "aky", "senkop", "ani-kardiyak-olum"], calcs: ["stemi-litik", "spesi", "pe-kategori", "perikardit-tani", "perikardit-doz"], yakinda: ["Kardiyojenik şok"] },
+    { id: "resus", ad: "Resüsitasyon ve havayolu", algos: [], cards: ["arrest", "ani-kardiyak-olum", "rsi", "oksijen", "anafilaksi", "elektrolit"], calcs: [], yakinda: ["Kardiyoversiyon ve pacing"] },
+    { id: "analjezi", ad: "Ağrı ve sedasyon", algos: [], cards: ["akut-agri", "psa"], calcs: [] },
+    { id: "kardiyo", ad: "Kardiyoloji", algos: ["gogus", "stemi", "pe"], cards: ["gogus-agrisi", "aks", "perikardit", "tamponad", "pe", "tasiaritmi", "bradikardi", "dalblok", "aky", "senkop"], calcs: ["stemi-litik", "spesi", "pe-kategori", "perikardit-tani", "perikardit-doz"], yakinda: ["Kardiyojenik şok"] },
     { id: "kvc", ad: "KVC", algos: ["aort"], cards: ["aort"], calcs: ["addrs"], yakinda: ["Aort anevrizması", "Akut arter tıkanıklığı"] },
-    { id: "pulmoner", ad: "Solunum acilleri", algos: [], cards: ["koah", "astim", "hemoptizi", "pnomotoraks", "pnomoni", "oksijen", "trakeo-peg", "dispne-yaklasim"], calcs: [] },
-    { id: "gis", ad: "Sindirim sistemi acilleri", algos: [], cards: ["gis-kanama", "akut-karin", "kostik", "hepatik-ens", "trakeo-peg"], calcs: [] },
-    { id: "renal", ad: "Böbrek ve ürogenital aciller", algos: [], cards: ["transplant"], calcs: [] },
-    { id: "kd", ad: "Kadın hastalıkları ve gebelik", algos: [], cards: ["gebe-resus", "gebe-travma"], calcs: [] },
-    { id: "pediatri", ad: "Çocuk acilleri", algos: [], cards: ["cocuk-resus"], calcs: [] },
-    { id: "enfeksiyon", ad: "Enfeksiyon acilleri", algos: [], cards: ["sepsis", "pnomoni", "yde", "transplant"], calcs: [] },
-    { id: "noro", ad: "Nörolojik aciller", algos: [], cards: ["sss-enf", "inme", "status", "deliryum"], calcs: [], yakinda: ["SAK ve intraserebral kanama"] },
-    { id: "toks", ad: "Zehirlenmeler", algos: [], cards: ["toks", "kostik"], calcs: [] },
-    { id: "cevre", ad: "Çevresel aciller", algos: [], cards: ["cevre", "hbot"], calcs: [] },
-    { id: "endokrin", ad: "Endokrin ve metabolik aciller", algos: [], cards: ["dka", "adrenal", "hhs"], calcs: [] },
-    { id: "hemonko", ad: "Hematoloji ve onkoloji acilleri", algos: [], cards: ["antikoag"], calcs: [] },
-    { id: "kbb", ad: "Göz, KBB ve ağız acilleri", algos: [], cards: [], calcs: [] },
-    { id: "derm", ad: "Deri acilleri", algos: [], cards: ["yde"], calcs: [] },
-    { id: "travma", ad: "Travma", algos: [], cards: ["travma", "fast", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak"], calcs: [], yakinda: ["Kafa travması"] },
-    { id: "ortopedi", ad: "Ortopedik yaralanmalar", algos: [], cards: ["kompartman", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak"], calcs: [] },
-    { id: "kas", ad: "Kas-iskelet ağrıları", algos: [], cards: [], calcs: [] },
-    { id: "psiko", ad: "Psikiyatrik aciller", algos: [], cards: ["deliryum"], calcs: [] },
-    { id: "istismar", ad: "İstismar ve şiddet", algos: [], cards: [], calcs: [] },
-    { id: "ozel", ad: "Özel hasta grupları", algos: [], cards: ["yasli-travma", "transplant"], calcs: [] }
-  ]
+    { id: "pulmoner", ad: "Solunum", algos: [], cards: ["koah", "astim", "hemoptizi", "pnomotoraks", "pnomoni", "dispne-yaklasim", "trakeo-peg"], calcs: [] },
+    { id: "gis", ad: "Sindirim", algos: [], cards: ["gis-kanama", "akut-karin", "hepatik-ens"], calcs: [] },
+    { id: "gebe", ad: "Gebelik ve çocuk", algos: [], cards: ["gebe-resus", "cocuk-resus"], calcs: [] },
+    { id: "enfeksiyon", ad: "Enfeksiyon", algos: [], cards: ["sepsis", "sss-enf", "yde", "transplant"], calcs: [] },
+    { id: "noro", ad: "Nöroloji", algos: [], cards: ["inme", "status", "deliryum"], calcs: [], yakinda: ["SAK ve intraserebral kanama"] },
+    { id: "toks", ad: "Zehirlenme ve çevresel", algos: [], cards: ["toks", "kostik", "cevre", "hbot"], calcs: [] },
+    { id: "endokrin", ad: "Endokrin", algos: [], cards: ["dka", "hhs", "adrenal"], calcs: [] },
+    { id: "hemonko", ad: "Hematoloji", algos: [], cards: ["antikoag"], calcs: [] },
+    { id: "travma", ad: "Travma", algos: [], cards: ["travma", "fast", "txa", "travmatik-sok", "yasli-travma", "pelvis", "gebe-travma"], calcs: [], yakinda: ["Kafa travması"] },
+    { id: "ortopedi", ad: "Ortopedi", algos: [], cards: ["ekstremite", "omuz", "kalca", "diz-bacak", "kompartman"], calcs: [] }
+  ],
+  // Eski bölüm adresleri yeni bölümlere yönlenir.
+  eski: { arrest: "resus", kd: "gebe", pediatri: "gebe", cevre: "toks", ozel: "travma", derm: "enfeksiyon", renal: "enfeksiyon", psiko: "noro" }
 };

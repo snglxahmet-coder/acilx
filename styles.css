@@ -277,3 +277,12 @@ summary::after{color:var(--gold);font-weight:400}
 footer{border-top:1px solid var(--line);padding-top:14px}
 .overlay{background:rgba(22,26,18,.6)}
 :focus-visible{outline-color:var(--gold)}
+
+/* v0.12 Sade: gri-beyaz renk seçeneği (Ben > Ayarlar). Açık/koyu yine telefona göre. */
+:root[data-palette=sade]{color-scheme:light;--bg:#F4F4F2;--s1:#FFFFFF;--s2:#ECECE9;--ink:#1F1F1E;--mut:#6B6B67;--line:#E2E1DD;--acc:#1F1F1E;--acc-ink:#FFFFFF;--soft:#ECECE9;--gold:#8A8984;--band:#FFFFFF;--band-ink:#1F1F1E;--x:#1F1F1E}
+@media (prefers-color-scheme:dark){:root[data-palette=sade]:not([data-theme=light]){color-scheme:dark;--bg:#191918;--s1:#222221;--s2:#2A2A28;--ink:#ECEBE6;--mut:#A3A29D;--line:#33332F;--acc:#ECEBE6;--acc-ink:#191918;--soft:#2A2A28;--gold:#8E8D88;--band:#222221;--band-ink:#ECEBE6;--x:#ECEBE6}}
+:root[data-palette=sade][data-theme=dark]{color-scheme:dark;--bg:#191918;--s1:#222221;--s2:#2A2A28;--ink:#ECEBE6;--mut:#A3A29D;--line:#33332F;--acc:#ECEBE6;--acc-ink:#191918;--soft:#2A2A28;--gold:#8E8D88;--band:#222221;--band-ink:#ECEBE6;--x:#ECEBE6}
+:root[data-palette=sade] .band{border-bottom:1px solid var(--line)}
+.more{margin:14px 0 0;font-size:14px;color:var(--mut)}
+.more a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+:root[data-palette=sade] header{border-bottom:1px solid var(--line)}

@@ -8,7 +8,7 @@
   const VAKA = window.ACILX_VAKA || {};
   const SQ = window.ACILX_SORULAR || [];
   const Y = window.ACILX_YAPI || { semptom: [], sistem: [] };
-  const SEGNAV = cur => `<nav class="seg" aria-label="Başucu girişleri">${[["ara", "Semptoma göre"], ["sistem", "Sistemlere göre"], ["tumu", "Tümü"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+  const SEGNAV = cur => `<nav class="seg" aria-label="Başucu girişleri">${[["konular", "Konular"], ["ara", "Yakınmalar"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   const SUBNAV = cur => `<nav class="subnav" aria-label="Tüm içerik">${[["tumu", "Kartlar"], ["algoritmalar", "Algoritmalar"], ["hesapla", "Hesaplayıcılar"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   const PRO = window.ACILX_PRO || { free: { sinavGunluk: 10, vakaAcik: 2, algoAcik: [] }, ozellikler: [], ucretsiz: [] };
   // Ödeme altyapısı yok: kilitler yalnız "Kilitleri önizle" açıkken görünür; açık değilse herkes Pro gibi kullanır.
@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.11.2";
+  const SHELL = "0.12.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -36,6 +36,8 @@
   const algo = id => ALG.find(a => a.id === id);
   const byKey = k => { const [t, id] = k.split(":"); return [t, t === "kart" ? card(id) : t === "algo" ? algo(id) : calc(id)]; };
   const catName = id => (D.cats.find(c => c.id === id) || {}).name || "";
+  const konuOf = id => (Y.sistem || []).find(g => (g.cards || []).includes(id));
+  const konuName = c => { const g = konuOf(c.id); return g ? g.ad : catName(c.cat); };
 
   // ---------- güncellik ----------
   const AYLAR = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"];
@@ -210,7 +212,7 @@
   function itemHTML(type, c) {
     const href = "#" + type + "-" + c.id;
     const ic = type === "kart" ? c.title.slice(0, 2) : type === "algo" ? "⇢" : "∑";
-    const sub = type === "kart" ? catName(c.cat) + " · " + srcName(c.src) : (c.desc || "");
+    const sub = type === "kart" ? konuName(c) + " · " + srcName(c.src) : (c.desc || "");
     const f = fresh(c);
     const lock = type === "algo" && locksOn() && !store.get("pro", false) && !(PRO.free.algoAcik || []).includes(c.id);
     return `<a class="item${lock ? " locked" : ""}" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}${lock ? ' <em class="probadge">Pro</em>' : ""}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
@@ -224,13 +226,14 @@
     view.innerHTML = `
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
-      ${SEGNAV(mode === "semptom" ? "ara" : mode)}
+      ${SEGNAV(mode === "semptom" ? "ara" : mode === "sistem" ? "konular" : mode)}
       ${mode === "tumu" ? SUBNAV("tumu") + `<div class="cats" role="group" aria-label="Kategoriler">
         <button type="button" data-cat="" aria-pressed="${!state.cat}">Tümü</button>
         ${D.cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${esc(c.name)}</button>`).join("")}
       </div>` : ""}
       <div id="res"></div>
       ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.slice(0, 3).map(r => { const [t, c] = byKey(r); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
+      <p class="more"><a href="#tumu">Tüm kartlar</a> · <a href="#algoritmalar">Algoritmalar</a> · <a href="#hesapla">Hesaplayıcılar</a></p>
       <footer>AcilX eğitim amaçlıdır; klinik kararın yerine geçmez. Son içerik kontrolü ${esc(D.checked)}.</footer>`;
     const q = $("#q");
     q.value = state.q;
@@ -262,17 +265,19 @@
   function groupsHTML(kind) {
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
     const pre = kind;
-    return `<nav class="index" aria-label="${kind === "sistem" ? "Sistemler" : "Semptomlar"}">${list.map((g, i) => { const it = groupItems(g), has = it.algos.length + it.cards.length + it.calcs.length;
-        return `<span class="ix"><a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>${i < list.length - 1 ? '<i aria-hidden="true">·</i>' : ""}</span>`; }).join("")}</nav>
-      <p class="hint">${kind === "sistem" ? "Bir sisteme dokun; kartlar, algoritmalar ve sorular orada." : "Yakınmaya dokun; kartlar, algoritmalar ve sorular orada."}</p>`;
+    const shown = kind === "sistem" ? list.filter(g => { const it = groupItems(g); return it.algos.length + it.cards.length + it.calcs.length; }) : list;
+    return `<nav class="index" aria-label="${kind === "sistem" ? "Konular" : "Yakınmalar"}">${shown.map((g, i) => { const it = groupItems(g), has = it.algos.length + it.cards.length + it.calcs.length;
+        return `<span class="ix"><a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>${i < shown.length - 1 ? '<i aria-hidden="true">·</i>' : ""}</span>`; }).join("")}</nav>
+      <p class="hint">${kind === "sistem" ? "Bir bölüme dokun; kartlar, algoritmalar ve sorular orada." : "Yakınmaya dokun; kartlar, algoritmalar ve sorular orada."}</p>`;
   }
   function showGroup(kind, id) {
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
+    if (kind === "sistem" && Y.eski && Y.eski[id]) id = Y.eski[id];
     const g = list.find(x => x.id === id);
     if (!g) return notFound();
     const it = groupItems(g), qs = SQ.filter(q => (g.cards || []).includes(q.card));
     const vk = Object.entries(window.ACILX_VAKA || {}).filter(([, v]) => (v.cards || []).some(c => (g.cards || []).includes(c)));
-    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "sistem" : "ara"}">‹ ${kind === "sistem" ? "Sistemler" : "Semptomlar"}</a></p><h1>${esc(g.ad)}</h1>
+    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "konular" : "ara"}">‹ ${kind === "sistem" ? "Konular" : "Yakınmalar"}</a></p><h1>${esc(g.ad)}</h1>
       ${it.calcs.length ? patientBar() : ""}
       ${it.algos.length ? `<h2>Algoritmalar</h2><div class="list">${it.algos.map(a => itemHTML("algo", a)).join("")}</div>` : ""}
       ${it.cards.length ? `<h2>Kartlar</h2><div class="list">${it.cards.map(c => itemHTML("kart", c)).join("")}</div>` : ""}
@@ -330,7 +335,7 @@
     const primary = algs.length ? `<a class="primary" href="#algo-${algs[0].id}">Adım adım ilerle</a>` : calcsK.length ? `<a class="primary" href="#hesap-${calcsK[0]}">${esc(calc(calcsK[0]).title)}</a>` : "";
     const links = [...algs.slice(1).map(a => `<a href="#algo-${a.id}">${esc(a.title)}</a>`), ...calcsK.slice(algs.length ? 0 : 1).map(k => `<a href="#hesap-${k}">${esc(calc(k).title)}</a>`), ...vk.map(([k, v]) => `<a href="vaka.html#vaka-${k}">Vaka: ${esc(v.title)}</a>`)];
     view.innerHTML = `
-      <section class="band"><div class="card-h"><div><p class="eyebrow">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div></section>
+      <section class="band"><div class="card-h"><div><p class="eyebrow">${esc(konuName(c))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div></section>
       <ol class="glance">${g.items.map(t => `<li>${t}</li>`).join("")}</ol>
       ${g.crit ? `<div class="critbox" role="note">${g.crit}</div>` : ""}
       ${primary}
@@ -736,6 +741,7 @@
       <label class="opt"><input type="checkbox" id="kilit" ${locksOn() ? "checked" : ""}><span>Kilitleri önizle<small>Ücretsiz kullanıcının göreceği kilitleri gösterir. Ödeme açılana kadar kapalıyken her şey açık.</small></span></label>
       <h2 id="ayarlar">Ayarlar</h2>
       <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
+      <p><button class="btn ghost" type="button" id="palette">Renk: ${store.get("palette", "") === "sade" ? "Sade (gri-beyaz)" : "Zeytin"}</button></p>
       <h2 id="hakkinda">AcilX</h2>
       <p class="mission">Doğru ve güncel bilgiyi, en çok gerektiği anda hekime ulaştırmak.</p>
       <ul class="pillars">${PILLARS.map(([b, t]) => `<li><span><b>${esc(b)}</b><span>${esc(t)}</span></span></li>`).join("")}</ul>
@@ -747,6 +753,7 @@
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
     bindPro();
     $("#kilit").addEventListener("change", e => { store.set("kilitOnizle", e.target.checked); toast(e.target.checked ? "Kilitler görünüyor" : "Kilitler kapalı"); });
+    $("#palette").addEventListener("click", () => { store.set("palette", store.get("palette", "") === "sade" ? "" : "sade"); applyTheme(); ben("ayarlar"); });
     $("#theme").addEventListener("click", () => {
       const order = ["", "light", "dark"]; const cur = store.get("theme", "");
       store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
@@ -757,9 +764,9 @@
     if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: "start" }); }
   }
   const themeLabel = () => ({ "": "Otomatik (telefona göre)", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
-  function applyTheme() { const t = store.get("theme", ""); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+  function applyTheme() { const t = store.get("theme", ""), r = document.documentElement; if (t) r.dataset.theme = t; else delete r.dataset.theme; if (store.get("palette", "") === "sade") r.dataset.palette = "sade"; else delete r.dataset.palette; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", r.dataset.palette ? "#F4F4F2" : "#3D4630"); }
 
-  function notFound() { view.innerHTML = `<div class="empty">Bu sayfa bulunamadı. <a href="#ara">Aramaya dön</a></div>`; }
+  function notFound() { view.innerHTML = `<div class="empty">Bu sayfa bulunamadı. <a href="#konular">Konulara dön</a></div>`; }
 
   function labelTables() {
     view.querySelectorAll("table.stack, .result table").forEach(t => {
@@ -770,13 +777,13 @@
 
   // ---------- yönlendirme ----------
   function route() {
-    const h = (location.hash || "#ara").slice(1);
+    const h = (location.hash || "#konular").slice(1);
     state.route = h; snap();
     document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
     const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler" || h === "pro") ? "ben" : h === "sinav" ? "sinav" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
     if (h === "ara") home("semptom");
-    else if (h === "sistem") home("sistem");
+    else if (h === "sistem" || h === "konular") home("sistem");
     else if (h === "tumu") home("tumu");
     else if (h.startsWith("semptom-")) showGroup("semptom", h.slice(8));
     else if (h.startsWith("sistem-")) showGroup("sistem", h.slice(7));
