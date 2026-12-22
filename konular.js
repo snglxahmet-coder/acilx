@@ -3478,4 +3478,423 @@ T({
       exp: "Asitler ağrı yaptığı için intihar girişimleri dışında hemen tükürülür; alkaliler tatsız ve kokusuz olduğundan refleks uyarılmadan yutulur.", ref: "Kostik alımlar sunumu" }
   ]
 });
+
+  // 31-hbot.js
+T({
+  sources: {
+    HBOT: { name: "Acil tıp ders sunumu: hiperbarik oksijen tedavisi", file: "HBOT sunumu.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "hbot",
+    title: "Hiperbarik oksijen tedavisi: endikasyonlar",
+    cat: "cevre",
+    src: "HBOT",
+    checked: "22 Aralık 2026",
+    tags: "hiperbarik oksijen hbot hbo vurgun dekompresyon hastalığı hava embolisi gaz embolisi karbonmonoksit santral retinal arter gazlı gangren nekrotizan ani işitme kaybı barotravma boyle",
+    lead: "HBOT iki yolla etki eder: basınç gaz kabarcıklarını küçültür (Boyle), yüksek parsiyel oksijen plazmada çözünmüş oksijeni dokuya yetecek düzeye çıkarır. Vurgun ve hava embolisinde kesin tedavi, nekrotizan enfeksiyonda cerrahiye ektir.",
+    sections: [
+      { h: "Mekanizma ve uygulama", items: [
+        "Hasta deniz seviyesinden yüksek basınçta %100 oksijen solur; genellikle 2-3 ATA. 3 ATA üzerinde %100 oksijen uygulanmaz.",
+        "<b>Boyle yasası:</b> hacim basınçla ters orantılı; vurgun ve hava embolisinde kabarcıklar küçülür.",
+        "Çözünmüş oksijen 1 ATA'da yaklaşık %0,3, 3 ATA'da %6,8; %6'yı aşınca plazmadaki oksijen hemoglobine gerek kalmadan dokuya yeter.",
+        "Tek kişilik oda: tamamı oksijen, yangın riski, klostrofobi, ucuz, taşınabilir. Çok kişilik oda: oksijen maskeyle, hastaya müdahale mümkün, yangın riski daha az, çapraz enfeksiyon riski."
+      ]},
+      { h: "Endikasyonlar", items: [
+        "<b>Hava veya gaz embolisi:</b> dalış ya da hastane içi işlem (en sık intravasküler girişim, kılıf). Arteriyel embolide mortalite %20; venöz emboli sağdan sola şantta arteriyele dönüşebilir. Serebral hava embolisinde pozisyonun kanıtlanmış yararı yok. HBOT en kısa sürede; 60 saate kadar yarar bildirilmiş.",
+        "<b>Dekompresyon hastalığı (vurgun):</b> nitrojen kabarcıkları; kesin tedavi HBOT. HBOT yoksa hafif semptomlu ya da 24 saatten uzun süredir belirtisiz olanlar yalnız oksijenle tedavi edilebilir.",
+        "<b>Karbonmonoksit zehirlenmesi.</b>",
+        "<b>Santral retinal arter tıkanıklığı:</b> tek taraflı ağrısız görme kaybı; ilk 24 saatte başlanırsa belirgin iyileşme; göz içi basıncını düşürme ve oksijenle birlikte.",
+        "<b>Nekrotizan yumuşak doku enfeksiyonu:</b> debridman ve antibiyotiğe ek; anaerop üremeyi baskılar, lökosit öldürücü etkinliğini ve antibiyotik penetrasyonunu artırır.",
+        "<b>Klostridial miyonekroz:</b> alfa toksin üretimini ve klostridial üremeyi baskılar; ek tedavi.",
+        "<b>Kompartman sendromu:</b> asıl tedavi fasyotomi; ilerleme riskinde ödemi azaltıp fasyotomi gereksinimini azaltabilir. Tehlikedeki greft-flep, ezilme yaralanmaları.",
+        "<b>Transfüzyon yapılamayan ağır anemi</b> (transfüzyon reddi, uygun kan yok).",
+        "<b>Ani sensörinöral işitme kaybı:</b> 3 gün içinde, en az 3 ardışık frekansta ≥30 dB; steroidle birlikte kazanç sağlar."
+      ]},
+      { h: "Komplikasyonlar", items: [
+        "Orta kulak barotravması, pulmoner barotravma, dental barotravma.",
+        "Oksijen toksisitesi, klostrofobi, yangın."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "hb1", card: "hbot", stem: "HBOT'un vurgun ve hava embolisinde etkili olmasını açıklayan fizik yasası hangisidir?",
+      opts: ["Henry yasası", "Boyle yasası", "Dalton yasası", "Charles yasası", "Fick yasası"], ans: 1,
+      exp: "Boyle yasasına göre sabit sıcaklıkta gaz hacmi basınçla ters orantılıdır; artan basınç kabarcıkları küçültür.", ref: "HBOT sunumu" },
+    { id: "hb2", card: "hbot", stem: "3 ATA basınçta plazmada çözünmüş oksijen yaklaşık ne kadardır?",
+      opts: ["%0,3", "%2", "%6,8", "%20", "%50"], ans: 2,
+      exp: "Çözünmüş oksijen 1 ATA'da %0,3 iken 3 ATA'da %6,8'dir; %6'yı aşınca plazmadaki oksijen dokuların ihtiyacını karşılar.", ref: "HBOT sunumu" },
+    { id: "hb3", card: "hbot", stem: "Dalgıç çıkıştan 2 saat sonra eklem ağrısı, ciltte döküntü ve bacaklarda uyuşma ile geliyor. Kesin tedavi hangisidir?",
+      opts: ["NSAİİ ve istirahat", "Hiperbarik oksijen tedavisi", "Antikoagülan", "Steroid", "Yalnız sıvı"], ans: 1,
+      exp: "Dekompresyon hastalığının kesin tedavisi HBOT'tur; HBOT yoksa yalnız hafif semptomlu veya 24 saatten uzun süredir belirtisiz olanlar oksijenle tedavi edilebilir.", ref: "HBOT sunumu" },
+    { id: "hb4", card: "hbot", stem: "Santral venöz kateter çıkarılırken ani bilinç kaybı ve fokal defisit gelişiyor. Serebral hava embolisi düşünülüyor. Hangisi doğrudur?",
+      opts: ["Trendelenburg pozisyonu kanıtlanmış tedavidir", "Pozisyonun kanıtlanmış yararı yoktur; en kısa sürede HBOT", "Tromboliz verilir", "HBOT ancak 72 saat sonra yapılır", "Yalnız gözlem"], ans: 1,
+      exp: "Serebral hava embolisinde pozisyonun kanıtlanmış faydası yoktur; HBOT en kısa sürede başlanmalıdır, 60 saate kadar yarar bildirilmiştir.", ref: "HBOT sunumu" },
+    { id: "hb5", card: "hbot", stem: "İyatrojenik gaz embolisinin en sık nedeni hangisidir?",
+      opts: ["Laparoskopi", "İntravasküler girişim (kılıf, kateter)", "Mekanik ventilasyon", "Endoskopi", "Hemodiyaliz"], ans: 1,
+      exp: "Sunumda iyatrojenik gaz embolisinin en sık nedeni intravasküler girişim (kılıf) olarak verilir.", ref: "HBOT sunumu" },
+    { id: "hb6", card: "hbot", stem: "Arteriyel gaz embolisinin yaklaşık mortalitesi hangisidir?",
+      opts: ["%1", "%5", "%20", "%60", "%90"], ans: 2,
+      exp: "Arteriyel emboliler venözden daha ciddidir ve mortalite yaklaşık %20'dir; koroner ve kafa içi emboliler ağır klinik yapar.", ref: "HBOT sunumu" },
+    { id: "hb7", card: "hbot", stem: "Venöz gaz embolisinin arteriyel embolize dönüşmesine yol açan durum hangisidir?",
+      opts: ["Pulmoner hipertansiyon olmadan normal kalp", "Sağdan sola şant (ör. PFO)", "Sol ventrikül hipertrofisi", "Mitral darlığı", "Bradikardi"], ans: 1,
+      exp: "Sağdan sola şantı olan hastalarda venöz emboli arteriyel dolaşıma geçebilir.", ref: "HBOT sunumu" },
+    { id: "hb8", card: "hbot", stem: "Ani başlayan, tek taraflı ağrısız görme kaybı; fundusta kiraz kırmızısı makula. HBOT'tan en çok yarar için ne zaman başlanmalıdır?",
+      opts: ["İlk 24 saat içinde", "İlk 72 saat", "1 hafta içinde", "Zamanlama önemsiz", "HBOT endike değil"], ans: 0,
+      exp: "Santral retinal arter tıkanıklığında semptom başlangıcından sonraki 24 saat içinde başlanan HBOT belirgin iyileşme sağlar.", ref: "HBOT sunumu" },
+    { id: "hb9", card: "hbot", stem: "Nekrotizan fasiitte HBOT'un yeri hangisidir?",
+      opts: ["Cerrahinin yerine geçer", "Debridman ve antibiyotiğe ek tamamlayıcı tedavi", "Antibiyotiğin yerine geçer", "Kontrendikedir", "Yalnız taburculuk sonrası"], ans: 1,
+      exp: "HBOT nekrotizan enfeksiyonlarda cerrahi debridman ve antibiyotiğe ek tamamlayıcı tedavidir; anaerop üremeyi baskılar, lökosit etkinliğini ve antibiyotik penetrasyonunu artırır.", ref: "HBOT sunumu" },
+    { id: "hb10", card: "hbot", stem: "Gazlı gangrende HBOT'un etki mekanizması hangisidir?",
+      opts: ["Bakterileri doğrudan lize eder", "Alfa toksin üretimini ve klostridial üremeyi inhibe eder", "Antitoksin yerine geçer", "Trombüs çözer", "Ödem artırır"], ans: 1,
+      exp: "HBOT alfa toksin üretimini inhibe eder ve klostridial büyümeyi baskılar; cerrahi ihtiyacını azaltabilir, ek tedavidir.", ref: "HBOT sunumu" },
+    { id: "hb11", card: "hbot", stem: "Kompartman sendromunda HBOT'un rolü hangisidir?",
+      opts: ["Asıl tedavidir", "İlerleme riskinde ödemi azaltıp fasyotomi gereksinimini azaltabilir; asıl tedavi fasyotomidir", "Fasyotomiden sonra kontrendikedir", "Yalnız çocuklarda", "Rolü yoktur"], ans: 1,
+      exp: "Kompartman sendromunun asıl tedavisi fasyotomidir; ilerleme riski olanlarda HBOT oksijenasyonu iyileştirip ödemi azaltarak fasyotomiye gidişi azaltabilir.", ref: "HBOT sunumu" },
+    { id: "hb12", card: "hbot", stem: "Ani sensörinöral işitme kaybı tanımı hangisidir?",
+      opts: ["1 haftada 10 dB", "3 gün içinde, en az 3 ardışık frekansta en az 30 dB kayıp", "Bir frekansta 20 dB", "Bilateral 60 dB", "1 ayda 50 dB"], ans: 1,
+      exp: "3 gün içinde gelişen, en az 3 ardışık frekansta en az 30 dB işitme kaybıdır; HBOT steroidle kombine edildiğinde kazanç sağlar.", ref: "HBOT sunumu" },
+    { id: "hb13", card: "hbot", stem: "HBOT komplikasyonu olarak sayılan barotravma tipi hangisidir?",
+      opts: ["Orta kulak barotravması", "Göz barotravması", "Kolon barotravması", "Mesane barotravması", "Mide barotravması"], ans: 0,
+      exp: "Sunumda sayılan komplikasyonlar orta kulak, pulmoner ve dental barotravma, oksijen toksisitesi, klostrofobi ve yangındır.", ref: "HBOT sunumu" },
+    { id: "hb14", card: "hbot", stem: "Çok kişilik hiperbarik odanın tek kişilik odaya göre avantajı hangisidir?",
+      opts: ["Daha ucuz ve taşınabilir", "Hastaya müdahale imkânı ve daha az yangın riski", "Oda tamamen oksijenle dolu", "Çapraz enfeksiyon riski yok", "Klostrofobi daha sık"], ans: 1,
+      exp: "Çok kişilik odada oksijen maskeyle verilir, hastaya temas ve girişim mümkündür, yangın riski daha azdır; çapraz enfeksiyon riski vardır.", ref: "HBOT sunumu" },
+    { id: "hb15", card: "hbot", stem: "Transfüzyonu kabul etmeyen, Hb 4 g/dL ve laktik asidozlu hastada HBOT'un yeri hangisidir?",
+      opts: ["Kontrendikedir", "İstisnai kan kaybı anemisinde yaşamı sürdürmeye yardımcı olabilir", "Yalnız gebelerde", "Transfüzyonla birlikte zorunlu", "Etkisi yok"], ans: 1,
+      exp: "Transfüzyonun kullanılamadığı durumlarda (hasta reddi, uyumsuzluk, reaksiyon) HBOT dokulara çözünmüş oksijen sağlayarak yaşamın sürdürülmesine yardımcı olabilir.", ref: "HBOT sunumu" },
+    { id: "hb16", card: "hbot", stem: "HBOT'ta %100 oksijenin uygulanamadığı basınç eşiği hangisidir?",
+      opts: ["1 ATA üzeri", "2 ATA üzeri", "3 ATA üzeri", "6 ATA üzeri", "Eşik yok"], ans: 2,
+      exp: "HBOT genellikle 2-3 ATA'da uygulanır; 3 ATA'dan yüksek basınçlarda %100 oksijen uygulanamaz (oksijen toksisitesi).", ref: "HBOT sunumu" },
+    { id: "hb17", card: "hbot", stem: "HBOT erişimi olmayan bölgede, 30 saattir belirtisi olmayan ve yalnız hafif eklem ağrısı geçirmiş dalgıç için uygun yaklaşım hangisidir?",
+      opts: ["Acil hava ambulansı ile HBOT merkezine sevk zorunlu", "Yüksek akım oksijenle tedavi edilebilir", "Hiçbir tedavi gerekmez", "Antikoagülan", "Steroid"], ans: 1,
+      exp: "HBOT mevcut değilse hafif semptomlu ve 24 saatten uzun süredir asemptomatik olanlar tek başına oksijen ile tedavi edilebilir.", ref: "HBOT sunumu" },
+    { id: "hb18", card: "hbot", stem: "Tek kişilik hiperbarik odanın dezavantajı hangisidir?",
+      opts: ["Pahalı ve sabit", "Yangın riski ve klostrofobi, hastaya müdahale güçlüğü", "Oksijenin maskeyle verilmesi", "Çok kişiye aynı anda tedavi", "Çapraz enfeksiyon"], ans: 1,
+      exp: "Tek kişilik oda tamamen oksijenle doludur, yangın riski ve klostrofobi daha belirgindir; ucuz ve taşınabilirdir.", ref: "HBOT sunumu" },
+    { id: "hb19", card: "hbot", stem: "Hava embolisi şüphesinde HBOT için yarar bildirilen en geç süre yaklaşık ne kadardır?",
+      opts: ["1 saat", "6 saat", "60 saat", "1 hafta", "1 ay"], ans: 2,
+      exp: "HBOT mümkün olan en kısa sürede başlanmalıdır; 60 saate kadar başlanan tedavinin etkili olduğuna dair kanıt vardır.", ref: "HBOT sunumu" },
+    { id: "hb20", card: "hbot", stem: "Aşağıdakilerden hangisi sunumda HBOT endikasyonu olarak geçmez?",
+      opts: ["Karbonmonoksit zehirlenmesi", "Dekompresyon hastalığı", "Santral retinal arter tıkanıklığı", "Akut koroner sendrom rutin tedavisi", "Ani sensörinöral işitme kaybı"], ans: 3,
+      exp: "CO zehirlenmesi, vurgun, hava embolisi, SRAT, nekrotizan enfeksiyon, gazlı gangren, kompartman sendromu, istisnai anemi ve ani işitme kaybı endikasyonlar arasındadır; AKS rutin tedavisi değildir.", ref: "HBOT sunumu" }
+  ]
+});
+
+  // 32-hepatik.js
+T({
+  sources: {
+    HEPENS: { name: "Acil tıp ders sunumu: hepatik ensefalopati", file: "Hepatik ensefalopati.pptx", ref: "Klinik ders sunumu (asistan klasörü); EASL ve AASLD HE kılavuzlarına dayanır", year: 2025 }
+  },
+  card: {
+    id: "hepatik-ens",
+    title: "Hepatik ensefalopati",
+    cat: "gis",
+    src: "HEPENS",
+    checked: "22 Aralık 2026",
+    tags: "hepatik ensefalopati siroz amonyak laktuloz rifaksimin west haven asteriksis gizli minimal LOLA TIPS spontan bakteriyel peritonit hayvan isimlendirme",
+    lead: "Sirozlu konfüze hastada önce başka nedenleri dışla, sonra tetikleyiciyi bul ve tedavi et: atakların %90'a yakını tetikleyici düzelince geçer. En sık tetikleyici enfeksiyon, özellikle SBP. İlk açık atak nakil sevki demektir.",
+    sections: [
+      { h: "Patofizyoloji ve sınıflama", items: [
+        "Hepatosit kapasitesinin azalması ve portosistemik şant hiperamonyemi yapar. Astrositler amonyağı glutamine çevirir; glutamin birikimi ozmotik şişme ve sitotoksik beyin ödemi yapar (Alzheimer tip 2 astrositozu).",
+        "Barsak mikrobiyomu, sistemik inflamasyon ve enfeksiyon da itici güçtür.",
+        "Şiddet <b>West Haven</b> ile derecelendirilir. Derece ≥2 açık HE: bilinç bozukluğu, GKS kullanılır. Gizli HE (derece I): oryantasyon ve asteriksis yok; uyku düzeni bozukluğu, dikkat ve kısa süreli bellek sorunları.",
+        "Sirozluların %30-45'i seyirde açık HE geçirir; %80'e kadarında testle gizli HE vardır."
+      ]},
+      { h: "Değerlendirme", items: [
+        "Karaciğer hastalığı kanıtı olmalı; bilinç değişikliğinin alternatif nedenleri önce dışlanır: alkol, kafa içi kanama, hiponatremi, psikiyatrik hastalık.",
+        "Tanı belirsiz ya da tedaviye yanıt yavaşsa beyin görüntüleme.",
+        "Amonyak düzeyi HE derecesiyle doğrudan korele değildir; ancak <b>normal amonyağın negatif öngörü değeri yüksektir</b>: normalse başka neden aranır.",
+        "Hayvan isimlendirme testi: 60 saniyede 15 hayvandan azını sayamamak gizli HE'yi düşündürür. EEG gizli HE'ye duyarsızdır; ileri HE'de üç fazlı dalgalar."
+      ]},
+      { h: "Tedavi", items: [
+        "Önce tetikleyici: enfeksiyon (ensefalopatilerin %49'una kadar; en sık SBP), kanama, alkol, hiponatremi, ilaçlar. Septik odak ciddiyetle aranır.",
+        "<b>Laktuloz</b> birinci basamak: amonyağı lümende amonyum olarak hapseder. Doz günde 2-3 yumuşak dışkılamaya göre titre edilir. Atak ve tekrarı azaltır; varis kanaması, enfeksiyon, hepatorenal sendrom ve ölüm oranını da azaltır.",
+        "<b>Rifaksimin</b> tekrarlayan HE'de laktuloza eklenir: 6 ayda tekrar %45,9'dan %22,1'e, yatış da azalır. TIPS'ten 14 gün önce başlanırsa TIPS sonrası açık HE %53'ten %34'e iner.",
+        "IV LOLA derece 3-4 HE'de laktuloz + rifaksimine eklendiğinde derece düşüşü, daha hızlı iyileşme ve 28 gün mortalitede azalma gösterilmiştir.",
+        "Beslenme: gündüz 3-6 saatten uzun açlıktan kaçın; yüksek enerjili, yüksek proteinli diyet. Protein kısıtlanmaz. BCAA rutin önerilmez. Diyabet kontrolü (bağımsız risk faktörü).",
+        "Büyük (>8 mm) spontan şantta dirençli HE'de embolizasyon (MELD <11,6). TIPS sonrası açık HE %35-50, mortaliteyi iki katına çıkarır; tek HE atağı TIPS için kesin kontrendikasyon değildir."
+      ]},
+      { h: "Prognoz", items: [
+        "İlk açık ataktan sonra nakilsiz sağkalım 1 yılda %42, 3 yılda %23.",
+        "Yatış gerektiren atak ve MELD >15 olan hasta hemen nakil merkezine yönlendirilir; kesin tedavi karaciğer naklidir.",
+        "Akut-on-kronik karaciğer yetmezliği zemininde HE (genç, aktif içici, enfeksiyon veya hiponatremi tetikli, yoğun inflamasyon) izole HE'den çok daha kötü seyreder."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "he1", card: "hepatik-ens", stem: "Sirozlu hasta konfüzyonla geldi. Yönetimde ilk adım hangisidir?",
+      opts: ["Hemen rifaksimin başlamak", "Alternatif nedenleri dışlayıp tetikleyiciyi (özellikle enfeksiyon) bulup tedavi etmek", "Protein kısıtlaması", "Amonyak düzeyine göre tanı koymak", "Acil TIPS"], ans: 1,
+      exp: "HE yönetiminde birincil hedef tetikleyicinin tanınması ve tedavisidir; hastaların %90'a kadarı tetikleyici düzelince iyileşir. Önce kafa içi kanama, hiponatremi, alkol gibi alternatif nedenler dışlanır.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he2", card: "hepatik-ens", stem: "Sirozlu hastada akut HE'nin en sık tetikleyicisi olarak vurgulanan enfeksiyon hangisidir?",
+      opts: ["Pnömoni", "Spontan bakteriyel peritonit", "İdrar yolu enfeksiyonu", "Selülit", "Menenjit"], ans: 1,
+      exp: "Enfeksiyon akut HE'de baskın rol oynar ve en yaygını SBP'dir; bakteriyel enfeksiyon akut ensefalopati vakalarının %49'una kadarında saptanır.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he3", card: "hepatik-ens", stem: "Sirozlu deliryum hastasında plazma amonyak düzeyi normal. Doğru yorum hangisidir?",
+      opts: ["HE tanısı kesinleşir", "Normal amonyağın negatif öngörü değeri yüksektir; alternatif neden araştırılmalı", "Amonyak bakılması anlamsız", "Rifaksimin başlanmalı", "Ağır HE'yi gösterir"], ans: 1,
+      exp: "Amonyak HE derecesiyle korele olmasa da normal amonyak HE için yüksek negatif öngörü değerine sahiptir; başka nedenin araştırılmasını gerektirir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he4", card: "hepatik-ens", stem: "Laktuloz dozunun titrasyon hedefi hangisidir?",
+      opts: ["Günde 1 dışkılama", "Günde 2-3 yumuşak dışkılama", "Günde 6-8 sulu dışkılama", "Amonyağın normale inmesi", "Asteriksisin kaybolması"], ans: 1,
+      exp: "Laktuloz dozu günde iki ila üç barsak hareketi elde edecek şekilde titre edilir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he5", card: "hepatik-ens", stem: "Laktulozun etki mekanizması hangisidir?",
+      opts: ["Amonyağı karaciğerde üreye çevirir", "Kolonda amonyak üretimini azaltır ve amonyağı lümende emilmeyen amonyum olarak hapseder", "Glutamin sentezini artırır", "Beyin ödemini azaltır", "Portal basıncı düşürür"], ans: 1,
+      exp: "Laktuloz kolonda bakteriyel amonyak üretimini engeller ve amonyağı emilmeyen amonyum olarak lümende tutar.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he6", card: "hepatik-ens", stem: "Laktuloza rağmen HE atakları tekrarlayan hastada eklenecek ilaç ve beklenen etki hangisidir?",
+      opts: ["Metronidazol; mortalite azalır", "Rifaksimin; 6 ayda tekrar yaklaşık yarıya iner ve yatış azalır", "BCAA; tekrar azalır", "Neomisin; ilk seçenek", "Steroid; ödem azalır"], ans: 1,
+      exp: "Rifaksimin minimal emilen geniş spektrumlu antibiyotiktir; randomize çalışmada 6 ayda tekrar %45,9'dan %22,1'e indi, yatış da azaldı. Hastaların çoğu eş zamanlı laktuloz alıyordu.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he7", card: "hepatik-ens", stem: "Gizli (minimal) HE için hangisi doğrudur?",
+      opts: ["Asteriksis vardır", "Oryantasyon bozuktur", "Dezoryantasyon ve asteriksis olmadan bilişsel işlev bozukluğu vardır", "GKS ile değerlendirilir", "Sirozluların %5'inde görülür"], ans: 2,
+      exp: "Gizli HE'de hasta dezoryante değildir ve asteriksis göstermez; uyku düzeni bozukluğu, zayıf konsantrasyon ve kısa süreli bellek kaybı olabilir. Sirozluların %80'ine kadarında testle saptanır.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he8", card: "hepatik-ens", stem: "Yatak başında gizli HE taramasında kullanılabilecek basit test ve eşik hangisidir?",
+      opts: ["Saat çizme testi; 3 rakam", "Hayvan isimlendirme testi; 60 saniyede 15'ten az hayvan", "MMSE; 24 altı", "Seri 7; 3 hata", "GKS; 14"], ans: 1,
+      exp: "60 saniyede 15 hayvanı isimlendirememe I. derece (gizli) HE'yi gösterebilir; test PHES ve EEG ile korelasyon gösterir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he9", card: "hepatik-ens", stem: "HE'de astrositlerde ozmotik şişmeye yol açan molekül hangisidir?",
+      opts: ["Glutamat", "Glutamin", "GABA", "Üre", "Laktat"], ans: 1,
+      exp: "Astrositler amonyağı glutamine çevirir; glutamin birikimi ozmotik stres, hücre şişmesi ve sitotoksik beyin ödemi yapar.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he10", card: "hepatik-ens", stem: "HE'li sirozlu hastaya beslenme önerisi hangisidir?",
+      opts: ["Sıkı protein kısıtlaması", "Yüksek enerjili, yüksek proteinli diyet; gündüz 3-6 saatten uzun açlıktan kaçınma", "Yalnız BCAA", "Tam açlık", "Yalnız karbonhidrat"], ans: 1,
+      exp: "Sarkopeni amonyak temizliğini bozar; hastalar yüksek enerjili, yüksek proteinli beslenmeli ve uzun açlıktan kaçınmalıdır. BCAA takviyesi tekrarı azaltmadığından rutin önerilmez.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he11", card: "hepatik-ens", stem: "İlk açık HE atağından sonra nakilsiz 1 yıllık sağkalım yaklaşık ne kadardır?",
+      opts: ["%90", "%75", "%42", "%10", "%5"], ans: 2,
+      exp: "İlk açık ataktan sonra nakilsiz sağkalım 1 yılda %42, 3 yılda %23'tür; rifaksimin döneminde de değişmemiştir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he12", card: "hepatik-ens", stem: "Yatış gerektiren HE atağı geçiren sirozlu hastada nakil sevki için önerilen MELD eşiği hangisidir?",
+      opts: ["MELD >5", "MELD >10", "MELD >15", "MELD >30", "MELD önemsiz"], ans: 2,
+      exp: "MELD >15 olan bireylerde yatarak tedavi gerektiren atak olduğunda değerlendirme için hemen nakil merkezine sevk edilmelidir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he13", card: "hepatik-ens", stem: "Elektif TIPS planlanan hastada TIPS sonrası HE'yi önlemek için ne önerilir?",
+      opts: ["Protein kısıtlaması", "TIPS'ten 14 gün önce rifaksimin başlanıp sürdürülmesi", "Profilaktik steroid", "BCAA", "Hiçbir şey"], ans: 1,
+      exp: "TIPS'ten 14 gün önce başlanan rifaksimin sonraki 168 günde açık HE sıklığını %53'ten %34'e düşürmüştür.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he14", card: "hepatik-ens", stem: "TIPS ve HE ilişkisi için hangisi doğrudur?",
+      opts: ["TIPS HE riskini azaltır", "TIPS sonrası %35-50 açık HE; tek HE atağı TIPS için kesin kontrendikasyon değildir", "Herhangi bir HE öyküsü mutlak kontrendikasyondur", "TIPS sonrası HE mortaliteyi etkilemez", "HE yalnız ilk gün olur"], ans: 1,
+      exp: "TIPS sonrası hastaların %35-50'sinde açık HE gelişir, erken atak mortaliteyi iki katına çıkarır; ancak düzeltilen tetikleyiciyle olmuş tek atak kesin kontrendikasyon değildir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he15", card: "hepatik-ens", stem: "Derece 3-4 HE'de laktuloz ve rifaksimine IV LOLA eklenmesinin randomize çalışmadaki etkisi hangisidir?",
+      opts: ["Etkisiz", "HE derecesinde düşüş, daha hızlı iyileşme ve 28 günlük mortalitede azalma", "Mortaliteyi artırdı", "Yalnız amonyağı düşürdü", "Böbrek yetmezliği yaptı"], ans: 1,
+      exp: "IV LOLA eklenmesi 5. günde HE derecesinde düşüş, iyileşme süresinde kısalma ve 28 günlük ölüm oranında azalma sağlamıştır.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he16", card: "hepatik-ens", stem: "Tıbbi tedaviye dirençli HE'de büyük spontan portosistemik şantın embolizasyonu hangi hastada uygundur?",
+      opts: ["MELD >25", "Yeterli karaciğer kütlesi olan, MELD <11,6 hasta", "Herkes", "Asitli tüm hastalar", "Varis kanaması olan"], ans: 1,
+      exp: "Büyük (>8 mm) şantların embolizasyonu dirençli HE'de önerilir; yeniden yönlenen portal akışı karşılayacak karaciğer kütlesi gerektiğinden MELD <11,6 hastalara saklanır.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he17", card: "hepatik-ens", stem: "Sirozlu konfüze hastada HE'yi taklit edebilecek ve dışlanması gereken durum olmayan hangisidir?",
+      opts: ["Kafa içi kanama", "Hiponatremi", "Alkol intoksikasyonu", "Psikiyatrik hastalık", "Hafif splenomegali"], ans: 4,
+      exp: "Alkol, kafa içi kanama, hiponatremi ve eşlik eden psikiyatrik hastalık bilinç değişikliğine katkıda bulunur ve önce dışlanmalıdır.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he18", card: "hepatik-ens", stem: "Akut-on-kronik karaciğer yetmezliği zemininde gelişen HE için hangisi doğrudur?",
+      opts: ["İzole HE'ye göre daha iyi prognoz", "Genç, aktif içicilerde; enfeksiyon veya hiponatremi tetikli; yoğun inflamasyon ve kötü prognoz", "Yalnız yaşlılarda", "Organ yetmezliği nadir", "Tetikleyici yok"], ans: 1,
+      exp: "ACLF ile ilişkili HE daha genç sirozlularda, enfeksiyon, aktif alkol veya hiponatremi tetikli, abartılı inflamasyonla gelişir ve izole HE'den çok daha kötü seyreder.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he19", card: "hepatik-ens", stem: "Gizli HE tanısında EEG için hangisi doğrudur?",
+      opts: ["Altın standarttır", "Nispeten duyarsızdır; ileri HE'de üç fazlı dalgalar görülebilir", "Her hastada zorunludur", "Amonyakla birebir korelasyon gösterir", "Normal EEG HE'yi dışlar"], ans: 1,
+      exp: "EEG minimal/gizli HE için nispeten duyarsız bir testtir; ileri HE'de üç fazlı dalgalar görülebilir.", ref: "Hepatik ensefalopati sunumu" },
+    { id: "he20", card: "hepatik-ens", stem: "HE'nin kesin tedavisi hangisidir?",
+      opts: ["Rifaksimin", "Laktuloz", "Karaciğer nakli", "TIPS", "LOLA"], ans: 2,
+      exp: "Karaciğer nakli HE için nihai tedavidir; tek bir açık HE atağı bile nakil sevki gerektirir.", ref: "Hepatik ensefalopati sunumu" }
+  ]
+});
+
+  // 33-txa.js
+T({
+  sources: {
+    TXA: { name: "TATD-AKOM 2024 klinik politika rehberi: acil serviste traneksamik asit (ders sunumu)", file: "TXA.pptx", ref: "Türkiye Acil Tıp Derneği Araştırma Komitesi, 2024", year: 2024 }
+  },
+  card: {
+    id: "txa",
+    title: "Acil serviste traneksamik asit (TXA)",
+    cat: "resus",
+    src: "TXA",
+    checked: "22 Aralık 2026",
+    tags: "traneksamik asit txa antifibrinolitik crash-2 crash-3 halt-it travma kafa travması gis kanama hemoptizi epistaksis nebulize intraserebral kanama sak",
+    lead: "TXA her kanamaya verilmez. Kanayan ya da kanama riski yüksek travmada erken verilir; GİS kanamada, nontravmatik intraserebral kanamada ve SAK'ta verilmez. Doz: 1 g IV bolus, ardından 8 saatte 1 g.",
+    sections: [
+      { h: "Doz ve mekanizma", items: [
+        "Plazminojen aktivasyonunu inhibe eden antifibrinolitik; teorik olarak trombozu kolaylaştırır.",
+        "<b>Doz:</b> 1 g IV bolus + 1 g/8 saat IV infüzyon."
+      ]},
+      { h: "Verilir", items: [
+        "<b>Travma:</b> kanayan ya da kanama riski yüksek multitravmada erken dönemde (güçlü). CRASH-2: mortalite %14,5'e karşı %16, fark kanamaya bağlı ölümlerden; vasküler oklüzif olay artışı yok. Hedef tüm travmalılar değil, ölümün kanamadan olabileceği hastalar.",
+        "<b>Travmatik beyin hasarı:</b> GKS 9-12 (orta) ve kafa içi kanaması olan GKS 13-15 (hafif) hastada önerilir.",
+        "<b>Epistaksis:</b> lokal TXA önerilir; TXA'lı tampon 10 dakikada durma oranlarında anterior tampondan üstün bulunmuştur. En uygun lokal yöntem ve doz tartışmalıdır."
+      ]},
+      { h: "Düşünülebilir", items: [
+        "<b>Ağır TBH (GKS <9):</b> düşünülebilir; CRASH-3'te 28 günlük mortalitede anlamlı fark yok.",
+        "<b>Masif olmayan hemoptizi:</b> embolizasyon veya bronkoskopinin gecikeceği durumda. Nebulize ve IV yolun birbirine üstünlüğü yoktur (çalışmalar küçük, IV dozları standardın altında).",
+        "<b>Masif hemoptizi:</b> yeterli kanıt yok."
+      ]},
+      { h: "Verilmez", items: [
+        "<b>Akut üst ve alt GİS kanama:</b> HALT-IT (yaklaşık 12 bin hasta) kanamaya bağlı 5 günlük mortalitede fark yok (%4'e %4); venöz tromboemboli TXA grubunda arttı.",
+        "<b>Kafa içi kanaması olmayan hafif TBH (GKS 13-15).</b>",
+        "<b>Nontravmatik intraserebral kanama ve subaraknoid kanama.</b>"
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "tx1", card: "txa", stem: "Acil serviste TXA'nın önerilen standart dozu hangisidir?",
+      opts: ["10 mg/kg tek doz", "1 g IV bolus, ardından 1 g/8 saat infüzyon", "2 g IV bolus tek doz", "500 mg oral", "1 g/24 saat infüzyon"], ans: 1,
+      exp: "Rehberde önerilen doz 1 g IV bolus ve ardından 8 saatte 1 g IV infüzyondur.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx2", card: "txa", stem: "Siroz zemininde varis kanaması düşünülen hipotansif hastada TXA için öneri hangisidir?",
+      opts: ["Önerilir", "Akut üst ve alt GİS kanamada önerilmez", "Yalnız alt GİS'te önerilir", "Yüksek dozda önerilir", "Endoskopiden sonra önerilir"], ans: 1,
+      exp: "HALT-IT'te TXA kanamaya bağlı mortaliteyi ve tekrar kanamayı azaltmadı, venöz tromboemboliyi artırdı; akut üst ve alt GİS kanamada önerilmez.", ref: "TATD-AKOM 2024 TXA rehberi; HALT-IT" },
+    { id: "tx3", card: "txa", stem: "HALT-IT çalışmasında TXA grubunda plaseboya göre anlamlı artan olay hangisidir?",
+      opts: ["Arteriyel tromboemboli", "Venöz tromboemboli", "Kanamaya bağlı ölüm", "Tekrar kanama", "Böbrek yetmezliği"], ans: 1,
+      exp: "Arteriyel olaylar benzerken venöz tromboembolik olaylar TXA grubunda anlamlı yüksekti.", ref: "TATD-AKOM 2024 TXA rehberi; HALT-IT" },
+    { id: "tx4", card: "txa", stem: "Motosiklet kazası, KB 80/50, pelvis kırığı ve aktif kanama. TXA için doğru yaklaşım hangisidir?",
+      opts: ["Verilmez", "Erken dönemde verilir", "Yalnız kafa travması varsa", "24 saat sonra", "Yalnız cerrahiden sonra"], ans: 1,
+      exp: "Kanamalı veya kanama riski yüksek multitravmada erken dönemde TXA önerilir; CRASH-2'de kanamaya bağlı ölümler azaldı.", ref: "TATD-AKOM 2024 TXA rehberi; CRASH-2" },
+    { id: "tx5", card: "txa", stem: "CRASH-2'de 28 günlük mortalite TXA ve plasebo gruplarında ne bulunmuştur?",
+      opts: ["%5 ve %10", "%14,5 ve %16", "%25 ve %25", "%30 ve %20", "Fark yok, %16 ve %16"], ans: 1,
+      exp: "TXA grubunda %14,5, plasebo grubunda %16 ölüm görüldü; fark TXA lehine anlamlıydı ve kanamaya bağlı ölümlerdeki azalmadan kaynaklandı.", ref: "TATD-AKOM 2024 TXA rehberi; CRASH-2" },
+    { id: "tx6", card: "txa", stem: "Düşme sonrası GKS 14, BT'de küçük subdural hematom. TXA için öneri hangisidir?",
+      opts: ["Önerilmez", "Önerilir", "Yalnız GKS düşerse", "Kontrendikedir", "Yalnız antikoagülan kullanıyorsa"], ans: 1,
+      exp: "Herhangi bir kafa içi kanaması olan hafif TBH (GKS 13-15) hastasında TXA önerilir (orta kanıt).", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx7", card: "txa", stem: "Düşme sonrası GKS 15, BT normal. TXA için öneri hangisidir?",
+      opts: ["Önerilir", "Önerilmez", "Düşünülebilir", "Yalnız yaşlıda", "Yalnız kusma varsa"], ans: 1,
+      exp: "Kafa içi kanaması olmayan hafif TBH'de (GKS 13-15) TXA önerilmez.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx8", card: "txa", stem: "Orta şiddette TBH'de (GKS 9-12) TXA için öneri hangisidir?",
+      opts: ["Önerilmez", "Önerilir", "Kontrendikedir", "Yalnız BT'de kanama yoksa", "Yalnız 12 saat sonra"], ans: 1,
+      exp: "GKS 9-12 olan orta TBH'de TXA önerilir (orta kanıt).", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx9", card: "txa", stem: "Ağır TBH'de (GKS <9) CRASH-3 sonucu ve rehber önerisi hangisidir?",
+      opts: ["Mortalite azaldı; güçlü öneri", "28 günlük mortalitede anlamlı fark yok; düşünülebilir", "Mortalite arttı; karşıt öneri", "Tromboz arttı; kontrendike", "Çalışılmadı"], ans: 1,
+      exp: "CRASH-3'te birincil sonlanım olan 28 günlük mortalitede fark yoktu; rehber ağır TBH'de TXA'nın düşünülebileceğini söyler.", ref: "TATD-AKOM 2024 TXA rehberi; CRASH-3" },
+    { id: "tx10", card: "txa", stem: "Ani baş ağrısı ve BT'de subaraknoid kanama; anevrizma tedavisi bekleniyor. TXA için öneri hangisidir?",
+      opts: ["Önerilir", "Nontravmatik SAK'ta önerilmez", "Yalnız ilk 3 saatte", "Nebulize verilir", "Yüksek dozda önerilir"], ans: 1,
+      exp: "Nontravmatik subaraknoid kanamada TXA önerilmez.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx11", card: "txa", stem: "Hipertansif spontan intraserebral kanamada TXA için öneri hangisidir?",
+      opts: ["Önerilir", "Önerilmez", "Düşünülebilir", "Yalnız antikoagülan kullanıyorsa", "Yalnız ventriküle açılmışsa"], ans: 1,
+      exp: "Nontravmatik intraserebral hemorajide TXA önerilmez.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx12", card: "txa", stem: "Masif olmayan hemoptizide bronşiyal arter embolizasyonu birkaç saat gecikecek. TXA için yaklaşım hangisidir?",
+      opts: ["Kontrendikedir", "Düşünülebilir", "Güçlü öneri", "Yalnız masif hemoptizide", "Yalnız oral"], ans: 1,
+      exp: "Non-masif hemoptizide embolizasyon veya bronkoskopi gibi girişimlerin gecikeceği vakalarda TXA düşünülebilir.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx13", card: "txa", stem: "Masif hemoptizide TXA için rehber görüşü hangisidir?",
+      opts: ["Güçlü öneri", "Yeterli kanıt yok", "Karşıt öneri", "Nebulize zorunlu", "IV zorunlu"], ans: 1,
+      exp: "Masif hemoptizide TXA tedavisi için yeterli kanıt yoktur.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx14", card: "txa", stem: "Hemoptizide nebulize ve IV TXA karşılaştırmasında rehberin tutumu hangisidir?",
+      opts: ["Nebulize üstündür, tercih edilir", "Birbirine üstünlüğü yoktur; yol önerisi yapılmaz", "IV üstündür", "İkisi birlikte verilir", "Nebulize kontrendikedir"], ans: 1,
+      exp: "Nebulize yol küçük çalışmalarda üstün görünse de örneklem küçük ve IV dozları standardın altında olduğundan panel yol önerisi yapmaz; birbirine üstünlükleri yoktur.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx15", card: "txa", stem: "Anterior epistaksiste TXA için öneri hangisidir?",
+      opts: ["IV TXA önerilir", "Lokal TXA önerilir", "TXA kontrendikedir", "Yalnız posterior kanamada", "Yalnız oral"], ans: 1,
+      exp: "Epistakside lokal TXA önerilir; TXA'lı tamponla 10 dakikada kanamanın durma oranı anterior tampondan yüksek bulunmuştur.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx16", card: "txa", stem: "TXA'nın travmada hedeflenmesi gereken hasta grubu için panelin vurgusu hangisidir?",
+      opts: ["Tüm travma hastaları", "Ölümün kanamaya bağlı olabileceğinden endişe edilen, kanayan veya hemorajik şok riski olan hastalar", "Yalnız kafa travmalılar", "Yalnız çocuklar", "Yalnız penetran travma"], ans: 1,
+      exp: "Çalışmaların popülasyonu hemorajik şokta veya şok riskinde olan hastalardır; TXA tüm multitravmalara değil, mortalitesi kanama kaynaklı olabilecek hastalara verilir.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx17", card: "txa", stem: "TXA'nın etki mekanizması hangisidir?",
+      opts: ["Trombin inhibisyonu", "Plazminojen aktivasyonunun inhibisyonu (antifibrinolitik)", "Faktör Xa inhibisyonu", "Trombosit aktivasyonu", "Vitamin K antagonizması"], ans: 1,
+      exp: "TXA plazminojen inhibisyonu yapan antifibrinolitik bir ilaçtır.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx18", card: "txa", stem: "Travma hastalarında CRASH-2 ve PATCH verileriyle yapılan meta-analizde vasküler oklüzif olaylar için sonuç hangisidir?",
+      opts: ["Belirgin artış", "Artış yok", "Yalnız inme arttı", "Yalnız MI arttı", "Değerlendirilmedi"], ans: 1,
+      exp: "PATCH ve CRASH-2 meta-analizinde TXA plaseboya göre vasküler oklüzif olay sıklığını artırmadı.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx19", card: "txa", stem: "Aşağıdakilerden hangisinde TXA önerilir?",
+      opts: ["Akut alt GİS kanama", "Spontan intraserebral kanama", "Kafa içi kanaması olmayan GKS 15 kafa travması", "Kanayan multitravma", "Anevrizmal SAK"], ans: 3,
+      exp: "Kanamalı veya kanama riski yüksek multitravmada erken TXA önerilir; diğerlerinde önerilmez.", ref: "TATD-AKOM 2024 TXA rehberi" },
+    { id: "tx20", card: "txa", stem: "Yüksekten düşme; GKS 11, BT'de kontüzyon, ayrıca dalak laserasyonu ve hipotansiyon var. TXA için en doğru karar hangisidir?",
+      opts: ["Verilmez, kafa içi kanama var", "Verilir; hem kanayan multitravma hem orta TBH endikasyonu var", "Yalnız cerrahiden sonra", "Yalnız nebulize", "Yalnız GKS 13 üzerindeyse"], ans: 1,
+      exp: "Kanayan multitravma (erken TXA önerilir) ve GKS 9-12 orta TBH (önerilir) birlikte olduğundan 1 g bolus + 1 g/8 saat verilir.", ref: "TATD-AKOM 2024 TXA rehberi" }
+  ]
+});
+
+  // 34-oksijen.js
+T({
+  sources: {
+    OKSIJEN: { name: "Acil tıp ders sunumu: oksijen tedavisi", file: "Oksijen tedavisi sunumu.pdf", ref: "Klinik ders sunumu (asistan klasörü)", year: 2026 }
+  },
+  card: {
+    id: "oksijen",
+    title: "Oksijen tedavisi ve NIV",
+    cat: "havayolu",
+    src: "OKSIJEN",
+    checked: "22 Aralık 2026",
+    tags: "oksijen tedavisi hedef satürasyon nazal kanül venturi rezervuarlı maske NRB HFNC yüksek akım NIV CPAP BiPAP hiperoksemi haldane hiperkapni KOAH PIFR trakeostomi",
+    lead: "Oksijen bir ilaçtır: endikasyonu, hedefi ve dozu olmalı. Çoğu akut hastada hedef SpO2 %94-98, hiperkapni riskinde %88-92. Normoksemik hastaya rutin oksijen yok; kötüleşen hastada yalnız akımı artırma, ventilasyon desteğini değerlendir.",
+    sections: [
+      { h: "Hedefler", items: [
+        "<b>%94-98:</b> çoğu akut hipoksemik hasta.",
+        "<b>%88-92:</b> KOAH, obezite hipoventilasyonu, nöromüsküler veya göğüs duvarı hastalığı; kan gazı beklenirken.",
+        "<b>Yüksek konsantrasyon:</b> preoksijenizasyon, kardiyak arrest (ROSC sonrası hızla titre), CO zehirlenmesi (pulse oksimetri yanıltıcı normal).",
+        "Normoksemik AKS veya inme hastasına alışkanlıkla oksijen verilmez; hipoksemisiz dispne oksijen endikasyonu değildir.",
+        "Hiperoksemi: sistemik ve koroner vazokonstriksiyon, absorpsiyon atelektazisi, oksijen toksisitesi. SpO2 %100 iken PaO2 bilinemez; hedefe ulaşınca FiO2 azaltılır."
+      ]},
+      { h: "Oksijen kaynaklı hiperkapni", items: [
+        "Mekanizma yalnız 'hipoksik dürtünün kaybı' değildir: yüksek FiO2 hipoksik pulmoner vazokonstriksiyonu kaldırır, V/Q uyumsuzluğu artar; <b>Haldane etkisi</b> ile oksijenlenmiş Hb'nin CO2 taşıma kapasitesi azalır.",
+        "Yönetim: oksijeni ani kesme; %88-92'ye kontrollü titre et, kan gazı al. Asidozlu hiperkapnik yetmezlik sürüyorsa BiPAP."
+      ]},
+      { h: "Cihazlar", items: [
+        "<b>Nazal kanül:</b> 1-6 L/dk, FiO2 yaklaşık %24-40, değişken; stabil, hafif hipoksemik hasta.",
+        "<b>Basit maske:</b> 5-10 L/dk, FiO2 %35-60; 5 L/dk altında CO2 geri solunması.",
+        "<b>Venturi:</b> sabit performanslı, adaptöre göre %24-60; gücü yüksek oksijen değil, öngörülebilir FiO2. Hiperkapni riskinde ideal.",
+        "<b>Rezervuarlı maske (NRB):</b> 10-15 L/dk, balon inspiryumda çökmemeli; kritik hipoksemi ve preoksijenizasyonda ilk seçenek ama %100 garantisi yok.",
+        "Düşük akımlı sistemlerde hastanın inspiratuvar akım hızı (PIFR) cihaz akımını aşarsa oda havası çekilir, gerçek FiO2 düşer.",
+        "<b>HFNC:</b> ısıtılmış nemli gaz, 60 L/dk'ya kadar, FiO2 %21-100; PIFR'yi karşılar, ölü boşluğu yıkar, küçük PEEP. Konvansiyonel oksijenle hedefe ulaşamayan hipoksemik yetmezlikte; entübasyonu geciktirmemeli.",
+        "Nebülizatör oksijen cihazı değildir (6-8 L/dk); hiperkapni riskinde hava ile nebül + ayrı kontrollü oksijen.",
+        "Kısa süreli standart oksijende rutin nemlendirme gerekmez; HFNC ve yapay havayolunda gerekir.",
+        "<b>Trakeostomi:</b> oksijen doğrudan stomaya; trakeostomi maskesi veya T-parça. Aspirasyon, kanül açıklığı ve stoma kontrolü oksijen kadar önemlidir."
+      ]},
+      { h: "NIV", items: [
+        "<b>CPAP:</b> tek basınç; alveol açılımı ve oksijenasyon. Klasik kullanım kardiyojenik akciğer ödemi; hiperkapniyi BiPAP kadar düzeltmez.",
+        "<b>BiPAP:</b> IPAP-EPAP farkı basınç desteğidir, tidal volüm ve alveoler ventilasyonu artırıp PaCO2'yi düşürür. En güçlü endikasyon KOAH alevlenmesi + akut respiratuvar asidoz (pH ≤7,35, PaCO2 >45).",
+        "Pozitif intratorasik basınç venöz dönüşü ve LV ardyükünü azaltır: kardiyojenik ödemde CPAP veya BiPAP (şok yoksa).",
+        "Astımda rutin değil; seçilmiş, yakın izlenen hastada deneme.",
+        "<b>NIV yapılmaz:</b> arrest, havayolunu koruyamama, sekresyonu temizleyememe, aktif kusma, ağır bilinç bozukluğu veya kontrolsüz ajitasyon, yüz travması veya maske uyumsuzluğu, belirgin hemodinamik instabilite veya ciddi aritmi.",
+        "Her başlangıçta başarısızlık kriteri ve entübasyon planı hazır olmalı; kötüleşen pH, solunum işi, mental durum veya hemodinami NIV başarısızlığıdır."
+      ]},
+      { h: "Uzun süreli oksijen", items: [
+        "Akut hastalıkta tek düşük SpO2 ile ev oksijeni kararı verilmez; karar tedavi optimize edildikten sonra stabil kronik hipoksemiye göre.",
+        "Klasik eşik: oda havasında PaO2 ≤55 mmHg veya SpO2 ≤%88."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ok1", card: "oksijen", stem: "KOAH öyküsü olan dispneik hastada kan gazı beklenirken hedef SpO2 hangisidir?",
+      opts: ["%100", "%94-98", "%88-92", "%80-85", "%96 üzeri"], ans: 2,
+      exp: "Hiperkapni riski olan hastalarda (KOAH, obezite hipoventilasyonu, nöromüsküler hastalık) hedef %88-92'dir ve kan gazı alınır.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok2", card: "oksijen", stem: "KOAH hastasında yüksek oksijenle PaCO2 artışının ana mekanizmaları hangisidir?",
+      opts: ["Yalnız hipoksik solunum dürtüsünün kaybı", "Hipoksik pulmoner vazokonstriksiyonun kalkmasıyla V/Q bozulması ve Haldane etkisi", "Bronkospazm", "Metabolik alkaloz", "Diyafram yorgunluğu"], ans: 1,
+      exp: "Yüksek FiO2 hipoksik pulmoner vazokonstriksiyonu azaltıp V/Q uyumsuzluğunu artırır; Haldane etkisiyle oksijenlenmiş Hb daha az CO2 taşır. 'Hipoksik dürtü kaybı' aşırı basitleştirmedir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok3", card: "oksijen", stem: "Yüksek oksijen alan KOAH hastasında PaCO2 yükselmiş. İlk yapılması gereken hangisidir?",
+      opts: ["Oksijeni hemen kesmek", "Oksijeni %88-92 hedefine kontrollü titre etmek ve kan gazı almak; asidoz sürerse BiPAP", "Bikarbonat vermek", "Akımı artırmak", "Sedasyon"], ans: 1,
+      exp: "Oksijen ani kesilmez; %88-92'ye kontrollü titre edilir, kan gazı alınır. Asidozlu hiperkapnik yetmezlik sürerse BiPAP.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok4", card: "oksijen", stem: "SpO2 %97 olan, göğüs ağrılı STEMI hastasına oksijen için doğru yaklaşım hangisidir?",
+      opts: ["Rutin 4 L/dk nazal kanül", "Normoksemik hastada rutin oksijen verilmez", "Rezervuarlı maske", "HFNC", "CPAP"], ans: 1,
+      exp: "Normoksemik AKS veya inme hastasına sadece alışkanlıkla oksijen verilmez; hiperoksemi koroner vazokonstriksiyon yapabilir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok5", card: "oksijen", stem: "Takipneik hastaya 6 L/dk nazal kanülle oksijen veriliyor ama satürasyon yükselmiyor. Açıklama hangisidir?",
+      opts: ["Cihaz bozuk", "Hastanın inspiratuvar akım hızı cihaz akımını aşınca oda havası çekilir, gerçek FiO2 düşer", "Oksijen fazla", "Haldane etkisi", "Nemlendirme eksik"], ans: 1,
+      exp: "Düşük akımlı sistemlerde FiO2 sabit değildir; PIFR toplam gaz akımını aşarsa oda havası karışır. İhtiyaç arttıkça Venturi, NRB, HFNC veya ventilasyon desteğine geçilir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok6", card: "oksijen", stem: "Hiperkapni riski olan hastada öngörülebilir, kontrollü FiO2 için en uygun cihaz hangisidir?",
+      opts: ["Basit yüz maskesi", "Venturi maske", "Rezervuarlı maske", "Nazal kanül 6 L/dk", "Nebülizatör"], ans: 1,
+      exp: "Venturi sabit performanslı bir sistemdir; gücü yüksek oksijen değil, öngörülebilir FiO2'dir. Hiperkapni riskinde en değerli kullanımıdır.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok7", card: "oksijen", stem: "Basit yüz maskesinde akımın 5 L/dk altına düşürülmemesinin nedeni hangisidir?",
+      opts: ["FiO2 %100 olur", "CO2 geri solunması riski", "Maske ısınır", "Nem azalır", "Gürültü"], ans: 1,
+      exp: "Basit maske 5-10 L/dk ile kullanılır; 5 L/dk'nın altında maskede biriken CO2 geri solunur.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok8", card: "oksijen", stem: "Rezervuarlı maskeyle 15 L/dk oksijene rağmen hedef satürasyona ulaşılamıyor. Sonraki adım hangisidir?",
+      opts: ["Akımı 25 L/dk'ya çıkarmak", "HFNC, NIV veya entübasyonu değerlendirmek", "Nazal kanül eklemek", "Beklemek", "Nebülizatöre geçmek"], ans: 1,
+      exp: "NRB ile hedefe ulaşılamıyorsa yalnız akımı artırmaya devam edilmez; HFNC, NIV veya entübasyon değerlendirilir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok9", card: "oksijen", stem: "HFNC'nin konvansiyonel oksijene üstünlüğünü açıklamayan hangisidir?",
+      opts: ["Hastanın inspiratuvar akımını karşılayıp FiO2'yi stabilleştirmesi", "Nazofaringeal ölü boşluğu yıkaması", "Küçük PEEP etkisi", "Isıtılmış nemli gazla konfor", "Güvenilir yüksek tidal volüm ve CO2 temizliği sağlayan basınç desteği vermesi"], ans: 4,
+      exp: "HFNC PIFR'yi karşılar, ölü boşluğu yıkar ve küçük PEEP sağlar; basınç desteğiyle tidal volümü artıran BiPAP'tır.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok10", card: "oksijen", stem: "KOAH alevlenmesi; pH 7,28, PaCO2 68, bilinci açık ve koopere. Tercih edilecek destek hangisidir?",
+      opts: ["CPAP", "BiPAP", "Rezervuarlı maske", "HFNC tek başına", "Hemen entübasyon"], ans: 1,
+      exp: "KOAH alevlenmesi + akut respiratuvar asidoz (pH ≤7,35, PaCO2 >45) BiPAP'ın en güçlü endikasyonudur; IPAP-EPAP farkı ventilasyonu artırıp PaCO2'yi düşürür.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok11", card: "oksijen", stem: "CPAP'ın hiperkapniyi BiPAP kadar düzeltememesinin nedeni hangisidir?",
+      opts: ["PEEP sağlamaz", "İnspiratuvar basınç desteği sağlamaz", "Oksijen veremez", "Maske uyumsuz", "Venöz dönüşü artırır"], ans: 1,
+      exp: "CPAP tek ve sürekli basınçtır; alveol açılımı ve oksijenasyon sağlar ama inspiratuvar basınç desteği vermez.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok12", card: "oksijen", stem: "Akut kardiyojenik akciğer ödeminde pozitif basınçlı ventilasyonun hemodinamik yararı hangisidir?",
+      opts: ["Venöz dönüşü ve sol ventrikül ardyükünü azaltması", "Kalp hızını artırması", "Sistemik direnci artırması", "Preload artırması", "Kontraktiliteyi doğrudan artırması"], ans: 0,
+      exp: "Pozitif intratorasik basınç venöz dönüşü ve LV ardyükünü azaltır; şok yoksa CPAP veya BiPAP kullanılır.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok13", card: "oksijen", stem: "NIV için kontrendikasyon olmayan hangisidir?",
+      opts: ["Aktif kusma", "Havayolunu koruyamama", "Belirgin hemodinamik instabilite", "Yüz travması", "Bilinci açık, koopere KOAH hastasında hiperkapni"], ans: 4,
+      exp: "Arrest, havayolunu koruyamama, sekresyon temizleyememe, kusma, ağır bilinç bozukluğu, yüz travması ve instabilite NIV'i engeller; koopere hiperkapnik KOAH klasik endikasyondur.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok14", card: "oksijen", stem: "CO zehirlenmesinde oksijen tedavisiyle ilgili hangisi doğrudur?",
+      opts: ["SpO2 normalse oksijen gerekmez", "Pulse oksimetri yanıltıcı normal görünebilir; yüksek konsantrasyon oksijen verilir", "Hedef %88-92", "Nazal kanül yeterli", "Oksijen kontrendike"], ans: 1,
+      exp: "CO zehirlenmesinde pulse oksimetri normal görünebilir; SpO2'ye güvenilmez, yüksek konsantrasyonda oksijen verilir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok15", card: "oksijen", stem: "Hiperkapni riskli astım-KOAH hastasına salbutamol nebülü verilecek. Önerilen uygulama hangisidir?",
+      opts: ["8 L/dk oksijenle nebül", "Mümkünse hava ile nebül ve ayrı kontrollü oksijen", "Nebül kontrendike", "Rezervuarlı maske ile nebül", "Oksijeni kesip nebül"], ans: 1,
+      exp: "Nebülizatör güvenilir oksijen cihazı değildir ve oksijenle 6-8 L/dk kullanır; hiperkapni riskinde hava ile nebül + ayrı kontrollü oksijen tercih edilir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok16", card: "oksijen", stem: "Trakeostomili hipoksemik hastada oksijen nasıl verilir ve öncelikle ne kontrol edilir?",
+      opts: ["Yüz maskesiyle; kanül önemsiz", "Doğrudan stomaya (trakeostomi maskesi veya T-parça); sekresyon, kanül açıklığı ve stoma değerlendirilir", "Nazal kanülle", "Yalnız NIV ile", "Transtrakeal kronik oksijenle"], ans: 1,
+      exp: "Oksijen yüz veya nazal yoldan değil, doğrudan trakeostomi açıklığına verilir; aspirasyon ve kanül açıklığı oksijen kadar önemlidir. Transtrakeal oksijen akut cihaz değildir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok17", card: "oksijen", stem: "Acilde kısa süreli nazal kanül oksijeninde nemlendirme için doğru ifade hangisidir?",
+      opts: ["Her zaman gereklidir", "Çoğu hastada rutin gerekmez; HFNC ve yapay havayolunda gerekir", "Hiçbir durumda gerekmez", "Yalnız çocuklarda", "Yalnız düşük akımda"], ans: 1,
+      exp: "Kısa süreli düşük-orta akımda rutin nemlendirme gerekmez; HFNC'de her zaman ısıtılmış-nemli gaz, trakeostomi ve yapay havayolunda nemlendirme gerekir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok18", card: "oksijen", stem: "Pnömoniyle yatan hastada taburculukta SpO2 %89. Ev oksijeni kararı için doğru yaklaşım hangisidir?",
+      opts: ["Kalıcı ev oksijeni reçete edilir", "Akut hastalıkta tek düşük değerle karar verilmez; tedavi sonrası stabil dönemde yeniden değerlendirilir", "Oksijen gerekmez, takip yok", "Noktürnal oksijen otomatik verilir", "HFNC evde başlanır"], ans: 1,
+      exp: "Uzun süreli oksijen kararı stabil kronik hipoksemiye dayanır; akut dönemde tek düşük SpO2 ile verilmez. Klasik eşik oda havasında PaO2 ≤55 mmHg veya SpO2 ≤%88.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok19", card: "oksijen", stem: "Akut hipoksemik solunum yetmezliğinde HFNC başlandı; 1 saat sonra solunum sayısı ve işi artıyor, bilinç bulanıklaşıyor. Doğru karar hangisidir?",
+      opts: ["Akımı artırıp beklemek", "Entübasyonu geciktirmemek", "Nazal kanüle dönmek", "Sedasyon vermek", "Venturi eklemek"], ans: 1,
+      exp: "HFNC başladıktan sonra erken yeniden değerlendirilir; kötüleşen hastada HFNC entübasyonu geciktirmemelidir.", ref: "Oksijen tedavisi sunumu" },
+    { id: "ok20", card: "oksijen", stem: "SpO2 %100 olan hastada hiperoksemiyle ilgili hangisi doğrudur?",
+      opts: ["PaO2 normaldir", "PaO2'nin ne kadar yüksek olduğu bilinemez; hedefe ulaşınca FiO2 azaltılır", "Ek FiO2 artışı fayda sağlar", "Absorpsiyon atelektazisi olmaz", "Koroner akımı artırır"], ans: 1,
+      exp: "Pulse oksimetri üst sınırı göstermez; PaO2 için AKG gerekir. Hiperoksemi vazokonstriksiyon ve absorpsiyon atelektazisi yapar; hedefe ulaşınca FiO2 azaltılır.", ref: "Oksijen tedavisi sunumu" }
+  ]
+});
 })();
