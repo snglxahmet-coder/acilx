@@ -170,7 +170,7 @@ window.ACILX_ALGOS = [
 window.ACILX_VAKA = {
   stemi: { title: "İlçede gece", set: "STEMI, PKG'siz hastane", cards: ["aks"], algos: ["stemi"], calcs: ["stemi-litik"] },
   pe: { title: "Sağ kalp", set: "Akut PE", cards: ["pe"], algos: ["pe"], calcs: ["pe-kategori", "spesi"] },
-  koah: { title: "Nefesi tükenen", set: "KOAH alevlenmesi", cards: [], algos: [], calcs: [] },
+  koah: { title: "Nefesi tükenen", set: "KOAH alevlenmesi", cards: ["koah"], algos: [], calcs: [] },
   inme: { title: "Saat işliyor", set: "Akut iskemik inme", cards: [], algos: [], calcs: [] },
   travma: { title: "Kırmızı alan", set: "Çoklu travma, hemorajik şok", cards: [], algos: [], calcs: [] }
 };

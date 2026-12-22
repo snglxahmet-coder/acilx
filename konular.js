@@ -407,4 +407,348 @@ T({
       exp: "Geniş QRS'li düzenli taşikardilerin yaklaşık %80'i VT. VT'ye verapamil vermek hemodinamik kollapsa yol açabilir; SVT'ye amiodaron ya da kardiyoversiyon uygulamanın ciddi zararı yoktur.", ref: "Taşiaritmi derlemesi, 3.3" }
   ]
 });
+
+  // 04-bradikardi.js
+T({
+  sources: {
+    BRD: { name: "Bradikardi: acil serviste tanı ve tedavi (asistan ders sunumu; AHA 2025, ERC 2025, ESC 2021, ACC/AHA/HRS 2018)", file: "Bradikardi — Acil Serviste Tanı ve Tedavi.pptx.pdf", ref: "Asistan eğitim dersi, 2024-2026", year: 2025 }
+  },
+  card: {
+    id: "bradikardi",
+    title: "Bradikardi ve AV bloklar",
+    cat: "kardiyo",
+    src: "BRD",
+    src2: "AHA25",
+    checked: "22 Aralık 2026",
+    tags: "bradikardi av blok mobitz wenckebach tam blok atropin pacing transkütan dopamin epinefrin beta bloker kalsiyum kanal blokeri zehirlenme hiperkalemi hasta sinüs",
+    lead: "Kalp hızını değil hastayı tedavi et: instabilite varsa atropin, yanıt yoksa adrenerjik infüzyon ya da pacing; geniş QRS'li blokta atropine güvenme.",
+    sections: [
+      { h: "Tanım ve instabilite", items: [
+        "Bradikardi <60/dk; klinik anlam genellikle <50/dk. Sporcuda ve uykuda fizyolojik olabilir.",
+        "Tedavi gerektiren bulgular: hipotansiyon, bilinç değişikliği, şok bulguları, iskemik göğüs ağrısı, akut kalp yetmezliği.",
+        "Nedenler: yaşla iletim sistemi dejenerasyonu (en sık), inferior MI, ilaçlar (beta bloker, KKB, digoksin, amiodaron, opioid), hipotiroidi, hiperkalemi, hipotermi, artmış KİBAS (Cushing: hipertansiyon + bradikardi + düzensiz solunum).",
+        "AHA 2025: geri döndürülebilir nedenleri değerlendir ve tedavi et (1)."
+      ]},
+      { h: "EKG ayrımı", items: [
+        "<b>1. derece:</b> PR >200 ms sabit, her P'yi QRS izler; genellikle tedavi gerekmez. PR >300 ms ve semptomatikse pacing düşünülebilir (2a).",
+        "<b>Mobitz I (Wenckebach):</b> PR giderek uzar, sonra QRS düşer; QRS dar, blok AV düğümde, genellikle iyi huylu.",
+        "<b>Mobitz II:</b> PR sabit, aniden QRS düşer; QRS çoğu kez geniş, blok His-Purkinje düzeyinde; tam bloğa ilerleme riski yüksek, kalıcı pil gerekir.",
+        "<b>3. derece:</b> P ve QRS birbirinden bağımsız, atriyum hızı ventrikülden yüksek. Kavşak kaçışı dar QRS 40-60/dk; ventriküler kaçış geniş QRS 20-40/dk ve instabil.",
+        "<b>2:1 blok:</b> PR uzaması görülemez. Dar QRS büyük olasılıkla tip I, geniş QRS tip II. Atropin ya da egzersizle düzeliyorsa tip I, kötüleşiyorsa tip II.",
+        "Bifasiküler blok (RBBB + sol fasiküler blok) ve alternan dal bloğu yaygın iletim hastalığını gösterir; senkopta pil endikasyonu."
+      ]},
+      { h: "Tedavi basamakları [AHA 2025 Part 9]", items: [
+        "<b>Atropin 1 mg IV</b>, 3-5 dakikada bir, toplam 3 mg (AHA 2025; ERC 0,5 mg). Hemodinamik bozukluklu bradikardide makul (2a).",
+        "Atropin sinüs bradikardisi ve AV düğüm bloklarında etkili; <b>Mobitz II ve geniş QRS'li tam blokta etkisiz</b>. MI ve hipoksemide miyokard O2 tüketimini artırabilir.",
+        "Atropine yanıt yoksa: <b>dopamin 5-20 µg/kg/dk</b> ya da <b>epinefrin 2-10 µg/dk</b> infüzyon, ya da transkütan pacing (2b); transvenöz pil hazırlanırken köprü.",
+        "Dirençli instabil bradikardide geçici transvenöz pacing (2a). Damar yolu yoksa instabil yüksek dereceli blokta acil pacing düşünülebilir.",
+        "<b>Transkütan pacing:</b> pedler anteroposterior ya da anteriyor-apikal; hız 70/dk ile başla; akımı elektriksel ve mekanik yakalama sağlanana kadar artır; çoğu hastada sedasyon gerekir."
+      ]},
+      { h: "Özel nedenler", items: [
+        "<b>Beta bloker zehirlenmesi:</b> bradikardi + hipotansiyon + hipoglisemi. <b>KKB zehirlenmesi:</b> bradikardi + hipotansiyon + hiperglisemi.",
+        "İkisinde de: ilk 1 saatte aktif kömür, yüksek doz insülin (1 Ü/kg bolus, 1 Ü/kg/saat), kalsiyum tuzları, glukagon (beta blokerde 3-10 mg IV, sonra 3-5 mg/saat), norepinefrin ya da epinefrin; dirençli şokta %20 lipid 1,5 mL/kg, ECMO.",
+        "<b>Hiperkalemi:</b> sivri T, PR uzaması, QRS genişlemesi, P kaybı. Atropin ve pacing çoğu kez işe yaramaz; kalsiyum, insülin-glukoz, diyaliz.",
+        "<b>Hipotermi:</b> Osborn (J) dalgası, uzamış aralıklar. Atropin ve pacing çoğu kez etkisiz; kontrollü ısıtma.",
+        "Kalıcı pil (Sınıf I): semptomatik sinüs düğümü disfonksiyonu, semptomatik tam blok, Mobitz II (semptomdan bağımsız), yüksek dereceli blok, alternan dal bloğu."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "br1", card: "bradikardi", stem: "74 yaşında hasta, baş dönmesi; nabız 38/dk, KB 78/44, konfüze. EKG'de dar QRS'li sinüs bradikardisi. İlk ilaç ve dozu hangisidir?",
+      opts: ["Atropin 0,5 mg, toplam 1 mg", "Atropin 1 mg IV, 3-5 dakikada bir, toplam 3 mg", "Adenozin 6 mg", "Epinefrin 1 mg bolus", "İzoproterenol bolus"], ans: 1,
+      exp: "AHA 2025 atropin dozunu 1 mg, 3-5 dakikada bir, en fazla 3 mg olarak verir; ERC 0,5 mg ile başlar. Dar QRS'li sinüs bradikardisinde atropin etkilidir.", ref: "Bradikardi sunumu, ACLS algoritması; AHA 2025 Part 9" },
+    { id: "br2", card: "bradikardi", stem: "EKG'de PR aralığı sabit, ara ara QRS düşüyor, QRS 140 ms. Hasta hipotansif. Hangisi doğrudur?",
+      opts: ["Wenckebach; atropin büyük olasılıkla yeterli", "Mobitz II; atropin büyük olasılıkla etkisiz, erken pacing hazırlığı", "1. derece blok; tedavi gerekmez", "Kavşak ritmi; izlem", "Sinüs aritmisi; tedavi gerekmez"], ans: 1,
+      exp: "Sabit PR ile birden düşen QRS ve geniş QRS His-Purkinje düzeyinde Mobitz II'yi gösterir. Atropin AV düğüme etkilidir; infranodal blokta etkisizdir, erken transkütan pacing gerekir.", ref: "Bradikardi sunumu, Mobitz II ve atropin" },
+    { id: "br3", card: "bradikardi", stem: "Mobitz I (Wenckebach) blok için hangisi doğrudur?",
+      opts: ["PR sabit, ani QRS düşmesi", "PR giderek uzar, sonra QRS düşer; blok AV düğümde ve genellikle iyi huylu", "Her zaman kalıcı pil gerekir", "QRS her zaman geniştir", "Atropin kontrendikedir"], ans: 1,
+      exp: "Wenckebach'ta PR giderek uzar ve bir QRS düşer; P-P sabit, R-R düzensiz; QRS dar. Asemptomatik ise tedavi gerektirmez.", ref: "Bradikardi sunumu, Mobitz I" },
+    { id: "br4", card: "bradikardi", stem: "Tam AV bloklu hastada geniş QRS'li kaçış ritmi 28/dk. Bu ritim için hangisi doğrudur?",
+      opts: ["Kavşak kaçışıdır, stabildir", "Ventriküler kaçıştır, instabildir; atropine yanıt beklenmez", "Atropin ilk ve kesin tedavidir", "Pacing kontrendikedir", "Tedavi gerekmez"], ans: 1,
+      exp: "Ventriküler kaçış geniş QRS'li ve 20-40/dk'dır, instabildir. Kavşak kaçışı dar QRS 40-60/dk'dır. Geniş QRS'li bradikardide atropin etkisizdir, erken pacing gerekir.", ref: "Bradikardi sunumu, 3. derece AV blok" },
+    { id: "br5", card: "bradikardi", stem: "2:1 AV blokta tipini ayırmaya yardımcı bulgu hangisidir?",
+      opts: ["PR'nin giderek uzaması", "QRS genişliği ve atropine yanıt: dar QRS ve atropinle düzelme tip I'i düşündürür", "P dalgası morfolojisi", "Hastanın yaşı", "Troponin düzeyi"], ans: 1,
+      exp: "2:1 blokta ardışık iletim olmadığı için PR uzaması görülemez. Dar QRS ve atropin ya da egzersizle düzelme tip I, geniş QRS ve kötüleşme tip II lehinedir; kesin ayrım için elektrofizyolojik çalışma gerekebilir.", ref: "Bradikardi sunumu, 2:1 AV blok" },
+    { id: "br6", card: "bradikardi", stem: "Atropine yanıt vermeyen instabil bradikardide transvenöz pil hazırlanırken köprü tedavi seçenekleri hangisidir?",
+      opts: ["Adenozin veya verapamil", "Dopamin 5-20 µg/kg/dk ya da epinefrin 2-10 µg/dk infüzyonu ya da transkütan pacing", "Amiodaron yükleme", "Magnezyum 2 g", "Digoksin"], ans: 1,
+      exp: "Atropine yanıtsız bradikardide IV adrenerjik agonistler (dopamin, epinefrin) ya da transkütan pacing düşünülebilir (2b); medikal tedaviye dirençli persistan instabil bradikardide geçici transvenöz pacing makul (2a).", ref: "AHA 2025 Part 9, bradikardi; bradikardi sunumu" },
+    { id: "br7", card: "bradikardi", stem: "Transkütan pacing uygulamasında hangisi doğrudur?",
+      opts: ["Hız 40/dk ile başlanır", "Elektriksel yakalama monitörde görülünce yeterlidir", "Hız 70/dk ile başlanır, akım yakalama sağlanana kadar artırılır; elektriksel ve mekanik yakalama doğrulanır", "Sedasyon kontrendikedir", "Asistolide ilk tedavidir"], ans: 2,
+      exp: "Başlangıç hızı 70/dk; akım yakalama sağlanana kadar artırılır. Monitördeki elektriksel yakalama tek başına yetmez, nabızla mekanik yakalama doğrulanır. Çoğu hastada sedasyon gerekir; yerleşmiş arrestte rutin pacing önerilmez.", ref: "Bradikardi sunumu, transkütan pacing; AHA 2025 Part 9" },
+    { id: "br8", card: "bradikardi", stem: "Bilinmeyen miktarda ilaç almış hastada nabız 40/dk, KB 70/40, kan şekeri 48 mg/dL. Hangi zehirlenme en olasıdır?",
+      opts: ["Kalsiyum kanal blokeri", "Beta bloker", "Digoksin", "Organofosfat", "TCA"], ans: 1,
+      exp: "Bradikardi + hipotansiyon + hipoglisemi beta bloker zehirlenmesini düşündürür. KKB zehirlenmesinde ise tipik olarak hiperglisemi görülür.", ref: "Bradikardi sunumu, beta bloker ve KKB zehirlenmesi" },
+    { id: "br9", card: "bradikardi", stem: "Verapamil zehirlenmesinde bradikardi, hipotansiyon ve kan şekeri 310 mg/dL var. Antidot tedavisinin temel taşlarından hangisi yanlış verilmiştir?",
+      opts: ["Kalsiyum tuzları", "Yüksek doz insülin 1 Ü/kg bolus, 1 Ü/kg/saat", "Norepinefrin", "Hiperglisemi olduğu için insülin kontrendike", "Dirençli şokta %20 lipid emülsiyonu"], ans: 3,
+      exp: "KKB zehirlenmesinde hiperglisemi tipiktir ve yüksek doz insülin tedavinin temelidir; hiperglisemi insülini engellemez (glukoz izlenerek verilir).", ref: "Bradikardi sunumu, KKB zehirlenmesi" },
+    { id: "br10", card: "bradikardi", stem: "Diyaliz hastasında nabız 36/dk, sivri T dalgaları ve geniş QRS var. En uygun ilk yaklaşım hangisidir?",
+      opts: ["Atropin 1 mg ve transkütan pacing yeterlidir", "Kalsiyum, insülin-glukoz ve diyaliz planı; atropin ve pacing çoğu kez etkisizdir", "Amiodaron", "Adenozin", "Yalnız izlem"], ans: 1,
+      exp: "Hiperkalemiye bağlı bradikardide atropin ve pacing genellikle işe yaramaz; kalsiyumla membran stabilizasyonu, insülin-glukozla potasyumu hücre içine alma ve diyaliz gerekir.", ref: "Bradikardi sunumu, hiperkalemi" },
+    { id: "br11", card: "bradikardi", stem: "Kafa travmalı hastada bilinç bozuluyor; KB 190/100, nabız 46/dk, solunumu düzensiz. Bu bradikardinin nedeni hangisidir?",
+      opts: ["İnferior MI", "Artmış kafa içi basınç (Cushing refleksi)", "Beta bloker kullanımı", "Hipotiroidi", "Vazovagal senkop"], ans: 1,
+      exp: "Hipertansiyon, bradikardi ve düzensiz solunum üçlüsü artmış kafa içi basıncı gösteren Cushing refleksidir; tedavi nedene yönelir.", ref: "Bradikardi sunumu, ekstrinsik nedenler" },
+    { id: "br12", card: "bradikardi", stem: "Aşağıdakilerden hangisi kalıcı pil için Sınıf I endikasyon DEĞİLDİR?",
+      opts: ["Semptomatik sinüs düğümü disfonksiyonu", "Mobitz II (semptomdan bağımsız)", "Alternan dal bloğu", "Asemptomatik 1. derece AV blok (PR 230 ms)", "Semptomatik 3. derece AV blok"], ans: 3,
+      exp: "Asemptomatik 1. derece blok tedavi gerektirmez. Semptomatik sinüs düğümü hastalığı, semptomatik tam blok, Mobitz II, yüksek dereceli blok ve alternan dal bloğu Sınıf I endikasyondur.", ref: "Bradikardi sunumu, kalıcı pil endikasyonları" },
+    { id: "br13", card: "bradikardi", stem: "Akut inferior MI'lı hastada nabız 42/dk, dar QRS'li 2. derece Wenckebach blok, KB 84/50. Atropin verilirken nelere dikkat edilir?",
+      opts: ["Atropin inferior MI'da kontrendikedir", "Atropin etkili olabilir ama miyokard O2 tüketimini artırabilir; gerekli en düşük doz ve yakın izlem", "Atropin yerine adenozin verilir", "Doz 3 mg tek seferde verilir", "Önce digoksin verilir"], ans: 1,
+      exp: "Dar QRS'li AV düğüm bloğunda atropin etkilidir; ancak MI ve hipoksemide miyokardın oksijen talebini artırabileceği için dikkatli kullanılır.", ref: "Bradikardi sunumu, atropin" },
+    { id: "br14", card: "bradikardi", stem: "Hasta sinüs sendromu için hangisi doğrudur?",
+      opts: ["En sık nedeni miyokardit", "Sinüs duraklaması >3 saniye, bradikardi-taşikardi sendromu görülebilir; semptomatikse kalıcı pil", "Atropinle kalıcı tedavi edilir", "Yalnız gençlerde görülür", "Ablasyon ilk tedavidir"], ans: 1,
+      exp: "Hasta sinüs sendromunda sinüs bradikardisi, >3 saniyelik duraklama, yavaş AF ve bradikardi-taşikardi sendromu görülebilir; en sık neden yaşa bağlı fibrozis, semptomatikse kalıcı pil.", ref: "Bradikardi sunumu, hasta sinüs sendromu" },
+    { id: "br15", card: "bradikardi", stem: "Beta bloker zehirlenmesinde glukagon dozu hangisidir?",
+      opts: ["0,5 mg IM", "3-10 mg IV, sonra 3-5 mg/saat infüzyon", "50 mg IV bolus", "1 mg/kg", "Glukagon kullanılmaz"], ans: 1,
+      exp: "Sunumdaki şema glukagon 3-10 mg IV, ardından 3-5 mg/saat infüzyondur; yüksek doz insülin, kalsiyum ve vazopresörlerle birlikte kullanılır.", ref: "Bradikardi sunumu, beta bloker zehirlenmesi" },
+    { id: "br16", card: "bradikardi", stem: "Akut semptomatik bradikardide AHA 2025'in 1. sınıf önerisi hangisidir?",
+      opts: ["Tüm hastalara transvenöz pil", "Geri döndürülebilir nedenlerin değerlendirilmesi ve tedavisi", "Rutin izoproterenol", "Rutin magnezyum", "Atropin 0,5 mg sınırı"], ans: 1,
+      exp: "Akut semptomatik bradikardide reversibl nedenlerin değerlendirilmesi ve tedavisi 1. sınıf öneridir; atropin 2a, adrenerjik ajanlar ve transkütan pacing 2b'dir.", ref: "AHA 2025 Part 9, bradikardi" },
+    { id: "br17", card: "bradikardi", stem: "Bifasiküler blok (RBBB + sol anteriyor fasiküler blok) olan hastada açıklanamayan senkop öyküsü var. En doğru yorum hangisidir?",
+      opts: ["Bulgular masumdur, taburcu", "Kalan tek fasikül de tutulursa tam blok gelişebilir; pil endikasyonu açısından değerlendirme", "Dal blokları bradikardi yapmaz, ilgisiz", "Atropin profilaksisi", "Yalnız ekokardiyografi yeterli"], ans: 1,
+      exp: "Bifasiküler blokta üç iletim yolundan ikisi tutulmuştur; kalan yol tutulursa tam AV blok gelişir. Senkop varsa pil endikasyonu gündeme gelir.", ref: "Bradikardi sunumu, bradikardiye ilerleyebilen iletim bozuklukları" },
+    { id: "br18", card: "bradikardi", stem: "Kor hipotermide (28 °C) bradikardisi olan hastada hangisi doğrudur?",
+      opts: ["Atropin ilk tedavidir", "Transkütan pacing ilk tedavidir", "Atropin ve pacing çoğu kez etkisizdir; kontrollü ısıtma esastır", "İzoproterenol verilir", "Bradikardi hipotermide görülmez"], ans: 2,
+      exp: "Hipotermide bradikardi sıktır ve atropin ile pacing çoğu kez işe yaramaz; tedavinin temeli kontrollü ısıtmadır. EKG'de Osborn (J) dalgası görülebilir.", ref: "Bradikardi sunumu, hipotermi" },
+    { id: "br19", card: "bradikardi", stem: "Damar yolu açılamayan, instabil yüksek dereceli AV bloklu hastada ilk yaklaşım hangisidir?",
+      opts: ["IO yol açılana kadar beklemek", "Acil pacing düşünmek", "IM atropin", "Endotrakeal atropin", "Yalnız oksijen"], ans: 1,
+      exp: "AHA 2025: instabil yüksek dereceli AV blokta IV/IO erişim yoksa acil pacing düşünülebilir (2b).", ref: "AHA 2025 Part 9, bradikardi" },
+    { id: "br20", card: "bradikardi", stem: "1. derece AV blok için hangisi doğrudur?",
+      opts: ["PR >200 ms, değişken; QRS düşer", "PR >200 ms sabit, her P'yi QRS izler; genellikle asemptomatik ve tedavi gerektirmez", "Her zaman atropin gerekir", "Mobitz II'nin erken evresidir", "Kalıcı pil Sınıf I endikasyonudur"], ans: 1,
+      exp: "1. derece blokta PR uzun ama sabittir ve iletim 1:1'dir; genellikle tedavi gerekmez. PR >300 ms ve semptom varsa pacing düşünülebilir (2a).", ref: "Bradikardi sunumu, 1. derece AV blok" }
+  ]
+});
+
+  // 05-koah.js
+T({
+  sources: {
+    GOLD26: { name: "GOLD 2026 raporu: KOAH alevlenme yönetimi ağırlıklı Türkçe klinik özet", file: "GOLD_2026_Turkce_Ozet_Acil.docx", ref: "GOLD 2026 Report, Global Strategy for COPD", year: 2026 }
+  },
+  cats: [{ id: "pulmoner", name: "Pulmoner", hint: "PE, KOAH, astım" }],
+  card: {
+    id: "koah",
+    title: "KOAH alevlenmesi",
+    cat: "pulmoner",
+    src: "GOLD26",
+    checked: "22 Aralık 2026",
+    tags: "koah copd alevlenme gold 2026 niv hfnt steroid prednizon antibiyotik nebül salbutamol ipratropium rome şiddet hiperkapni",
+    lead: "Şiddeti Rome ölçütleriyle belirle, taklitçileri dışla; kontrollü oksijen, kısa etkili bronkodilatör, 5 gün 40 mg prednizon; asidozda ilk ventilasyon NIV.",
+    sections: [
+      { h: "Tanım ve taklitçiler [Bölüm 4]", items: [
+        "Semptomların birkaç gün içinde (en çok 14 gün) kötüleşmesi: artmış dispne, öksürük ve balgam; taşipne ve taşikardi eşlik edebilir.",
+        "Pnömoni, PE, akut kalp yetmezliği, MI ve aritmi, pnömotoraks alevlenmeyi taklit eder ya da kötüleştirir.",
+        "Alevlenme sonrası kalp-damar olay riski <b>1 yıla kadar</b> yüksek kalır.",
+        "Yatan KOAH hastalarında PE oranı %5,9'a kadar; tromboemboli profilaksisi uygulanır."
+      ]},
+      { h: "Rome şiddet sınıflaması", items: [
+        "<b>Hafif:</b> dispne VAS <5, SS <24, nabız <95, istirahat SaO2 ≥%92 ve değişim ≤%3, CRP <10.",
+        "<b>Orta:</b> beş ölçütten en az üçü: VAS ≥5, SS ≥24, nabız ≥95, SaO2 <%92 ve/veya değişim >%3, CRP ≥10.",
+        "<b>Ağır:</b> orta ölçütler + kan gazında PaO2 ≤60 mmHg ve/veya hiperkapni ile asidoz (PaCO2 >45, pH <7,35).",
+        "Alevlenmelerin %80'inden fazlası ayaktan tedavi edilir; yer kararını kırılganlık, komorbidite, bilinç ve ev desteği de belirler.",
+        "Ağır olguda altın standart arter kan gazı; hafiflerde venöz gaz yardımcı. Koyu ciltte oksimetre yanıltabilir."
+      ]},
+      { h: "İlaç tedavisi", items: [
+        "<b>SABA ± kısa etkili antikolinerjik:</b> nebülize saatte bir 2-3 doz, sonra yanıta göre 2-4 saatte bir; pMDI ile saatte 1-2 puf.",
+        "Nebülizatör <b>hava ile</b> çalıştırılır, oksijenle değil: oksijenle nebül PaCO2'yi yükseltebilir.",
+        "<b>Prednizon 40 mg/gün, 5 gün</b>; oral IV kadar etkili. Uzun kürler pnömoni ve ölüm riskini artırır. Nebülize budesonid bazı hastalarda alternatif.",
+        "<b>Antibiyotik ölçütleri:</b> dört semptomdan (dispne artışı, ateş, balgam miktarı artışı, pürülans artışı) en az ikisi ve biri pürülans artışı; ya da önceki alevlenmede pozitif balgam kültürü; ya da invaziv veya noninvaziv ventilasyon gereksinimi.",
+        "Seçenekler: amoksisilin-klavulanat, makrolid, tetrasiklin, seçilmiş hastada kinolon. Ayaktan ≤5 gün; genel süre 5-7 gün. YBÜ hastasında antibiyotiğin yararı güçlü.",
+        "Nokta bakım CRP'si antibiyotik kullanımını güvenle azaltır; prokalsitonin temelli protokoller önerilmez (YBÜ'de daha yüksek ölümle ilişkili).",
+        "<b>IV teofilin ve aminofilin önerilmez.</b> Balgamı atamayan hastada N-asetilsistein yardımcı olabilir."
+      ]},
+      { h: "Solunum desteği", items: [
+        "Hipoksemide kontrollü oksijen ilk basamak. Standart oksijene rağmen hipoksemik, hiperkapnik ya da NIV'i tolere edemeyen hastada yüksek akımlı nazal kanül (10-60 L/dk).",
+        "Hiperkapnik solunum yetmezliğinde ERS hâlâ <b>NIV'i yüksek akıma tercih eder</b>; yüksek akım NIV'in yerini almaz.",
+        "<b>NIV endikasyonu (biri yeter):</b> PaCO2 ≥45 mmHg ve pH <7,35; ağır dispne ve solunum kası yorgunluğu bulguları; oksijene rağmen süren hipoksemi.",
+        "NIV ilk ventilasyon modudur: başarı %80-85, ölüm ve entübasyonu azaltır. Hasta en az 4 saat desteksiz rahatsa NIV ayırma süreci olmadan kesilebilir.",
+        "<b>Entübasyon:</b> NIV ya da yüksek akıma rağmen hayatı tehdit eden hipoksemi, NIV'i tolere edememe, arrest sonrası, sedasyonla kontrol edilemeyen ajitasyon ya da bilinç bulanıklığı, masif aspirasyon ya da kusma, sekresyonları atamama, vazoaktife yanıtsız instabilite, ağır aritmi.",
+        "KOAH'lı hastanın ventilasyondaki akut ölümü KOAH dışı nedenlerle ventile edilenlerden düşüktür; yaş ve KOAH tanısı tek başına YBÜ'den kaçınma gerekçesi değildir."
+      ]},
+      { h: "Taburculuk ve önleme", items: [
+        "Taburculuktan sonraki 30 günde hastaların %30-50'si yeniden yatar. İnhaler tekniği, idame tedavisi, komorbidite ve rehabilitasyon planı verilir.",
+        "İlk ay içinde erken kontrol yeniden yatışı azaltır; 3. ayda spirometri ve uzun süreli oksijen değerlendirmesi.",
+        "<b>GOLD 2026 E grubu:</b> önceki yıl tek bir orta ya da ağır alevlenme yeter (eskiden ≥2 orta). Başlangıç LABA+LAMA; eozinofil ≥300 ise LABA+LAMA+ICS.",
+        "LABA+LAMA alırken alevlenen hastada eozinofil ≥100 ise ICS eklenir; <100 ise sigara içmeyende azitromisin, FEV1 <%50 ve kronik bronşitte roflumilast düşünülür.",
+        "LABA+ICS ikilisi artık önerilmez; ICS gerekiyorsa üçlü tedavi. Kalp-damar endikasyonu varsa beta blokerden kaçınılmaz."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ko1", card: "koah", stem: "KOAH alevlenmesiyle gelen hastada dispne VAS 7, SS 26/dk, nabız 102/dk, SaO2 %90, CRP 18 mg/L. Kan gazında PaO2 66 mmHg, PaCO2 43 mmHg, pH 7,39. Rome sınıflamasına göre şiddet hangisidir?",
+      opts: ["Hafif", "Orta", "Ağır", "Ventilatuar yetmezlik", "Sınıflanamaz"], ans: 1,
+      exp: "Beş ölçütün hepsi orta düzeyde; ağır için PaO2 ≤60 mmHg ve/veya hiperkapni ile asidoz gerekir. Bu hastada ikisi de yok.", ref: "GOLD 2026, Rome sınıflaması" },
+    { id: "ko2", card: "koah", stem: "KOAH alevlenmesinde SABA nebülizasyonu için hangisi doğrudur?",
+      opts: ["Nebülizatör oksijenle çalıştırılmalı", "Nebülizatör hava ile çalıştırılmalı; oksijenle nebül PaCO2'yi yükseltebilir", "Yüksek doz sürekli SABA tercih edilir", "pMDI nebülizatörden belirgin üstündür", "IV salbutamol ilk seçenektir"], ans: 1,
+      exp: "Oksijenle çalıştırılan nebülizasyon PaCO2 artışı riski taşır; hava kaynaklı nebül tercih edilir. pMDI ile nebülizatör arasında FEV1 farkı yoktur, yüksek doz SABA'dan kaçınılır.", ref: "GOLD 2026, bronkodilatörler" },
+    { id: "ko3", card: "koah", stem: "KOAH alevlenmesinde sistemik steroid için GOLD 2026 önerisi hangisidir?",
+      opts: ["Metilprednizolon 125 mg IV, 14 gün", "Prednizon 40 mg/gün, 5 gün; oral IV kadar etkili", "Prednizon 60 mg, azaltarak 3 hafta", "Steroid yalnız eozinofil >300'de", "Yalnız inhale steroid"], ans: 1,
+      exp: "Önerilen 40 mg prednizon eşdeğeri 5 gündür; uzun kürler pnömoni ve ölüm riskini artırır, oral uygulama IV kadar etkilidir. Eozinofil temelli karar henüz rutin pratik değil.", ref: "GOLD 2026, glukokortikoidler" },
+    { id: "ko4", card: "koah", stem: "Hangi KOAH alevlenmesinde antibiyotik endikasyonu YOKTUR?",
+      opts: ["Dispne artışı ve balgam pürülansında artış", "NIV gereken hasta", "Önceki alevlenmede balgam kültürü pozitif", "Dispne ve balgam miktarında artış, pürülans değişmemiş, ateş yok", "Ateş, dispne ve pürülan balgam"], ans: 3,
+      exp: "Dört semptomdan en az ikisi olmalı ve biri pürülans artışı olmalı; ya da ventilasyon gereksinimi ya da önceki pozitif kültür. Pürülans yoksa ve yalnız dispne ile miktar artmışsa ölçüt karşılanmaz.", ref: "GOLD 2026, antibiyotik ölçütleri" },
+    { id: "ko5", card: "koah", stem: "Ayaktan tedavi edilecek KOAH alevlenmesinde antibiyotik süresi ne olmalıdır?",
+      opts: ["≤5 gün", "10 gün", "14 gün", "21 gün", "Kültür sonucuna kadar"], ans: 0,
+      exp: "Ayaktan tedavide ≤5 gün önerilir; kısa süre uzun tedaviyle aynı klinik ve bakteriyolojik etkinliğe sahip. Genel önerilen süre 5-7 gün.", ref: "GOLD 2026, antibiyotikler" },
+    { id: "ko6", card: "koah", stem: "KOAH alevlenmesinde kan gazında pH 7,30, PaCO2 62 mmHg; hasta uyanık ve koopere. En uygun solunum desteği hangisidir?",
+      opts: ["Yalnız rezervuarlı maske", "NIV", "Hemen entübasyon", "Yüksek akım NIV'den üstün, ilk seçenek", "Aminofilin infüzyonu"], ans: 1,
+      exp: "PaCO2 ≥45 ve pH <7,35 tek başına NIV endikasyonudur; NIV ilk ventilasyon modudur, ölüm ve entübasyonu azaltır. Hiperkapnik yetmezlikte ERS NIV'i yüksek akıma tercih eder.", ref: "GOLD 2026, NIV endikasyonları" },
+    { id: "ko7", card: "koah", stem: "Aşağıdakilerden hangisi tek başına NIV başlatmak için yeterli DEĞİLDİR?",
+      opts: ["PaCO2 50 mmHg ve pH 7,31", "Aksesuar kas kullanımı ve paradoks solunumla ağır dispne", "Ek oksijene rağmen süren hipoksemi", "PaCO2 52 mmHg ve pH 7,38", "Solunum kası yorgunluğu bulguları"], ans: 3,
+      exp: "Hiperkapni asidozla birlikte (pH <7,35) olmalıdır; pH normal kompanse hiperkapni tek başına NIV endikasyonu değildir. Ağır dispne ve kas yorgunluğu bulguları gaz sonucu beklenmeden NIV kararı verdirebilir.", ref: "GOLD 2026, Şekil 4.8" },
+    { id: "ko8", card: "koah", stem: "NIV başlanan KOAH hastasında aşağıdakilerden hangisi entübasyon endikasyonudur?",
+      opts: ["PaCO2'nin 58'den 52'ye düşmesi", "Sedasyonla kontrol edilemeyen ajitasyon ve sekresyonlarını atamama", "SS'nin 28'den 22'ye inmesi", "Hafif burun köprüsü kızarıklığı", "CRP yüksekliği"], ans: 1,
+      exp: "NIV toleranssızlığı, sedasyonla kontrol edilemeyen ajitasyon, sekresyonları atamama, masif aspirasyon, dirençli instabilite ve hayatı tehdit eden hipoksemi invaziv ventilasyon endikasyonlarıdır.", ref: "GOLD 2026, Şekil 4.9" },
+    { id: "ko9", card: "koah", stem: "KOAH alevlenmesinde IV aminofilin için GOLD 2026 ne der?",
+      opts: ["İlk basamak bronkodilatör", "SABA'ya yanıtsızlıkta önerilir", "Önerilmez; yan etki riski yarardan ağır basar", "Yalnız NIV'de önerilir", "Yalnız gece verilir"], ans: 2,
+      exp: "IV metilksantinler (teofilin, aminofilin) yan etki profili nedeniyle önerilmez.", ref: "GOLD 2026, bronkodilatörler" },
+    { id: "ko10", card: "koah", stem: "KOAH alevlenmesinde antibiyotik kararında biyobelirteç kullanımı için hangisi doğrudur?",
+      opts: ["Prokalsitonin algoritması YBÜ'de önerilir", "Nokta bakım CRP'si antibiyotik kullanımını güvenle azaltır; prokalsitonin protokolleri önerilmez", "CRP kullanılmaz", "Prokalsitonin <0,25'te antibiyotik zorunlu", "Biyobelirteç yalnız ayaktan hastada kontrendike"], ans: 1,
+      exp: "CRP rehberli reçete sonuçları kötüleştirmeden antibiyotik kullanımını azalttı. Prokalsitonin hastanede kullanımı azaltmadı ve YBÜ'de daha yüksek ölümle ilişkilendirildi; GOLD önermiyor.", ref: "GOLD 2026, CRP ve prokalsitonin" },
+    { id: "ko11", card: "koah", stem: "Geçen yıl yatış gerektirmeyen tek bir orta alevlenme geçirmiş, CAT skoru 8 olan KOAH hastası GOLD 2026'ya göre hangi gruptadır?",
+      opts: ["A", "B", "E", "C", "D"], ans: 2,
+      exp: "GOLD 2026'da tek bir orta ya da ağır alevlenme, semptomdan bağımsız olarak E grubu için yeterlidir (eskiden ≥2 orta ya da ≥1 ağır gerekiyordu).", ref: "GOLD 2026, ABE şeması" },
+    { id: "ko12", card: "koah", stem: "LABA+LAMA kullanırken alevlenmeyle gelen hastada kan eozinofili 180/µL. Taburculukta idame tedavi için önerilen değişiklik hangisidir?",
+      opts: ["ICS eklenmez", "ICS eklenip LABA+LAMA+ICS'ye geçilir", "LAMA kesilip LABA+ICS'ye geçilir", "Roflumilast zorunlu", "Teofilin eklenir"], ans: 1,
+      exp: "LABA+LAMA altında alevlenen hastada eozinofil ≥100 ise üçlü tedaviye geçilir; eozinofil arttıkça yarar büyür. LABA+ICS ikilisi artık önerilmez.", ref: "GOLD 2026, ICS ve eozinofil" },
+    { id: "ko13", card: "koah", stem: "KOAH alevlenmesi sonrası taburcu edilen hastalarla ilgili hangisi doğrudur?",
+      opts: ["Kalp-damar riski 1 hafta içinde normale döner", "30 günde %30-50'si yeniden yatar; ilk ay içinde kontrol önerilir", "Uzun süreli oksijen ihtiyacı taburculukta belirlenir", "Rehabilitasyon 6 ay sonra başlar", "İnhaler tekniği kontrolü gerekmez"], ans: 1,
+      exp: "Yeniden yatış sıktır ve ölümle ilişkilidir; ilk ay içinde erken kontrol yeniden yatışı azaltır. Kalp-damar risk 1 yıla kadar yüksek kalır; uzun süreli oksijen ihtiyacı izlemde belirlenir.", ref: "GOLD 2026, taburculuk ve takip" },
+    { id: "ko14", card: "koah", stem: "KOAH alevlenmesiyle yatan hastada NIV 2. gün başarılı; hasta 4 saattir desteksiz rahat soluyor. NIV için doğru adım hangisidir?",
+      opts: ["Kademeli ayırma protokolü zorunlu", "Ayırma süreci olmadan doğrudan kesilebilir", "En az 72 saat daha sürdürülür", "Yüksek akıma geçilmeden kesilemez", "Gece NIV 2 hafta sürdürülür"], ans: 1,
+      exp: "Hasta düzeldiyse ve en az 4 saat desteksiz soluyabiliyorsa NIV ayırma dönemine gerek olmadan kesilebilir.", ref: "GOLD 2026, NIV" },
+    { id: "ko15", card: "koah", stem: "KOAH alevlenmesi düşünülen hastada aşağıdakilerden hangisi alevlenmeyi taklit edebilecek durumlardan biri olarak SAYILMAZ?",
+      opts: ["Pulmoner emboli", "Pnömotoraks", "Akut kalp yetmezliği", "Pnömoni", "Hipertiroidi"], ans: 4,
+      exp: "GOLD pnömoni, PE, akut kalp yetmezliği, MI ve aritmiler ile pnömotoraksı alevlenmeyi taklit eden ya da kötüleştiren durumlar olarak sayar.", ref: "GOLD 2026, ayırıcı tanı" },
+    { id: "ko16", card: "koah", stem: "Hiperkapnik KOAH alevlenmesinde yüksek akımlı nazal kanülün yeri için hangisi doğrudur?",
+      opts: ["NIV'in yerini tamamen almıştır", "NIV kontrendike ya da tolere edilemiyorsa ya da NIV'e ek olarak seçenektir; ERS NIV'i tercih eder", "Hiç kullanılmaz", "Yalnız evde kullanılır", "Entübasyondan sonra kontrendikedir"], ans: 1,
+      exp: "Yüksek akım hipoksemik, hiperkapnik ya da NIV'i tolere edemeyen hastada seçenektir; ancak hiperkapnik yetmezlikte ERS NIV'i tercih eder. Çalışmalarda yüksek akım kolundaki hastaların yaklaşık %30'u 6. saatte NIV'e geçti.", ref: "GOLD 2026, HFNT" },
+    { id: "ko17", card: "koah", stem: "KOAH ve koroner arter hastalığı olan, beta bloker kullanan hasta alevlenmeyle geliyor. Taburculukta beta bloker için doğru yaklaşım hangisidir?",
+      opts: ["KOAH nedeniyle kesilir", "Kalp-damar endikasyonu varsa sürdürülür; KOAH tanısı tek başına engel değildir", "Yalnız selektif olmayan beta bloker", "Yarı doza indirilir", "Kalsiyum kanal blokerine geçilir"], ans: 1,
+      exp: "Komorbiditeler kendi kılavuzlarına göre tedavi edilir; kalp-damar endikasyonu olan KOAH hastasında beta blokerden kaçınılmamalıdır.", ref: "GOLD 2026, multimorbidite" },
+    { id: "ko18", card: "koah", stem: "Yatan KOAH alevlenmesi hastasında aşağıdaki adjuvan uygulamalardan hangisi önerilir?",
+      opts: ["Rutin IV aminofilin", "Farmakolojik tromboemboli profilaksisi", "Rutin prokalsitonin rehberli antibiyotik", "14 günlük steroid", "Oksijenle nebül"], ans: 1,
+      exp: "Yatan KOAH hastalarında DVT/PE riski artmıştır (PE %5,9'a kadar); tromboemboli profilaksisi uygulanmalıdır.", ref: "GOLD 2026, diğer farmakoterapi" },
+    { id: "ko19", card: "koah", stem: "Yatan KOAH hastasında solunum sayısı 30, nabız 115, aksesuar kas kullanımı var, yeni gelişen konfüzyon mevcut; FiO2 %40 ile hipoksemi düzelmiyor, PaCO2 68 mmHg, pH 7,22. Bu tablo hangi sınıftadır?",
+      opts: ["Solunum yetmezliği yok", "Solunum yetmezliği var, hayatı tehdit etmiyor", "Ventilatuar yetmezlik (hayatı tehdit eden)", "Hafif alevlenme", "Orta alevlenme"], ans: 2,
+      exp: "Akut bilinç değişikliği, FiO2 >%40 ile düzelmeyen hipoksemi ve PaCO2 >60 ile pH ≤7,25 birlikteliği hayatı tehdit eden ventilatuar yetmezlik sınıfıdır.", ref: "GOLD 2026, yatan hastada sınıflama" },
+    { id: "ko20", card: "koah", stem: "Sık alevlenen, FEV1'i %40, kronik bronşiti olan ve üçlü tedaviye rağmen alevlenen sigara içen hastada eozinofil 60/µL. Hangisi uygun seçenektir?",
+      opts: ["Dupilumab", "Roflumilast eklenmesi", "ICS dozunu iki katına çıkarmak", "Azitromisin (sigara içtiği için en uygun)", "LABA+ICS'ye geçiş"], ans: 1,
+      exp: "Eozinofil <100 olan hastada ICS'nin ek yararı sınırlıdır. FEV1 <%50, kronik bronşit ve önceki yatış varsa roflumilast; azitromisin özellikle sigara içmeyenlerde düşünülür. Biyolojikler eozinofil ≥300'de gündeme gelir.", ref: "GOLD 2026, izlemde tedavi" }
+  ]
+});
+
+  // 06-astim.js
+T({
+  sources: {
+    GINA26: { name: "GINA 2026: astım tanı, tedavi ve alevlenme yönetimi (Türkçe özet)", file: "GINA_2026_Turkce_Ozet.docx", ref: "Global Strategy for Asthma Management and Prevention, 2026 Update", year: 2026 }
+  },
+  cats: [{ id: "pulmoner", name: "Pulmoner", hint: "PE, KOAH, astım" }],
+  card: {
+    id: "astim",
+    title: "Astım alevlenmesi",
+    cat: "pulmoner",
+    src: "GINA26",
+    checked: "22 Aralık 2026",
+    tags: "astım alevlenme gina 2026 salbutamol ipratropium magnezyum steroid sessiz göğüs status astmatikus entübasyon ketamin permissif hiperkapni ics formoterol mart",
+    lead: "Önce anafilaksiyi dışla; oksijen yalnız SpO2 <%92'de ve hedef %92-95, inhaler SABA, ilk saatte steroid. Sessiz göğüs iyileşme değil, tehlike işaretidir.",
+    sections: [
+      { h: "İlk değerlendirme", items: [
+        "Kısa öykü ve muayeneyle birlikte <b>tedaviye hemen başla</b>.",
+        "Anafilaksi bulguları varsa (ürtiker, anjiyoödem, hipotansiyon, besin, ilaç, böcek) <b>önce epinefrin, sonra bronkodilatör</b> (2026).",
+        "Ayırıcı tanı: pnömotoraks, uyarılabilir larenks tıkanması (vokal kord disfonksiyonu), pnömoni, akut kalp yetmezliği, PE, yabancı cisim.",
+        "Ölümcül astım için kırmızı bayraklar: daha önce entübasyon, son 1 yılda yatış ya da birden çok acil başvurusu, şu an oral steroid kullanmak ya da yakında kesmiş olmak, ayda 1 kutudan fazla SABA, ICS kullanmamak, psikiyatrik hastalık, besin alerjisi."
+      ]},
+      { h: "Şiddet", items: [
+        "<b>Hafif-orta:</b> cümle kurar, SS normal ya da hafif artmış, SpO2 ≥%94-95, PEF >%50.",
+        "<b>Ağır:</b> yalnız kelimelerle konuşur, öne eğilerek oturur, SS >30, nabız >120, belirgin aksesuar kas, SpO2 <%90-94, PEF ≤%50.",
+        "<b>Hayatı tehdit eden:</b> konuşamaz, bilinç bulanık ya da ajite, torakoabdominal paradoks, <b>sessiz göğüs</b>, bradikardi, siyanoz, PEF <%33.",
+        "Hışıltının azalması bilinç değişikliği ve artan solunum işiyle birlikteyse sessiz göğse ilerleme olabilir.",
+        "18 yaş altında PRAM gibi geçerli skor kullanımı güçlü öneri."
+      ]},
+      { h: "Acil serviste tedavi", items: [
+        "<b>Oksijen:</b> SpO2 <%92 olmadıkça verilmez; erişkin ve 6-11 yaşta üst hedef <b>%95</b>. 5 yaş ve altı ağır alevlenmede hedef ≥%92.",
+        "<b>Salbutamol</b> pMDI + spacer 4-10 puf, ilk saatte 20 dakikada bir. Orta-ağır olguda nebülizatöre eşdeğer; nebül yalnız hayatı tehdit edende tercih edilir.",
+        "Hafif alevlenmede budesonid-formoterol 160/4,5 µg 2 puf SABA'ya alternatif (2026). pMDI her puftan önce çalkalanır.",
+        "<b>Sistemik steroid ilk saat içinde:</b> prednizolon 40-50 mg/gün, 5-7 gün; IV ancak oral alamayanda, etkinliği oral ile eşdeğer.",
+        "Ağır ve hayatı tehdit eden olguda SABA'ya <b>ipratropium</b> eklenir (yatışı azaltabilir).",
+        "Yoğun ilk tedaviye yanıt vermeyen ağır olguda <b>IV magnezyum sülfat</b> düşünülür.",
+        "Rutin grafi, kan gazı ve antibiyotik gerekmez. IV beta agonist, rutin aminofilin, heliox, göğüs fizyoterapisi ve mukolitik önerilmez. <b>Sedatif kontrendike:</b> ajite hasta hipoksik olabilir."
+      ]},
+      { h: "Entübasyon ve ventilatör", items: [
+        "Endikasyonlar: solunum arresti ya da yaklaşan arrest, maksimal tedaviye rağmen ağır hipoksemi, ilerleyici hiperkapniyle pH <7,25, bilinç kötüleşmesi ve tükenme, instabilite, NIV'e yanıtsızlık. Yüksek PaCO2 tek başına endikasyon değildir.",
+        "Hazırlık: preoksijenasyon ve <b>sıvı yüklemesi</b> (entübasyon sonrası hipotansiyonun en sık nedeni göreli hipovolemi). Hasta oturur pozisyonda; apne süresince nazal kanülle 15 L/dk; agresif balon-maske ventilasyonundan kaçın.",
+        "İndüksiyonda <b>ketamin</b> tercih edilir (bronkodilatör, hemodinamik olarak stabil); NIV toleransı için düşük dozu da kullanılabilir. Roküronyum ventilatör uyumsuzluğunu azaltır. Morfin ve atrakuryum gibi histamin salan ajanlardan kaçınılır.",
+        "<b>Permissif hiperkapni:</b> tidal volüm 5-6 mL/kg, SS 10-12/dk, I:E en az 1:4-1:5, yüksek akım 60-80 L/dk, dış PEEP sıfır ya da çok düşük, plato <30 cmH2O, pH 7,15-7,20'ye kadar tolere edilir. Tepe basıncı yüksek olabilir, sorun değildir.",
+        "Ventilatördeki hastada ani hipotansiyon ya da desatürasyonda <b>ilk adım hastayı ventilatörden ayırıp göğsün 30-60 saniye pasif boşalmasına izin vermek</b>. Düzelirse neden gaz hapsi (auto-PEEP). Diğerleri: tüp yer değiştirmesi, tıkanma, pnömotoraks, cihaz arızası."
+      ]},
+      { h: "Taburculuk", items: [
+        "Semptomlar düzelmiş, PEF ya da FEV1 en iyinin %60-80'inden fazla ve stabil, SpO2 hedefte. Taburculuk öncesi akciğer fonksiyonu yeniden ölçülür.",
+        "Oral steroid kürü tamamlanır (5-7 gün, azaltma gerekmez). <b>ICS içeren idame tedavi başlanır ya da artırılır</b>; yazılı eylem planı ve inhaler tekniği.",
+        "Kontrol ilk hafta içinde. Acil başvuru ya da oral steroid gerektiren tek bir alevlenme bile idame tedavisinin gözden geçirilmesini gerektirir.",
+        "Tercih edilen yol (Track 1): kurtarıcı olarak ICS-formoterol; SABA tek başına hiçbir basamakta önerilmez. MART kullanana ayrıca SABA yazılmaz.",
+        "Gebelikte kontrolsüz astım kontrollüden daha risklidir; ICS kesilmez, akut tedavi yaklaşımı değişmez."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "as1", card: "astim", stem: "Fıstık yedikten sonra hışıltı, yaygın ürtiker ve KB 82/50 ile gelen astımlı hastada ilk ilaç hangisidir?",
+      opts: ["Salbutamol nebül", "IM epinefrin", "IV metilprednizolon", "İpratropium", "IV magnezyum"], ans: 1,
+      exp: "GINA 2026: anafilaksi ile astım birlikteliğinde önce epinefrin, sonra bronkodilatör verilir; sıra tersine çevrilmez.", ref: "GINA 2026, ilk değerlendirme" },
+    { id: "as2", card: "astim", stem: "Astım alevlenmesiyle gelen erişkinde SpO2 oda havasında %93. Oksijen için GINA 2026 önerisi hangisidir?",
+      opts: ["Rezervuarlı maskeyle %100", "SpO2 %92'nin altında olmadığı için oksijen verilmez", "Hedef %98-100", "Nazal 4 L/dk rutin", "Yalnız nebül oksijenle yapılır"], ans: 1,
+      exp: "2026'da hedefler aşağı çekildi: SpO2 <%92 olmadıkça oksijen verilmez, erişkin ve 6-11 yaşta üst hedef %95; aşırı oksijen zararlı olabilir.", ref: "GINA 2026, acil serviste oksijen" },
+    { id: "as3", card: "astim", stem: "Orta-ağır astım alevlenmesinde salbutamol uygulaması için hangisi doğrudur?",
+      opts: ["Nebülizatör pMDI+spacer'dan her zaman üstündür", "pMDI + spacer 4-10 puf, ilk saatte 20 dakikada bir; orta-ağır olguda nebüle eşdeğer", "IV salbutamol ilk seçenektir", "Saatte bir 2 puf yeterli", "pMDI çalkalanmadan kullanılır"], ans: 1,
+      exp: "pMDI + spacer orta-ağır olguda nebülizatöre eşdeğerdir ve enfeksiyon yayılımını azaltır; nebül yalnız hayatı tehdit edende tercih edilir. IV beta agonistin kanıtı yoktur; pMDI her puftan önce çalkalanır.", ref: "GINA 2026, acil serviste SABA" },
+    { id: "as4", card: "astim", stem: "Ağır astım alevlenmesinde hasta yorgun, uykulu; oskültasyonda hışıltı duyulmuyor. Bu bulgu için doğru yorum hangisidir?",
+      opts: ["Bronkospazm çözülmüş, iyileşme", "Hava akımı çok azalmış; hayatı tehdit eden sessiz göğüs", "Pnömotoraks kesin", "Sedasyon için uygun an", "Yalnız gözlem yeterli"], ans: 1,
+      exp: "Sessiz göğüs, hava akımının hışıltı bile oluşturamayacak kadar azaldığını gösterir; hayatı tehdit eden bulgudur ve acil müdahale gerektirir.", ref: "GINA 2026, şiddet sınıflaması" },
+    { id: "as5", card: "astim", stem: "Ağır astım alevlenmesinde sistemik steroid için hangisi doğrudur?",
+      opts: ["İlk saat içinde oral prednizolon 40-50 mg; IV yalnız oral alamayanda, etkinliği eşdeğer", "IV metilprednizolon oraldan üstündür", "Steroid yalnız yatırılan hastaya", "Steroid 3 haftada azaltılarak kesilir", "İnhale steroid sistemik steroidin yerini tutar"], ans: 0,
+      exp: "Sistemik steroid mümkünse ilk saat içinde başlanır; oral IV'ye non-inferiordür. Kür 5-7 gündür ve azaltma gerekmez.", ref: "GINA 2026, acil serviste steroid" },
+    { id: "as6", card: "astim", stem: "Yoğun SABA, ipratropium ve sistemik steroide 1 saatte yanıt vermeyen ağır astımda sıradaki ilaç hangisidir?",
+      opts: ["Aminofilin yükleme", "IV magnezyum sülfat", "IV salbutamol", "Heliox", "Antibiyotik"], ans: 1,
+      exp: "Yoğun ilk tedaviye yetersiz yanıt veren ağır olguda IV magnezyum düşünülür. Aminofilin, IV beta agonist ve heliox rutin önerilmez.", ref: "GINA 2026, acil serviste tedavi" },
+    { id: "as7", card: "astim", stem: "Ajite, ağır astım alevlenmesi olan hastayı sakinleştirmek için midazolam istendi. Doğru yaklaşım hangisidir?",
+      opts: ["Düşük doz midazolam güvenlidir", "Sedatif kontrendike; ajitasyon hipoksiye bağlı olabilir, hipoksi düzeltilir", "Haloperidol tercih edilir", "Morfin verilir", "Fiziksel kısıtlama"], ans: 1,
+      exp: "Akut astımda sedatifler solunum depresyonu riski nedeniyle kontrendikedir; ajite hasta hipoksik olabilir.", ref: "GINA 2026, sık sorulan noktalar" },
+    { id: "as8", card: "astim", stem: "Astım alevlenmesiyle gelen hastada aşağıdakilerden hangisi rutin olarak İSTENMEZ?",
+      opts: ["Başvuruda PEF ölçümü", "Taburculuk öncesi PEF ölçümü", "Akciğer grafisi ve arter kan gazı", "SpO2 izlemi", "Anafilaksi bulgularını aramak"], ans: 2,
+      exp: "Grafi ve kan gazı rutin istenmez; yalnız alternatif tanı şüphesi ya da hayatı tehdit eden ve yanıtsız olguda. Akciğer fonksiyonu başvuruda ve taburculuk öncesi ölçülmelidir.", ref: "GINA 2026, acil serviste tedavi" },
+    { id: "as9", card: "astim", stem: "Aşağıdakilerden hangisi ölümcül ya da ölüme yakın astım için kırmızı bayrak DEĞİLDİR?",
+      opts: ["Daha önce astım nedeniyle entübasyon", "Son bir yılda astım nedeniyle yatış", "Oral steroidi geçen hafta kesmiş olmak", "Ayda 3 kutu SABA kullanımı", "Çocuklukta başlamış alerjik astım ve düzenli ICS kullanımı"], ans: 4,
+      exp: "Kırmızı bayraklar: önceki entübasyon, son 1 yılda yatış ya da birden çok acil başvurusu, oral steroid kullanımı ya da yakın kesilmesi, aşırı SABA, ICS kullanmamak, psikiyatrik hastalık ve besin alerjisi.", ref: "GINA 2026, kırmızı bayraklar" },
+    { id: "as10", card: "astim", stem: "Status astmatikusta entübasyon için tercih edilen indüksiyon ajanı ve gerekçesi hangisidir?",
+      opts: ["Propofol; hızlı etki", "Ketamin; bronkodilatör ve hemodinamik olarak görece stabil", "Etomidat; bronkodilatör etkisi en güçlü", "Morfin; analjezi", "Tiyopental; histamin salımı"], ans: 1,
+      exp: "Ketamin bronkodilatör etkisi ve katekolamin salımıyla görece hemodinamik stabilitesi nedeniyle tercih edilir. Morfin ve atrakuryum gibi histamin salan ajanlardan kaçınılır.", ref: "GINA 2026, RSI ilaç seçimi" },
+    { id: "as11", card: "astim", stem: "Entübe astım hastasında başlangıç ventilatör ayarı için en uygun kombinasyon hangisidir?",
+      opts: ["TV 8-10 mL/kg, SS 20, PEEP 10", "TV 5-6 mL/kg, SS 10-12, I:E 1:4-1:5, dış PEEP sıfır ya da çok düşük", "TV 6 mL/kg, SS 30, I:E 1:1", "Hedef normal PaCO2 ve pH", "Düşük inspiratuvar akım 30 L/dk"], ans: 1,
+      exp: "Amaç normal PaCO2 değil, gaz hapsini önleyecek uzun ekspiryumdur: düşük TV ve SS, kısa inspiryum, yüksek akım, sıfır ya da düşük PEEP; pH 7,15-7,20'ye kadar tolere edilir.", ref: "GINA 2026, permissif hiperkapni" },
+    { id: "as12", card: "astim", stem: "Entübasyondan 10 dakika sonra astımlı hastada KB 70/40'a düştü, SpO2 %84. İlk yapılması gereken hangisidir?",
+      opts: ["Bilateral iğne dekompresyonu", "Hastayı ventilatörden ayırıp göğsün 30-60 saniye pasif boşalmasına izin vermek", "PEEP'i artırmak", "Adrenalin 1 mg bolus", "Tüpü çıkarıp yeniden entübe etmek"], ans: 1,
+      exp: "En sık neden gaz hapsi (auto-PEEP). Ventilatörden ayırıp pasif deflasyona izin vermek hem tanı hem tedavidir; hızlı düzelirse neden budur. Düzelmezse pnömotoraks, tüp sorunu ve hipovolemi araştırılır.", ref: "GINA 2026, peri-entübasyon hipotansiyonu" },
+    { id: "as13", card: "astim", stem: "Ventilatördeki astım hastasında tepe basıncı 48 cmH2O, plato basıncı 24 cmH2O. Doğru yorum hangisidir?",
+      opts: ["Barotravma riski çok yüksek, hemen TV düşürülür", "Tepe basıncı rezistif basınçtır; plato <30 olduğu sürece kabul edilebilir", "Tüp tıkalı, değiştirilmeli", "PEEP artırılmalı", "Pnömotoraks kesin"], ans: 1,
+      exp: "Astımda yüksek tepe basıncı hava yolu direncini yansıtır, alveol basıncını değil. Hedef plato basıncını 30 cmH2O'nun altında tutmaktır.", ref: "GINA 2026, ventilasyon stratejisi" },
+    { id: "as14", card: "astim", stem: "Astımlı hastada entübasyon sonrası hipotansiyonun en sık nedenlerinden biri olan ve öncesinde önlem alınması gereken durum hangisidir?",
+      opts: ["Anafilaksi", "Göreli hipovolemi; preoksijenasyon ve sıvı yüklemesi yapılır", "Hipertermi", "Hipoglisemi", "Hiperkalemi"], ans: 1,
+      exp: "Bu hastalar çoğu kez dehidrattır ve pozitif basınçlı ventilasyon venöz dönüşü azaltır; entübasyon öncesi intravasküler hacim ve preoksijenasyon en üst düzeye çıkarılır.", ref: "GINA 2026, entübasyon öncesi hazırlık" },
+    { id: "as15", card: "astim", stem: "Astımda yüksek PaCO2 ile ilgili hangisi doğrudur?",
+      opts: ["PaCO2 >45 her zaman entübasyon gerektirir", "Tek başına yüksek PaCO2 entübasyon endikasyonu değildir; ilerleyici hiperkapni ve pH <7,25 klinikle birlikte değerlendirilir", "Hiperkapni astımda görülmez", "Bikarbonat infüzyonu rutin verilir", "PaCO2 düşükse hasta güvendedir"], ans: 1,
+      exp: "İlerleyici hiperkapni ile asidoz (pH <7,25) klinik tabloyla birlikte değerlendirilir; yüksek PaCO2 tek başına endikasyon değildir.", ref: "GINA 2026, entübasyon endikasyonları" },
+    { id: "as16", card: "astim", stem: "Astım alevlenmesi sonrası taburcu edilen hastada hangisi doğrudur?",
+      opts: ["Oral steroid 3 haftada azaltılarak kesilir", "ICS içeren idame tedavi başlanır ya da artırılır, kontrol ilk hafta içinde", "Yalnız SABA reçetesi yeterlidir", "Kontrol 3 ay sonra", "PEF ölçümü gerekmez"], ans: 1,
+      exp: "İdame ICS başlanmadan taburcu edilen hasta yüksek tekrar riski taşır. Oral steroid 5-7 gün, azaltma gerekmez; ilk hafta içinde kontrol; taburculuk öncesi akciğer fonksiyonu tekrarlanır.", ref: "GINA 2026, taburculuk sonrası plan" },
+    { id: "as17", card: "astim", stem: "Budesonid-formoterol ile MART kullanan hasta alevlenmeden sonra taburcu ediliyor. Kurtarıcı ilaç olarak hangisi doğrudur?",
+      opts: ["Ayrıca salbutamol reçete edilir", "Aynı ICS-formoterol inhaleri; ayrıca SABA yazılmaz", "Yalnız ipratropium", "Oral salbutamol", "Montelukast"], ans: 1,
+      exp: "MART'ta hem idame hem kurtarıcı aynı ICS-formoterol inhaleridir; ayrıca SABA yazmak kavramsal hatadır. Eylem planında kötüleşmede ICS-formoterol dozu artırılır.", ref: "GINA 2026, Track 1 ve taburculuk" },
+    { id: "as18", card: "astim", stem: "Hafif astım alevlenmesinde acil serviste başlangıç tedavisi için GINA 2026'nın yeni alternatifi hangisidir?",
+      opts: ["IV magnezyum", "Budesonid-formoterol 160/4,5 µg 2 puf", "Oral montelukast", "IV aminofilin", "Nebül budesonid tek başına"], ans: 1,
+      exp: "Hafif sunumda salbutamol 4 puf pMDI + spacer ya da 2026'da eklenen alternatif olarak budesonid-formoterol 160/4,5 µg 2 puf ile başlanır.", ref: "GINA 2026, birinci basamakta yönetim" },
+    { id: "as19", card: "astim", stem: "Astım alevlenmesinde antibiyotik için hangisi doğrudur?",
+      opts: ["Her alevlenmeye makrolid", "Rutin önerilmez; yalnız bakteriyel enfeksiyon kanıtı varsa", "Ateş yoksa bile 5 gün", "Balgam sarıysa zorunlu", "Yalnız çocuklarda"], ans: 1,
+      exp: "Antibiyotik rutin önerilmez; pnömoni ya da bakteriyel sinüzit gibi bakteriyel enfeksiyon kanıtı varsa verilir.", ref: "GINA 2026, acil serviste tedavi" },
+    { id: "as20", card: "astim", stem: "Gebe astım hastası alevlenmeyle geliyor. Hangisi doğrudur?",
+      opts: ["Gebelikte steroid kontrendikedir", "Akut tedavi yaklaşımı değişmez; maternal hipoksemiden kaçınmak fetüs için kritiktir, ICS kesilmez", "SABA kullanılmaz", "Oksijen hedefi %88", "Yalnız gözlem"], ans: 1,
+      exp: "Kontrolsüz astım gebelikte kontrollüden daha risklidir. Alevlenmede SABA, sistemik steroid ve gerekirse oksijen verilir; ICS kesilmez.", ref: "GINA 2026, gebelik" }
+  ]
+});
 })();
