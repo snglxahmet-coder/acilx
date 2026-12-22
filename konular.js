@@ -751,4 +751,383 @@ T({
       exp: "Kontrolsüz astım gebelikte kontrollüden daha risklidir. Alevlenmede SABA, sistemik steroid ve gerekirse oksijen verilir; ICS kesilmez.", ref: "GINA 2026, gebelik" }
   ]
 });
+
+  // 07-inme.js
+T({
+  sources: {
+    INME26: { name: "AHA/ASA 2026 akut iskemik inme erken yönetim kılavuzu: acil servis odaklı Türkçe özet", file: "2026_AHA_ASA_Inme_Kilavuzu_Turkce_Ozet.docx", ref: "Prabhakaran S ve ark. Stroke 2026, AHA/ASA akut iskemik inme kılavuzu", year: 2026 }
+  },
+  cats: [{ id: "noro", name: "Nöroloji", hint: "İnme, status epileptikus" }],
+  card: {
+    id: "inme",
+    title: "Akut iskemik inme",
+    cat: "noro",
+    src: "INME26",
+    checked: "22 Aralık 2026",
+    tags: "inme stroke iskemik tromboliz tenekteplaz alteplaz trombektomi evt lvo nihss aspects baziler dapt kan basıncı glukoz wake-up dwi flair perfüzyon kraniektomi",
+    lead: "Defisit dizabilite yapıyorsa NIHSS'e bakmadan tromboliz; 4,5 saatte tenekteplaz 0,25 mg/kg veya alteplaz 0,9 mg/kg. LVO'da trombektomi, artık büyük çekirdek ve bazilerde de.",
+    sections: [
+      { h: "Hastane öncesi", items: [
+        "Ambulansta kısa inme ölçeği (LVO taraması dahil) kullanılır ve hastaneye önceden haber verilir: görüntüleme ve iğne süreleri kısalır.",
+        "Sahada nitrogliserin bandı zararlı olabilir; uzaktan iskemik kondisyonlama ve sahada SKB 130-140 hedefi fayda göstermedi.",
+        "İyi işleyen transfer ağı varsa uzak trombektomi merkezine doğrudan gitmek sonucu iyileştirmez; ağ zayıfsa en yakın trombektomi merkezine gitmek makul.",
+        "Mobil inme ünitesi varsa konvansiyonel ambulansa tercih edilir: tromboliz daha erken ve daha sık yapılır.",
+        "Hastaneler arası transferde kapıya giriş-çıkış süresi hedefi 120 dakikanın altıdır."
+      ]},
+      { h: "Görüntüleme", items: [
+        "Kontrastsız BT çoğu hasta için trombolize yeter; hedef 25 dakika içinde görüntüleme.",
+        "LVO şüphesinde BT anjiyo kreatinin beklenmeden çekilir; kontrastla böbrek hasarı riski düşüktür.",
+        "Ek çok kesitli görüntüleme 4,5 saat içindeki trombolizi geciktirmemelidir.",
+        "İlk 6 saatte trombektomi kararı için BT + BTA yeter; 6-24 saatte perfüzyon veya MR desteği yararlı.",
+        "Çocukta ani fokal defisit, ilk nöbet dahil, inme olarak düşünülür; tercih MR/MRA."
+      ]},
+      { h: "Tromboliz", items: [
+        "<b>Disabling defisit</b> (tam hemianopsi, ağır afazi, yer çekimine karşı güçsüzlük, belirgin ihmal) skordan bağımsız tedavi gerektirir.",
+        "Hafif ve dizabilite yapmayan defisitte (izole duyu kaybı, izole yüz düşüklüğü) tromboliz önerilmez; ikili antiplatelet tercih edilir.",
+        "<b>Tenekteplaz 0,25 mg/kg (en çok 25 mg) tek bolus</b> = alteplaz 0,9 mg/kg (en çok 90 mg, %10 bolus, kalanı 60 dk). 0,4 mg/kg tenekteplaz kullanılmaz.",
+        "Pıhtılaşma testi beklenmeden başlanabilir (bozukluk şüphesi yoksa); antiplatelet kullanıyor olmak engel değildir.",
+        "Mikrokanama taraması için MR beklenmez; 1-10 mikrokanamada tromboliz makul.",
+        "Hafif-orta erken iskemik değişiklik engel değildir; belirgin hipodansite ise öyle.",
+        "<b>Uzatılmış pencere:</b> uyanma inmesinde DWI pozitif-FLAIR negatif uyumsuzluk; 4,5-9 saatte perfüzyonda kurtarılabilir doku; trombektomiye ulaşamayacak LVO'da 24 saate kadar.",
+        "Argatroban veya eptifibatidi trombolize eklemek fayda sağlamaz."
+      ]},
+      { h: "Trombektomi", items: [
+        "Ön dolaşım proksimal tıkanıklık (ICA/M1), 0-6 saat, NIHSS ≥6, öncesi mRS 0-1, ASPECTS 3-10: güçlü öneri.",
+        "6-24 saat, 80 yaş altı, ASPECTS 3-5 büyük çekirdek, kitle etkisi yok: güçlü öneri (yeni).",
+        "0-6 saat, 80 yaş altı, ASPECTS 0-2: makul (yeni).",
+        "<b>Baziler tıkanıklık:</b> 24 saat içinde, NIHSS ≥10, PC-ASPECTS ≥6, mRS 0-1: güçlü öneri. NIHSS 6-9'da kanıt zayıf.",
+        "Nondominant M2, distal MCA, ACA ve PCA tıkanıklığında trombektomi önerilmez.",
+        "BT'de ≥26 mL çok koyu hipodansite varsa trombektominin faydası şüpheli, ödem riski yüksek."
+      ]},
+      { h: "Kan basıncı ve glukoz", items: [
+        "<b>Tromboliz öncesi</b> <185/110 mmHg'ye indirilir; infüzyon sırasında ve sonraki 24 saatte >180/105 olursa tedavi edilir.",
+        "Trombolizden sonra SKB'yi <140'a zorlamak ek fayda sağlamaz.",
+        "Başarılı trombektomiden sonra ilk 72 saatte SKB <140 hedefi <b>zararlı</b>.",
+        "Reperfüzyon almayan hastada KB <220/120 ise ilk 48-72 saatte düşürmek fayda sağlamaz; AKS, kalp yetmezliği, diseksiyon, eklampsi gibi eşlik edenlerde erken tedavi edilir.",
+        "Glukoz <60 mg/dL düzeltilir; kalıcı hiperglisemide hedef 140-180 mg/dL. 80-130 hedefli IV insülin önerilmez.",
+        "Ateş (>37,5°C) tedavi edilip kaynağı aranır; normotermik hastada indüklenmiş hipotermi önerilmez."
+      ]},
+      { h: "Antitrombotik ve sonrası", items: [
+        "Aspirin 48 saat içinde; trombolize aday hastada akut tedavinin yerine geçmez.",
+        "NIHSS ≤3 minör inme veya ABCD2 ≥4 TİA, tromboliz almamış: aspirin + klopidogrel (yüklemeli) 21 gün, sonra tek ajan.",
+        "Üçlü antiplatelet zararlı. AF'li hafif inmede erken DOAK güvenli kabul edilir.",
+        "Ağız yoluyla bir şey vermeden önce yatak başı yutma testi yapılır.",
+        "60 yaş ve altı, malign MCA infarktı, 48 saatte kötüleşme: dekompresif kraniektomi mortaliteyi düşürür ve fonksiyonu iyileştirir; 60 üstünde yalnız sağkalım artar.",
+        "Serebellar infarktta obstrüktif hidrosefali: ventrikülostomi. Ödemde steroid, barbitürat ve hipotermi verilmez."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "in1", card: "inme", stem: "68 yaşında hasta, 2 saat önce başlayan sağ bacak güçsüzlüğüyle yürüyemiyor; NIHSS 2. BT normal. En uygun yaklaşım hangisidir?",
+      opts: ["NIHSS <5 olduğu için ikili antiplatelet", "Dizabilite yapan defisit olduğundan tromboliz", "Yalnız aspirin ve gözlem", "Önce perfüzyon BT", "Trombektomi için transfer"], ans: 1,
+      exp: "Tromboliz kararı skora değil defisitin hastayı engelleyip engellemediğine göre verilir. Yürüyememek dizabilite yapan bir kayıptır, NIHSS düşük olsa da tromboliz önerilir.", ref: "AHA/ASA 2026, tromboliz karar verme" },
+    { id: "in2", card: "inme", stem: "Başlangıcı 90 dakika önce olan ve yalnız sol yüz-kolda hissizlik tarif eden hastada (NIHSS 1, güç tam) önerilen tedavi hangisidir?",
+      opts: ["Alteplaz 0,9 mg/kg", "Tenekteplaz 0,25 mg/kg", "Aspirin + klopidogrel", "Tenekteplaz 0,4 mg/kg", "Tedavi gerekmez, taburcu"], ans: 2,
+      exp: "Hafif ve dizabilite yapmayan defisitte trombolizin ikili antiplatelete üstünlüğü gösterilemedi; kanama ve erken kötüleşme daha fazla. Bu grupta ikili antiplatelet tercih edilir.", ref: "AHA/ASA 2026, non-disabling minör inme" },
+    { id: "in3", card: "inme", stem: "80 kg hastaya tenekteplaz verilecek. Doğru doz ve uygulama hangisidir?",
+      opts: ["32 mg bolus", "20 mg tek bolus", "25 mg tek bolus", "72 mg, %10 bolus kalanı 1 saatte", "40 mg bolus"], ans: 1,
+      exp: "Doz 0,25 mg/kg, en çok 25 mg, tek bolus: 80 kg için 20 mg. 25 mg yalnız 100 kg ve üzerinde ulaşılan tavandır; 0,4 mg/kg dozu zarar sinyali nedeniyle kullanılmaz.", ref: "AHA/ASA 2026, trombolitik seçimi" },
+    { id: "in4", card: "inme", stem: "Tromboliz infüzyonu sürerken KB 188/102 mmHg ölçülüyor. Doğru yaklaşım hangisidir?",
+      opts: ["Değer 185/110 altında olduğu için müdahale yok", "İnfüzyonu kalıcı olarak kes", "Antihipertansif ver; hedef 180/105 ve altı", "SKB'yi 120'nin altına indir", "Yalnız ölçüm sıklığını azalt"], ans: 2,
+      exp: "185/110, tedaviye başlayabilmek için geçilmesi gereken eşiktir. İnfüzyon sırasında ve sonraki 24 saatte bakım eşiği 180/105'tir; aşılırsa ölçüm sıklaştırılır ve antihipertansif verilir.", ref: "AHA/ASA 2026, kan basıncı yönetimi" },
+    { id: "in5", card: "inme", stem: "M1 tıkanıklığında başarılı reperfüzyon (mTICI 2b) sağlanan hastada ilk 72 saatte kan basıncı hedefi için hangisi doğrudur?",
+      opts: ["SKB <120 hedeflenmeli", "SKB <140 agresif hedef zararlı bulundu", "SKB <140 sonucu iyileştirir", "Hiç izlem gerekmez", "DKB <60 hedeflenmeli"], ans: 1,
+      exp: "İki yüksek kaliteli RCT'de trombektomi sonrası agresif SKB düşürmek daha az bağımsızlık ve daha fazla ölümle ilişkilendi; <120 hedefi erken kötüleşmeyi artırdı. Kılavuzda zararlı olarak yer alır.", ref: "AHA/ASA 2026, EVT sonrası kan basıncı" },
+    { id: "in6", card: "inme", stem: "Tromboliz ve trombektomi yapılmayan iskemik inmede KB 200/110 mmHg; eşlik eden başka acil durum yok. İlk 48 saat için doğru yaklaşım hangisidir?",
+      opts: ["Hemen nikardipinle 140'a indir", "%25 hızla düşür", "Rutin düşürme fayda sağlamaz; izle", "Oral nifedipin ver", "Labetalol infüzyonuyla 160'a indir"], ans: 2,
+      exp: "Reperfüzyon almamış hastada KB 220/120'nin altındaysa ilk 48-72 saatte düşürmek ölüm ve bağımlılığı azaltmaz; hastaların çoğunda KB kendiliğinden iner.", ref: "AHA/ASA 2026, kan basıncı yönetimi" },
+    { id: "in7", card: "inme", stem: "Uyandığında sağ hemiparezi ve afazi fark edilen hastada son iyi görülme 9 saat önce. MR'de DWI'de lezyon var (MCA alanının üçte birinden küçük), FLAIR'de belirgin sinyal yok. Hangisi doğrudur?",
+      opts: ["Pencere geçti, yalnız aspirin", "Tromboliz faydalı olabilir", "Tromboliz kontrendike, FLAIR negatif olduğu için", "Önce BT perfüzyon zorunlu", "Yalnız LVO varsa tedavi"], ans: 1,
+      exp: "DWI pozitif-FLAIR negatif uyumsuzluk lezyonun büyük olasılıkla 4,5 saatten genç olduğunu gösterir. Bilinmeyen başlangıçta, semptom fark edildikten 4,5 saat içinde bu ölçütlerle tromboliz faydalı olabilir.", ref: "AHA/ASA 2026, uzatılmış pencere tromboliz" },
+    { id: "in8", card: "inme", stem: "Baziler arter tıkanıklığında trombektomi için güçlü (sınıf 1) öneri hangi koşullarda geçerlidir?",
+      opts: ["6 saat içinde, her NIHSS", "24 saat içinde, NIHSS ≥10, PC-ASPECTS ≥6, öncesi mRS 0-1", "12 saat içinde, NIHSS ≥6", "24 saat içinde, NIHSS 6-9", "Yalnız tromboliz almamışsa"], ans: 1,
+      exp: "Yeni iki RCT sonrası baziler tıkanıklıkta 24 saate kadar trombektomi güçlü öneri aldı: NIHSS ≥10, PC-ASPECTS ≥6, öncesi mRS 0-1. NIHSS 6-9'da kanıt yeterli değil.", ref: "AHA/ASA 2026, posterior dolaşım EVT" },
+    { id: "in9", card: "inme", stem: "Belirti başlangıcından 10 saat sonra gelen 70 yaşında hastada ICA tıkanıklığı, NIHSS 16, ASPECTS 4, kitle etkisi yok, öncesi mRS 0. Hangisi doğrudur?",
+      opts: ["Büyük çekirdek nedeniyle trombektomi kontrendike", "Trombektomi önerilir", "Yalnız tromboliz", "Yalnız perfüzyon uyumsuzluğu varsa düşünülür", "Önce dekompresif kraniektomi"], ans: 1,
+      exp: "2026'nın en büyük yeniliği: 6-24 saatte, 80 yaş altı, ASPECTS 3-5 büyük çekirdekli ve kitle etkisi olmayan hastada trombektomi güçlü öneri. Bağımsızlık oranı küçük çekirdektekinden düşük ama medikal tedaviye göre iki kattan fazla.", ref: "AHA/ASA 2026, ön dolaşım EVT" },
+    { id: "in10", card: "inme", stem: "Hangi tıkanıklıkta trombektomi önerilmez?",
+      opts: ["ICA terminal", "M1", "Dominant proksimal M2", "Distal MCA veya ACA", "Baziler arter"], ans: 3,
+      exp: "Nondominant veya kodominant proksimal M2, distal MCA, ACA ve PCA tıkanıklığında trombektomi çalışmaları negatif çıktı; önerilmez. Dominant proksimal M2'de makul kabul edilir.", ref: "AHA/ASA 2026, ön dolaşım EVT" },
+    { id: "in11", card: "inme", stem: "İnmede glukoz yönetimiyle ilgili hangisi doğrudur?",
+      opts: ["IV insülinle 80-130 mg/dL hedeflenir", "Kalıcı hiperglisemide hedef 140-180 mg/dL", "Glukoz 60 altında olsa da tedavi gerekmez", "Hiperglisemi trombolizi kesin engeller", "Rutin dekstrozlu sıvı verilir"], ans: 1,
+      exp: "SHINE çalışmasında sıkı kontrol fayda sağlamadı, ağır hipoglisemi yalnız yoğun kolda görüldü. Bu yüzden 80-130 hedefi önerilmez; 140-180 makul, <60 düzeltilir.", ref: "AHA/ASA 2026, glukoz yönetimi" },
+    { id: "in12", card: "inme", stem: "Tromboliz adayı hastada BT anjiyo çekilmek isteniyor, kreatinin sonucu henüz yok. Doğru yaklaşım hangisidir?",
+      opts: ["Kreatinin çıkana kadar bekle", "BTA'dan vazgeç", "Kreatinin beklemeden çek", "Önce hidrasyon, 1 saat sonra çek", "Yalnız MRA çek"], ans: 2,
+      exp: "LVO şüphesinde damar görüntülemesi kreatinin beklenerek geciktirilmez; kontrasta bağlı böbrek hasarı oranı düşük, gecikmenin bedeli ise büyüktür.", ref: "AHA/ASA 2026, IVT için görüntüleme" },
+    { id: "in13", card: "inme", stem: "Hastane öncesi bakımda kılavuzun açıkça zararlı olarak nitelediği uygulama hangisidir?",
+      opts: ["Hastaneye önceden haber vermek", "Kısa inme ölçeği kullanmak", "Transdermal nitrogliserin", "Kan şekeri ölçmek", "Mobil inme ünitesi"], ans: 2,
+      exp: "Sahada transdermal nitrogliserin fayda sağlamadı ve zararlı olabilir; bir çalışmada intraserebral kanamalı hastalarda 7 günlük ölüm belirgin arttı ve çalışma erken durduruldu.", ref: "AHA/ASA 2026, hastane öncesi yönetim" },
+    { id: "in14", card: "inme", stem: "NIHSS 3 olan, tromboliz almamış non-kardiyoembolik minör inmede önerilen antitrombotik rejim hangisidir?",
+      opts: ["Aspirin tek başına 90 gün", "Aspirin + klopidogrel (yüklemeli) 21 gün, sonra tek ajan", "Aspirin + klopidogrel 90 gün ve üzeri", "Üçlü antiplatelet", "Erken tam doz heparin"], ans: 1,
+      exp: "Minör inme ve yüksek riskli TİA'da 21 günlük ikili antiplatelet tekrar inmeyi azaltır; 90 günden uzun sürdürmek fayda eklemez, kanamayı artırır. Üçlü antiplatelet zararlı.", ref: "AHA/ASA 2026, antiplatelet tedavi" },
+    { id: "in15", card: "inme", stem: "Trombolize uygun hastada MR'de mikrokanama durumu bilinmiyor. Doğru yaklaşım hangisidir?",
+      opts: ["MR çekilip mikrokanama dışlanana kadar beklenir", "MR beklenmeden tromboliz verilir", "Tromboliz yerine aspirin", "Yalnız alteplaz verilebilir", "Önce SWI sekansı zorunlu"], ans: 1,
+      exp: "10'dan fazla mikrokanama olasılığı çok düşüktür; bunu aramak için trombolizi geciktirmek mantıklı değildir. Bilinmeyen yükte MR beklenmez, 1-10 mikrokanamada da tromboliz makuldür.", ref: "AHA/ASA 2026, tromboliz karar verme" },
+    { id: "in16", card: "inme", stem: "55 yaşında hasta, geniş sol MCA infarktı; ikinci gün bilinci kötüleşiyor, medikal tedaviye yanıt yok. Hangisi doğrudur?",
+      opts: ["Kortikosteroid ve hiperventilasyon", "Dekompresif kraniektomi + duraplasti önerilir", "Barbitürat koması", "İndüklenmiş hipotermi", "Yalnız palyatif bakım"], ans: 1,
+      exp: "60 yaş ve altında, tek taraflı MCA infarktında 48 saat içinde kötüleşen hastada dekompresif kraniektomi mortaliteyi yaklaşık yarı yarıya azaltır ve fonksiyonu iyileştirir. Steroid, barbitürat ve hipotermi ödem tedavisinde verilmez.", ref: "AHA/ASA 2026, cerrahi yönetim" },
+    { id: "in17", card: "inme", stem: "Uzatılmış pencerede tenekteplazın faydası gösterilen çalışmayla gösterilemeyen çalışma arasındaki temel fark neydi?",
+      opts: ["Kullanılan doz", "Hastaların hızlı trombektomiye erişimi", "Yaş ortalaması", "NIHSS eşiği", "Görüntüleme yöntemi"], ans: 1,
+      exp: "TRACE-III'te hastalar hızlı trombektomi alamıyordu ve tenekteplaz faydalı bulundu; TIMELESS'ta trombektomi hızlıydı ve ek fayda gösterilemedi. Uzatılmış pencerede tromboliz asıl olarak trombektomiye ulaşamayacak hastada değerlidir.", ref: "AHA/ASA 2026, uzatılmış pencere tromboliz" },
+    { id: "in18", card: "inme", stem: "Bölgede iyi işleyen ağ var: yerel merkezler tromboliz yapıyor ve hızlı transfer sağlanıyor. LVO şüpheli hasta için 50 dakika uzaktaki trombektomi merkezine doğrudan gitmek hakkında hangisi doğrudur?",
+      opts: ["Her zaman üstündür", "3 aylık sonucu iyileştirmez", "Mortaliteyi azaltır", "Trombolizi artırır", "Kanamalı inmede daha iyidir"], ans: 1,
+      exp: "RACECAT ve TRIAGE-STROKE iyi işleyen sistemde doğrudan uzak merkeze gitmenin 90 günlük sonucu değiştirmediğini gösterdi; kanamalı inmede uzak merkeze gidenlerde sonuç daha kötüydü.", ref: "AHA/ASA 2026, EMS hedef hastane seçimi" },
+    { id: "in19", card: "inme", stem: "Tromboliz adayı hastada hangisi yanlıştır?",
+      opts: ["Antiplatelet kullanımı tromboliz engeli değildir", "Anormallik şüphesi yoksa koagülasyon sonucu beklenmeyebilir", "Hafif erken iskemik değişiklik engel değildir", "IV aspirin trombolizle eş zamanlı verilir", "Hipoglisemi düzeltildikten sonra defisit sürüyorsa tedavi edilir"], ans: 3,
+      exp: "IV aspirin tromboliz başlangıcından önceki 90 dakika içinde veya eş zamanlı verilmez; kanama riskini artırır. Diğer ifadeler kılavuzla uyumludur.", ref: "AHA/ASA 2026, antiplatelet tedavi" },
+    { id: "in20", card: "inme", stem: "Serebellar infarktı olan hastada bilinç bozuluyor; BT'de obstrüktif hidrosefali var. İlk girişim hangisidir?",
+      opts: ["Mannitol tek başına", "Ventrikülostomi", "Lomber ponksiyon", "Deksametazon", "Tromboliz"], ans: 1,
+      exp: "Obstrüktif hidrosefali gelişen serebellar infarktta ventrikülostomi nörolojik sonucu iyileştirir ve mortaliteyi azaltır; infarkt boyutuna göre dekompresif kraniektomi eklenebilir. LP herniasyon riski taşır.", ref: "AHA/ASA 2026, serebellar infarkt" }
+  ]
+});
+
+  // 08-status.js
+T({
+  sources: {
+    SE16: { name: "American Epilepsy Society kanıta dayalı kılavuz: çocuk ve erişkinde konvülzif status epileptikus tedavisi", file: "i1535-7511-16-1-48.pdf", ref: "Glauser T ve ark. Epilepsy Currents 2016;16(1):48-61", year: 2016 }
+  },
+  cats: [{ id: "noro", name: "Nöroloji", hint: "İnme, status epileptikus" }],
+  card: {
+    id: "status",
+    title: "Konvülzif status epileptikus",
+    cat: "noro",
+    src: "SE16",
+    checked: "22 Aralık 2026",
+    tags: "status epileptikus nöbet konvülziyon benzodiazepin midazolam lorazepam diazepam fosfenitoin valproat levetirasetam fenobarbital propofol tiyamin glukoz",
+    lead: "5 dakikayı geçen nöbet status kabul edilir. 5. dakikada tam doz benzodiazepin, 20. dakikada ikinci basamak tek doz, 40. dakikada anestezik doz ve sürekli EEG.",
+    sections: [
+      { h: "Tanım ve zaman çizelgesi", items: [
+        "Klasik tanım 30 dakika; tedavi için 5 dakika kullanılır, çünkü 5 dakikayı geçen nöbet büyük olasılıkla uzar.",
+        "<b>0-5 dk stabilizasyon</b>, <b>5-20 dk başlangıç tedavisi</b>, <b>20-40 dk ikinci basamak</b>, <b>40-60 dk üçüncü basamak</b>.",
+        "Ağır veya yoğun bakım hastasında basamaklar hızlı geçilebilir, ikinci basamak atlanıp üçüncüye geçilebilir.",
+        "Her basamakta nöbet durduysa ve hasta bazal durumuna döndüyse destek tedavisine geçilir."
+      ]},
+      { h: "0-5 dakika: stabilizasyon", items: [
+        "Havayolu, solunum, dolaşım ve nörolojik muayene; nöbet başlangıç zamanı kaydedilir.",
+        "Oksijen verilir, gerekirse entübasyon düşünülür; EKG monitörü bağlanır.",
+        "Parmak ucu glukoz <60 mg/dL ise erişkinde <b>önce 100 mg IV tiyamin, sonra 50 mL %50 dekstroz</b>; çocukta ≥2 yaş 2 mL/kg %25, <2 yaş 4 mL/kg %12,5 dekstroz.",
+        "Damar yolu; elektrolit, hemogram, toksikoloji ve gerekiyorsa antiepileptik düzeyi."
+      ]},
+      { h: "5-20 dakika: benzodiazepin", items: [
+        "<b>IM midazolam</b> 10 mg (>40 kg) veya 5 mg (13-40 kg), tek doz.",
+        "<b>IV lorazepam</b> 0,1 mg/kg (en çok 4 mg/doz), bir kez tekrarlanabilir.",
+        "<b>IV diazepam</b> 0,15-0,2 mg/kg (en çok 10 mg/doz), bir kez tekrarlanabilir.",
+        "Damar yolu yoksa IM midazolam IV lorazepamdan daha etkili bulundu.",
+        "Bunlar yoksa: IV fenobarbital 15 mg/kg, rektal diazepam 0,2-0,5 mg/kg (en çok 20 mg), intranazal veya bukkal midazolam.",
+        "Doz bölünmeden tam verilir; yalnız IV lorazepam ve diazepam bir kez tekrarlanır.",
+        "Tedavi edilmeyen status, benzodiazepinden daha çok solunum sorununa yol açar."
+      ]},
+      { h: "20-40 dakika: ikinci basamak (tek doz)", items: [
+        "Birbirine üstünlüğü kanıtlanmış seçenek yok; biri seçilir, tek doz verilir.",
+        "<b>Fosfenitoin</b> 20 mg FE/kg (en çok 1500 mg FE).",
+        "<b>Valproik asit</b> 40 mg/kg (en çok 3000 mg).",
+        "<b>Levetirasetam</b> 60 mg/kg (en çok 4500 mg).",
+        "Hiçbiri yoksa IV fenobarbital 15 mg/kg.",
+        "İkisi de varsa tolerabilite nedeniyle fosfenitoin fenitoine tercih edilir; fenitoin kabul edilebilir alternatif.",
+        "Çocukta valproat fenobarbitale benzer etkili, yan etkisi daha az."
+      ]},
+      { h: "40-60 dakika: üçüncü basamak", items: [
+        "Kanıta dayalı tercih yok: ikinci basamağı tekrarlamak ya da anestezik dozda tiyopental, midazolam, pentobarbital veya propofol.",
+        "Anestezik tedavi sürekli EEG izlemiyle yapılır.",
+        "Erişkinde ikinci tedavi ilkinden daha az, üçüncüsü belirgin olarak daha az etkilidir: ilk dozu doğru ve zamanında vermek kritik."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "se1", card: "status", stem: "Evde başlayan ve 7 dakikadır süren jeneralize tonik-klonik nöbet; paramedikte damar yolu yok, hasta 70 kg. En uygun ilk ilaç hangisidir?",
+      opts: ["Rektal diazepam 5 mg", "IM midazolam 10 mg", "IM lorazepam 4 mg", "IM fenitoin", "Damar yolu açılana kadar bekle"], ans: 1,
+      exp: "RAMPART çalışmasında damar yolu olmayan hastada IM midazolam (40 kg üstünde 10 mg) IV lorazepamdan daha etkili bulundu. Fenitoin IM verilmez; damar yolunu beklemek nöbeti uzatır.", ref: "AES 2016, başlangıç tedavisi" },
+    { id: "se2", card: "status", stem: "25 kg çocukta IM midazolam dozu hangisidir?",
+      opts: ["10 mg", "5 mg", "2,5 mg", "0,5 mg/kg", "1 mg"], ans: 1,
+      exp: "Algoritmada IM midazolam 40 kg üstünde 10 mg, 13-40 kg arasında 5 mg, tek doz olarak verilir.", ref: "AES 2016, algoritma" },
+    { id: "se3", card: "status", stem: "Status tedavisinde hangi benzodiazepin bir kez tam dozda tekrarlanabilir?",
+      opts: ["IM midazolam", "Rektal diazepam", "IV lorazepam ve IV diazepam", "Bukkal midazolam", "Hiçbiri tekrarlanmaz"], ans: 2,
+      exp: "Başlangıç tedavisi bölünmeden tam doz verilir ve tekrarlanmaz; istisna IV lorazepam ve IV diazepamdır, bunlar bir kez tam dozda tekrarlanabilir.", ref: "AES 2016, öneriler ve algoritma" },
+    { id: "se4", card: "status", stem: "Nöbetle gelen alkol bağımlısı erişkinde parmak ucu glukoz 45 mg/dL. Doğru sıra hangisidir?",
+      opts: ["Yalnız %50 dekstroz 50 mL", "100 mg IV tiyamin, ardından 50 mL %50 dekstroz", "Önce lorazepam, glukoz sonra", "Glukagon IM", "%5 dekstroz infüzyonu"], ans: 1,
+      exp: "Stabilizasyon basamağında glukoz <60 mg/dL ise erişkinde önce 100 mg IV tiyamin, sonra 50 mL %50 dekstroz verilir.", ref: "AES 2016, stabilizasyon" },
+    { id: "se5", card: "status", stem: "18 aylık nöbetli çocukta glukoz 40 mg/dL. Verilecek dekstroz hangisidir?",
+      opts: ["2 mL/kg %25 dekstroz", "4 mL/kg %12,5 dekstroz", "1 mL/kg %50 dekstroz", "10 mL/kg %5 dekstroz", "5 mL/kg %10 dekstroz bolus yok"], ans: 1,
+      exp: "Algoritmaya göre 2 yaş ve üstünde 2 mL/kg %25, 2 yaş altında 4 mL/kg %12,5 dekstroz verilir.", ref: "AES 2016, stabilizasyon" },
+    { id: "se6", card: "status", stem: "İki doz IV lorazepama rağmen nöbet 22. dakikada sürüyor. 60 kg hasta için uygun ikinci basamak hangisidir?",
+      opts: ["Üçüncü doz lorazepam", "Levetirasetam 60 mg/kg (3600 mg) tek doz", "Levetirasetam 500 mg", "Valproat 10 mg/kg", "Hemen propofol infüzyonu"], ans: 1,
+      exp: "20-40. dakikada ikinci basamak tek, tam doz verilir: levetirasetam 60 mg/kg (en çok 4500 mg), valproat 40 mg/kg (en çok 3000 mg) veya fosfenitoin 20 mg FE/kg (en çok 1500 mg FE). Benzodiazepin üçüncü kez verilmez.", ref: "AES 2016, ikinci basamak" },
+    { id: "se7", card: "status", stem: "100 kg hastada valproik asit yükleme dozu hangisidir?",
+      opts: ["4000 mg", "3000 mg", "2000 mg", "1500 mg", "4500 mg"], ans: 1,
+      exp: "Valproik asit 40 mg/kg, en çok 3000 mg: 100 kg için hesap 4000 mg ama tavan 3000 mg'dır.", ref: "AES 2016, algoritma" },
+    { id: "se8", card: "status", stem: "90 kg hastaya fosfenitoin verilecek. Doğru doz hangisidir?",
+      opts: ["1800 mg FE", "1500 mg FE", "900 mg FE", "20 mg/kg fenitoin değil, 10 mg FE/kg", "3000 mg FE"], ans: 1,
+      exp: "Fosfenitoin 20 mg FE/kg, en çok 1500 mg FE. 90 kg için hesap 1800 mg FE olsa da tavan 1500 mg FE'dir.", ref: "AES 2016, algoritma" },
+    { id: "se9", card: "status", stem: "İkinci basamak ilaçların karşılaştırması için kılavuz ne söyler?",
+      opts: ["Levetirasetam açıkça üstündür", "Fenitoin ilk seçenektir", "Birbirine üstünlüğü kanıtlanmış seçenek yoktur", "Valproat çocukta kontrendikedir", "Fenobarbital ilk tercihtir"], ans: 2,
+      exp: "Fosfenitoin, valproik asit ve levetirasetam arasında üstünlük gösteren kanıt yoktur; biri seçilip tek doz verilir. Fenobarbital ancak bunlar yoksa alternatiftir.", ref: "AES 2016, ikinci basamak" },
+    { id: "se10", card: "status", stem: "Fenobarbitalin başlangıç tedavisinde ilk seçenek olarak önerilmemesinin nedeni hangisidir?",
+      opts: ["Etkisiz olması", "Daha yavaş uygulanması", "Çocukta kontrendike olması", "Daha fazla solunum depresyonu", "IM verilememesi"], ans: 1,
+      exp: "IV fenobarbital başlangıç tedavisi olarak etkin ve iyi tolere edilir; ancak benzodiazepinlere göre daha yavaş uygulandığı için ilk seçenek değil alternatif konumundadır.", ref: "AES 2016, öneriler" },
+    { id: "se11", card: "status", stem: "Status epileptikusta benzodiazepin ve solunum depresyonu hakkında hangisi doğrudur?",
+      opts: ["Benzodiazepin alanlarda solunum depresyonu plaseboya göre daha fazla", "Benzodiazepin alanlarda solunum depresyonu plaseboya göre daha az", "Solunum riski nedeniyle doz yarıya bölünmeli", "Benzodiazepin sonrası rutin entübasyon gerekir", "Fenobarbital daha güvenlidir"], ans: 1,
+      exp: "Hastane öncesi RCT'de solunum ve dolaşım olayları benzodiazepin kollarında plasebodan daha azdı: solunum sorunları büyük ölçüde tedavi edilmeyen statusun sonucudur. Doz bölmek etkinliği azaltır.", ref: "AES 2016, yan etkiler" },
+    { id: "se12", card: "status", stem: "Hangi başlangıç tedavisi seçeneği 'mevcut değilse' grubundadır (birinci basamak değil)?",
+      opts: ["IV lorazepam", "IV diazepam", "IM midazolam", "Rektal diazepam", "Üçü de birinci basamak"], ans: 3,
+      exp: "Birinci tercih üç eşdeğer seçenektir: IM midazolam, IV lorazepam, IV diazepam. Bunlar yoksa IV fenobarbital, rektal diazepam, intranazal veya bukkal midazolam kullanılır.", ref: "AES 2016, algoritma" },
+    { id: "se13", card: "status", stem: "Nöbet 40. dakikayı geçti, iki basamak tedavi başarısız. Hangisi doğrudur?",
+      opts: ["Üçüncü kez benzodiazepin", "İkinci basamağı tekrarlamak veya EEG izlemli anestezik doz (midazolam, propofol, tiyopental, pentobarbital)", "Bekleyip izlemek", "Yalnız fenitoin infüzyonu", "Magnezyum sülfat"], ans: 1,
+      exp: "Üçüncü basamakta kanıta dayalı tercih yoktur; ikinci basamağın tekrarı ya da anestezik dozda ajanlar sürekli EEG izlemiyle kullanılır.", ref: "AES 2016, üçüncü basamak" },
+    { id: "se14", card: "status", stem: "Erişkinde ardışık tedavilerin etkinliği hakkında hangisi doğrudur?",
+      opts: ["Üç basamak eşit etkilidir", "İkinci tedavi ilkinden az, üçüncü belirgin olarak az etkilidir", "İkinci tedavi en etkilisidir", "Üçüncü basamak her zaman nöbeti durdurur", "Etkinlik ilaca değil yaşa bağlıdır"], ans: 1,
+      exp: "Erişkinde ikinci tedavi ilkinden daha az, üçüncü tedavi ise belirgin olarak daha az etkilidir. Bu nedenle ilk benzodiazepini zamanında ve tam dozda vermek en kritik adımdır.", ref: "AES 2016, sonuçlar" },
+    { id: "se15", card: "status", stem: "VA status çalışmasında başlangıç tedavisinde tek anlamlı ikili karşılaştırma hangisiydi?",
+      opts: ["Diazepam lorazepamdan üstün", "Lorazepam fenitoinden üstün", "Fenobarbital lorazepamdan üstün", "Fenitoin diazepamdan üstün", "Hiçbir fark yok"], ans: 1,
+      exp: "Belirgin statusta önceden belirlenen anlamlılığa ulaşan tek ikili karşılaştırma lorazepamın fenitoine üstünlüğüydü; fenitoin tek başına ilk tedavi değildir.", ref: "AES 2016, erişkinde başlangıç tedavisi" },
+    { id: "se16", card: "status", stem: "Çocukta ikinci basamakta valproat ile fenobarbital karşılaştırmasının sonucu hangisidir?",
+      opts: ["Fenobarbital daha etkili ve güvenli", "Benzer etkinlik, valproatta yan etki daha az", "Valproat çocukta kontrendike", "Fenobarbital daha hızlı", "İkisi de etkisiz"], ans: 1,
+      exp: "Sınıf II çalışmada etkinlik benzerdi (%90'a %77, fark anlamsız) ama klinik olarak önemli yan etki valproat kolunda belirgin olarak daha azdı (%24'e %74).", ref: "AES 2016, çocukta ikinci basamak" },
+    { id: "se17", card: "status", stem: "Fenitoin ile fosfenitoin arasındaki tercih için hangisi doğrudur?",
+      opts: ["Fenitoin daha etkilidir", "İkisi de varsa tolerabilite nedeniyle fosfenitoin; fenitoin kabul edilebilir alternatif", "Fosfenitoin yalnız çocukta", "Fenitoin IM tercih edilir", "Fosfenitoin kontrendikedir"], ans: 1,
+      exp: "İkisi de mevcutsa tolerabilite nedeniyle fosfenitoin tercih edilir; fenitoin kabul edilebilir bir alternatiftir.", ref: "AES 2016, fosfenitoin ve fenitoin" },
+    { id: "se18", card: "status", stem: "Status epileptikusun tedavi amaçlı 5 dakika tanımının dayanağı hangisidir?",
+      opts: ["5 dakikada kalıcı nöron hasarı başlar", "5 dakikayı geçen nöbet büyük olasılıkla uzar", "EEG 5 dakikada normale döner", "Benzodiazepinler 5 dakikadan sonra etkisizdir", "ILAE 30 dakikayı kaldırdı"], ans: 1,
+      exp: "Kalıcı hasarla ilişkili süre klasik 30 dakikadır. Nöbetlerin çoğu kısa sürer ve 5 dakikayı geçen nöbet büyük olasılıkla uzayacağı için tedavi protokolleri 5 dakikayı kullanır.", ref: "AES 2016, arka plan" },
+    { id: "se19", card: "status", stem: "Çocukta IV lorazepam ile IV diazepam karşılaştırılan sınıf I çalışmanın sonucu hangisidir?",
+      opts: ["Lorazepam belirgin üstün", "Etkinlik farkı yok; lorazepamda sedasyon daha fazla", "Diazepam daha az solunum depresyonu yapar", "Diazepam daha etkili", "Lorazepam daha az sedasyon yapar"], ans: 1,
+      exp: "Etkinlik iki kolda yaklaşık %72'ydi ve fark yoktu; yardımlı ventilasyon oranı benzerdi, sedasyon lorazepam kolunda daha sıktı.", ref: "AES 2016, çocukta yan etkiler" },
+    { id: "se20", card: "status", stem: "Fenobarbital ikinci basamakta ne zaman seçilir?",
+      opts: ["Her zaman ilk tercih", "Fosfenitoin, valproat ve levetirasetamın hiçbiri yoksa", "Yalnız erişkinde", "Benzodiazepinle aynı anda", "Yalnız 40. dakikadan sonra"], ans: 1,
+      exp: "Yan etkileri nedeniyle IV fenobarbital (15 mg/kg) ikinci basamakta yalnız önerilen üç ilaçtan hiçbiri mevcut değilse alternatiftir.", ref: "AES 2016, ikinci basamak" }
+  ]
+});
+
+  // 09-dka.js
+T({
+  sources: {
+    DKA24: { name: "DKA kılavuzları Türkçe özeti: 2024 ADA/AACE/EASD/JBDS/DTS konsensüsü, JBDS-IP 2023, ISPAD 2022", file: "DKA_Kilavuzlari_Ozet.docx", ref: "Hyperglycemic Crises in Adults: 2024 Consensus Report; JBDS-IP 2023; ISPAD 2022", year: 2024 }
+  },
+  cats: [{ id: "endokrin", name: "Endokrin", hint: "DKA, HHS" }],
+  card: {
+    id: "dka",
+    title: "Diyabetik ketoasidoz",
+    cat: "endokrin",
+    src: "DKA24",
+    checked: "22 Aralık 2026",
+    tags: "dka diyabetik ketoasidoz bhb keton insülin friii potasyum sıvı öglisemik sglt2 serebral ödem çocuk ispad jbds bikarbonat rezolüsyon",
+    lead: "Tanı ve takip artık kan BHB ile. Önce sıvı, K+ 3,5 altındaysa insülinden önce potasyum; insülin 0,1 Ü/kg/saat sabit hız, glukoz 250 altına inince dekstroz ekle ve hızı 0,05'e düşür.",
+    sections: [
+      { h: "Tanı ve şiddet (2024)", items: [
+        "Üçlü: glukoz >200 mg/dL veya bilinen diyabet, <b>kan BHB >3 mmol/L</b> (ölçülemiyorsa idrar ketonu ≥2+), pH <7,3 ve/veya HCO3 <18.",
+        "Anyon açığı artık birincil tanı ve şiddet ölçütü değil.",
+        "<b>Hafif:</b> pH >7,25, HCO3 ≥15, bilinç normal: serviste, uygunsa subkutan insülinle yönetilebilir.",
+        "<b>Orta:</b> pH 7,00-7,25, HCO3 10-15. <b>Ağır:</b> BHB >6, pH <7,00, HCO3 <10 veya bilinç değişikliği: yoğun bakım.",
+        "İdrar ketonu yalnız asetoasetatı ölçer: başta ketozu az, iyileşirken fazla gösterir; takipte yanıltır.",
+        "<b>Öglisemik DKA:</b> SGLT2 inhibitörü, gebelik, açlıkta glukoz normal olabilir; ilaç derhal kesilir."
+      ]},
+      { h: "Tetikleyici ve ilk değerlendirme", items: [
+        "Enfeksiyon en sık; insülin atlama veya pompa arızası, yeni tanı tip 1, MI/inme, ilaçlar (SGLT2i, steroid, antipsikotik), pankreatit, gebelik.",
+        "Her hastada EKG, hemogram, idrar ve gerekirse akciğer grafisi.",
+        "Kussmaul solunumu asidoza solunumsal yanıttır. Karın ağrısı cerrahi karınla karışabilir: asidoz düzeldiği halde sürerse cerrahi neden aranır."
+      ]},
+      { h: "Sıvı (erişkin, 70 kg örnek)", items: [
+        "SKB <90: 500 mL %0,9 NaCl 10-15 dakikada, gerekirse tekrar; düzelmezse yoğun bakım.",
+        "Sonra 1 L/1 saat, 1 L/2 saat, 1 L/2 saat, 1 L/4 saat, 1 L/6 saat; ikinci litreden itibaren KCl eklenir.",
+        "Genç erişkin, yaşlı, gebe, kalp veya böbrek yetmezliğinde daha yavaş.",
+        "Glukoz <250 mg/dL (14 mmol/L) olunca %10 dekstroz 125 mL/saat eklenir.",
+        "Çok miktarda salin hiperkloremik asidoz yapabilir; tedaviyi değiştirmez."
+      ]},
+      { h: "İnsülin", items: [
+        "<b>Sabit hızlı IV infüzyon 0,1 Ü/kg/saat</b>, tip 1 veya 2 fark etmez; rutin bolus gerekmez, kayan ölçek önerilmez.",
+        "Hasta bazal insülin (glargin, detemir) kullanıyorsa kesilmez, olağan dozunda sürer.",
+        "Glukoz <250 mg/dL: dekstroz eklenir, hız 0,05 Ü/kg/saate düşürülür; hipoglisemi ve hipokalemi azalır.",
+        "Keton saatte 0,5 mmol/L'den, glukoz saatte 3 mmol/L'den az düşüyorsa hız artırılır.",
+        "Glukoz normale döndü diye insülin kesilmez: hedef keton ve asidozun düzelmesi."
+      ]},
+      { h: "Potasyum ve diğerleri", items: [
+        "<b>K+ >5,5:</b> eklenmez, sık ölçülür. <b>3,5-5,5:</b> her litreye 40 mmol KCl. <b><3,5:</b> uzman, yoğun potasyum ve insülin geciktirilir.",
+        "Toplam vücut potasyumu düşüktür; asidoz serum K+'yı yüksek gösterir, insülin hızla düşürür. Hipokalemi en tehlikeli komplikasyondur.",
+        "Bikarbonat pH >6,9'da faydasız; paradoks santral asidoz ve hipokalemi yapabilir.",
+        "Rutin fosfat faydasız; yalnız kalp yetmezliği, anemi, solunum depresyonu veya çok düşük fosfatta.",
+        "İzlem: saatlik glukoz ve keton; kan gazı 60. dk ve 2. saatte; elektrolit 2, 6, 12 ve 24. saatte."
+      ]},
+      { h: "Düzelme ve geçiş", items: [
+        "<b>Düzelme:</b> BHB <0,6 mmol/L ve venöz pH >7,3 (JBDS'de veya HCO3 >18); glukozun normal olması şart değil.",
+        "Hasta ağızdan alabiliyorsa subkutan insüline geçilir; IV insülin <b>SC dozdan 1-2 saat sonra</b> kesilir. Erken kesmek ketoasidozu geri getirir.",
+        "SGLT2i ilişkili DKA'da ilaç rutin olarak yeniden başlanmaz; tip 1'de kullanılmaz.",
+        "Taburculuk istisnadır; tetikleyici, eğitim ve insülin planı netleşmeden gönderilmez."
+      ]},
+      { h: "Çocuk (ISPAD 2022)", items: [
+        "Şok yoksa %0,9 NaCl 10-20 mL/kg 1-2 saatte; şokta 10 mL/kg artışlarla en çok 40 mL/kg; kalan açık 36-48 saatte.",
+        "İnsülin sıvıdan <b>yaklaşık 1 saat sonra</b>, 0,05-0,1 Ü/kg/saat; <b>bolus yapılmaz</b>.",
+        "Glukoz 150-250 mg/dL'de tutulacak şekilde dekstroz eklenir; asidoz düzelene kadar insülin hızı genelde değişmez.",
+        "PECARN: sıvı hızı ve NaCl içeriği nörolojik sonucu değiştirmedi."
+      ]},
+      { h: "Serebral ödem", items: [
+        "Çocuk DKA'sının %0,3-1'inde, ama DKA ölümlerinin %25-50'sinden sorumlu.",
+        "Risk: <5 yaş, yeni tanı, pH <7,1, pCO2 <21, BUN >20, uzun semptom süresi.",
+        "Uyarı: tedavi sonrası yeni baş ağrısı, bilinç azalması, düzeldikten sonra tekrarlayan kusma, bradikardi + hipertansiyon, fokal defisit.",
+        "<b>Görüntüleme beklenmeden</b> %3 salin 2,5-5 mL/kg veya mannitol 0,5-1 g/kg; sıvı yarı idame hızına, baş 30°.",
+        "Entübasyondan mümkünse kaçınılır: PaCO2'nin hızla yükselmesi kafa içi basıncı artırır."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "dk1", card: "dka", stem: "Empagliflozin kullanan tip 2 diyabetli hasta bulantı, kusma ve karın ağrısıyla geliyor. Glukoz 160 mg/dL, pH 7,18, HCO3 11, BHB 4,8 mmol/L. Hangisi doğrudur?",
+      opts: ["Glukoz düşük olduğu için DKA dışlanır", "Öglisemik DKA; SGLT2 inhibitörü kesilir, dekstrozla birlikte insülin başlanır", "Yalnız sıvı yeterli, insülin gerekmez", "Laktik asidoz, metformin kesilir", "Alkolik ketoasidoz"], ans: 1,
+      exp: "SGLT2 inhibitörü kullanan hastada glukoz normal ya da hafif yüksek olsa bile DKA olabilir. Keton ve asidoz varsa öglisemik DKA olarak tedavi edilir, ilaç derhal kesilir; ketoz insülinle çözülür, hipoglisemiyi önlemek için dekstroz gerekir.", ref: "2024 konsensüs, öglisemik DKA" },
+    { id: "dk2", card: "dka", stem: "DKA'lı hastada başlangıç K+ 3,1 mmol/L. Doğru yaklaşım hangisidir?",
+      opts: ["Hemen 0,1 Ü/kg/saat insülin", "Potasyum replasmanı başlanır, K+ 3,5'in üstüne çıkınca insülin eklenir", "Potasyum yalnız insülinden sonra", "Bikarbonat ver", "K+ normal sayılır, tedavi değişmez"], ans: 1,
+      exp: "İnsülin potasyumu hücre içine sokarak serum düzeyini hızla düşürür. Başlangıç K+ <3,5 ise önce potasyum verilir, uzman değerlendirir ve insülin K+ 3,5'in üstüne çıkınca başlanır.", ref: "JBDS-IP 2023, potasyum replasmanı" },
+    { id: "dk3", card: "dka", stem: "DKA tedavisinde 4. saatte glukoz 230 mg/dL, BHB 2,4 mmol/L, pH 7,24. Doğru adım hangisidir?",
+      opts: ["İnsülini kes, SC'ye geç", "%10 dekstroz ekle, insülini 0,05 Ü/kg/saate düşürmeyi düşün", "İnsülini 0,2'ye çıkar", "Sıvıyı durdur", "Bikarbonat ver"], ans: 1,
+      exp: "Glukoz 250 mg/dL'nin altına inince %10 dekstroz (125 mL/saat) eklenir ve sabit hız 0,05 Ü/kg/saate düşürülmesi düşünülür. Keton ve asidoz sürdüğü için insülin kesilmez.", ref: "JBDS-IP 2023, insülin tedavisi" },
+    { id: "dk4", card: "dka", stem: "2024 konsensüsüne göre DKA düzelme ölçütü hangisidir?",
+      opts: ["Glukoz <200 ve anyon açığı <12", "BHB <0,6 mmol/L ve venöz pH >7,3", "İdrarda keton negatif", "Glukoz <150 mg/dL", "HCO3 >15 tek başına"], ans: 1,
+      exp: "Yeni ölçüt BHB <0,6 mmol/L ve venöz pH >7,3'tür; glukozun normale dönmesi şart değildir. Eski glukoz ve anyon açığı temelli ölçüt yerini bırakmıştır.", ref: "2024 konsensüs, rezolüsyon" },
+    { id: "dk5", card: "dka", stem: "DKA'sı düzelen, yemek yiyebilen hastada SC insüline geçerken IV infüzyon ne zaman kesilir?",
+      opts: ["SC insülinle aynı anda", "SC kısa etkili insülinden 1-2 saat sonra", "SC insülinden 6 saat sonra", "SC insülinden 30 dakika önce", "Glukoz normale dönünce"], ans: 1,
+      exp: "IV insülin, SC insülin etki göstermeye başlamadan kesilirse ketoasidoz geri döner; bu yüzden SC kısa etkili dozdan 1-2 saat sonra kesilir.", ref: "2024 konsensüs, SC insüline geçiş" },
+    { id: "dk6", card: "dka", stem: "Glargin kullanan tip 1 diyabetli hasta DKA ile yatırıldı. Bazal insülin için doğru yaklaşım hangisidir?",
+      opts: ["IV insülin sürdükçe kesilir", "Olağan dozunda ve saatinde sürdürülür", "Doz iki katına çıkarılır", "Yalnız düzelme sonrası başlanır", "IV insülinle aynı anda bolus yapılır"], ans: 1,
+      exp: "Bazal analog insülin DKA tedavisi sırasında kesilmez, olağan dozunda sürer; IV insülin kesildiğinde rebound hiperglisemi ve ketozu önler.", ref: "JBDS-IP 2023, insülin tedavisi" },
+    { id: "dk7", card: "dka", stem: "DKA'da başlangıç K+ 4,6 mmol/L. Potasyum için doğru yaklaşım hangisidir?",
+      opts: ["Replasman gerekmez", "Her litre sıvıya 40 mmol KCl", "Her litreye 10 mmol KCl", "Santral yoldan yoğun KCl", "Yalnız oral potasyum"], ans: 1,
+      exp: "Serum K+ 3,5-5,5 arasında her litre sıvıya 40 mmol KCl eklenir; >5,5'te eklenmez ama sık ölçülür, <3,5'te uzman değerlendirmesi gerekir.", ref: "JBDS-IP 2023, potasyum tablosu" },
+    { id: "dk8", card: "dka", stem: "pH 7,02, HCO3 6 olan DKA hastasında bikarbonat için hangisi doğrudur?",
+      opts: ["pH <7,1 olduğu için rutin verilir", "pH >6,9'da faydası yok, verilmez", "Hipokalemiyi düzeltir", "Serebral ödemi önler", "Yalnız çocukta verilir"], ans: 1,
+      exp: "pH >6,9 olan hastada bikarbonatın faydası yoktur. Paradoks santral sinir sistemi asidozu ve hipokalemiyi kötüleştirebilir; daha ağır asidozda bile kanıt zayıftır.", ref: "2024 konsensüs, bikarbonat" },
+    { id: "dk9", card: "dka", stem: "2024 konsensüsüne göre ağır DKA'yı tanımlayan bulgu hangisidir?",
+      opts: ["pH 7,20", "HCO3 13", "BHB 4 mmol/L", "Bilinç değişikliği", "Anyon açığı 14"], ans: 3,
+      exp: "Ağır DKA: BHB >6 mmol/L, pH <7,00, HCO3 <10 veya bilinç değişikliği. pH 7,20 ve HCO3 13 orta şiddettir; anyon açığı artık şiddet ölçütü değildir.", ref: "2024 konsensüs, şiddet sınıflaması" },
+    { id: "dk10", card: "dka", stem: "pH 7,28, HCO3 16, BHB 4 mmol/L, bilinci açık ve oral alabilen DKA hastası için 2024'ün getirdiği yenilik hangisidir?",
+      opts: ["Rutin yoğun bakım yatışı", "Uygunsa serviste subkutan insülinle yönetilebilir", "Acilden taburcu", "Yalnız oral sıvı", "Bikarbonat infüzyonu"], ans: 1,
+      exp: "Hafif ve komplike olmayan orta DKA, klinik uygunsa yoğun bakım yerine serviste veya gözlemde, hatta subkutan insülinle yönetilebilir. Taburculuk yine istisnadır.", ref: "2024 konsensüs, şiddet ve bakım düzeyi" },
+    { id: "dk11", card: "dka", stem: "DKA'da idrar keton testiyle tedavi yanıtını izlemek neden yanıltıcıdır?",
+      opts: ["BHB'yi fazla ölçer", "Yalnız asetoasetatı ölçer; tedavide BHB asetoasetata dönüştüğü için ketozu olduğundan fazla gösterir", "İdrar ketonu hiç oluşmaz", "Dekstroz testi bozar", "İnsülin testi negatifleştirir"], ans: 1,
+      exp: "Nitroprussid testi asetoasetatı ölçer. DKA'da BHB/asetoasetat oranı 10:1'e kadar çıkar; tedavide BHB asetoasetata oksitlenir, idrar testi iyileşme sırasında yanlış yüksek kalır.", ref: "2024 konsensüs, BHB'nin önemi" },
+    { id: "dk12", card: "dka", stem: "70 kg erişkinde SKB 82 mmHg ile gelen DKA'da ilk sıvı hangisidir?",
+      opts: ["1 L %0,9 NaCl 1 saatte", "500 mL %0,9 NaCl 10-15 dakikada, gerekirse tekrar", "20 mL/kg %0,45 NaCl", "%5 dekstroz", "Albümin"], ans: 1,
+      exp: "SKB <90 ise 500 mL %0,9 NaCl 10-15 dakikada verilir ve SKB 90'ın üstüne çıkana kadar tekrarlanabilir; düzelmezse yoğun bakım çağrılır.", ref: "JBDS-IP 2023, sıvı resüsitasyonu" },
+    { id: "dk13", card: "dka", stem: "Pediatrik DKA'da insülin için hangisi doğrudur?",
+      opts: ["Sıvıyla aynı anda 0,1 Ü/kg bolus", "Sıvı başladıktan yaklaşık 1 saat sonra infüzyon, bolus yok", "Yalnız SC insülin", "0,2 Ü/kg/saat", "Glukoz normale dönünce durdurulur"], ans: 1,
+      exp: "ISPAD 2022: infüzyon sıvıdan yaklaşık 1 saat sonra 0,05-0,1 Ü/kg/saat başlanır; IV veya IM bolus verilmez çünkü serebral ödem riskini teorik olarak artırabilir.", ref: "ISPAD 2022, pediatrik insülin" },
+    { id: "dk14", card: "dka", stem: "6 yaşında DKA'lı çocukta tedavinin 4. saatinde yeni baş ağrısı, uykuya eğilim, kalp hızı 58 ve KB 135/85 gelişiyor. İlk adım hangisidir?",
+      opts: ["Acil BT çekip sonucu beklemek", "Görüntüleme beklemeden %3 salin veya mannitol", "Sıvı hızını iki katına çıkarmak", "Hemen entübe edip hiperventile etmek", "İnsülin bolusu"], ans: 1,
+      exp: "Uyarı bulgusu varsa serebral ödem varsayılır ve görüntüleme beklenmeden %3 salin 2,5-5 mL/kg veya mannitol 0,5-1 g/kg verilir; sıvı yarı idame hızına indirilir, baş 30° kaldırılır. BT ancak stabilizasyondan sonra.", ref: "ISPAD 2022, serebral ödem" },
+    { id: "dk15", card: "dka", stem: "Serebral ödemli DKA çocuğunda entübasyondan mümkünse kaçınılmasının nedeni hangisidir?",
+      opts: ["Aspirasyon riski düşük olduğu için", "Kompansatuar hipokapni kaybolup PaCO2 hızla yükselince kafa içi basınç artar", "Sedasyon ilaçları hipoglisemi yapar", "Larinks ödemi", "Ventilatör hiperkalemi yapar"], ans: 1,
+      exp: "DKA'da önceden var olan kompansatuar hipokapni iyi tolere edilir; entübasyon sırasında PaCO2'nin hızla yükselmesi serebral vazodilatasyona ve kafa içi basıncın daha da artmasına yol açar.", ref: "ISPAD 2022, serebral ödem" },
+    { id: "dk16", card: "dka", stem: "Pediatrik DKA'da serebral ödem için risk faktörü olmayan hangisidir?",
+      opts: ["5 yaş altı", "Yeni tanı tip 1 diyabet", "pCO2 <21 mmHg", "BUN >20 mg/dL", "Başlangıç glukozunun 300 mg/dL olması"], ans: 4,
+      exp: "Tanımlanan risk faktörleri 5 yaş altı, yeni tanı, pH <7,1, pCO2 <21, BUN >20, ağır DKA ve uzun semptom süresidir; tek başına orta düzey glukoz yüksekliği bunlar arasında değildir.", ref: "ISPAD 2022, serebral ödem risk faktörleri" },
+    { id: "dk17", card: "dka", stem: "PECARN DKA sıvı çalışmasının bulgusu hangisidir?",
+      opts: ["Yavaş sıvı serebral ödemi belirgin azalttı", "Sıvı hızı ve NaCl içeriği nörolojik sonucu değiştirmedi", "%0,45 NaCl daha güvenli", "Hızlı sıvı mortaliteyi artırdı", "Bolus sıvı kontrendike"], ans: 1,
+      exp: "1300'den fazla pediatrik epizotta ne sıvı hızı ne de %0,9-%0,45 NaCl farkı nörolojik sonucu anlamlı değiştirdi; yavaş sıvının serebral ödemi önlediği varsayımı sorgulanır hale geldi.", ref: "ISPAD 2022, PECARN" },
+    { id: "dk18", card: "dka", stem: "DKA tedavisinde 3. saatte ketonlar saatte 0,3 mmol/L düşüyor, glukoz 420 mg/dL'de. Doğru adım hangisidir?",
+      opts: ["İnsülin hızı artırılır", "İnsülin azaltılır", "Dekstroz eklenir", "Bikarbonat verilir", "Değişiklik gerekmez"], ans: 0,
+      exp: "Beklenen düşüş keton için saatte en az 0,5 mmol/L, glukoz için saatte 3 mmol/L'dir. Yanıt yetersizse sabit hızlı infüzyon artırılır, azaltılmaz.", ref: "JBDS-IP 2023, insülin tedavisi" },
+    { id: "dk19", card: "dka", stem: "DKA'da rutin fosfat replasmanı için hangisi doğrudur?",
+      opts: ["Her hastaya verilir", "Sonuca faydası gösterilmedi; yalnız kalp yetmezliği, anemi, solunum depresyonu veya çok düşük fosfatta", "Hipokalsemiyi önler", "Yalnız çocukta verilir", "İnsülin yerine geçer"], ans: 1,
+      exp: "Rutin fosfat replasmanının sonuca faydası gösterilmemiştir; kardiyak disfonksiyon, anemi, solunum depresyonu veya fosfat <0,32 mmol/L gibi özel durumlarda düşünülür.", ref: "2024 konsensüs, fosfat" },
+    { id: "dk20", card: "dka", stem: "Büyük hacim %0,9 NaCl alan DKA hastasında keton 0,4 mmol/L, pH 7,31, ama HCO3 17 ve klor yüksek. Yorum hangisidir?",
+      opts: ["DKA sürüyor, insülin artırılır", "Hiperkloremik anyon açığı normal asidoz; ketoasidoz düzelmiş, tedaviyi değiştirmez", "Laktik asidoz", "Bikarbonat endikasyonu", "Böbrek yetmezliği"], ans: 1,
+      exp: "Büyük hacim salin hiperkloremik, anyon açığı normal asidoz yapabilir; keton düzelmişken HCO3 düşük kalabilir. Klinik önemi sınırlıdır, kendiliğinden düzelir.", ref: "2024 konsensüs, tedavi komplikasyonları" }
+  ]
+});
 })();
