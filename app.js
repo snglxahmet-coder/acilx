@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.11.1";
+  const SHELL = "0.11.2";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -263,7 +263,7 @@
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
     const pre = kind;
     return `<nav class="index" aria-label="${kind === "sistem" ? "Sistemler" : "Semptomlar"}">${list.map((g, i) => { const it = groupItems(g), has = it.algos.length + it.cards.length + it.calcs.length;
-        return `<a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>${i < list.length - 1 ? '<i aria-hidden="true">·</i>' : ""}`; }).join(" ")}</nav>
+        return `<span class="ix"><a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>${i < list.length - 1 ? '<i aria-hidden="true">·</i>' : ""}</span>`; }).join("")}</nav>
       <p class="hint">${kind === "sistem" ? "Bir sisteme dokun; kartlar, algoritmalar ve sorular orada." : "Yakınmaya dokun; kartlar, algoritmalar ve sorular orada."}</p>`;
   }
   function showGroup(kind, id) {
