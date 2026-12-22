@@ -4301,4 +4301,424 @@ T({
       exp: "Heparin ATIII'e bağlanarak trombin, faktör X ve diğer aktive faktörlerin inhibisyonunu hızlandırır; trombin ve Xa'yı yaklaşık eşit oranda inhibe eder.", ref: "Antikoagülan ilaçlar sunumu" }
   ]
 });
+
+  // 40-hhs.js
+T({
+  sources: {
+    HHS: { name: "Acil tıp ders sunumu: ketoasidotik sendromlar ve hiperozmolar hiperglisemik durum", file: "Ketoasidotik sendromlar ve HHD.pptx", ref: "Klinik ders sunumu (asistan klasörü); ADA hiperglisemik kriz önerilerine dayanır", year: 2026 }
+  },
+  card: {
+    id: "hhs",
+    title: "Hiperozmolar hiperglisemik durum (HHD)",
+    cat: "endokrin",
+    src: "HHS",
+    checked: "22 Aralık 2026",
+    tags: "hhs hhd hiperozmolar hiperglisemik durum ozmolarite düzeltilmiş sodyum katz sıvı açığı dekstroz serebral ödem dka farkı",
+    lead: "HHD yaşlı tip 2 diyabetlide günler-haftalar içinde gelişir: glukoz >600, etkin ozmolarite >320, pH >7,30, keton yok veya az. Mortalite DKA'dan yüksektir (%5-20). Önce sıvı; sıvı açığı 100-200 mL/kg.",
+    sections: [
+      { h: "Tanı", items: [
+        "Glukoz >600 mg/dL, arteriyel pH >7,30, HCO3 >15 mEq/L, keton negatif veya hafif, <b>etkin ozmolarite >320 mOsm/kg</b>.",
+        "Etkin ozmolarite = 2 × Na + glukoz/18 (normal 275-295).",
+        "<b>Düzeltilmiş Na (Katz)</b> = ölçülen Na + 1,6 × (glukoz − 100)/100; glukoz düştükçe su hücreye döner, sodyum yükselir.",
+        "İnsülin lipolizi baskılayacak kadar vardır, bu yüzden ketogenez minimaldir. Kussmaul solunum ve karın ağrısı genellikle yoktur.",
+        "Nörolojik bulgular DKA'dan sık: letarji, konfüzyon, koma, fokal defisit, nöbet. Ağır dehidratasyon, hipovolemik şok."
+      ]},
+      { h: "Tetikleyiciler (5 I)", items: [
+        "İnfeksiyon (en sık, %30-50), insülin ihmali, iskemi-infarkt (MI, inme, mezenter), iyatrojenik (steroid, tiyazid, sempatomimetik, antipsikotik, SGLT2 inhibitörü), intoksikasyon (alkol, kokain). Pankreatit, travma, gebelik."
+      ]},
+      { h: "Tedavi", items: [
+        "İlk saat %0,9 NaCl 1000-1500 mL (15-20 mL/kg). Sonra düzeltilmiş Na ≥135 ise %0,45 NaCl, <135 ise %0,9 NaCl, 250-500 mL/saat.",
+        "Potasyum <3,3 mEq/L ise insülin başlanmaz; önce 20-30 mEq/saat K. 3,3-5,2 arası her litreye 20-30 mEq K. >5,2 ise eklenmez, 2 saatte bir kontrol.",
+        "İnsülin 0,1 U/kg bolus + 0,1 U/kg/saat ya da bolussuz 0,14 U/kg/saat; glukoz saatte 50-75 mg/dL düşmeli, düşmezse hız iki katına.",
+        "<b>HHD'de glukoz 300 mg/dL altına inince %5 dekstroz</b> eklenir, glukoz 200-300 arasında tutulur (DKA'da eşik 250).",
+        "İyileşme: ozmolarite <310 ve bilincin tamamen düzelmesi. IV insülin kesilmeden 2-4 saat önce subkutan bazal insülin.",
+        "Ozmolariteyi hızla düşürmek serebral ödem riskidir (baş ağrısı, bilinç bozulması, nöbet, Cushing triadı): mannitol 0,5-1 g/kg veya %3 NaCl 5-10 mL/kg, sıvıyı yavaşlat."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "hh1", card: "hhs", stem: "HHD tanı kriterlerine uyan tablo hangisidir?",
+      opts: ["Glukoz 350, pH 7,10, keton +++", "Glukoz 850, pH 7,35, HCO3 22, keton eser, etkin ozmolarite 345", "Glukoz 180, pH 7,20, keton ++", "Glukoz 650, pH 7,05, HCO3 6", "Glukoz 400, ozmolarite 290"], ans: 1,
+      exp: "HHD: glukoz >600, pH >7,30, HCO3 >15, keton negatif veya hafif, etkin ozmolarite >320 mOsm/kg.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh2", card: "hhs", stem: "Na 140 mEq/L ve glukoz 900 mg/dL olan hastanın etkin ozmolaritesi yaklaşık kaçtır?",
+      opts: ["290", "305", "330", "380", "420"], ans: 2,
+      exp: "Etkin ozmolarite = 2 × 140 + 900/18 = 280 + 50 = 330 mOsm/kg; >320 HHD ile uyumludur.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh3", card: "hhs", stem: "Ölçülen Na 130 mEq/L, glukoz 1100 mg/dL. Katz formülüyle düzeltilmiş sodyum yaklaşık kaçtır?",
+      opts: ["130", "136", "146", "156", "120"], ans: 2,
+      exp: "Düzeltilmiş Na = 130 + 1,6 × (1100 − 100)/100 = 130 + 16 = 146 mEq/L. Hipernatremik olduğundan ilk saatten sonra %0,45 NaCl seçilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh4", card: "hhs", stem: "HHD'de ilk saatten sonra düzeltilmiş Na 148 mEq/L. Verilecek sıvı hangisidir?",
+      opts: ["%0,9 NaCl 1000 mL/saat", "%0,45 NaCl 250-500 mL/saat", "%3 NaCl", "%5 dekstroz tek başına", "Sıvı kesilir"], ans: 1,
+      exp: "Düzeltilmiş Na ≥135 ise %0,45 NaCl, <135 ise %0,9 NaCl 250-500 mL/saat verilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh5", card: "hhs", stem: "HHD tedavisinde dekstroz hangi glukoz düzeyinde eklenir?",
+      opts: ["<150 mg/dL", "<200 mg/dL", "<250 mg/dL", "<300 mg/dL", "<400 mg/dL"], ans: 3,
+      exp: "HHD'de glukoz 300 mg/dL altına inince %5 dekstroz eklenir ve 200-300 arasında tutulur; DKA'da eşik 250 mg/dL'dir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh6", card: "hhs", stem: "HHD'li hastada K 3,0 mEq/L. Doğru yaklaşım hangisidir?",
+      opts: ["İnsülin 0,1 U/kg/saat başla", "İnsülini başlatma; önce 20-30 mEq/saat potasyum ile K ≥3,3'e getir", "Bikarbonat ver", "Yalnız %0,45 NaCl", "Potasyum verme"], ans: 1,
+      exp: "K <3,3 iken insülin potasyumu hücre içine çekerek aritmi ve arrest yapabilir; önce potasyum replasmanı yapılır.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh7", card: "hhs", stem: "HHD'de ketogenezin minimal olmasının nedeni hangisidir?",
+      opts: ["Glukagonun olmaması", "İnsülinin lipolizi baskılamaya yetecek düzeyde bulunması", "Kortizol eksikliği", "Yaşlılarda karaciğer yetmezliği", "Hiperozmolaritenin keton yapımını durdurması"], ans: 1,
+      exp: "HHD'de insülin azalmıştır ama lipolizi ve hepatik keton yapımını baskılayacak kadar vardır; DKA'da mutlak eksiklik vardır.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh8", card: "hhs", stem: "HHD ile DKA karşılaştırmasında doğru olan hangisidir?",
+      opts: ["HHD'de mortalite daha düşüktür", "HHD'de sıvı açığı daha büyüktür (100-200 mL/kg) ve nörolojik bulgular daha sıktır", "HHD saatler içinde gelişir", "HHD'de Kussmaul solunum tipiktir", "HHD'de glukoz genellikle 250-600 arasıdır"], ans: 1,
+      exp: "HHD'de sıvı açığı 100-200 mL/kg (DKA 100 mL/kg), başlangıç günler-haftalar, glukoz genellikle >600, nörolojik bulgular sık, mortalite %5-20.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh9", card: "hhs", stem: "HHD'de tetikleyicilerin en sık olanı hangisidir?",
+      opts: ["İnsülin ihmali", "İnfeksiyon", "Miyokard infarktüsü", "Alkol", "Travma"], ans: 1,
+      exp: "İnfeksiyonlar (pnömoni, idrar yolu enfeksiyonu, sepsis) %30-50 ile en sık tetikleyicidir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh10", card: "hhs", stem: "HHD'de insülin infüzyonu başlandı; ilk saatte glukoz yalnız 20 mg/dL düştü. Doğru adım hangisidir?",
+      opts: ["İnsülini kesmek", "İnfüzyon hızını iki katına çıkarmak", "Bikarbonat vermek", "Dekstroz eklemek", "Hiçbir şey yapmamak"], ans: 1,
+      exp: "Hedef düşüş saatte 50-75 mg/dL'dir; ilk saatte sağlanamazsa insülin hızı iki katına çıkarılabilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh11", card: "hhs", stem: "HHD'nin düzeldiğini gösteren kriterler hangisidir?",
+      opts: ["Glukozun 250 altına inmesi", "Ozmolaritenin <310 mOsm/kg'a inmesi ve bilincin tamamen düzelmesi", "pH >7,30", "Anyon açığının kapanması tek başına", "İdrar ketonunun negatifleşmesi"], ans: 1,
+      exp: "HHD iyileşme kriterleri serum ozmolaritesinin <310 mOsm/kg'a inmesi ve bilinç durumunun tam olarak normale gelmesidir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh12", card: "hhs", stem: "IV insülinden subkutan insüline geçişte doğru zamanlama hangisidir?",
+      opts: ["IV kesildikten 2 saat sonra SC başla", "SC bazal insülini IV insülin kesilmeden 2-4 saat önce ver", "Aynı anda kes ve başla", "Ertesi gün", "SC insülin gerekmez"], ans: 1,
+      exp: "IV insülinin yarı ömrü kısa olduğundan rebound ketoasidoz ve hiperglisemiyi önlemek için SC bazal doz IV kesilmeden 2-4 saat önce verilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh13", card: "hhs", stem: "HHD tedavisi sırasında hastada baş ağrısı, bilinç bozulması, bradikardi ve hipertansiyon gelişti. Olası tanı ve tedavi hangisidir?",
+      opts: ["Hipoglisemi; dekstroz", "Serebral ödem; mannitol 0,5-1 g/kg veya %3 NaCl, sıvıyı yavaşlat", "Hipokalemi; potasyum", "İnme; tromboliz", "Sepsis; antibiyotik"], ans: 1,
+      exp: "Ozmolaritenin hızlı düşmesi serebral ödem yapar; Cushing triadı görülebilir. Mannitol 0,5-1 g/kg IV 20 dakikada ya da %3 NaCl 5-10 mL/kg verilir, sıvı hızı azaltılır.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh14", card: "hhs", stem: "HHD'de ilk saatte önerilen sıvı ve miktarı hangisidir?",
+      opts: ["%0,45 NaCl 500 mL", "%0,9 NaCl 1000-1500 mL (15-20 mL/kg)", "%5 dekstroz 1 L", "%3 NaCl 250 mL", "Albumin 500 mL"], ans: 1,
+      exp: "İlk saatte izotonik %0,9 NaCl 1000-1500 mL veya 15-20 mL/kg hızla verilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh15", card: "hhs", stem: "HHD'de K 5,6 mEq/L. Potasyum yönetimi hangisidir?",
+      opts: ["Her litreye 40 mEq K ekle", "Potasyum ekleme, 2 saatte bir kontrol et; insülin devam", "İnsülini kes", "Kalsiyum glukonat ver", "Diyaliz"], ans: 1,
+      exp: "K >5,2 ise potasyum eklenmez, 2 saatte bir kontrol edilir ve insülin sürer; insülin ve sıvıyla potasyum hızla düşebilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh16", card: "hhs", stem: "HHD'de klinik tablonun DKA'dan farkı olarak beklenmeyen hangisidir?",
+      opts: ["Konfüzyon ve koma", "Fokal nörolojik defisit", "Nöbet", "Belirgin Kussmaul solunum ve aseton kokusu", "Ağır dehidratasyon"], ans: 3,
+      exp: "HHD'de ketotik solunum ve karın ağrısı genellikle yoktur; nörolojik bulgular ve ağır dehidratasyon belirgindir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh17", card: "hhs", stem: "SGLT2 inhibitörü kullanan diyabetikte hangi tablo özellikle akılda tutulmalıdır?",
+      opts: ["Hipoglisemi", "Normoglisemik (öglisemik) DKA", "Laktik asidoz", "Hiperkalemi", "Hipernatremi"], ans: 1,
+      exp: "SGLT2 inhibitörleri glukozüriyi artırarak kan şekeri normal veya hafif yüksekken ağır DKA'ya yol açabilir; anyon açığı yine artmıştır.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh18", card: "hhs", stem: "Hiperglisemik krizde serum fosfat replasmanı için endikasyon hangisidir?",
+      opts: ["Her hastada rutin", "Fosfat <1,0 mg/dL ya da kardiyak disfonksiyon, anemi, solunum depresyonu", "Fosfat <3", "Hiçbir zaman", "Yalnız çocuklarda"], ans: 1,
+      exp: "Rutin fosfat replasmanı sonucu değiştirmez; fosfat <1,0 mg/dL veya kardiyak disfonksiyon, anemi, solunum depresyonunda 20-30 mmol potasyum fosfat verilebilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh19", card: "hhs", stem: "Hiperglisemik krizde bikarbonat hangi durumda verilebilir?",
+      opts: ["pH <7,30", "pH <7,10", "pH <6,9", "Her DKA'da", "HHD'de rutin"], ans: 2,
+      exp: "Bikarbonat rutin önerilmez; pH <6,9 olan hayatı tehdit eden asidozda 100 mmol bikarbonat 400 mL steril suda 2 saatte verilebilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" },
+    { id: "hh20", card: "hhs", stem: "Hiperglisemik krizde magnezyum replasmanı eşiği hangisidir?",
+      opts: ["Mg <2,5 mg/dL", "Mg <1,2 mg/dL", "Mg <0,5 mg/dL", "Rutin verilmez", "Yalnız aritmide"], ans: 1,
+      exp: "Hipomagnezemi aritmiye zemin hazırlar; serum Mg <1,2 mg/dL olduğunda magnezyum sülfat verilir.", ref: "Ketoasidotik sendromlar ve HHD sunumu" }
+  ]
+});
+
+  // 41-trsok.js
+T({
+  sources: {
+    TRSOK: { name: "Acil tıp ders sunumu: travmatik şoka yaklaşım", file: "Travmatik şoka yaklaşım.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "travmatik-sok",
+    title: "Travmatik şok ve masif transfüzyon",
+    cat: "travma",
+    src: "TRSOK",
+    checked: "22 Aralık 2026",
+    tags: "travmatik şok hemorajik şok masif transfüzyon MTP ABC skoru hasar kontrol resüsitasyonu hipotansif resüsitasyon kalsiyum txa koagülopati laktat baz açığı TDP trombosit",
+    lead: "Kanayan travma hastasında kristaloidi kısıtla, kanı erken ve dengeli ver, hipotermiyi önle, kanamayı durdur. ABC skoru ≥2 ise masif transfüzyonu başlat; ilk 3 saatte TXA, iyonize kalsiyum ≥0,9 mmol/L.",
+    sections: [
+      { h: "Patofizyoloji", items: [
+        "Şiddetli hemoraji %30-40 mortalite, ilk 24 saatteki ölümlerin yarısı.",
+        "Travmaya bağlı koagülopati: doku hipoksisi, faktör kaybı, kristaloide bağlı hemodilüsyon, asidoz, hipotermi; erken dönemde protein C aracılı antikoagülasyon ve hiperfibrinoliz. Asidoz pH 7,0'ın altına inene kadar tek başına önemli etki yapmaz.",
+        "Oda sıcaklığında kristaloid hipotermi, hemodilüsyon ve asidozu artırır."
+      ]},
+      { h: "Klinik ve tanı", items: [
+        "Kan kaybını vital bulgu ve GKS ile yüzdeye çevirmek güvenilir değildir; resüsitasyona rehber olarak kullanılmaz.",
+        "Genç sporcuda kompansasyon, yaşlıda beta bloker veya kalp hastalığı taşikardiyi gizler; karın içi kanamada %30'a yakın hastada vagal bradikardi olabilir. Gebede VCİ basısı hipotansiyonu kötüleştirir.",
+        "Laktat ve baz açığı gizli şoku gösterir, klirensi sağkalımla ilişkilidir ama geç bulgudur; erken bulgu santral/miks venöz satürasyonda düşüş (artan oksijen ekstraksiyonu).",
+        "Yatak başı USG çok önemlidir; tansiyon pnömotoraks, hemotoraks ve havayolu tıkanıklığı aranır."
+      ]},
+      { h: "Resüsitasyon", items: [
+        "SpO2 >%94; spontan solunum yetersizse entübasyon. İki geniş damar yolu (14-16G), olmazsa intraosseöz. EKG, SpO2, ETCO2 izlemi.",
+        "<b>Hipotansif-hemostatik resüsitasyon:</b> kan basıncını normale çekmeden hacmi sınırla; miyokard hastalığı, serebral iskemi ve travmatik beyin hasarında kullanılmaz.",
+        "Kristaloid izotonik ama hipoonkotiktir; kaybedilen kanın yerine 3 katı gerekir. Dengeli kristaloid serum fizyolojikten daha iyi sonuç verir (SF hiperkloremik asidoz). Kolloid mortaliteyi azaltmaz.",
+        "Devam eden kanama veya gecikecek cerrahide kristaloid kısıtlanır, kan ürünleri erken verilir. Başlangıç bolusu ısıtılmış 1 L (çocukta 20 mL/kg).",
+        "Kan: crossmatch yapılmış > tipe özgü > düşük titreli 0 negatif. Kanama kontrol edildiyse Hb >7 (kalp, beyin veya damar hastalığında >10) ise transfüzyon yapılmaz.",
+        "TDP tüm faktörleri içerir, ABO uyumu gerekir, Rh daha az önemli; acilde evrensel verici AB. Trombosit buzdolabına konmaz; 6 ünite havuz veya 1 aferez trombositi sayıyı yaklaşık 50.000 artırır."
+      ]},
+      { h: "Masif transfüzyon", items: [
+        "Tanım: 24 saatte >10 ünite ya da 1 saatte >4 ünite eritrosit.",
+        "<b>ABC skoru</b> (her biri 1): SKB ≤90, nabız ≥120, penetran mekanizma, FAST pozitif. ≥2 ise MTP; duyarlılık %76-90, özgüllük %67-87.",
+        "Yüksek TDP/eritrosit ve trombosit/eritrosit oranları sağkalımı olumlu etkiler (hasar kontrol resüsitasyonu); evrensel tek oran yok, her hastanede MTP olmalı.",
+        "TXA ilk 3 saatte: 1 g IV 10 dakikada, ardından 1 g/8 saat.",
+        "Sitrat kalsiyumu bağlar: iyonize kalsiyum ≥0,9 mmol/L tutulur; kalsiyum klorür glukonattan tercih edilir (glukonat iyi perfüze karaciğer ister)."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ts1", card: "travmatik-sok", stem: "Penetran karın yaralanması, SKB 85 mmHg, nabız 125/dk, FAST pozitif. ABC skoru ve karar hangisidir?",
+      opts: ["2; gözlem", "4; masif transfüzyon protokolünü başlat", "3; yalnız kristaloid", "1; MTP gerekmez", "4; önce 3 L kristaloid"], ans: 1,
+      exp: "SKB ≤90, nabız ≥120, penetran mekanizma ve FAST pozitif her biri 1 puan; skor 4 (yaklaşık %100 MT tahmini). ≥2 ise MTP aktivasyonu gerekir.", ref: "Travmatik şok sunumu" },
+    { id: "ts2", card: "travmatik-sok", stem: "Masif transfüzyonun tanımı hangisidir?",
+      opts: ["24 saatte >4 ünite", "24 saatte >10 ünite ya da 1 saatte >4 ünite eritrosit", "1 saatte >1 ünite", "Toplam >20 ünite", "Tek seferde 2 ünite"], ans: 1,
+      exp: "Masif transfüzyon 24 saatte 10 üniteden fazla ya da 1 saatte 4 üniteden fazla eritrosit transfüzyonudur.", ref: "Travmatik şok sunumu" },
+    { id: "ts3", card: "travmatik-sok", stem: "Kanayan travma hastasında hipotansif resüsitasyonun kontrendike olduğu durum hangisidir?",
+      opts: ["Penetran gövde yaralanması", "Travmatik beyin hasarı", "Genç hasta", "Pelvis kırığı", "Uzun kemik kırığı"], ans: 1,
+      exp: "Hipotansif-hemostatik resüsitasyon miyokard hastalığı, serebral iskemi ve travmatik beyin hasarında kullanılmamalıdır; beyin perfüzyonu korunmalıdır.", ref: "Travmatik şok sunumu" },
+    { id: "ts4", card: "travmatik-sok", stem: "Masif transfüzyon sırasında hastada QT uzaması ve hipotansiyon. İyonize kalsiyum 0,7 mmol/L. Tercih edilecek ilaç ve nedeni hangisidir?",
+      opts: ["Kalsiyum glukonat; daha hızlı", "Kalsiyum klorür; glukonattan kalsiyum serbestleşmesi iyi perfüze karaciğer gerektirir", "Magnezyum", "Bikarbonat", "Kalsiyum gerekmez"], ans: 1,
+      exp: "Kan ürünlerindeki sitrat kalsiyumu bağlar; iyonize kalsiyum ≥0,9 mmol/L tutulur ve kalsiyum klorür tercih edilir.", ref: "Travmatik şok sunumu" },
+    { id: "ts5", card: "travmatik-sok", stem: "Travmaya bağlı koagülopatiye katkıda bulunmayan faktör hangisidir?",
+      opts: ["Hipotermi", "Kristaloide bağlı hemodilüsyon", "Doku hipoksisi", "Asidoz", "Erken dengeli kan ürünü verilmesi"], ans: 4,
+      exp: "Koagülopati doku hipoksisi, faktör kaybı, kristaloid hemodilüsyonu, asidoz ve hipoterminin birleşimidir; erken dengeli kan ürünü koagülopatiyi önlemeye yöneliktir.", ref: "Travmatik şok sunumu" },
+    { id: "ts6", card: "travmatik-sok", stem: "Kan kaybının vital bulgular ve GKS ile yüzde olarak sınıflandırılması için hangisi doğrudur?",
+      opts: ["Resüsitasyon için en güvenilir rehberdir", "Güvenilir değildir; acil resüsitasyonda rehber olarak kullanılmamalı", "Yalnız çocuklarda doğrudur", "Kan ihtiyacını tam öngörür", "Laktattan üstündür"], ans: 1,
+      exp: "SKB, nabız ve GKS'ye dayalı kayıp yüzdesi sınıflaması güvenilir değildir ve acil resüsitasyonda rehber olarak kullanılmamalıdır.", ref: "Travmatik şok sunumu" },
+    { id: "ts7", card: "travmatik-sok", stem: "Karın içi kanaması olan hastada nabız 62/dk. Açıklama hangisidir?",
+      opts: ["Kanama yoktur", "Hemoperitona bağlı vagal tonus artışıyla bradikardi; hastaların yaklaşık %30'unda taşikardi olmayabilir", "Hipotermi", "Hipokalsemi", "Ölçüm hatası"], ans: 1,
+      exp: "İntraabdominal hemorajili hastaların yaklaşık %30'unda artan vagal tonus nedeniyle bradikardi gelişebilir veya taşikardi olmaz.", ref: "Travmatik şok sunumu" },
+    { id: "ts8", card: "travmatik-sok", stem: "Hemorajik şokta erken bulgu olarak laktattan önce değişen parametre hangisidir?",
+      opts: ["Baz açığı", "Santral veya miks venöz oksijen satürasyonunda düşüş", "Hemoglobin", "Trombosit", "Kreatinin"], ans: 1,
+      exp: "Laktat ve baz açığı geç bulgudur; erken bulgu oksijen ekstraksiyonundaki artışı gösteren santral/miks venöz satürasyon düşüşüdür.", ref: "Travmatik şok sunumu" },
+    { id: "ts9", card: "travmatik-sok", stem: "Kristaloid ile kan kaybını yerine koyarken neden 3:1 oranı kullanılır?",
+      opts: ["Kristaloidin hipertonik olması", "Kristaloidin hipoonkotik olup büyük kısmının damar dışına geçmesi", "Böbrek atılımı", "Kristaloidin oksijen taşıması", "Pıhtılaşmayı artırması"], ans: 1,
+      exp: "Kristaloidler izotonik ama hipoonkotiktir; düşük onkotik basınç sıvının ekstravasküler alana kaymasına yol açar, kaybedilen kan için 3 katı gerekir.", ref: "Travmatik şok sunumu" },
+    { id: "ts10", card: "travmatik-sok", stem: "Travmatik şokta dengeli kristaloidin serum fizyolojiğe üstünlüğü hangisidir?",
+      opts: ["Daha yüksek klor", "Tamponlu ve daha düşük klor içermesi; hiperkloremik asidozdan kaçınma", "Onkotik basıncı yüksek", "Pıhtılaşma faktörü içerir", "Hipertonik olması"], ans: 1,
+      exp: "Laktat veya asetat içeren dengeli kristaloidler tamponludur ve daha az klor içerir; SF hiperkloremik asidoz yapabilir.", ref: "Travmatik şok sunumu" },
+    { id: "ts11", card: "travmatik-sok", stem: "Kanaması devam eden, cerrahisi gecikecek travma hastasında sıvı stratejisi hangisidir?",
+      opts: ["Liberal kristaloid", "Kristaloidi ciddi şekilde kısıtla, kan ürünlerini erken kullan", "Yalnız kolloid", "Yalnız eritrosit", "Sıvı verme"], ans: 1,
+      exp: "Devam eden hemoraji bekleniyorsa veya onarım gecikecekse kristaloid kısıtlanır, kan ürünleri erken verilir.", ref: "Travmatik şok sunumu" },
+    { id: "ts12", card: "travmatik-sok", stem: "Crossmatch için zaman olmayan kanayan hastada verilecek kan sırası hangisidir?",
+      opts: ["Yalnız tam kan", "Tipe özgü kan, yoksa düşük titreli 0 negatif", "AB pozitif eritrosit", "Kan vermeden kristaloid", "Otolog kan"], ans: 1,
+      exp: "Tercih crossmatch yapılmış kandır; zaman yoksa tipe özgü kan, sonra düşük titreli 0 negatif kan verilir.", ref: "Travmatik şok sunumu" },
+    { id: "ts13", card: "travmatik-sok", stem: "Acil durumda kan grubu bilinmeyen hastaya verilecek evrensel verici TDP hangisidir?",
+      opts: ["0 negatif", "AB", "A pozitif", "B negatif", "0 pozitif"], ans: 1,
+      exp: "TDP'de ABO uyumu gerekir, eritrosit içermediğinden Rh daha az önemlidir; evrensel verici AB plazmadır.", ref: "Travmatik şok sunumu" },
+    { id: "ts14", card: "travmatik-sok", stem: "Trombosit süspansiyonunun saklanması için doğru ifade hangisidir?",
+      opts: ["Buzdolabında 21 gün", "Asla buzdolabına konmaz; 5-7 güne kadar saklanır", "Dondurularak 1 yıl", "4 °C'de 1 hafta", "Oda ısısında 1 ay"], ans: 1,
+      exp: "Trombositler buzdolabına konmaz ve 5-7 güne kadar saklanır; eritrositin ortalama raf ömrü 21 gün, TDP dondurulmuş olarak 1 yıl.", ref: "Travmatik şok sunumu" },
+    { id: "ts15", card: "travmatik-sok", stem: "Kanaması kontrol altına alınmış, eşlik eden kalp hastalığı olmayan travma hastasında transfüzyon eşiği hangisidir?",
+      opts: ["Hb <10", "Hb >7 ise transfüzyon yapılmaz", "Hb <12", "Hb <5", "Her hastaya 2 ünite"], ans: 1,
+      exp: "Kanama kontrol edildiyse kardiyopulmoner, serebral veya periferik damar hastalığı olmayanlarda Hb >7, olanlarda >10 g/dL ise transfüzyon yapılmaz.", ref: "Travmatik şok sunumu" },
+    { id: "ts16", card: "travmatik-sok", stem: "Masif transfüzyonda sağkalımı olumlu etkileyen yaklaşım hangisidir?",
+      opts: ["Yalnız eritrosit", "Yüksek TDP/eritrosit ve trombosit/eritrosit oranlarıyla dengeli hemostatik resüsitasyon", "Yalnız kristaloid", "Yalnız kolloid", "Önce 4 L kristaloid"], ans: 1,
+      exp: "Eritrosit, plazma ve trombositin dengeli oranda verilmesi (hasar kontrol resüsitasyonu) sağkalımı artırabilir; evrensel tek bir oran yoktur.", ref: "Travmatik şok sunumu" },
+    { id: "ts17", card: "travmatik-sok", stem: "Travmada TXA'nın zamanlaması ve dozu hangisidir?",
+      opts: ["24 saat içinde 2 g bolus", "İlk 3 saatte 1 g IV 10 dakikada, ardından 1 g/8 saat", "Yalnız cerrahi sonrası", "6 saat sonra", "Oral 1 g"], ans: 1,
+      exp: "TXA yaralanmadan sonraki ilk 3 saatte uygulandığında sağkalımı artırır; 1 g IV 10 dakikada, ardından 8 saatte 1 g.", ref: "Travmatik şok sunumu" },
+    { id: "ts18", card: "travmatik-sok", stem: "Beta bloker kullanan yaşlı travma hastasında nabız 80/dk ve SKB 105 mmHg. Hangisi doğrudur?",
+      opts: ["Şok yoktur", "Beta bloker taşikardiyi gizleyebilir; laktat, baz açığı ve USG ile gizli şok aranmalı", "Yalnız gözlem", "Taburcu", "Kan gereksiz"], ans: 1,
+      exp: "Yaşlılarda kalp hastalığı veya beta bloker nedeniyle taşikardi gelişmeyebilir; vital bulgular yanıltıcıdır, metabolik parametreler gizli şoku gösterir.", ref: "Travmatik şok sunumu" },
+    { id: "ts19", card: "travmatik-sok", stem: "Hemorajik şokta asidozun koagülopatiye etkisi için sunumdaki ifade hangisidir?",
+      opts: ["Hafif asidoz bile pıhtılaşmayı tamamen durdurur", "Asidoz pH 7,0'ın altına inene kadar tek başına önemli etki yapmaz", "Asidoz pıhtılaşmayı artırır", "Asidoz önemsizdir", "Yalnız alkaloz etkilidir"], ans: 1,
+      exp: "Asidoz pH 7,0'ın altına düşene kadar tek başına koagülopatide önemli bir etkiye sahip değildir; diğer faktörlerle birlikte etkilidir.", ref: "Travmatik şok sunumu" },
+    { id: "ts20", card: "travmatik-sok", stem: "Kanayan travma hastasına hipotermiyi önlemek için doğru uygulama hangisidir?",
+      opts: ["Oda sıcaklığında kristaloid", "Isıtılmış sıvı ve kan, eksojen ısı kaybını önleme", "Soğuk SF", "Buz uygulaması", "Hipotermi önemsizdir"], ans: 1,
+      exp: "Oda sıcaklığında kristaloid hipotermi, hemodilüsyon ve asidoza katkıda bulunur; başlangıç bolusu ısıtılmış verilir ve hipotermi önlenir.", ref: "Travmatik şok sunumu" }
+  ]
+});
+
+  // 42-yasli-travma.js
+T({
+  sources: {
+    YTRAVMA: { name: "Acil tıp ders sunumu: yaşlılarda travma", file: "Yaşlı travma sunumu.pptx", ref: "Klinik ders sunumu (asistan klasörü); ATLS 11 geriatrik travma bölümüyle", year: 2025 }
+  },
+  card: {
+    id: "yasli-travma",
+    title: "Yaşlılarda travma",
+    cat: "travma",
+    src: "YTRAVMA",
+    checked: "22 Aralık 2026",
+    tags: "yaşlı travma geriatrik travma kırılganlık fried düşme antikoagülan şok indeksi laktat baz açığı kaburga kırığı odontoid kafa travması pelvis kırığı istismar",
+    lead: "Yaşlıda normal vital bulgular güvence değildir: 65 yaş üstünde SKB <110 hipotansiyon kabul edilebilir, şok indeksi >1 transfüzyon ihtiyacını öngörür. Basit düşme bile antikoagülanla ölümcül olabilir; görüntüleme ve yatış eşiği düşük tutulur.",
+    sections: [
+      { h: "Fizyoloji ve kırılganlık", items: [
+        "Kalp rezervi, akciğer elastisitesi ve FRC azalır; hipoksiye yanıt %50, hiperkarbiye yanıt %40 azalır. GFR düşer, osteoporoz artar.",
+        "Mortalite artışı 45 yaştan itibaren başlar.",
+        "<b>Fried kırılganlığı:</b> 1 yılda istemsiz >%5 kilo kaybı, tükenmişlik, kavrama gücünde azalma, yavaş yürüme, düşük fiziksel aktivite; ≥3 kriter kırılganlıktır."
+      ]},
+      { h: "Mekanizma", items: [
+        "Düşmeler ölümcül yaralanmaların en sık nedenidir; motorlu taşıt kazası ikinci, gençlere göre ölüm oranı 2 kat.",
+        "Yanık dördüncü sık neden; yanıklar daha sık tam kattır, Baux skoru yükseldikçe mortalite artar. Penetran yaralanmaların çoğu kendine zarar verme ile ilişkilidir.",
+        "İstismar ölüm riskini 3 kat artırır: kötü hijyen, tedavisiz dekübit, mekanizmaya uymayan ya da farklı evrelerde yaralar."
+      ]},
+      { h: "Birincil bakı", items: [
+        "Antikoagülan ve antiplatelet kullanımı kanamayı ve hematom büyümesini artırır.",
+        "Havayolu refleksleri azalır; servikal yaka aspirasyon riskini artırır. RSI'da sedatif dozları %20-40 azaltılır.",
+        "Ağrı ve ilaçlar hipoksiye taşikardi yanıtını baskılar; solunum yetmezliği sinsi gelişir.",
+        "Hipertansif zeminde 'normal' kan basıncı hipotansiyon olabilir; <b>65 yaş üstünde SKB 110 hipotansiyon sınırı</b> sayılabilir.",
+        "Baz açığı >6 veya laktat >2,4 hipovolemi göstergesi; <b>şok indeksi >1</b> olan yaşlıların %83'ünde transfüzyon gerekmiştir.",
+        "Beyin atrofisi kafa içi kanama bulgularını geciktirir; işitme, görme ve bilişsel bozukluk GKS'yi yanıltır.",
+        "Termoregülasyon bozuk: hipotermi önlenir. Gizli yaralanmalar sık: tüm vücut BT yararlıdır."
+      ]},
+      { h: "Özel yaralanmalar", items: [
+        "<b>Kaburga kırığı:</b> en sık düşük seviyeden düşme; en sık komplikasyon pnömoni. Hedef ağrı kontrolü ve yeterli ventilasyon.",
+        "<b>Kafa travması:</b> düşük seviyeli düşme sık neden; antikoagülan ve demans-deliryum tanıyı zorlaştırır; mortalite yüksek.",
+        "<b>Servikal omurga:</b> hiperekstansiyon mekanizması, odontoid kırıkları sık. Kifozda boyun altına yastık hizalamayı iyileştirir.",
+        "<b>Pelvis:</b> düşük enerjiyle bile kırılır; mortalite gençlere göre 4 kat.",
+        "Kalça kırığı ve 75 yaş üstü kadınlarda Colles kırığı sıktır. Antibiyotik ve tetanoz profilaksisi unutulmaz."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "yt1", card: "yasli-travma", stem: "Hipertansif 78 yaşında hasta düşme sonrası SKB 112 mmHg, nabız 88/dk. Hangisi doğrudur?",
+      opts: ["Hemodinami normal, şok yok", "65 yaş üstünde SKB 110 hipotansiyon sınırı sayılabilir; laktat, baz açığı ve şok indeksi bakılmalı", "Yalnız gözlem", "Taburcu", "Kan gereksiz"], ans: 1,
+      exp: "Yaşlılarda hipertansiyon yaygın olduğundan normal görünen basınç hipotansiyon olabilir; SKB 110 sınır kabul edilebilir ve doku hipoperfüzyonu göstergelerine bakılır.", ref: "Yaşlı travma sunumu" },
+    { id: "yt2", card: "yasli-travma", stem: "65 yaş üstü travma hastasında şok indeksi >1,0 neyi öngörür?",
+      opts: ["Taburculuk güvenliği", "Yaklaşık %83 transfüzyon ihtiyacı", "Kafa travması", "Pnömoni", "Sepsis"], ans: 1,
+      exp: "65 yaş üstünde şok indeksi >1,0 olan hastaların %83'ünde transfüzyon ihtiyacı gelişmiştir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt3", card: "yasli-travma", stem: "Yaşlı travmada hipovolemiyi gösteren laboratuvar eşikleri hangisidir?",
+      opts: ["Laktat >1, baz açığı >2", "Baz açığı >6 veya laktat >2,4", "Laktat >10", "Hb <12", "Trombosit <150"], ans: 1,
+      exp: "Baz açığı >6 ya da laktat >2,4 hipovolemi göstergesidir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt4", card: "yasli-travma", stem: "Yaşlı travma hastasında RSI sırasında sedatif dozları için öneri hangisidir?",
+      opts: ["Doz %50 artırılır", "Kardiyovasküler depresyonu azaltmak için %20-40 azaltılır", "Değişmez", "Sedatif verilmez", "Yalnız ketamin kullanılır"], ans: 1,
+      exp: "Yaşlılarda barbitürat, benzodiazepin ve diğer sedatiflerin dozlarının %20-40 azaltılması önerilir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt5", card: "yasli-travma", stem: "Fried fiziksel kırılganlık tanısı için kaç kriter gerekir?",
+      opts: ["1", "2", "En az 3", "Tümü (5)", "4"], ans: 2,
+      exp: "Kilo kaybı, tükenmişlik, kavrama gücünde azalma, yavaş yürüme ve düşük fiziksel aktiviteden en az 3'ü kırılganlığı tanımlar.", ref: "Yaşlı travma sunumu" },
+    { id: "yt6", card: "yasli-travma", stem: "Yaşlılarda ölümcül yaralanmaların en sık nedeni hangisidir?",
+      opts: ["Motorlu taşıt kazası", "Düşme", "Yanık", "Penetran yaralanma", "İstismar"], ans: 1,
+      exp: "Düşmeler yaşlılarda ölümcül yaralanmaların en yaygın nedenidir; motorlu taşıt kazaları ikinci, yanıklar dördüncü sıradadır.", ref: "Yaşlı travma sunumu" },
+    { id: "yt7", card: "yasli-travma", stem: "Kaburga kırığı olan yaşlı hastada en sık komplikasyon ve temel tedavi hedefi hangisidir?",
+      opts: ["Pnömotoraks; tüp torakostomi", "Pnömoni; ağrı kontrolü ve yeterli ventilasyon", "Hemotoraks; transfüzyon", "Flail göğüs; cerrahi", "Ampiyem; antibiyotik"], ans: 1,
+      exp: "Yaşlılarda kaburga kırığının en yaygın komplikasyonu pnömonidir; temel hedef ağrı kontrolü ve yeterli ventilasyondur.", ref: "Yaşlı travma sunumu" },
+    { id: "yt8", card: "yasli-travma", stem: "Yaşlıda boyun hiperekstansiyonu ile düşme sonrası en sık görülen servikal kırık hangisidir?",
+      opts: ["C7 spinöz çıkıntı", "Odontoid (dens) kırığı", "Jefferson kırığı", "Clay-shoveler", "C5 kompresyon"], ans: 1,
+      exp: "Yaşlılarda hiperekstansiyon yaralanmaları klasiktir ve odontoid kırıkları oldukça yaygındır.", ref: "Yaşlı travma sunumu" },
+    { id: "yt9", card: "yasli-travma", stem: "Belirgin kifozu olan yaşlı hastada servikal immobilizasyonda doğru uygulama hangisidir?",
+      opts: ["Baş düz zemine bastırılır", "Boyun altına yastık yerleştirilerek mevcut hizalama korunur", "Sert yaka zorla takılır", "İmmobilizasyon yapılmaz", "Prone pozisyon"], ans: 1,
+      exp: "Kifozu ve servikal kırığı olan hastada boyun altına yastık konarak yapılan pozisyonlama hizalamayı iyileştirir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt10", card: "yasli-travma", stem: "Yaşlıda pelvis kırığına bağlı mortalite gençlere göre nasıldır?",
+      opts: ["Aynı", "2 kat", "4 kat fazla", "Daha düşük", "10 kat"], ans: 2,
+      exp: "Pelvik kırıklara bağlı ölüm oranı yaşlılarda gençlere göre 4 kat fazladır; düşük enerjili düşmelerde bile kırık sık görülür.", ref: "Yaşlı travma sunumu" },
+    { id: "yt11", card: "yasli-travma", stem: "Varfarin kullanan 82 yaşında hasta ev içinde basit düşme sonrası hafif baş ağrısıyla geliyor, GKS 15. Yaklaşım hangisidir?",
+      opts: ["Muayene normalse taburcu", "Düşük eşikle beyin BT; antikoagülan kanamayı ağırlaştırır", "Yalnız analjezi", "Ertesi gün kontrol", "Yalnız INR"], ans: 1,
+      exp: "Antikoagülan ve kırılganlık basit düşmelerde bile ciddi sonuç doğurur; beyin atrofisi bulguları geciktirir, görüntüleme ve yatış eşiği düşük tutulur.", ref: "Yaşlı travma sunumu" },
+    { id: "yt12", card: "yasli-travma", stem: "Yaşlı hastada kafa içi kanama bulgularının geç ortaya çıkmasının nedeni hangisidir?",
+      opts: ["Kan basıncının yüksekliği", "Beyin atrofisi nedeniyle kafa içinde boş alanın fazla olması", "Daha kalın kafatası", "Antikoagülan kullanımı tek başına", "Daha yüksek GKS"], ans: 1,
+      exp: "Orta dereceli beyin atrofisi nedeniyle kafa içi yaralanma belirtileri nörolojik muayenede hemen fark edilmeyebilir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt13", card: "yasli-travma", stem: "Yaşlı travmada servikal yakanın olası olumsuz etkisi hangisidir?",
+      opts: ["Kanamayı artırır", "Aspirasyon riskini artırır", "Hipotermi yapar", "Hipertansiyon yapar", "Etkisi yok"], ans: 1,
+      exp: "Yaşla havayolu refleksleri azalır; servikal sabitleyici aspirasyon riskini artırır.", ref: "Yaşlı travma sunumu" },
+    { id: "yt14", card: "yasli-travma", stem: "Yaşlı hastada istismarı düşündüren bulgu hangisidir?",
+      opts: ["Tek yerde yeni ekimoz ve uyumlu düşme öyküsü", "Farklı iyileşme evrelerinde yaralar, tedavisiz dekübit ve kötü hijyen", "Kalça kırığı", "Colles kırığı", "Hafif hipotermi"], ans: 1,
+      exp: "Kötü hijyen, tedavisiz dekübit, şüpheli mekanizmalı ve farklı iyileşme aşamasındaki yaralar istismar şüphesi uyandırmalıdır; istismar ölüm riskini 3 kat artırır.", ref: "Yaşlı travma sunumu" },
+    { id: "yt15", card: "yasli-travma", stem: "Yaşlı yanık hastasında yanığın derinliği için hangisi doğrudur?",
+      opts: ["Daha yüzeyel kalır", "Epitel yenilenmesi az olduğundan tam kat olma olasılığı yüksektir", "Derinlik yaşla değişmez", "Yalnız elektrik yanıklarında derin", "Hiç tam kat olmaz"], ans: 1,
+      exp: "Yaşlılarda epitel yenilenmesi azaldığından yanıkların tam kat olma ihtimali yüksektir; Baux skoru yükseldikçe mortalite artar.", ref: "Yaşlı travma sunumu" },
+    { id: "yt16", card: "yasli-travma", stem: "Yaşlı travmada gizli yaralanmaları saptamak için önerilen yaklaşım hangisidir?",
+      opts: ["Yalnız düz grafiler", "Tüm vücut BT taraması", "Yalnız FAST", "Görüntülemeden kaçınma", "MR"], ans: 1,
+      exp: "Gizli yaralanmalar bu grupta yaygındır; tüm vücut BT aksi halde kaçabilecek yaralanmaları saptamada yararlıdır.", ref: "Yaşlı travma sunumu" },
+    { id: "yt17", card: "yasli-travma", stem: "Yaşlıda hipoksiye ve hiperkarbiye solunum yanıtındaki azalma oranları hangisidir?",
+      opts: ["%10 ve %10", "Hipoksiye %50, hiperkarbiye %40", "%90 ve %90", "Değişmez", "Hipoksiye %20, hiperkarbiye %80"], ans: 1,
+      exp: "Yaşlanmayla hipoksiye yanıt yaklaşık %50, hiperkarbiye yanıt %40 azalır; solunum yetmezliği sinsi gelişir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt18", card: "yasli-travma", stem: "Travmaya bağlı mortalite artışının başladığı yaş için sunumdaki ifade hangisidir?",
+      opts: ["85", "75", "65 tanım yaşı olsa da 45 yaştan itibaren artış görülür", "30", "55"], ans: 2,
+      exp: "Yaşlı travma tanımı 65 yaş üstü olsa da mortalitede artış 45 yaştan itibaren izlenir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt19", card: "yasli-travma", stem: "Yaşlı travma hastasında GKS değerlendirmesini yanıltabilecek faktör olmayan hangisidir?",
+      opts: ["İşitme bozukluğu", "Görme bozukluğu", "Demans", "Dil uyumsuzluğu", "Normal bilişsel işlev ve iyi işitme"], ans: 4,
+      exp: "Bilişsel, işitsel ve görsel bozukluklar ile dil uyumsuzluğu GKS puanlarını yanıltabilir.", ref: "Yaşlı travma sunumu" },
+    { id: "yt20", card: "yasli-travma", stem: "Yaşlı travmada yatış kararı için sunumun genel ilkesi hangisidir?",
+      opts: ["Yatış eşiği yüksek tutulur", "Yatış eşiği düşük tutulur; normal vital bulgulara güvenilmez", "Yalnız kırık varsa yatış", "Yalnız GKS <13 ise", "Hepsi taburcu"], ans: 1,
+      exp: "Normal vital bulgularla güvende hissedilmemeli; geriatrik travmada yatış endikasyonu düşük tutulmalıdır.", ref: "Yaşlı travma sunumu" }
+  ]
+});
+
+  // 43-gebe-travma.js
+T({
+  sources: {
+    GTRAVMA: { name: "Acil tıp ders sunumu: gebede travma (ATLS 11 temelli)", file: "Gebe travma sunumu.pptx", ref: "Klinik ders sunumu (asistan klasörü); ATLS 11 gebe travma bölümüne dayanır", year: 2025 }
+  },
+  card: {
+    id: "gebe-travma",
+    title: "Gebede travma",
+    cat: "travma",
+    src: "GTRAVMA",
+    checked: "22 Aralık 2026",
+    tags: "gebe travma gebelik plasenta dekolmanı sol uterin deplasman rh immünglobulin anti-d kleihauer-betke fetal fast nst kardiyotokografi resüsitatif histerotomi emniyet kemeri partner şiddeti eklampsi",
+    lead: "Fetüsü kurtarmanın en iyi yolu anneyi resüsite etmektir. 20. haftadan sonra sol uterin deplasman; gebe 1200-1500 mL kaybedene kadar normal görünebilir. Hafif travmada bile dekolman için kasılma izlemi; Rh negatif her gebeye anti-D.",
+    sections: [
+      { h: "Fizyoloji", items: [
+        "Uterus 12. haftaya kadar pelvik; 20. haftada göbek, 34-36. haftada kaburga sınırı.",
+        "Tidal volüm %30-40 artar, FRC %25 azalır: hipokapni normaldir, normal PaCO2 solunum yetmezliği olabilir; hızlı desatürasyon. Diyafram 4 cm yükselir: göğüs tüpü daha yukarıdan.",
+        "Plazma hacmi artar, fizyolojik anemi (Hct %31-35); lökosit 12-18 bin normal. Fibrinojen yükselir; <200 mg/dL dekolmana bağlı DİK'i düşündürür.",
+        "Kalp hızı %20 artar, debi %40-50 artar; supin pozisyonda aortokaval bası debiyi %30 düşürür. 2. trimesterde KB 5-15 mmHg düşer. Sol aks sapması ve düz-ters T dalgası normal olabilir.",
+        "Mide boşalması gecikir: her gebe tok kabul edilir. Simfiz pubis 7. ayda 4-8 mm genişler; pelvik damarlar masif retroperiton kanama yapabilir. Peritonit bulguları daha silik."
+      ]},
+      { h: "Birincil bakı", items: [
+        "Üreme çağındaki her kadın aksi kanıtlanana kadar gebe kabul edilir.",
+        "Tüm gebe entübasyonları zor havayolu: en deneyimli kişi, daha küçük tüp (6-7), RSI. SpO2 >%95.",
+        "Damar yolu diyafram üstünden; intraosseözde humerus.",
+        "Sol uterin deplasman: manuel itme ya da spinal kısıtlamada 15-30° sola eğim.",
+        "Hemorajik şokta vazopressör ilk seçenek değildir (uterin akımı azaltır); erken kristaloid ve kan, MTP aktive edilir. Rh negatifte 0 negatif kan; yoksa ABO uyumlu Rh pozitif verilir.",
+        "Travma sonrası nöbette ilk ilaç magnezyum sülfat; eklampside kan basıncı agresif düşürülür.",
+        "FAST birincil bakının parçasıdır; anne instabilse fetal FAST ertelenir. Fetal kalp hızı normali 120-160; femur >4 cm yaşayabilirlik göstergesi."
+      ]},
+      { h: "Plasenta dekolmanı ve Rh", items: [
+        "Ağır gebe travmasının %40'ında görülür; travmada fetal ölümün ikinci sık nedeni. Çoğu ilk 6 saatte, 24 saate kadar bildirilmiştir.",
+        "Vajinal kanama olmayabilir. En duyarlı belirteç <b>uterus kasılmaları</b>; klasik üçlü kasılma, kanama, karın ağrısı. Açıklanamayan hipotansiyonda dekolman düşün.",
+        "USG ve Kleihauer-Betke dekolmanda güvenilir değildir; BT en üstün tetkiktir. İlk 4 saatte <6 kasılma olanlarda dekolman bildirilmemiştir.",
+        "NST ikincil bakıda başlatılır ama anneye yönelik tetkikleri geciktirmez; hafif yaralı gebe bile izlem için yatırılabilir.",
+        "<b>Rh negatif her travmalı gebeye</b>, test negatif ya da yapılmamış olsa da, ilk 72 saatte en az 300 mikrogram anti-D (<30 mL fetal kan için yeterli)."
+      ]},
+      { h: "Görüntüleme, arrest, iletişim", items: [
+        "Endikeyse radyasyonlu görüntüleme yapılır; 5 rad altında teratojenite ve kayıp riski çok düşük, BT dahil travma görüntülemeleri bunun çok altında.",
+        "Emniyet kemerinin kucak kısmı uterusun üstünden takılırsa dekolman ve rüptür riski artar; hiç takmamak en kötüsü. Düşme sonrası yatan gebelerin %80'i 3. trimesterde.",
+        "Penetran yaralanmada uterus büyüdükçe diğer organlar korunur, annenin prognozu iyi, fetüsünki kötü.",
+        "Maternal arrest: supin kompresyon + manuel sol uterin deplasman; fundus göbek hizası veya üstündeyse ve 5 dakikada ROSC yoksa resüsitatif histerotomi (4. dakikada başla, 5. dakikada doğurt).",
+        "Fetüs >22 hafta ise yenidoğan yoğun bakımı haberdar edilir. 'Anne ve bebek' terimleri kullanılır; tüm gebeler partner şiddeti için taranır."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "gt1", card: "gebe-travma", stem: "28 haftalık gebe travma hastası sırtüstü sedyede hipotansif. İlk yapılması gereken basit müdahale hangisidir?",
+      opts: ["Vazopressör", "Sol uterin deplasman (manuel ya da 15-30° sola eğim)", "Trendelenburg", "Acil sezaryen", "Albumin"], ans: 1,
+      exp: "20. haftadan sonra supin pozisyonda aortokaval bası debiyi %30 düşürür; sol uterin deplasman venöz dönüşü ve fetal akımı artırır.", ref: "Gebede travma sunumu" },
+    { id: "gt2", card: "gebe-travma", stem: "Gebe travma hastasında plasenta dekolmanının en duyarlı belirteci hangisidir?",
+      opts: ["Vajinal kanama", "Uterus kasılmaları", "Karın ağrısı", "Kleihauer-Betke pozitifliği", "USG'de retroplasental hematom"], ans: 1,
+      exp: "Uterus kasılmaları dekolmanın en duyarlı belirleyicisidir; vajinal kanama olmayabilir, USG ve Kleihauer-Betke güvenilir değildir.", ref: "Gebede travma sunumu" },
+    { id: "gt3", card: "gebe-travma", stem: "Rh negatif, hafif travmalı, Kleihauer-Betke testi negatif 30 haftalık gebe. Anti-D için doğru karar hangisidir?",
+      opts: ["Test negatif, verilmez", "Test sonucundan bağımsız en az 1 doz (300 mikrogram) ilk 72 saatte verilir", "Yalnız vajinal kanama varsa", "Doğumdan sonra", "Yalnız penetran travmada"], ans: 1,
+      exp: "Rh negatif tüm travmalı gebelere testler negatif olsa veya yapılmamış olsa bile en az 1 doz Rh immünglobulin verilir; 300 mikrogram <30 mL fetal kanamaya yeterlidir.", ref: "Gebede travma sunumu" },
+    { id: "gt4", card: "gebe-travma", stem: "Gebede kan basıncı ve nabız normalken kayda değer kanama olabilmesinin nedeni hangisidir?",
+      opts: ["Kan hacminin azalması", "Artmış plazma hacmi; 1200-1500 mL kayba kadar bulgu vermeyebilir, uterin akım ise erken azalır", "Bradikardi", "Hiperkoagülabilite", "Böbrek kan akımı"], ans: 1,
+      exp: "Sağlıklı gebe 1200-1500 mL kaybedene kadar hipovolemi bulgusu göstermeyebilir; bu sırada uterusa giden kan azalır ve fetal distres gelişir.", ref: "Gebede travma sunumu" },
+    { id: "gt5", card: "gebe-travma", stem: "Hemorajik şoktaki gebede vazopressörün ilk seçenek olmamasının nedeni hangisidir?",
+      opts: ["Etkisiz olması", "Uterin kan akımını azaltıp fetal hipoksiye yol açabilmesi", "Teratojen olması", "Aritmi yapması", "Pahalı olması"], ans: 1,
+      exp: "Vazopressörler uterin kan akımını azaltarak fetal hipoksiye neden olabilir; erken kristaloid ve kan ürünü verilir, MTP aktive edilir.", ref: "Gebede travma sunumu" },
+    { id: "gt6", card: "gebe-travma", stem: "Gebede plasenta dekolmanı için en üstün tanı yöntemi sunuma göre hangisidir?",
+      opts: ["USG", "Kleihauer-Betke", "BT", "Fizik muayene", "Amniyosentez"], ans: 2,
+      exp: "Dekolmanda USG ve Kleihauer-Betke güvenilir değildir; BT en üstün tetkiktir. NST anlık ve duyarlı izlem aracıdır.", ref: "Gebede travma sunumu" },
+    { id: "gt7", card: "gebe-travma", stem: "Gebe travma hastasında damar yolu tercihi hangisidir?",
+      opts: ["Femoral ven", "Diyafram üstü damar yolu; intraosseözde humerus", "Safen ven", "Tibia intraosseöz", "Fark etmez"], ans: 1,
+      exp: "Gebe uterus VCİ basısı yapacağından diyafram altı yollar resüsitasyonda etkin değildir; IO için humerus tercih edilir.", ref: "Gebede travma sunumu" },
+    { id: "gt8", card: "gebe-travma", stem: "34 haftalık gebede PaCO2 40 mmHg. Yorum hangisidir?",
+      opts: ["Normal", "Gebelikte normal hipokapni olduğundan solunumsal asidoz ve yetmezliğe işaret edebilir", "Metabolik alkaloz", "Hiperventilasyon", "Ölçüm hatası"], ans: 1,
+      exp: "Gebelikte artan dakika ventilasyonu hipokapni yapar; gebe olmayan için normal PaCO2 gebede solunumsal asidoz ve yetmezliği gösterebilir.", ref: "Gebede travma sunumu" },
+    { id: "gt9", card: "gebe-travma", stem: "Gebe travma hastasında fibrinojen 150 mg/dL. Ne düşünülmelidir?",
+      opts: ["Normal gebelik değeri", "Plasenta dekolmanına bağlı DİK", "Dehidratasyon", "Laboratuvar hatası", "Preeklampsi tek başına"], ans: 1,
+      exp: "Gebelikte fibrinojen yükselir; <200 mg/dL dekolmanın sık komplikasyonu olan DİK göstergesi olabilir.", ref: "Gebede travma sunumu" },
+    { id: "gt10", card: "gebe-travma", stem: "Gebe travma hastasında başka nedeni olmayan yeni nöbet. İlk ilaç hangisidir?",
+      opts: ["Levetirasetam", "Magnezyum sülfat", "Fenitoin", "Diazepam tek başına", "Valproat"], ans: 1,
+      exp: "Yeni başlayan nöbet eklampsi olabilir; gebe travmasında nöbette ilk tercih MgSO4'tür ve eklampside kan basıncı agresif düşürülür.", ref: "Gebede travma sunumu" },
+    { id: "gt11", card: "gebe-travma", stem: "Gebe travmada BT gerektiğinde radyasyon için doğru ifade hangisidir?",
+      opts: ["Gebede BT kontrendike", "Endikeyse yapılır; 5 rad altında risk çok düşük ve travma BT'leri bunun çok altında", "Yalnız 3. trimesterde", "Yalnız MR", "Kurşun önlükle bile yapılmaz"], ans: 1,
+      exp: "Klinik endikasyon varsa görüntüleme yapılır; 5 rad altında teratojenite ve fetal kayıp riski çok azdır, tekrarlayan çekimlerden kaçınılır.", ref: "Gebede travma sunumu" },
+    { id: "gt12", card: "gebe-travma", stem: "Hafif araç kazası geçiren 32 haftalık gebede ilk 4 saatlik NST'de 4 kasılma oldu, bulgular normal. Yorum hangisidir?",
+      opts: ["Dekolman olasılığı yüksek", "İlk 4 saatte <6 kasılma olanlarda dekolman bildirilmemiştir", "Acil sezaryen", "Anti-D gerekmez", "Hemen taburcu"], ans: 1,
+      exp: "Literatürde ilk 4 saatte 6'dan az kasılma olan hastalarda dekolman bildirilmemiştir; ancak Rh negatifse anti-D ve obstetrik değerlendirme yine gereklidir.", ref: "Gebede travma sunumu" },
+    { id: "gt13", card: "gebe-travma", stem: "Gebede travma sonrası plasenta dekolmanı çoğunlukla ne zaman ortaya çıkar?",
+      opts: ["İlk 30 dakikada", "İlk 6 saatte; 24 saate kadar bildirilmiştir", "1 hafta sonra", "Yalnız doğumda", "48. saatten sonra"], ans: 1,
+      exp: "Dekolmanların çoğu ilk 6 saatte görülür, 24 saat sonra ortaya çıkan vakalar da vardır.", ref: "Gebede travma sunumu" },
+    { id: "gt14", card: "gebe-travma", stem: "Gebede travmatik maternal arrestte resüsitatif histerotomi endikasyonu hangisidir?",
+      opts: ["Her gebelik haftasında", "Fundus göbek hizası veya üstündeyse ve uygun resüsitasyona rağmen 5 dakikada ROSC yoksa", "Yalnız fetal kalp atımı varsa", "30 dakika sonra", "Yalnız ameliyathanede"], ans: 1,
+      exp: "Uterus göbek seviyesinde veya üstündeyse ve ilk 5 dakikada ROSC sağlanamamışsa fetal kalp aktivitesinden bağımsız düşünülür; 4. dakikada başlanıp 5. dakikada doğum en iyi sonuç verir.", ref: "Gebede travma sunumu" },
+    { id: "gt15", card: "gebe-travma", stem: "Maternal arrestte uterusun erken boşaltılmasının anneye etkisi hangisidir?",
+      opts: ["Etkisi yoktur", "Aortokaval basıyı kaldırarak ROSC olasılığını belirgin artırır (sunumda >%50)", "Kanamayı artırıp ROSC'u azaltır", "Yalnız fetüse yararlı", "Kompresyonu engeller"], ans: 1,
+      exp: "Uterusun erken boşaltılması fetüsün yaşama şansı olmasa bile aortokaval basıyı kaldırıp venöz dönüşü artırarak annede ROSC olasılığını artırır.", ref: "Gebede travma sunumu" },
+    { id: "gt16", card: "gebe-travma", stem: "Rh negatif gebe masif kanamada; 0 negatif kan yok. Doğru yaklaşım hangisidir?",
+      opts: ["Kan verme, kristaloide devam", "ABO uyumlu Rh pozitif kan ver; annenin resüsitasyonu önceliklidir", "Yalnız TDP", "Önce anti-D ver, kan bekle", "Albumin"], ans: 1,
+      exp: "Rh negatif kan yoksa ABO uyumlu Rh pozitif kan verilebilir; hemorajik şokta yararı Rh duyarlanma riskinden ağır basar.", ref: "Gebede travma sunumu" },
+    { id: "gt17", card: "gebe-travma", stem: "Gebede entübasyon için hangisi doğrudur?",
+      opts: ["Daha büyük tüp (8-8,5) tercih edilir", "Zor havayolu kabul edilir; daha küçük tüp (6-7) ve RSI, en deneyimli kişi", "RSI gerekmez", "Mide boş kabul edilir", "Preoksijenizasyon gerekmez"], ans: 1,
+      exp: "Havayolu ödemi ve hiperemisi, artmış aspirasyon riski ve azalmış FRC nedeniyle tüm gebe entübasyonları zor kabul edilir; küçük tüp ve RSI kullanılır.", ref: "Gebede travma sunumu" },
+    { id: "gt18", card: "gebe-travma", stem: "Gebede araç kazasında emniyet kemeriyle ilgili olumsuz sonuçla ilişkili durum hangisidir?",
+      opts: ["Omuz kemerinin göğüs ortasından geçmesi", "Kucak kemerinin uterusun üstünden takılması", "Üç noktalı kemer kullanımı", "Kucak kemerinin kalçadan geçmesi", "Hava yastığı"], ans: 1,
+      exp: "Kucak kemerinin uterusun çok yukarısına takılması uterusa doğrudan kuvvet uygulayıp erken membran rüptürü ve dekolman riskini artırır; hiç takmamak en kötü sonuçla ilişkilidir.", ref: "Gebede travma sunumu" },
+    { id: "gt19", card: "gebe-travma", stem: "Fetal FAST ile değerlendirilen ve fetüsün yaşayabilir olduğunu tahmin ettiren ölçüm hangisidir?",
+      opts: ["Baş çevresi >10 cm", "Femur uzunluğu >4 cm", "Fetal kalp hızı >100", "Amniyon indeksi >5", "Plasenta kalınlığı"], ans: 1,
+      exp: "Fetal femur uzunluğu >4 cm ise fetüs yaşayabilir olarak tahmin edilir; normal fetal kalp hızı 120-160/dk'dır.", ref: "Gebede travma sunumu" },
+    { id: "gt20", card: "gebe-travma", stem: "Gebede penetran karın yaralanmasının seyri için hangisi doğrudur?",
+      opts: ["Anne ve fetüs prognozu kötü", "Büyüyen uterus diğer organları korur; anne prognozu iyi, fetal sonuçlar kötü", "Uterus yaralanması nadir", "Fetal prognoz iyi", "Penetran travma gebede görülmez"], ans: 1,
+      exp: "Uterus büyüdükçe diğer karın içi organların yaralanma sıklığı azalır, uterus yaralanması artar; annenin prognozu iyi, fetüsünki genellikle kötüdür.", ref: "Gebede travma sunumu" }
+  ]
+});
 })();
