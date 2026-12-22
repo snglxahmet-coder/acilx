@@ -297,3 +297,6 @@ footer{border-top:1px solid var(--line);padding-top:14px}
 .gmeta{margin:4px 0 14px;color:var(--mut);font-size:14px}
 button.primary{width:100%;border:0;cursor:pointer;margin-top:18px}
 .soonline{margin-top:14px}
+.item>span:not([class]){flex:1;min-width:0;margin-top:0}
+.item b{color:var(--ink)}
+.item span span:empty{display:none}
