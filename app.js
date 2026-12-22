@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.12.3";
+  const SHELL = "0.13.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -209,10 +209,10 @@
     .concat(ALG.map(c => ({ type: "algo", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc + " algoritma akış"), c })))
     .concat(D.calcs.map(c => ({ type: "hesap", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc), c })));
 
-  function itemHTML(type, c) {
+  function itemHTML(type, c, subOver) {
     const href = "#" + type + "-" + c.id;
     const ic = type === "kart" ? c.title.slice(0, 2) : type === "algo" ? "⇢" : "∑";
-    const sub = type === "kart" ? konuName(c) + " · " + srcName(c.src) : (c.desc || "");
+    const sub = subOver != null ? subOver : type === "kart" ? konuName(c) + " · " + srcName(c.src) : (c.desc || "");
     const f = fresh(c);
     const lock = type === "algo" && locksOn() && !store.get("pro", false) && !(PRO.free.algoAcik || []).includes(c.id);
     return `<a class="item${lock ? " locked" : ""}" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}${lock ? ' <em class="probadge">Pro</em>' : ""}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
@@ -264,11 +264,9 @@
   }
   function groupsHTML(kind) {
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
-    const pre = kind;
-    const shown = kind === "sistem" ? list.filter(g => { const it = groupItems(g); return it.algos.length + it.cards.length + it.calcs.length; }) : list;
-    return `<nav class="index" aria-label="${kind === "sistem" ? "Konular" : "Yakınmalar"}">${shown.map((g, i) => { const it = groupItems(g), has = it.algos.length + it.cards.length + it.calcs.length;
-        return `<span class="ix"><a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>${i < shown.length - 1 ? '<i aria-hidden="true">·</i>' : ""}</span>`; }).join("")}</nav>
-      <p class="hint">${kind === "sistem" ? "Bir bölüme dokun; kartlar, algoritmalar ve sorular orada." : "Yakınmaya dokun; kartlar, algoritmalar ve sorular orada."}</p>`;
+    const shown = list.filter(g => { const it = groupItems(g); return it.algos.length + it.cards.length + it.calcs.length; });
+    return `<nav class="rowsix" aria-label="${kind === "sistem" ? "Konular" : "Yakınmalar"}">${shown.map(g => { const n = groupItems(g).cards.length;
+      return `<a href="#${kind}-${g.id}"><span>${esc(g.ad)}</span><small>${n} konu</small></a>`; }).join("")}</nav>`;
   }
   function showGroup(kind, id) {
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
@@ -277,15 +275,12 @@
     if (!g) return notFound();
     const it = groupItems(g), qs = SQ.filter(q => (g.cards || []).includes(q.card));
     const vk = Object.entries(window.ACILX_VAKA || {}).filter(([, v]) => (v.cards || []).some(c => (g.cards || []).includes(c)));
-    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "konular" : "ara"}">‹ ${kind === "sistem" ? "Konular" : "Yakınmalar"}</a></p><h1>${esc(g.ad)}</h1>
-      ${it.calcs.length ? patientBar() : ""}
-      ${it.algos.length ? `<h2>Algoritmalar</h2><div class="list">${it.algos.map(a => itemHTML("algo", a)).join("")}</div>` : ""}
-      ${it.cards.length ? `<h2>Kartlar</h2><div class="list">${it.cards.map(c => itemHTML("kart", c)).join("")}</div>` : ""}
-      ${it.calcs.length ? `<h2>Hesaplayıcılar</h2><div class="list">${it.calcs.map(c => itemHTML("hesap", c)).join("")}</div>` : ""}
-      ${qs.length ? `<h2>Sınav</h2><div class="stack"><button class="btn" type="button" id="gq">Bu konudan 10 soru çöz</button></div><p class="mut small">${qs.length} soru, ${new Set(qs.map(q => q.card)).size} karttan.</p>` : ""}
-      ${vk.length ? `<h2>Vaka</h2><div class="calls">${vk.map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ ${esc(v.title)}</a>`).join("")}</div>` : ""}
-      ${(g.yakinda || []).length ? `<h2>Yakında</h2><div class="list">${g.yakinda.map(y => `<div class="item soon"><span class="ic">○</span><span><b>${esc(y)}</b><span>Günlük konu planında</span></span></div>`).join("")}</div>` : ""}
-      ${!(it.algos.length + it.cards.length + it.calcs.length) && !(g.yakinda || []).length ? `<div class="empty">Bu bölüm için henüz içerik yok.</div>` : ""}`;
+    const tools = c => [ALG.some(a => a.card === c.id) ? "Algoritma" : "", (c.calc || []).filter(k => calc(k)).length ? "Hesaplayıcı" : "", vakaFor("cards", c.id).length ? "Vaka" : ""].filter(Boolean).join(" · ");
+    const meta = [it.cards.length + " konu", it.algos.length ? it.algos.length + " algoritma" : "", it.calcs.length ? it.calcs.length + " hesaplayıcı" : "", qs.length ? qs.length + " soru" : ""].filter(Boolean).join(" · ");
+    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "konular" : "ara"}">‹ ${kind === "sistem" ? "Konular" : "Yakınmalar"}</a></p><h1>${esc(g.ad)}</h1><p class="gmeta">${esc(meta)}</p>
+      ${it.cards.length ? `<div class="list">${it.cards.map(c => itemHTML("kart", c, tools(c))).join("")}</div>` : `<div class="empty">Bu bölüm için henüz içerik yok.</div>`}
+      ${qs.length ? `<button class="primary" type="button" id="gq">Bu bölümden soru çöz</button>` : ""}
+      ${(g.yakinda || []).length ? `<p class="mut small soonline">Yakında: ${g.yakinda.map(esc).join(", ")}</p>` : ""}`;
     const gq = $("#gq"); if (gq) gq.addEventListener("click", () => startQuiz(pickQ(qs)));
     bindPatient(() => showGroup(kind, id));
   }

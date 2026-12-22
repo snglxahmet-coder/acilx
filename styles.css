@@ -286,3 +286,14 @@ footer{border-top:1px solid var(--line);padding-top:14px}
 .more{margin:14px 0 0;font-size:14px;color:var(--mut)}
 .more a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 :root[data-palette=sade] header{border-bottom:1px solid var(--line)}
+
+/* v0.13 düzenli liste: her bölüm bir satır */
+.rowsix{display:flex;flex-direction:column;border-top:1px solid var(--line);margin:14px 0 4px}
+.rowsix a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rowsix span{font-family:"DM Serif Display",Georgia,serif;font-size:21px;line-height:1.25}
+.rowsix small{flex:none;font-size:13px;color:var(--mut)}
+.rowsix small::after{content:" ›";color:var(--gold)}
+.rowsix a:active span{color:var(--gold)}
+.gmeta{margin:4px 0 14px;color:var(--mut);font-size:14px}
+button.primary{width:100%;border:0;cursor:pointer;margin-top:18px}
+.soonline{margin-top:14px}
