@@ -3261,4 +3261,221 @@ T({
       exp: "Hastaların yaklaşık yarısı 30. günde hâlâ semptomatiktir; bir kısmında 2-3 ay göğüs ağrısı, halsizlik veya hafif dispne sürer. Sigara-alkol bırakma ve grip aşısı önerilir.", ref: "Pnömoni sunumu" }
   ]
 });
+
+  // 29-yde.js
+T({
+  sources: {
+    YDE: { name: "Acil tıp ders sunumu: yumuşak doku enfeksiyonları", file: "Yumuşak doku enfeksiyonları.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2026 }
+  },
+  card: {
+    id: "yde",
+    title: "Yumuşak doku enfeksiyonları ve nekrotizan fasiit",
+    cat: "enf",
+    src: "YDE",
+    checked: "22 Aralık 2026",
+    tags: "yumuşak doku enfeksiyonu selülit erizipel apse pürülan selülit impetigo follikülit fronkül karbonkül nekrotizan fasiit fournier gazlı gangren miyonekroz LRINEC MRSA klindamisin debridman",
+    lead: "Ayrım üç soruda: püy var mı (MRSA ve drenaj), sınırlı mı yayılıyor mu, nekrotizan mı? Bulgularla orantısız ağrı nekrotizan enfeksiyonun erken işaretidir; tanı kliniktir, görüntüleme cerrahiyi geciktirmez.",
+    sections: [
+      { h: "Selülit ve erizipel", items: [
+        "<b>Selülit:</b> derin dermis ve cilt altı yağ dokusu; en sık yumuşak doku enfeksiyonu, en sık alt ekstremite. Etken beta-hemolitik streptokok ve S. aureus.",
+        "Sınırları belirsiz, tek taraflı, basmakla solmayan eritem, ısı, ödem, ağrı; ateş, lökositoz olabilir. <b>Fluktuasyon yoktur</b>; varsa pürülan selülittir.",
+        "Tanı klinik. USG: kaldırım taşı görünümü; apse ve DVT ayrımı. BT/MR nekrotizan fasiiti dışlamak için.",
+        "Sınır silinmez kalemle işaretlenir; sağlıklı hasta 2-3 gün sonra kontrole çağrılarak gönderilebilir. Türkiye'de dikloksasilin olmadığından amoksisilin-klavulanat.",
+        "Ampirik tedavi başarısızlığı riski: ateş, lenfödem veya kronik ödem, kronik bacak ülseri, aynı bölgede önceki selülit.",
+        "<b>Erizipel:</b> yüzeyel dermis ve lenfatikler; çoğunlukla streptokok. Ani üşüme-titreme-ateş; alt ekstremite ve yüz. Yaşlı, lenfödem, venöz yetmezlik, DM, alkol. Penisilin G veya amoksisilin genellikle yeterli."
+      ]},
+      { h: "Pürülan enfeksiyonlar", items: [
+        "<b>Apse ve pürülan selülit:</b> en sık etken S. aureus (MRSA); tedavide MRSA kapsaması gerekir. Apse-selülit ayrımında en iyi yöntem POCUS: hipo-anekoik koleksiyon, arka akustik güçlenme.",
+        "<b>İmpetigo:</b> epidermis, bal rengi kabuk, çok bulaşıcı, çocuklarda sık; en sık S. aureus, büllöz tip toksin aracılı S. aureus. Sınırlıda mupirosin veya fusidik asit; yaygında sefaleksin veya amoksisilin-klavulanat.",
+        "<b>Follikülit:</b> en sık S. aureus; 'hot tub' follikülitinde Pseudomonas.",
+        "<b>Fronkül:</b> küçükse sıcak kompres; büyük-fluktuan ise insizyon ve drenaj temel tedavi. Çevre selülit, sistemik bulgu, immünsüpresyon veya çoklu lezyonda MRSA'ya etkili oral ajan: TMP-SMX, doksisiklin, klindamisin.",
+        "<b>Karbonkül:</b> birleşik fronküller, çok sinüs ağzı (aslan pençesi), ense-sırt; insizyon ve drenaj altın standart, drenajsız antibiyotik yetersiz. IV: vankomisin, linezolid, daptomisin."
+      ]},
+      { h: "Nekrotizan yumuşak doku enfeksiyonu", items: [
+        "Risk: DM, immünsüpresyon, yaşlılık, böbrek yetmezliği, alkol, malignite, IV ilaç, cerrahi, küçük travma.",
+        "<b>Tip I</b> polimikrobiyal (en sık; cerrahi, DM, periferik damar hastalığı). <b>Tip II</b> monomikrobiyal, grup A streptokok (bazen S. aureus, Vibrio vulnificus, Aeromonas). <b>Tip III</b> Clostridium perfringens, gazlı gangren.",
+        "Mikrovasküler tromboz antibiyotiğin dokuya ulaşmasını engeller: tek başına antibiyotik yetersizdir.",
+        "Erken: orantısız şiddetli ağrı, eritem, ödem; ateş olmayabilir. Geç: bül, morarma, krepitasyon, ciltte anestezi, kötü kokulu akıntı, sepsis.",
+        "BT: fasya boyunca gaz, kalınlaşma, sıvı; MR en duyarlı. <b>Düşük LRINEC dışlamaz.</b>",
+        "Tedavi: acil geniş debridman, gerekirse tekrar. Karbapenem veya piperasilin-tazobaktam + klindamisin (toksin baskılar) + vankomisin veya linezolid. Yoğun bakım, sıvı, vazopressör. HBOT tartışmalı.",
+        "<b>Fournier:</b> erkek genitalin nekrotizan fasiiti; DM, lokal travma, perianal enfeksiyon; polimikrobiyal. <b>Gazlı gangren:</b> travmadan sonraki 24 saat içinde şiddetli ağrı, cilt soluk sonra bronz sonra mor; krepitasyon geç bulgu. Spontan formda C. septicum ve GİS malignitesi. Yüksek doz penisilin G + klindamisin."
+      ]},
+      { h: "Yatış ve parenteral tedavi", items: [
+        "Sistemik toksisite (ateş >38 °C, hipotansiyon, süren taşikardi; dirençli hipotansiyonda toksik şok), eritemin 24 saatte iki katına çıkması, yaygın kızarıklık, yüksek riskli nötropeni, oral alamama.",
+        "Saatler içinde şiddetli ağrıyla yayılan eritem nekrotizan fasiiti düşündürür.",
+        "Acil yatış ve çoğu zaman cerrahi isteyenler: toksik şok, nekrotizan enfeksiyon, klostridial miyonekroz, piyomiyozit, kompartman sendromu; DVT ayrımda düşünülür."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "yd1", card: "yde", stem: "Bacakta 3 gündür artan kızarıklık; muayenede fluktuasyon var, ortasından püy geliyor. Antibiyotik seçiminde kapsanması gereken öncelikli etken hangisidir?",
+      opts: ["Pseudomonas", "MRSA dahil S. aureus", "Grup A streptokok tek başına", "Anaeroplar", "E. coli"], ans: 1,
+      exp: "Pürülan selülitte en sık etken S. aureus'tur ve tedavide MRSA kapsaması gerekir; fluktuasyon apse varlığını gösterir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd2", card: "yde", stem: "Selülit ile apseyi ayırmada en iyi yöntem hangisidir?",
+      opts: ["Lökosit sayısı", "Yatak başı USG (POCUS)", "CRP", "Düz grafi", "Kan kültürü"], ans: 1,
+      exp: "Apse ve selülit ayrımında en iyi yöntem POCUS'tur: apsede hipo/anekoik koleksiyon ve arka akustik güçlenme, selülitte kaldırım taşı görünümü.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd3", card: "yde", stem: "Diyabetik hastada küçük bir sıyrıktan sonra muayene bulgularıyla orantısız şiddetli bacak ağrısı ve taşikardi; cilt hafif eritemli. İlk düşünülmesi gereken tanı hangisidir?",
+      opts: ["Basit selülit", "Nekrotizan yumuşak doku enfeksiyonu", "Erizipel", "Gut", "Kas zorlanması"], ans: 1,
+      exp: "Bulgularla orantısız şiddetli ağrı nekrotizan enfeksiyonun erken bulgusudur; tablo masum görünüp hızla sepsise ilerleyebilir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd4", card: "yde", stem: "Nekrotizan fasiit şüphesinde LRINEC skoru düşük çıktı. Doğru yorum hangisidir?",
+      opts: ["Tanı dışlanır", "Düşük skor nekrotizan enfeksiyonu dışlamaz; klinik şüphe sürüyorsa cerrahi konsültasyon", "Antibiyotik kesilir", "MR gereksizdir", "Taburcu edilir"], ans: 1,
+      exp: "LRINEC tanıda yardımcı olabilir ama düşük skor dışlamaz; tanı kliniktir ve görüntüleme cerrahiyi geciktirmemelidir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd5", card: "yde", stem: "Nekrotizan fasiitte tek başına antibiyotiğin yetersiz olmasının nedeni hangisidir?",
+      opts: ["Etkenlerin hepsi dirençli", "Mikrovasküler tromboz ve perfüzyon bozukluğu nedeniyle antibiyotiğin dokuya ulaşamaması", "Antibiyotiklerin yarı ömrü kısa", "Etkenler virüs", "Antibiyotik toksini artırır"], ans: 1,
+      exp: "Toksin, mikrovasküler tromboz ve bozulmuş perfüzyon hızlı nekroz yapar, antibiyotik dokuya ulaşamaz; bu nedenle acil debridman şarttır.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd6", card: "yde", stem: "Nekrotizan fasiit ampirik rejiminde klindamisinin eklenme amacı hangisidir?",
+      opts: ["MRSA kapsamı", "Toksin sentezini baskılamak", "Pseudomonas kapsamı", "Nefrotoksisiteyi azaltmak", "Ateşi düşürmek"], ans: 1,
+      exp: "Klindamisin toksin üretimini baskılar; rejim karbapenem veya piperasilin-tazobaktam + klindamisin + vankomisin veya linezoliddir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd7", card: "yde", stem: "Nekrotizan yumuşak doku enfeksiyonlarının en sık tipi hangisidir?",
+      opts: ["Tip I polimikrobiyal", "Tip II grup A streptokok", "Tip III klostridial", "Fungal", "Viral"], ans: 0,
+      exp: "Tip I polimikrobiyal (aerob + anaerob) en sık tiptir; cerrahi, diyabet ve periferik damar hastalığı predispozandır.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd8", card: "yde", stem: "Sağlıklı gençte varisella sonrası ya da küçük kesikten sonra gelişen monomikrobiyal nekrotizan fasiitin en tipik etkeni hangisidir?",
+      opts: ["Bacteroides", "Grup A streptokok (S. pyogenes)", "C. perfringens", "Pseudomonas", "Candida"], ans: 1,
+      exp: "Tip II monomikrobiyal enfeksiyon tipik olarak grup A streptokoktur; künt travma, kesik, yanık, varisella ve IV ilaç kullanımı predispozandır.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd9", card: "yde", stem: "Kirli yaralanmadan 18 saat sonra şiddetli ağrı, cildin soluk sonra bronz renge dönmesi ve kötü kokulu akıntı. Etken ve tedavi hangisidir?",
+      opts: ["S. aureus; sefazolin", "C. perfringens; debridman + yüksek doz penisilin G + klindamisin", "Pseudomonas; siprofloksasin", "Streptokok; amoksisilin", "Candida; flukonazol"], ans: 1,
+      exp: "Travmadan sonraki 24 saat içinde başlayan şiddetli ağrı ve bronz-mor cilt gazlı gangreni düşündürür; krepitasyon geç bulgudur. Cerrahi ile birlikte penisilin G + klindamisin.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd10", card: "yde", stem: "Travma öyküsü olmayan hastada spontan klostridial miyonekroz saptandı. Etken ve araştırılması gereken durum hangisidir?",
+      opts: ["C. perfringens; diyabet", "C. septicum; GİS malignitesi", "C. difficile; antibiyotik kullanımı", "C. tetani; aşı", "C. botulinum; konserve"], ans: 1,
+      exp: "Nontravmatik spontan formda etken çoğunlukla C. septicum'dur ve GİS malignitesiyle ilişkilidir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd11", card: "yde", stem: "Diyabetik erkekte perianal apse sonrası skrotumda ödem, krepitasyon ve sepsis. Tanı ve öncelikli yaklaşım hangisidir?",
+      opts: ["Epididimit; siprofloksasin", "Fournier gangreni; erken cerrahi ve geniş debridman + geniş spektrum antibiyotik", "Testis torsiyonu; detorsiyon", "Skrotal selülit; oral antibiyotik", "Hidrosel; aspirasyon"], ans: 1,
+      exp: "Fournier gangreni erkek genitalinin nekrotizan fasiitidir; polimikrobiyaldir, erken cerrahi konsültasyon ve geniş debridman ile vankomisin/linezolid + piperasilin-tazobaktam/karbapenem.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd12", card: "yde", stem: "Nekrotizan enfeksiyon için en duyarlı görüntüleme hangisidir?",
+      opts: ["Düz grafi", "MR", "USG", "Kontrastsız BT", "Sintigrafi"], ans: 1,
+      exp: "MR en duyarlı yöntemdir (fasyal tutulum, derin doku ödemi); BT fasya boyunca gaz ve sıvıyı gösterir. Görüntüleme cerrahiyi geciktirmemelidir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd13", card: "yde", stem: "Ense bölgesinde çok sayıda sinüs ağzı olan, ateşli hastada lezyon. Tedavinin temeli hangisidir?",
+      opts: ["Oral antibiyotik tek başına", "İnsizyon ve drenaj", "Topikal mupirosin", "Sıcak kompres", "Steroid"], ans: 1,
+      exp: "Karbonkülde insizyon ve drenaj altın standarttır; drenaj yapılmadan antibiyotik yetersizdir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd14", card: "yde", stem: "Fronkül drenajı sonrası çevre selülit ve ateş var; hasta stabil. Ayaktan MRSA'ya etkili seçenek olmayan hangisidir?",
+      opts: ["TMP-SMX", "Doksisiklin", "Klindamisin", "Sefaleksin tek başına", "Hepsi etkili"], ans: 3,
+      exp: "Ayaktan MRSA kapsamı için TMP-SMX, doksisiklin veya klindamisin önerilir; sefaleksin MRSA'yı kapsamaz.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd15", card: "yde", stem: "Jakuzi kullanımından sonra gövdede yaygın püstüler follikülit. En olası etken hangisidir?",
+      opts: ["S. aureus", "Pseudomonas aeruginosa", "Candida", "Streptokok", "Malassezia"], ans: 1,
+      exp: "'Hot tub' follikülitinin etkeni Pseudomonas aeruginosa'dır; follikülitin genel olarak en sık etkeni S. aureus'tur.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd16", card: "yde", stem: "Çocukta yüzde bal rengi kabuklu, ateşsiz, sınırlı lezyonlar. Tedavi hangisidir?",
+      opts: ["IV vankomisin", "Topikal mupirosin veya fusidik asit", "Oral steroid", "Antifungal", "İnsizyon"], ans: 1,
+      exp: "Sınırlı impetigoda topikal mupirosin veya fusidik asit; yaygın veya çok lezyonda sefaleksin ya da amoksisilin-klavulanat.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd17", card: "yde", stem: "Lenfödemli yaşlı kadında ani üşüme-titreme ve ateşin ardından bacakta keskin sınırlı, kabarık parlak eritem. En olası tanı ve yeterli tedavi hangisidir?",
+      opts: ["Nekrotizan fasiit; debridman", "Erizipel; penisilin G veya amoksisilin", "DVT; antikoagülan", "Kontakt dermatit; steroid", "Apse; drenaj"], ans: 1,
+      exp: "Erizipel yüzeyel dermis ve lenfatiklerin çoğunlukla streptokokal enfeksiyonudur; lenfödem risk faktörüdür, penisilin G veya amoksisilin genellikle yeterlidir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd18", card: "yde", stem: "Selülitte ampirik tedavi başarısızlığı için risk faktörü olmayan hangisidir?",
+      opts: ["Ateş", "Lenfödem", "Kronik bacak ülseri", "Aynı bölgede önceki selülit", "Genç yaş ve tek lezyon"], ans: 4,
+      exp: "Ateş, lenfödem/kronik ödem, kronik bacak ülseri ve aynı bölgede önceki selülit ampirik tedavi başarısızlığı riskidir.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd19", card: "yde", stem: "Selülit hastasında parenteral tedavi ve yatış gerektiren bulgu hangisidir?",
+      opts: ["Eritem çapı 4 cm", "Eritemin 24 saatte iki katına çıkması", "Hafif ağrı", "Ateşsiz lokal ödem", "Tek taraflı tutulum"], ans: 1,
+      exp: "Sistemik toksisite, eritemin 24 saatte iki katına çıkması, yaygın kızarıklık, yüksek riskli nötropeni ve oral alamama parenteral tedavi endikasyonlarıdır.", ref: "Yumuşak doku enfeksiyonları sunumu" },
+    { id: "yd20", card: "yde", stem: "Ayaktan tedavi edilen selülit hastasında takip için önerilen uygulama hangisidir?",
+      opts: ["Takip gerekmez", "Eritem sınırını silinmez kalemle işaretleyip 2-3 gün sonra kontrol", "Her gün kan kültürü", "Rutin MR", "Haftalık CRP"], ans: 1,
+      exp: "Enfeksiyon sınırı silinmez kalemle işaretlenir; sağlıklı hasta 2-3 gün sonra kontrole çağrılarak gönderilebilir.", ref: "Yumuşak doku enfeksiyonları sunumu" }
+  ]
+});
+
+  // 30-kostik.js
+T({
+  sources: {
+    KOSTIK: { name: "Acil tıp ders sunumu: kostik alımlar", file: "Kostik alımlar.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "kostik",
+    title: "Kostik madde alımı",
+    cat: "toks",
+    src: "KOSTIK",
+    checked: "22 Aralık 2026",
+    tags: "kostik koroziv alkali asit çamaşır suyu sodyum hipoklorit likefaksiyon koagülasyon nekrozu endoskopi zargar özofagus darlığı perforasyon kloramin",
+    lead: "Önce havayolu. Ağızda yanık olmaması özofagus ve mide hasarını dışlamaz. Kusturma, aktif kömür, nötralizasyon ve seyreltme yok; istemli alımda belirti olmasa da erken endoskopi.",
+    sections: [
+      { h: "Patofizyoloji", items: [
+        "Hasarı belirleyen: pH, konsantrasyon, temas süresi, hacim. Asitler pH <3, alkaliler pH >11'de ciddi hasar yapar.",
+        "<b>Alkali:</b> tatsız-kokusuz, refleks uyarılmadan yutulur; hızlı penetrasyon, protein denatürasyonu ve yağ sabunlaşması, <b>likefaksiyon nekrozu</b>. Özofagusu mideden çok etkiler.",
+        "<b>Asit:</b> ağrı yaptığı için çoğu zaman hemen tükürülür; <b>koagülasyon nekrozu</b>, skar penetrasyonu sınırlar. Ciddi mide nekrozu, perforasyon ve kanama; emilimle sistemik toksisite (anyon açıklı veya açıksız asidoz, hemoliz, koagülopati, böbrek yetmezliği).",
+        "Çamaşır suyu: %3-6 sodyum hipoklorit, pH yaklaşık 11; ev tipinde genellikle hafif, endüstriyel güçte nekroz. Amonyaklı temizleyiciyle karışınca kloramin gazı.",
+        "Maruziyetten sonraki 2-14. günler doku en kırılgan dönemdir: spontan ve iyatrojenik perforasyon riski artar."
+      ]},
+      { h: "Değerlendirme", items: [
+        "Kasıtlı alım ciddi yaralanmaların çoğunu oluşturur; kazara alımların çoğu küçük çocuklardadır.",
+        "Farinks: ağrı, odinofaji, salya, ses kısıklığı. Özofagus: disfaji, göğüs ağrısı. Dispne: üst havayolu ödemi, aspirasyon ya da asit buharı. Göz ve deri yanıkları aranır.",
+        "Şok: kanama, perforasyon, toksisite. Perforasyon belirtileri: mediastinit, peritonit, cilt altı amfizem.",
+        "Laboratuvar: kan gazı, elektrolit, karaciğer, hemogram, laktat, kan grubu. Laktat artışı ve anyon açıklı asidoz ağır hasarı düşündürür.",
+        "Göğüs grafisi serbest hava için; IV kontrastlı toraks-batın BT nekroz derinliğini gösterir. BT 3. derece (kontrastlanmayan duvar) transmural nekrozdur.",
+        "<b>Endoskopi altın standart</b>, ideal 12-24. saat; 5-14. günler arasında perforasyon riski nedeniyle kaçınılır. İstemli alımda belirtiden bağımsız; kazara alımda stridor, orofaringeal yanık + kusma, salya veya yemek reddi varsa."
+      ]},
+      { h: "Tedavi", items: [
+        "<b>Havayolu:</b> kesin havayolu entübasyondur, zor havayolu beklenir. Kör nazotrakeal entübasyon kontrendike; mümkünse laringeal maske, kombinasyon tüpleri, retrograd teknik ve bujiden kaçınılır. Entübasyon imkânsızsa krikotirotomi.",
+        "Personel koruyucu ekipman giyer; giysiler çıkarılır, bol suyla yıkanır.",
+        "<b>Kontrendike:</b> aktif kömür (bağlamaz, endoskopiyi bozar), ipeka, nötralizasyon (ekzotermik reaksiyon), su veya sütle seyreltme (kusma ve endoskopi güçlüğü). Beslenme tüpü yalnız endoskopi eşliğinde.",
+        "Geniş damar yolu ve kristaloid.",
+        "Steroid erişkinde önerilmez; geniş spektrum antibiyotik perforasyon şüphesine saklanır.",
+        "<b>Acil cerrahi:</b> perforasyon, peritoneal bulgu, serbest hava, mediastinit; şok indeksi >1, pH <7, HCO3 <10 mEq/L. Büyük hacim (>150 mL), şok, solunum sıkıntısı, dirençli laktik asidoz, asit ve plevral sıvı cerrahi değerlendirme gerektirir."
+      ]},
+      { h: "Sonuç ve taburculuk", items: [
+        "Komplikasyonlar: özofagus darlığı (%30), kanama (yaklaşık 3-4. hafta), fistül, özofagus skuamöz hücreli kanseri riskinde büyük artış.",
+        "Belirtisiz, güvenilir öyküsü olan, kazara az miktar ve düşük konsantrasyon alımında, yiyip içebiliyorsa gözlem sonrası endoskopisiz taburcu.",
+        "Belirtili her hasta yatırılır. Endoskopide 1. derece ve oral alabiliyorsa taburcu; 2A yatış; 2B ve 3 yoğun bakım, enteral veya parenteral beslenme."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "kx1", card: "kostik", stem: "Alkali maddelerin asitlere göre daha derin hasar yapmasının nedeni hangisidir?",
+      opts: ["Koagülasyon nekrozu", "Likefaksiyon nekrozu ve hızlı doku penetrasyonu", "Daha hızlı tükürülmeleri", "Mideyi daha çok etkilemeleri", "Sistemik emilim"], ans: 1,
+      exp: "Alkaliler protein denatürasyonu ve yağ sabunlaşmasıyla likefaksiyon nekrozu yapar ve hızla penetre olur; asitlerin koagülasyon nekrozu ve skarı derin hasarı sınırlar.", ref: "Kostik alımlar sunumu" },
+    { id: "kx2", card: "kostik", stem: "Asit alımında alkaliye göre daha belirgin olan organ hasarı ve komplikasyon hangisidir?",
+      opts: ["Özofagus likefaksiyonu", "Mide nekrozu, perforasyon ve emilime bağlı sistemik toksisite", "Ses teli felci", "Pankreatit", "Kolon nekrozu"], ans: 1,
+      exp: "Asitler mideye ulaştığında nekroz, perforasyon ve kanama yapabilir; emilimle asidoz, hemoliz, koagülopati ve böbrek yetmezliği gibi sistemik toksisite gelişebilir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx3", card: "kostik", stem: "İntihar amaçlı lavabo açıcı içen, ağız içi normal görünen, yakınması az hasta. Doğru yaklaşım hangisidir?",
+      opts: ["Ağızda yanık yok, taburcu", "Belirtiden bağımsız erken endoskopi", "Süt içirip gözlem", "Aktif kömür", "Yalnız göğüs grafisi"], ans: 1,
+      exp: "Ağızda yanık olmaması özofagus veya midede ciddi hasar olmadığı anlamına gelmez; istemli alımda belirtiden bağımsız erken endoskopi yapılır.", ref: "Kostik alımlar sunumu" },
+    { id: "kx4", card: "kostik", stem: "Kostik alımda endoskopi için ideal zaman ve kaçınılması gereken dönem hangisidir?",
+      opts: ["İlk 1 saat; 24-48 saat", "12-24. saat; 5-14. günler", "3. gün; ilk hafta", "1. hafta; ilk 24 saat", "Zamanlama önemsiz"], ans: 1,
+      exp: "Endoskopi 12-24. saatlerde yapılır; 5-14. günler arasında doku kırılgandır ve perforasyon riski yüksektir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx5", card: "kostik", stem: "Kostik alımda hangisi önerilen bir uygulamadır?",
+      opts: ["Aktif kömür", "İpeka şurubu", "Asit alımında alkali ile nötralizasyon", "Kontamine giysileri çıkarıp deriyi bol suyla yıkamak", "Bol süt içirmek"], ans: 3,
+      exp: "Giysilerin çıkarılması ve bol suyla yıkama standart dekontaminasyondur. Aktif kömür, ipeka, nötralizasyon (ekzotermik) ve seyreltme önerilmez.", ref: "Kostik alımlar sunumu" },
+    { id: "kx6", card: "kostik", stem: "Kostik alımda nötralizasyonun kontrendike olmasının nedeni hangisidir?",
+      opts: ["Etkisiz olması", "Ekzotermik reaksiyonla termal yanık eklenmesi", "Pahalı olması", "Kusmayı azaltması", "Endoskopiyi kolaylaştırması"], ans: 1,
+      exp: "Asit içene alkali (veya tersi) verilmesi ısı açığa çıkaran reaksiyon oluşturur ve termal yanık ekler.", ref: "Kostik alımlar sunumu" },
+    { id: "kx7", card: "kostik", stem: "Stridorlu kostik alım hastasında havayolu yönetiminde kaçınılması gereken yöntem hangisidir?",
+      opts: ["Videolaringoskopla oral entübasyon", "Kör nazotrakeal entübasyon", "Gerekirse krikotirotomi", "Zor havayolu hazırlığı", "Erken entübasyon kararı"], ans: 1,
+      exp: "Kör nazotrakeal entübasyon kontrendikedir; laringeal maske, kombinasyon tüpleri, retrograd teknik ve bujiden de mümkünse kaçınılır. Entübasyon imkânsızsa krikotirotomi.", ref: "Kostik alımlar sunumu" },
+    { id: "kx8", card: "kostik", stem: "3 yaşında çocuk kazara deterjan içmiş; salya akıyor, kusuyor ve yemek reddediyor, orofarinkste yanık var. Yaklaşım hangisidir?",
+      opts: ["Gözlem ve taburcu", "Erken endoskopi", "Su içirme", "Aktif kömür", "Yalnız antiemetik"], ans: 1,
+      exp: "Kazara alımda stridor ya da orofaringeal yanık + kusma, salya veya yemek reddi ciddi yaralanma bulgusudur; erken endoskopi yapılır.", ref: "Kostik alımlar sunumu" },
+    { id: "kx9", card: "kostik", stem: "Kostik alımlı hastada BT'de özofagus duvarının kontrastlanmaması neyi gösterir?",
+      opts: ["Normal bulgu", "Transmural nekroz (BT 3. derece)", "Yalnız ödem", "Yabancı cisim", "Varis"], ans: 1,
+      exp: "Kontrast sonrası duvarın tutulmaması transmural nekrozdur ve genellikle endoskopide 3b dereceye karşılık gelir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx10", card: "kostik", stem: "Kostik alımda acil cerrahiye yönlendiren kan gazı değerleri hangisidir?",
+      opts: ["pH 7,30, HCO3 20", "pH <7, HCO3 <10 mEq/L", "pH 7,45, HCO3 24", "Laktat 1,5", "pCO2 50"], ans: 1,
+      exp: "Perforasyon, peritonit veya mediastinit, şok indeksi >1, pH <7 ya da HCO3 <10 mEq/L varsa hasta hemen cerrahiye verilir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx11", card: "kostik", stem: "Kostik özofagus yaralanmalı erişkinde kortikosteroid için doğru ifade hangisidir?",
+      opts: ["Darlığı önler, rutin verilir", "Kanıtlanmış etkinlik olmadığından önerilmez", "Yalnız alkali alımında verilir", "Perforasyonda verilir", "Endoskopiden önce verilir"], ans: 1,
+      exp: "Erişkinde kortikosteroid kullanımı kanıtlanabilir etkinlik olmadığından önerilmez.", ref: "Kostik alımlar sunumu" },
+    { id: "kx12", card: "kostik", stem: "Kostik alımda geniş spektrumlu antibiyotik hangi durumda verilir?",
+      opts: ["Her hastaya", "Perforasyon şüphesinde", "Yalnız çocuklarda", "Kusan hastada", "Hiç verilmez"], ans: 1,
+      exp: "Geniş spektrumlu antibiyotikler perforasyon şüphesi olan hastalara saklanır.", ref: "Kostik alımlar sunumu" },
+    { id: "kx13", card: "kostik", stem: "Kostik alımın en sık uzun dönem komplikasyonu hangisidir?",
+      opts: ["Fistül", "Özofagus darlığı", "Akalazya", "Barrett", "Ses kısıklığı"], ans: 1,
+      exp: "Özofagus darlığı yaklaşık %30 ile en sık uzun dönem komplikasyondur; kanama, fistül ve skuamöz hücreli kanser riski artışı diğerleridir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx14", card: "kostik", stem: "Ev temizliği yapan kişi çamaşır suyu ile amonyaklı temizleyiciyi karıştırınca öksürük ve dispne gelişiyor. Sorumlu madde hangisidir?",
+      opts: ["Karbon monoksit", "Kloramin gazı", "Hidrojen sülfür", "Siyanür", "Fosgen"], ans: 1,
+      exp: "Ağartıcı ile amonyaklı ev temizleyicisi birleştiğinde oldukça tahriş edici kloramin gazı oluşur.", ref: "Kostik alımlar sunumu" },
+    { id: "kx15", card: "kostik", stem: "Sülfürik asit içen hastada beklenen asit-baz bozukluğu hangisidir?",
+      opts: ["Metabolik alkaloz", "Şiddetli anyon açıklı metabolik asidoz", "Solunumsal alkaloz", "Normal kan gazı", "Solunumsal asidoz tek başına"], ans: 1,
+      exp: "Güçlü asitler sülfürik asitte olduğu gibi şiddetli anyon açıklı, hidroklorik asitte olduğu gibi anyon açığı normal asidoz yapabilir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx16", card: "kostik", stem: "Kazara az miktarda düşük konsantrasyonlu kostik içen, belirtisiz, yiyip içebilen ve güvenilir öyküsü olan erişkin. Yaklaşım hangisidir?",
+      opts: ["Acil endoskopi", "Gözlem sonrası endoskopisiz taburcu", "Yoğun bakım", "BT ve yatış", "Profilaktik antibiyotik"], ans: 1,
+      exp: "Belirtisiz, detaylı öykü verebilen, kazara az miktarda düşük konsantrasyonlu alım yapan hastalar gözlem sonrası endoskopisiz taburcu edilebilir.", ref: "Kostik alımlar sunumu" },
+    { id: "kx17", card: "kostik", stem: "Endoskopide 2B derece özofagus yanığı saptanan hastanın yeri neresidir?",
+      opts: ["Taburcu", "Servis gözlemi", "Yoğun bakım; enteral veya parenteral beslenme", "Ayaktan kontrol", "Psikiyatri"], ans: 2,
+      exp: "2B ve 3. derece yaralanmalar erken kanama ve perforasyon riski taşır; yoğun bakıma yatırılır, enteral veya parenteral beslenme gerekir. 2A yatış, 1. derece oral alabiliyorsa taburcu.", ref: "Kostik alımlar sunumu" },
+    { id: "kx18", card: "kostik", stem: "Kostik alım sonrası 2-14. günlerin klinik önemi hangisidir?",
+      opts: ["Darlık en sık bu dönemde gelişir", "Doku en kırılgandır; spontan ve iyatrojenik perforasyon riski artar", "Ağrı tamamen geçer", "Endoskopi için en uygun dönemdir", "Sistemik toksisite başlar"], ans: 1,
+      exp: "Yeniden şekillenmenin erken evresi olan 2-14. günlerde doku kolay yırtılır, perforasyon riski artar.", ref: "Kostik alımlar sunumu" },
+    { id: "kx19", card: "kostik", stem: "Kostik alım hastasında cerrahi değerlendirme gerektiren alım hacmi eşiği hangisidir?",
+      opts: [">20 mL", ">50 mL", ">150 mL", ">500 mL", "Hacim önemsiz"], ans: 2,
+      exp: "Büyük hacimli alım (>150 mL), şok, solunum sıkıntısı, dirençli laktik asidoz, asit ve plevral sıvı cerrahi inceleme endikasyonları arasındadır.", ref: "Kostik alımlar sunumu" },
+    { id: "kx20", card: "kostik", stem: "Asit alımlarında hastanın maddeyi sıklıkla hemen tükürmesinin nedeni hangisidir?",
+      opts: ["Kokusuz olmaları", "Yutma sırasında ağrı yapmaları", "Viskoz olmaları", "Tatlı olmaları", "Nötr pH"], ans: 1,
+      exp: "Asitler ağrı yaptığı için intihar girişimleri dışında hemen tükürülür; alkaliler tatsız ve kokusuz olduğundan refleks uyarılmadan yutulur.", ref: "Kostik alımlar sunumu" }
+  ]
+});
 })();
