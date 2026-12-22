@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.13.1";
+  const SHELL = "0.14.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -281,7 +281,7 @@
       ${it.cards.length ? `<div class="list">${it.cards.map(c => itemHTML("kart", c, tools(c))).join("")}</div>` : `<div class="empty">Bu bölüm için henüz içerik yok.</div>`}
       ${qs.length ? `<button class="primary" type="button" id="gq">Bu bölümden soru çöz</button>` : ""}
       ${(g.yakinda || []).length ? `<p class="mut small soonline">Yakında: ${g.yakinda.map(esc).join(", ")}</p>` : ""}`;
-    const gq = $("#gq"); if (gq) gq.addEventListener("click", () => startQuiz(pickQ(qs)));
+    const gq = $("#gq"); if (gq) gq.addEventListener("click", () => { if (kind === "sistem") { const c = Object.assign({ ch: [], n: 10, pool: "yeni", mode: "calisma" }, store.get("qcfg", {})); c.ch = [g.id]; c.pool = "hepsi"; store.set("qcfg", c); location.hash = "#sinav"; } else startQuiz(pickQ(qs), "calisma"); });
     bindPatient(() => showGroup(kind, id));
   }
   // Bir kartın bulunduğu gruplar (kart sayfasında gösterilir)
@@ -632,81 +632,109 @@
   function sSave(db) { store.set("sinav", db); }
   function dailyLeft() { const db = sDB(); return isPro() ? Infinity : Math.max(0, PRO.free.sinavGunluk - (db.day === today() ? db.n : 0)); }
   function sinav() {
-    const db = sDB(), seen = Object.keys(db.q).filter(id => sq(id)), right = seen.filter(id => db.q[id].last === 1).length;
-    const wrong = seen.filter(id => db.q[id].last === 0);
-    const topics = [...new Set(SQ.map(q => q.card))].filter(id => card(id));
-    const tsel = state.sTopic || "";
-    const left = dailyLeft();
-    view.innerHTML = `<h1>Sınav</h1>
-      <p class="mut">Asistan sınavı düzeyinde sorular. Her soru bir karttaki kılavuz bilgisine dayanır ve açıklamasında kaynağı yazar.</p>
-      <div class="stats3"><div><b>${seen.length}/${SQ.length}</b><span>çözülen</span></div><div><b>${seen.length ? Math.round(100 * right / seen.length) : 0}%</b><span>son cevapta doğru</span></div><div><b>${wrong.length}</b><span>yanlışlarım</span></div></div>
-      <h2>Konu</h2>
-      <div class="cats" role="group" aria-label="Konular"><button type="button" data-t="" aria-pressed="${!tsel}">Tümü</button>${topics.map(t => `<button type="button" data-t="${t}" aria-pressed="${tsel === t}">${esc(card(t).title.split(":")[0])}</button>`).join("")}</div>
-      <div class="stack">
-        <button class="btn" type="button" id="sgo">10 soruluk test başlat</button>
-        <button class="btn ghost" type="button" id="swr" ${wrong.length ? "" : "disabled"}>Yanlışlarımı çöz${wrong.length ? ` (${wrong.length})` : ""}</button>
-        <label class="opt"><input type="checkbox" id="stimed" ${state.sTimed ? "checked" : ""}><span>Süreli çöz<small>Soru başına 75 saniye</small></span></label>
-      </div>
-      ${left !== Infinity ? `<p class="mut small">Bugün kalan ücretsiz soru: ${left}</p>` : ""}
-      <h2>Konulara göre</h2>
-      <div class="list">${topics.map(t => { const qs = SQ.filter(q => q.card === t), s2 = qs.filter(q => db.q[q.id]), r2 = s2.filter(q => db.q[q.id].last === 1).length;
-        return `<div class="item"><span class="ic">${esc(card(t).title.slice(0, 2))}</span><span><b>${esc(card(t).title)}</b><span>${s2.length}/${qs.length} çözüldü${s2.length ? ` · %${Math.round(100 * r2 / s2.length)} doğru` : ""}</span></span><span class="bar"><i style="width:${s2.length ? Math.round(100 * r2 / s2.length) : 0}%"></i></span></div>`; }).join("")}</div>
-      <footer>Soru bankası büyüdükçe konular eklenecek. Yanlış bulduğun soruyu açıklamasındaki ⚑ ile bildirebilirsin.</footer>`;
-    view.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { state.sTopic = b.dataset.t; sinav(); }));
-    $("#stimed").addEventListener("change", e => { state.sTimed = e.target.checked; });
-    const pick = pool => pickQ(pool);
-    $("#sgo").addEventListener("click", () => { const pool = SQ.filter(q => !tsel || q.card === tsel); startQuiz(pick(pool)); });
-    $("#swr").addEventListener("click", () => startQuiz(wrong.slice(0, 10)));
+    const db = sDB(); db.mark = db.mark || {};
+    const cfg = Object.assign({ ch: [], n: 10, pool: "yeni", mode: "calisma" }, store.get("qcfg", {}));
+    const chOf = id => (Y.sistem.find(g => (g.cards || []).includes(id)) || {}).id;
+    const inCh = q => !cfg.ch.length || cfg.ch.includes(chOf(q.card));
+    const seen = id => !!db.q[id], wrongF = q => db.q[q.id] && db.q[q.id].last === 0;
+    const pools = { yeni: q => !seen(q.id), yanlis: wrongF, isaretli: q => !!db.mark[q.id], hepsi: () => true };
+    const pool = SQ.filter(q => card(q.card) && inCh(q) && pools[cfg.pool](q));
+    const allW = SQ.filter(wrongF), allM = SQ.filter(q => db.mark[q.id]), allN = SQ.filter(q => !seen(q.id));
+    const res = store.get("qresume", null);
+    const acc = {}; SQ.forEach(q => { const r = db.q[q.id]; if (!r) return; const a = acc[q.card] = acc[q.card] || { n: 0, ok: 0 }; a.n++; if (r.last === 1) a.ok++; });
+    const weak = Object.entries(acc).filter(([id, a]) => a.n >= 3 && card(id)).map(([id, a]) => [id, Math.round(100 * a.ok / a.n)]).sort((x, y) => x[1] - y[1]).slice(0, 3);
+    const chip = (key, val, label) => `<button type="button" class="chip" data-k="${key}" data-v="${val}" aria-pressed="${cfg[key] === val}">${label}</button>`;
+    const left = dailyLeft(), N = Math.min(cfg.n, pool.length);
+    view.innerHTML = `<h1>Soru bankası</h1>
+      ${res && res.ids && res.i < res.ids.length ? `<a class="resume" href="#sinav" id="qres"><span><small>Kaldığın yer</small>${esc((card(sq(res.ids[res.i]) && sq(res.ids[res.i]).card) || {}).title || "Test")} · ${res.i}/${res.ids.length}</span><b>Devam et ›</b></a>` : ""}
+      <div class="tiles"><button type="button" data-q="yanlis"><b>${allW.length}</b><span>yanlışlarım</span></button><button type="button" data-q="isaretli"><b>${allM.length}</b><span>işaretli</span></button><button type="button" data-q="yeni"><b>${allN.length}</b><span>çözülmemiş</span></button></div>
+      <h2>Test kur</h2>
+      <div class="qset"><span>Bölümler</span><div class="chips"><button type="button" class="chip" data-ch="" aria-pressed="${!cfg.ch.length}">Tümü</button>${Y.sistem.filter(g => SQ.some(q => (g.cards || []).includes(q.card))).map(g => `<button type="button" class="chip" data-ch="${g.id}" aria-pressed="${cfg.ch.includes(g.id)}">${esc(g.ad)}</button>`).join("")}</div></div>
+      <div class="qset"><span>Soru sayısı</span><div class="chips">${[5, 10, 20, 40].map(n => chip("n", n, n)).join("")}</div></div>
+      <div class="qset"><span>Sorular</span><div class="chips">${chip("pool", "yeni", "Çözmediklerim")}${chip("pool", "yanlis", "Yanlışlarım")}${chip("pool", "isaretli", "İşaretli")}${chip("pool", "hepsi", "Hepsi")}</div></div>
+      <div class="qset"><span>Mod</span><div class="chips">${chip("mode", "calisma", "Çalışma: açıklama hemen")}${chip("mode", "sinav", "Sınav: süreli, açıklama sonda")}</div></div>
+      <button class="primary" type="button" id="sgo" ${N ? "" : "disabled"}>${N ? `Başla · ${N} soru` : "Bu seçimde soru yok"}</button>
+      <p class="mut small">Seçimde ${pool.length} soru var.${left !== Infinity ? ` Bugün kalan ücretsiz soru: ${left}.` : ""}</p>
+      ${weak.length ? `<h2>Zayıf konular</h2><div class="list">${weak.map(([id, p]) => `<button type="button" class="item wk" data-w="${id}"><span><b>${esc(card(id).title)}</b></span><span class="pct ${p < 50 ? "bad" : "warn"}">%${p}</span></button>`).join("")}</div>` : ""}
+      <h2>Bölümlere göre</h2>
+      <div class="list">${Y.sistem.map(g => { const qs = SQ.filter(q => (g.cards || []).includes(q.card)); if (!qs.length) return ""; const s2 = qs.filter(q => db.q[q.id]), r2 = s2.filter(q => db.q[q.id].last === 1).length;
+        return `<button type="button" class="item" data-chgo="${g.id}"><span><b>${esc(g.ad)}</b><span>${s2.length}/${qs.length} çözüldü${s2.length ? ` · %${Math.round(100 * r2 / s2.length)} doğru` : ""}</span></span><span class="bar"><i style="width:${Math.round(100 * s2.length / qs.length)}%"></i></span></button>`; }).join("")}</div>`;
+    const save = () => { store.set("qcfg", cfg); sinav(); };
+    view.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.k; cfg[k] = k === "n" ? +b.dataset.v : b.dataset.v; save(); }));
+    view.querySelectorAll("[data-ch]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.ch; cfg.ch = !v ? [] : cfg.ch.includes(v) ? cfg.ch.filter(x => x !== v) : [...cfg.ch, v]; save(); }));
+    view.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { cfg.pool = b.dataset.q; cfg.ch = []; save(); }));
+    view.querySelectorAll("[data-chgo]").forEach(b => b.addEventListener("click", () => { cfg.ch = [b.dataset.chgo]; save(); window.scrollTo(0, 0); }));
+    view.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => startQuiz(pickQ(SQ.filter(q => q.card === b.dataset.w), cfg.n), cfg.mode)));
+    const sg = $("#sgo"); if (sg) sg.addEventListener("click", () => startQuiz(pickQ(pool, cfg.n), cfg.mode));
+    const qr = $("#qres"); if (qr) qr.addEventListener("click", e => { e.preventDefault(); state.quiz = res; quizStep(); });
   }
-  function startQuiz(ids) {
+  function startQuiz(ids, mode) {
     if (!ids.length) return;
-    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Sınav</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><a href="#sinav">Sınav'a dön</a></p>`; bindPro(); return; }
-    state.quiz = { ids, i: 0, ans: [], timed: !!state.sTimed };
+    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Soru bankası</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><a href="#sinav">Geri dön</a></p>`; bindPro(); return; }
+    state.quiz = { ids, i: 0, ans: [], mode: mode || "calisma" };
+    store.set("qresume", state.quiz);
     quizStep();
+  }
+  // Açıklama: öğrenim hedefi, neden, diğer şıklar, akılda kalsın. Eski biçimdeki sorularda yalnız açıklama.
+  function explainHTML(q, perm, shownAns, picked) {
+    const L = k => "ABCDE"[perm.indexOf(k)];
+    const others = (q.why || []).map((t, k) => t && k !== q.ans ? `<li><b>${L(k)})</b> ${esc(t)}</li>` : "").filter(Boolean).sort().join("");
+    return `<div class="xp ${picked === shownAns ? "ok" : "bad"}"><p class="xr">${picked < 0 ? "Süre doldu" : picked === shownAns ? "Doğru" : "Yanlış"} · doğru cevap ${"ABCDE"[shownAns]}</p>
+      ${q.hedef ? `<p class="xl">Öğrenim hedefi</p><p>${esc(q.hedef)}</p>` : ""}
+      <p class="xl">${q.hedef ? "Neden?" : "Açıklama"}</p><p>${esc(q.exp)}</p>
+      ${others ? `<p class="xl">Diğer şıklar</p><ul class="xo">${others}</ul>` : ""}
+      ${q.mesaj ? `<p class="xl">Akılda kalsın</p><p class="xm">${esc(q.mesaj)}</p>` : ""}
+      ${q.ref ? `<p class="small mut">Kaynak: ${esc(q.ref)}</p>` : ""}</div>`;
   }
   let qTimer = null;
   function quizStep() {
     clearInterval(qTimer);
     const Z = state.quiz; if (!Z) return sinav();
     if (Z.i >= Z.ids.length) return quizEnd();
-    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Sınav</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><button class="btn ghost" type="button" id="qend">Şimdiye kadarki sonucu gör</button></p>`; bindPro(); $("#qend").addEventListener("click", quizEnd); return; }
-    const q = sq(Z.ids[Z.i]);
+    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Soru bankası</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><button class="btn ghost" type="button" id="qend">Şimdiye kadarki sonucu gör</button></p>`; bindPro(); $("#qend").addEventListener("click", quizEnd); return; }
+    const q = sq(Z.ids[Z.i]); if (!q) { Z.i++; return quizStep(); }
+    const exam = Z.mode === "sinav";
     // Şıklar her gösterimde karışır; doğru cevabın yeri ezberlenmesin.
     const perm = [0, 1, 2, 3, 4].slice(0, q.opts.length).sort(() => Math.random() - .5);
     const shownAns = perm.indexOf(q.ans);
-    view.innerHTML = `<div class="quizbar"><span class="step">Soru ${Z.i + 1}/${Z.ids.length}</span>${Z.timed ? `<span class="timer" id="qt">75</span>` : ""}<button type="button" class="mini" id="qx">Bitir</button></div>
-      <div class="qcard"><p class="mut small">${esc(card(q.card) ? card(q.card).title : "")}</p><h2 class="stem">${esc(q.stem)}</h2>
+    const db0 = sDB(); db0.mark = db0.mark || {};
+    view.innerHTML = `<div class="quizbar"><span class="step">${esc(card(q.card) ? card(q.card).title : "")} · ${Z.i + 1}/${Z.ids.length}</span>${exam ? `<span class="timer" id="qt">75</span>` : ""}<button type="button" class="mini" id="qm" aria-pressed="${!!db0.mark[q.id]}">${db0.mark[q.id] ? "★ İşaretli" : "☆ İşaretle"}</button><button type="button" class="mini" id="qx">Bitir</button></div>
+      <div class="qcard"><h2 class="stem">${esc(q.stem)}</h2>
       <div class="opts" id="qo">${perm.map((k, i) => `<button type="button" class="opt" data-a="${i}"><b><span class="lt">${"ABCDE"[i]}</span> ${esc(q.opts[k])}</b></button>`).join("")}</div></div>
       <div id="qexp"></div>`;
+    $("#qm").addEventListener("click", () => { const d = sDB(); d.mark = d.mark || {}; if (d.mark[q.id]) delete d.mark[q.id]; else d.mark[q.id] = 1; sSave(d); const on = !!d.mark[q.id]; $("#qm").textContent = on ? "★ İşaretli" : "☆ İşaretle"; $("#qm").setAttribute("aria-pressed", on); });
     const answer = i => {
       clearInterval(qTimer);
       const ok = i === shownAns;
-      Z.ans.push({ id: q.id, a: i, ok, letter: "ABCDE"[shownAns] });
+      Z.ans.push({ id: q.id, a: i, ok, perm, shownAns });
       const db = sDB(); const r = db.q[q.id] || { n: 0, ok: 0 };
       r.n++; if (ok) r.ok++; r.last = ok ? 1 : 0; r.at = Date.now(); db.q[q.id] = r;
       if (db.day !== today()) { db.day = today(); db.n = 0; } db.n++; sSave(db);
+      const next = () => { Z.i++; store.set("qresume", Z.i < Z.ids.length ? Z : null); quizStep(); window.scrollTo(0, 0); };
+      if (exam) return next();
       view.querySelectorAll("[data-a]").forEach(b => { const k = +b.dataset.a; b.disabled = true; if (k === shownAns) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
-      $("#qexp").innerHTML = `<div class="result algo-res ${ok ? "ok" : "bad"}"><div class="big">${i < 0 ? "Süre doldu" : ok ? "Doğru" : "Yanlış"}</div><p>Doğru cevap: <b>${"ABCDE"[shownAns]}) ${esc(q.opts[q.ans])}</b>. ${esc(q.exp)}</p><p class="small mut">Kaynak: ${esc(q.ref)}</p>
-        <div class="calls">${card(q.card) ? `<a class="btn ghost" href="#kart-${q.card}">Kartı aç ›</a>` : ""}<button class="flag" type="button" id="qflag">⚑ Soruyu bildir</button></div></div>
-        <button class="btn" type="button" id="qn" style="width:100%">${Z.i + 1 < Z.ids.length ? "Sonraki soru" : "Sonucu gör"}</button>`;
-      $("#qn").addEventListener("click", () => { Z.i++; quizStep(); window.scrollTo(0, 0); });
+      $("#qexp").innerHTML = explainHTML(q, perm, shownAns, i) + `<div class="xa">${card(q.card) ? `<a href="#kart-${q.card}">Kartta oku ›</a>` : ""}<button class="flag" type="button" id="qflag">Soruyu bildir</button></div>
+        <button class="primary" type="button" id="qn">${Z.i + 1 < Z.ids.length ? "Sonraki soru" : "Sonucu gör"}</button>`;
+      $("#qn").addEventListener("click", next);
       $("#qflag").addEventListener("click", () => reportSheet("soru", { id: q.id, title: "Soru " + q.id + " (" + (card(q.card) ? card(q.card).title : "") + ")", src: card(q.card) ? card(q.card).src : "" }));
       const e = $("#qexp"); if (e.scrollIntoView) e.scrollIntoView({ block: "nearest" });
     };
     view.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => answer(+b.dataset.a)));
     $("#qx").addEventListener("click", quizEnd);
-    if (Z.timed) { let t = 75; qTimer = setInterval(() => { t--; const el = $("#qt"); if (!el) return clearInterval(qTimer); el.textContent = t; el.classList.toggle("low", t <= 15); if (t <= 0) answer(-1); }, 1000); }
+    if (exam) { let t = 75; qTimer = setInterval(() => { t--; const el = $("#qt"); if (!el) return clearInterval(qTimer); el.textContent = t; el.classList.toggle("low", t <= 15); if (t <= 0) answer(-1); }, 1000); }
   }
   function quizEnd() {
     clearInterval(qTimer);
-    const Z = state.quiz; state.quiz = null;
+    const Z = state.quiz; state.quiz = null; store.set("qresume", null);
     if (!Z || !Z.ans.length) return sinav();
     const n = Z.ans.length, k = Z.ans.filter(a => a.ok).length;
-    const wrongA = Z.ans.filter(a => !a.ok), wrong = wrongA.map(a => sq(a.id));
-    view.innerHTML = `<h1>Sonuç</h1><div class="result algo-res ${k / n >= .8 ? "ok" : k / n >= .5 ? "warn" : "bad"}"><div class="big">${k}/${n} doğru</div><p>%${Math.round(100 * k / n)}</p></div>
-      ${wrong.length ? `<h2>Gözden geçir</h2><div class="list">${wrong.map(q => `<a class="item" href="#kart-${q.card}"><span class="ic">✕</span><span><b>${esc(q.stem.slice(0, 90))}…</b><span>Doğru cevap: ${esc(q.opts[q.ans])} · ${esc(card(q.card) ? card(q.card).title : "")}</span></span><span class="go">›</span></a>`).join("")}</div>` : `<p>Hepsi doğru.</p>`}
-      <div class="stack">${wrong.length ? `<button class="btn" type="button" id="rw">Yanlışları tekrar çöz</button>` : ""}<a class="btn ghost" href="#sinav">Sınav'a dön</a></div>`;
-    const rw = $("#rw"); if (rw) rw.addEventListener("click", () => startQuiz(wrong.map(q => q.id)));
+    const wrongA = Z.ans.filter(a => !a.ok);
+    const byCard = {}; Z.ans.forEach(a => { const q = sq(a.id); const c = byCard[q.card] = byCard[q.card] || { n: 0, ok: 0 }; c.n++; if (a.ok) c.ok++; });
+    view.innerHTML = `<h1>Sonuç</h1><div class="score"><b>${k}/${n}</b><span>%${Math.round(100 * k / n)} doğru</span></div>
+      ${Object.keys(byCard).length > 1 ? `<div class="list">${Object.entries(byCard).map(([id, c]) => `<a class="item" href="#kart-${id}"><span><b>${esc(card(id) ? card(id).title : id)}</b><span>${c.ok}/${c.n} doğru</span></span></a>`).join("")}</div>` : ""}
+      ${wrongA.length ? `<h2>Yanlışların</h2>${wrongA.map(a => { const q = sq(a.id); return `<details class="rv"><summary>${esc(q.stem.slice(0, 110))}${q.stem.length > 110 ? "…" : ""}</summary>${explainHTML(q, a.perm, a.shownAns, a.a)}<p><a href="#kart-${q.card}">Kartta oku ›</a></p></details>`; }).join("")}` : ""}
+      ${wrongA.length ? `<button class="primary" type="button" id="rw">Yanlışları tekrar çöz</button>` : ""}<p><a href="#sinav">Soru bankasına dön</a></p>`;
+    const rw = $("#rw"); if (rw) rw.addEventListener("click", () => startQuiz(wrongA.map(a => a.id), "calisma"));
   }
 
   function calcs() {
