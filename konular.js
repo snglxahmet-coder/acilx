@@ -1827,4 +1827,572 @@ T({
       exp: "Rezervuarlı maskeyle oksijen verilir; hedef SpO2 %94-98, tip 2 solunum yetmezliği olanlarda %88-92.", ref: "Anafilaksi sunumu, tedavi" }
   ]
 });
+
+  // 16-aky.js
+T({
+  sources: {
+    AKY: { name: "Acil tıp ders sunumu: akut kalp yetmezliği (ESC 2023 temelli)", file: "AKUT KALP YETMEZLİĞİ.pptx", ref: "Klinik ders sunumu, 05.11.2024; ESC 2023 kalp yetmezliği kılavuzu", year: 2024 }
+  },
+  card: {
+    id: "aky",
+    title: "Akut kalp yetmezliği",
+    cat: "kardiyo",
+    src: "AKY",
+    checked: "22 Aralık 2026",
+    tags: "akut kalp yetmezliği pulmoner ödem nt-probnp bnp b çizgisi nitrogliserin nitroprussid furosemid diüretik cpap niv hipertansif nyha",
+    lead: "Tedavi hemodinami ve hacim odaklı. Hipertansif tabloda önce yüksek doz nitrat; normotansif konjesyonda IV diüretik. Normal natriüretik peptit AKY'yi olası dışı bırakır.",
+    sections: [
+      { h: "Tanı", items: [
+        "Tek bir tanı testi yoktur; öykü, muayene, EKG, natriüretik peptit ve yatak başı USG birlikte değerlendirilir.",
+        "<b>NT-proBNP ile tanıya yaklaşma:</b> <55 yaş >450, 55-75 yaş >900, >75 yaş >1800 pg/mL.",
+        "<b>Dışlama eşikleri:</b> BNP <100, NT-proBNP <300, MR-proANP <120 pg/mL. Yüksek değer kalp dışı nedenlerde de görülür.",
+        "BNP yarılanma ömrü yaklaşık 20 dk, NT-proBNP yaklaşık 2 saat.",
+        "Akciğer USG: iki ya da daha fazla alanda ≥3 B çizgisi veya 8 bölgenin tamamında ≥10 B çizgisi oldukça özgül; B çizgisi yokluğu dışlamada natriüretik peptit kadar duyarlı.",
+        "Sol yetmezlik: ortopne, PND, raller, S3. Sağ yetmezlik: boyun ven dolgunluğu, hepatomegali, hepatojuguler reflü, periferik ödem.",
+        "EKG tetikleyici nedeni (iskemi, MI, aritmi) aramak için çekilir."
+      ]},
+      { h: "Oksijenasyon", items: [
+        "Gerekirse HFNO, CPAP/NIV; yetersizlikte supraglottik ya da invaziv ventilasyon."
+      ]},
+      { h: "Hipertansif AKY", items: [
+        "Kalp afterload'a duyarlıdır; bazı hastalarda SKB 150 bile dekompanzasyon yapar.",
+        "<b>Nitrogliserin:</b> damar yolu açılana kadar dil altı 400 mcg (1-2 puf), 1-5 dakikada tekrarlanabilir; sonra IV. Yüksek dozda afterload'u da düşürür. Hipotansiyona dikkat.",
+        "<b>Nitroprussid:</b> dirençli hipertansiyonda ya da 200 mcg/dk nitrogliserine rağmen; 0,3 mcg/kg/dk başla, 5-10 dakikada titre et, en çok 10 mcg/kg/dk.",
+        "Hipertansif AKY'de vazodilatörsüz diürez artmış mortaliteyle ilişkilidir; diüretik KB kontrolünden sonra, gerekiyorsa."
+      ]},
+      { h: "Normotansif AKY ve diüretik", items: [
+        "Konjesyon bulguları ve normal oksijenasyonda önce diürez.",
+        "Barsak ödemi oral emilimi azaltır; semptomu az olsa da IV doz verilir.",
+        "<b>Doz:</b> loop diüretik kullanmayana 40 mg IV furosemid; kullanana önceki günlük oral dozun 1-2,5 katı, iki IV bolusa bölünerek 12 saat arayla.",
+        "İdrar takibi şart; yanıt düşükse doz iki katına çıkarılıp 30-60 dakikada tekrarlanabilir.",
+        "Diüretiğe rağmen süren konjesyon vazodilatör ya da başka tedavi ihtiyacını gösterir."
+      ]},
+      { h: "Kaçınılacaklar", items: [
+        "Morfin uzamış yatış ve mortaliteyle ilişkili; verilecekse düşük doz.",
+        "Beta bloker akut dönemde başlanmaz (kronik dönemde mortaliteyi azaltır).",
+        "Acilde ACE inhibitörü ve ARB başlamayı destekleyen yeterli çalışma yok.",
+        "NSAİİ sodyum ve su tutar; dikkat."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ky1", card: "aky", stem: "Ani dispne, yaygın raller, SpO2 %86, KB 210/120 olan hastada ilk ilaç tedavisi hangisidir?",
+      opts: ["Furosemid 80 mg IV tek başına", "Yüksek doz nitrogliserin (dil altı, ardından IV) ve NIV", "Morfin 10 mg IV", "Metoprolol IV", "Dobutamin"], ans: 1,
+      exp: "Hipertansif akut kalp yetmezliğinde öncelik afterload ve preload'u azaltan yüksek doz nitrattır; vazodilatörsüz diürez artmış mortaliteyle ilişkilidir. Oksijenasyon için NIV kullanılır.", ref: "Akut KY sunumu, hipertansif AKY" },
+    { id: "ky2", card: "aky", stem: "68 yaşında dispneli hastada NT-proBNP 1100 pg/mL. Yaşa göre yorum hangisidir?",
+      opts: ["Eşiğin altında, AKY olası değil", "55-75 yaş için >900 eşiğini aşıyor, AKY lehine", "Yalnız >1800 anlamlı", "NT-proBNP yaşa göre değişmez", "Yalnız BNP kullanılır"], ans: 1,
+      exp: "NT-proBNP tanıya yaklaşma eşikleri yaşa göre değişir: <55 yaş >450, 55-75 yaş >900, >75 yaş >1800 pg/mL.", ref: "Akut KY sunumu, tanı" },
+    { id: "ky3", card: "aky", stem: "Dispneli hastada NT-proBNP 180 pg/mL. Hangisi doğrudur?",
+      opts: ["AKY tanısı konur", "<300 olduğu için AKY olası değildir", "Yaşla yorumlanamaz", "Ekokardiyografi şart değildir ama AKY kesin", "BNP tekrarlanmalı"], ans: 1,
+      exp: "Dışlama eşikleri BNP <100, NT-proBNP <300, MR-proANP <120 pg/mL'dir; normal natriüretik peptit düzeyinde AKY olası değildir.", ref: "Akut KY sunumu, tanı" },
+    { id: "ky4", card: "aky", stem: "Nitrogliserin 200 mcg/dk infüzyonuna rağmen hipertansiyonu süren AKY'de sonraki ajan ve başlangıç dozu hangisidir?",
+      opts: ["Nitroprussid 0,3 mcg/kg/dk, 5-10 dakikada titre", "Nitroprussid 10 mcg/kg/dk bolus", "Esmolol", "Hidralazin IM", "Enalapril oral"], ans: 0,
+      exp: "Dirençli hipertansiyonda ya da 200 mcg/dk nitrogliserine rağmen IV nitroprussid endikedir; 0,3 mcg/kg/dk başlanır, 5-10 dakikada titre edilir, en çok 10 mcg/kg/dk.", ref: "Akut KY sunumu, nitroprussid" },
+    { id: "ky5", card: "aky", stem: "Daha önce diüretik kullanmayan, normotansif, ödemli AKY hastasında başlangıç diüretik dozu hangisidir?",
+      opts: ["Furosemid 20 mg oral", "Furosemid 40 mg IV bolus", "Furosemid 200 mg IV", "Spironolakton 25 mg", "Hidroklorotiyazid"], ans: 1,
+      exp: "Loop diüretik kullanmayan hastada 40 mg IV furosemid başlangıç için idealdir; barsak ödemi oral emilimi azaltacağından IV yol tercih edilir.", ref: "Akut KY sunumu, normotansif AKY" },
+    { id: "ky6", card: "aky", stem: "Evde günde 80 mg oral furosemid alan hastada IV diüretik dozu nasıl hesaplanır?",
+      opts: ["40 mg IV tek doz", "Günlük oral dozun 1-2,5 katı (80-200 mg), iki IV bolusa bölünerek 12 saat arayla", "Oral dozun yarısı IV", "Oral doza devam", "Sabit 500 mg"], ans: 1,
+      exp: "IV doz önceki günün toplam oral dozunun 1-2,5 katıdır; iki bolusa bölünüp 12 saat arayla verilir.", ref: "Akut KY sunumu, diüretik" },
+    { id: "ky7", card: "aky", stem: "IV furosemide 1 saatte idrar yanıtı yetersiz. Sonraki adım hangisidir?",
+      opts: ["Diüretiği kesmek", "Dozu iki katına çıkarıp idrara göre 30-60 dakikada tekrar", "Oral doza geçmek", "Sıvı yüklemek", "Morfin eklemek"], ans: 1,
+      exp: "Diüretik yanıtı idrar takibiyle izlenir; yanıt düşükse doz iki katına çıkarılır ve ihtiyaca göre 30-60 dakika arayla tekrarlanabilir.", ref: "Akut KY sunumu, diüretik yanıtı" },
+    { id: "ky8", card: "aky", stem: "Akciğer USG'de kalp yetmezliği tanısı için özgül kabul edilen bulgu hangisidir?",
+      opts: ["Tek alanda 1 B çizgisi", "İki ya da daha fazla alanda en az 3 B çizgisi", "A çizgileri", "Akciğer kayması yokluğu", "Lung point"], ans: 1,
+      exp: "İkiden fazla alanda en az 3 B çizgisi veya 8 bölgenin tamamında ≥10 B çizgisi kalp yetmezliği için oldukça özgüldür; B çizgisi yokluğu dışlamada natriüretik peptit kadar duyarlıdır.", ref: "Akut KY sunumu, toraks USG" },
+    { id: "ky9", card: "aky", stem: "AKY'de morfin kullanımı için hangisi doğrudur?",
+      opts: ["Rutin önerilir", "Uzamış yatış ve mortaliteyle ilişkili; verilecekse düşük doz", "Preload'u azalttığı için ilk tercih", "Yalnız NIV ile birlikte", "Kontrendike değil, yüksek doz"], ans: 1,
+      exp: "Morfin uzun hastanede kalış ve mortalite gibi olası yan etkileri nedeniyle kullanılacaksa düşük dozda kullanılmalıdır.", ref: "Akut KY sunumu, normotansif AKY" },
+    { id: "ky10", card: "aky", stem: "AKY ile gelen hastada akut dönemde hangisi başlanmaz?",
+      opts: ["Nitrogliserin", "IV furosemid", "Beta bloker", "CPAP", "Oksijen"], ans: 2,
+      exp: "Beta blokerler akut kalp yetmezliğinde başlanmaz; kronik dönemde sempatik sistemi baskılayarak mortaliteyi ve semptomları azaltır.", ref: "Akut KY sunumu, kaçınılacaklar" },
+    { id: "ky11", card: "aky", stem: "Hipertansif AKY'de nitrogliserin damar yolu açılana kadar nasıl verilir?",
+      opts: ["Dil altı 400 mcg (1-2 puf), 1-5 dakikada tekrarlanabilir", "Transdermal 5 mg tek", "IM 1 mg", "Oral 40 mg", "Verilmez"], ans: 0,
+      exp: "IV yol sağlanana kadar dil altı 1-2 puf (400 mcg) verilir ve 1-5 dakika aralıkla tekrarlanabilir; hipotansiyona dikkat edilir.", ref: "Akut KY sunumu, nitrogliserin" },
+    { id: "ky12", card: "aky", stem: "Hangisi sağ ventrikül yetmezliği bulgusudur?",
+      opts: ["Ortopne", "Paroksismal noktürnal dispne", "Hepatojuguler reflü", "Pulmoner raller", "Pulsus alternans"], ans: 2,
+      exp: "Boyun ven dolgunluğu, hepatomegali, hepatojuguler reflü, asit ve periferik ödem sağ yetmezlik bulgularıdır; ortopne, PND ve raller sol yetmezliği düşündürür.", ref: "Akut KY sunumu, tanı tablosu" },
+    { id: "ky13", card: "aky", stem: "Diyastolik disfonksiyonun en sık nedeni hangisidir?",
+      opts: ["Miyokardit", "Kronik hipertansiyona bağlı ventrikül hipertrofisi", "Alkol", "Kapak hastalığı", "Sepsis"], ans: 1,
+      exp: "Korunmuş EF'li yetmezlikte ventrikül gevşemesi bozulur; en sık neden kronik hipertansiyon ve ventrikül hipertrofisidir.", ref: "Akut KY sunumu, patofizyoloji" },
+    { id: "ky14", card: "aky", stem: "BNP ile NT-proBNP arasındaki farklardan biri hangisidir?",
+      opts: ["BNP inaktiftir", "NT-proBNP'nin yarılanma ömrü (yaklaşık 2 saat) BNP'den (yaklaşık 20 dk) uzundur", "İkisi atriyumdan salınır", "NT-proBNP aktif hormondur", "BNP böbrek yetmezliğinden etkilenmez"], ans: 1,
+      exp: "BNP fizyolojik aktif, yarılanma ömrü yaklaşık 20 dakika; NT-proBNP inaktif, yarılanma ömrü yaklaşık 2 saattir. İkisi de esas olarak ventrikülden salınır.", ref: "Akut KY sunumu, patofizyoloji" },
+    { id: "ky15", card: "aky", stem: "Kalp yetmezliği tanısından sonra 5 yıllık mortalite yaklaşık ne kadardır?",
+      opts: ["%5", "%15", "%30", "%50", "%80"], ans: 3,
+      exp: "Kalp yetmezliği tanısı sonrası hastaların 5 yıl içindeki mortalitesi yaklaşık %50'dir.", ref: "Akut KY sunumu, epidemiyoloji" },
+    { id: "ky16", card: "aky", stem: "Spironolaktonun kalp yetmezliğinde kullanılma nedeni hangisidir?",
+      opts: ["Güçlü diüretik etkisi", "Remodeling üzerine etkisiyle mortaliteyi azaltması", "Akut pulmoner ödemi çözmesi", "Hipokalemi yapması", "Afterload'u düşürmesi"], ans: 1,
+      exp: "Potasyum tutucu diüretikler diüretik etkilerinden çok remodeling üzerindeki etkileri ve mortaliteyi azaltmaları için kullanılır.", ref: "Akut KY sunumu, normotansif AKY" },
+    { id: "ky17", card: "aky", stem: "Loop diüretiğe rağmen konjesyon ve dispnesi süren hastada bu durum neyi gösterir?",
+      opts: ["Diüretiğin kesilmesi gerektiğini", "Vazodilatör ya da başka bir tedavi ihtiyacını", "Tanının yanlış olduğunu", "Hipovolemiyi", "Morfin ihtiyacını"], ans: 1,
+      exp: "Loop diüretik tedavisine rağmen devam eden konjesyon veya dispne vazodilatör ya da başka bir tedaviye ihtiyaç olduğunu gösterir.", ref: "Akut KY sunumu, diüretik yanıtı" },
+    { id: "ky18", card: "aky", stem: "Hafif semptomlu AKY hastasında diüretiğin oral yerine IV verilme nedeni hangisidir?",
+      opts: ["Daha ucuz", "Barsak ödemi oral emilimi azaltabilir", "Oral form yok", "Hipokalemiyi önler", "Böbreği korur"], ans: 1,
+      exp: "Az semptomlu hastalar da IV doz almalıdır; barsak ödemi başlangıçta verilen oral dozun emilimini azaltabilir.", ref: "Akut KY sunumu, normotansif AKY" },
+    { id: "ky19", card: "aky", stem: "AKY ile gelen hastada EKG çekilmesinin temel amacı hangisidir?",
+      opts: ["Tanıyı koymak", "Tetikleyen nedeni (iskemi, MI, aritmi) bulmak", "EF'yi ölçmek", "NT-proBNP yerine geçmek", "Diüretik dozunu belirlemek"], ans: 1,
+      exp: "EKG altta yatan ya da tetikleyen nedeni bulmak için kullanılır; iskemi, MI veya aritmi tabloya neden olabilir.", ref: "Akut KY sunumu, tanı" },
+    { id: "ky20", card: "aky", stem: "NYHA sınıf III kalp yetmezliği hangisini tanımlar?",
+      opts: ["Kısıtlama yok", "Olağan aktivitede semptom", "Olağandan daha az aktivitede belirgin semptom, istirahatte rahat", "İstirahatte semptom", "Yalnız ağır egzersizde semptom"], ans: 2,
+      exp: "Sınıf III'te fiziksel aktivitede belirgin sınırlama vardır: istirahatte rahattır ama olağandan daha az aktivite semptoma yol açar. Sınıf IV'te istirahatte de semptom olabilir.", ref: "Akut KY sunumu, NYHA" }
+  ]
+});
+
+  // 17-senkop.js
+T({
+  sources: {
+    SENK: { name: "Acil tıp ders sunumu: senkop", file: "SENKOP 05.11.2024.pptx", ref: "Klinik ders sunumu, 05.11.2024; Kanada senkop risk skoru", year: 2024 }
+  },
+  card: {
+    id: "senkop",
+    title: "Senkop",
+    cat: "kardiyo",
+    src: "SENK",
+    checked: "22 Aralık 2026",
+    tags: "senkop presenkop bayılma vazovagal ortostatik kardiyak aritmi aort stenozu hcm karotis sinüs kanada senkop risk skoru csrs ekg qt",
+    lead: "Acildeki amaç nedeni bulmaktan çok ölüm ve ciddi olay riskini belirlemek. Herkese EKG; nedeni açıklanamayanda Kanada skoru. Prodromsuz, eforla ya da yatarken olan senkop kardiyak düşündürür.",
+    sections: [
+      { h: "Tanım ve nedenler", items: [
+        "Kendiliğinden ve tam düzelen, postüral tonus kaybıyla giden kısa bilinç kaybı. Presenkop aynı mekanizma ve riski taşır, aynı yönetilir.",
+        "Beyin perfüzyonu yaklaşık 10 saniye kesilirse ya da %35-50 azalırsa gelişir.",
+        "Dağılım: vazovagal %21, kardiyak %10, ortostatik %9, ilaç %7, nörolojik %4, belirlenemeyen %37.",
+        "Kalıcı nörolojik defisit ya da süren bilinç bozukluğu varsa gerçek senkop değildir."
+      ]},
+      { h: "Kardiyak senkop", items: [
+        "Yapısal: aort darlığı (göğüs ağrısı, eforla dispne, senkop üçlüsü), hipertrofik kardiyomiyopati, masif PE, akut MI.",
+        "Aritmiye bağlı senkop tipik olarak prodromsuz ve anidir.",
+        "Eforla senkop, ani çarpıntı sonrası senkop, yapısal kalp hastalığı, ailede ani ölüm kırmızı bayraktır.",
+        "65 yaş üstünde açıklanamayan düşme ya da tek araçlı kaza (yoldan çıkma) senkop olabilir."
+      ]},
+      { h: "Refleks ve ortostatik", items: [
+        "Vazovagal: yavaş başlangıç ve prodrom; yaşla sıklığı azalır.",
+        "Karotis sinüs sendromu: tıraş, baş çevirme, sıkı yaka; >3 saniye asistoli. Acilde karotis masajı yapılmaz.",
+        "Ortostatik hipotansiyon: ayağa kalkınca SKB >20 veya DKB >10 mmHg düşüş. Yaşlıda nedeni ortostaza bağlamadan önce ciddi nedenler dışlanır.",
+        "Yılda beşten fazla tekrarlayan senkop aritmiden çok vazovagal ya da psikiyatrik neden düşündürür.",
+        "Kısa tonik-klonik kasılmalar senkopta da görülür; postiktal dönem, dil ısırma, aura nöbeti düşündürür."
+      ]},
+      { h: "Değerlendirme", items: [
+        "Olmazsa olmaz: ayrıntılı öykü, kardiyak ve nörolojik muayene, ortostatik vitaller, iki koldan KB, rektal muayene, EKG ve ritim izlemi.",
+        "EKG dışında rutin test yoktur; laboratuvar öykü ve muayeneye göre. Doğurganlık çağındaki kadında gebelik testi.",
+        "Yüksek BUN 30 günlük kötü sonucu, troponin ve natriüretik peptit morbidite riskini öngörür.",
+        "Tam düzelen izole senkopta nörolojik neden düşünülmüyorsa BT/MR gerekmez.",
+        "Senkopla gelenlerde PE sıklığı %0,06-1,4; yalnız risk faktörü ya da bulgu varsa araştırılır."
+      ]},
+      { h: "Kanada senkop risk skoru", items: [
+        "Acildeki değerlendirme sonunda nedeni belirgin olmayan 16 yaş ve üstü hastada 30 günlük ciddi sonucu öngörür.",
+        "Değişkenler: vazovagal yatkınlık, kalp hastalığı öyküsü, acilde SKB <90 veya >180, troponin >99. persentil, anormal QRS aksı, QTc >480 ms.",
+        "Çok düşük ve düşük risk taburcu edilebilir; orta riskte ortak karar; yüksek ve çok yüksek riskte yatış.",
+        "Monitör izlemi: düşük riskte 2 saat, düşük risk dışında 6 saat gözlem altta yatan aritmilerin yaklaşık yarısını yakalar."
+      ]},
+      { h: "Tedavi", items: [
+        "Nedene yönelik. Beta bloker vazovagal atakları azaltmaz.",
+        "Net vazovagal, ortostatik ya da ilaca bağlı senkopta eksiklik giderilince yatış gerekmez."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "sk1", card: "senkop", stem: "60 yaşında hasta merdiven çıkarken bayılıyor; muayenede sistolik ejeksiyon üfürümü var. Öncelikli düşünülecek neden hangisidir?",
+      opts: ["Vazovagal senkop", "Aort darlığı", "Ortostatik hipotansiyon", "Hiperventilasyon", "Karotis sinüs sendromu"], ans: 1,
+      exp: "Eforla senkop yapısal kalp hastalığını düşündürür; göğüs ağrısı, eforla dispne ve senkop aort darlığının klasik üçlüsüdür. Üfürüm yatış ve ileri değerlendirme gerektirir.", ref: "Senkop sunumu, kardiyak senkop" },
+    { id: "sk2", card: "senkop", stem: "Ortostatik hipotansiyon tanımı hangisidir?",
+      opts: ["Ayakta SKB'de >10 mmHg düşüş", "Ayakta SKB'de >20 veya DKB'de >10 mmHg düşüş", "Nabızda 10/dk artış", "SKB <100", "DKB'de >20 düşüş"], ans: 1,
+      exp: "Postüral hipotansiyon, ayağa kalkınca sistolik basınçta 20 mmHg'den veya diyastolik basınçta 10 mmHg'den fazla düşüş olarak tanımlanır.", ref: "Senkop sunumu, ortostatik senkop" },
+    { id: "sk3", card: "senkop", stem: "Hangisi Kanada senkop risk skorunun değişkeni değildir?",
+      opts: ["Vazovagal yatkınlık", "Kalp hastalığı öyküsü", "QTc >480 ms", "Troponin >99. persentil", "Hemoglobin <9 g/dL"], ans: 4,
+      exp: "Kanada skoru vazovagal yatkınlık, kalp hastalığı, acilde SKB <90 veya >180, yüksek troponin, anormal QRS aksı ve QTc >480 ms değişkenlerini kullanır; hemoglobin değişken değildir.", ref: "Senkop sunumu, CSRS" },
+    { id: "sk4", card: "senkop", stem: "Senkopla gelen her hastaya yapılması gereken tek rutin test hangisidir?",
+      opts: ["Beyin BT", "EKG", "D-dimer", "EEG", "Karotis doppler"], ans: 1,
+      exp: "EKG dışında hiçbir test rutin olarak düşünülmemelidir; diğer laboratuvar ve görüntüleme öykü ve muayeneye göre istenir.", ref: "Senkop sunumu, laboratuvar testleri" },
+    { id: "sk5", card: "senkop", stem: "Tam düzelmiş, nörolojik bulgusu olmayan, izole senkoplu genç hastada beyin BT için hangisi doğrudur?",
+      opts: ["Rutin çekilir", "Nörolojik neden düşünülmüyorsa gerekmez", "MR tercih edilir", "Kontrastlı BT şart", "Yalnız 40 yaş üstünde"], ans: 1,
+      exp: "Kısa sürede tam düzelen izole senkopta nörolojik bir neden düşünülmüyorsa BT veya MR gibi ileri görüntülemeye gerek yoktur.", ref: "Senkop sunumu, nörolojik testler" },
+    { id: "sk6", card: "senkop", stem: "Tıraş olurken ya da başını çevirirken bayılan yaşlı erkekte düşünülecek tanı ve acil serviste yapılmaması gereken hangisidir?",
+      opts: ["Vazovagal; tilt testi acilde yapılır", "Karotis sinüs sendromu; acilde karotis masajı yapılmaz", "Ortostatik; ayağa kaldırma testi yapılmaz", "Epilepsi; EEG yapılmaz", "AS; EKO yapılmaz"], ans: 1,
+      exp: "Karotis sinüs aşırı duyarlılığında dış basınç vagal yanıtla bradikardi ve 3 saniyeden uzun asistoli yapar. Karotis masajı acil servis değerlendirmesinin parçası değildir.", ref: "Senkop sunumu, karotis sinüs sendromu ve fizik muayene" },
+    { id: "sk7", card: "senkop", stem: "Kanada skoruna göre orta risk çıkan hasta için öneri hangisidir?",
+      opts: ["Hemen taburcu", "Ortak karar", "Mutlaka yoğun bakım", "Tilt testi", "Pacemaker"], ans: 1,
+      exp: "Çok düşük ve düşük riskliler taburcu edilebilir, yüksek ve çok yüksek riskliler yatırılabilir; orta riskte hasta ile ortak karar alınır.", ref: "Senkop sunumu, CSRS" },
+    { id: "sk8", card: "senkop", stem: "Kanada skoruna göre düşük riskli hastada acilde EKG monitör izlemi ne kadar önerilir?",
+      opts: ["30 dakika", "2 saat", "6 saat", "24 saat", "Gerekmez"], ans: 1,
+      exp: "Düşük risklilerde 2 saatlik, düşük risk dışındakilerde 6 saatlik gözlem altta yatan aritmilerin yaklaşık yarısını tespit eder.", ref: "Senkop sunumu, acil serviste EKG monitörizasyonu" },
+    { id: "sk9", card: "senkop", stem: "Hangi öykü kardiyak senkobu en çok düşündürür?",
+      opts: ["Uzun süre ayakta kaldıktan sonra terleme ve bulantı ile bayılma", "Prodromsuz, ani bilinç kaybı ve yaralanma", "Kan görünce bayılma", "Yılda 6 kez tekrarlayan bayılma", "Ayağa kalkınca baş dönmesi"], ans: 1,
+      exp: "Aritmiye bağlı senkop tipik olarak prodromsuz ve anidir; uyarısız düşmeye bağlı travma bulguları buna işaret edebilir.", ref: "Senkop sunumu, kardiyak senkop ve fizik muayene" },
+    { id: "sk10", card: "senkop", stem: "Yılda beşten fazla tekrarlayan senkop öyküsü neyi daha çok düşündürür?",
+      opts: ["Aritmi", "Vazovagal veya psikiyatrik neden", "Aort darlığı", "PE", "SAK"], ans: 1,
+      exp: "Bir yılda beşten fazla tekrarlayan senkopun nedeninin aritmiden çok vazovagal veya psikiyatrik olma olasılığı daha yüksektir.", ref: "Senkop sunumu, hikaye" },
+    { id: "sk11", card: "senkop", stem: "Bilinç kaybı sonrası kalıcı sağ hemiparezisi olan hasta için doğru ifade hangisidir?",
+      opts: ["Vazovagal senkop", "Kalıcı defisit olduğu için gerçek senkop değildir; inme/kanama araştırılır", "Ortostatik senkop", "Karotis sinüs", "Senkop, taburcu"], ans: 1,
+      exp: "Senkopta belirtiler geçici olmalıdır; kalıcı nörolojik defisit ya da değişmiş mental durum varsa gerçek senkop yoktur.", ref: "Senkop sunumu, nörolojik bozukluklar" },
+    { id: "sk12", card: "senkop", stem: "Senkop sonrası 30 günlük kötü sonucu öngören laboratuvar bulgusu hangisidir?",
+      opts: ["Düşük sodyum", "Yüksek BUN", "Düşük kalsiyum", "Yüksek ALT", "Yüksek amilaz"], ans: 1,
+      exp: "Yüksek kan üre azotu senkop sonrası 30 günlük olumsuz sonuçları öngörür; troponin ve natriüretik peptitler de morbidite riskini belirler. Elektrolitler nedeni saptamada nadiren yararlıdır.", ref: "Senkop sunumu, laboratuvar testleri" },
+    { id: "sk13", card: "senkop", stem: "Vazovagal senkop tedavisinde hangisi etkisizdir?",
+      opts: ["Tetikleyiciden kaçınma", "Beta bloker", "Sıvı alımı", "Prodromda yatma", "Eğitim"], ans: 1,
+      exp: "Beta blokerlerin kullanımı vazovagal senkop ataklarını azaltmaz; tedavi tanıya yöneliktir.", ref: "Senkop sunumu, tedavi" },
+    { id: "sk14", card: "senkop", stem: "Senkopla gelen hastada kısa süreli tonik-klonik kasılmalar oldu, postiktal dönem yok, hasta hemen kendine geldi. Yorum hangisidir?",
+      opts: ["Kesin epileptik nöbet", "Senkoba eşlik eden kısa kasılmalar olabilir", "Status epileptikus", "Psikojenik nöbet kesin", "SAK"], ans: 1,
+      exp: "Hafif, kısa tonik-klonik aktivite başka nedenli senkopa sıklıkla eşlik eder. Postiktal dönem, dil ısırma, idrar kaçırma ve aura nöbeti düşündürür.", ref: "Senkop sunumu, nöbet ayrımı" },
+    { id: "sk15", card: "senkop", stem: "Aşağıdakilerden hangisi senkopta yatış önerilen bir durum değildir?",
+      opts: ["Eforla senkop", "Ani çarpıntı sonrası senkop", "Ailede ani kardiyak ölüm", "Kan alma sırasında prodromla tipik vazovagal senkop, tam düzelme", "EKG'de ileti anormalliği"], ans: 3,
+      exp: "Net vazovagal senkopta kardiyovasküler risk artışı yoktur ve yatış gerekmez. Eforla senkop, ani çarpıntı, ileti bozukluğu, yapısal kalp hastalığı ve ailede ani ölüm yatış için önerilir.", ref: "Senkop sunumu, taburculuk ve takip" },
+    { id: "sk16", card: "senkop", stem: "Senkop nedenleri arasında en büyük grup hangisidir?",
+      opts: ["Kardiyak", "Ortostatik", "Vazovagal", "Nedeni belirlenemeyen", "Nörolojik"], ans: 3,
+      exp: "Dağılımda nedeni belirlenemeyen senkop yaklaşık %37 ile en büyük gruptur; vazovagal %21, kardiyak %10, ortostatik %9.", ref: "Senkop sunumu, nedenler" },
+    { id: "sk17", card: "senkop", stem: "Presenkop için hangisi doğrudur?",
+      opts: ["Önemsizdir, değerlendirme gerekmez", "Senkopla aynı mekanizma ve riski taşır, aynı yönetilir", "Yalnız psikiyatrik nedenlidir", "Kanada skoru uygulanmaz", "Her zaman ortostatiktir"], ans: 1,
+      exp: "Presenkop senkopla aynı patofizyolojik süreçleri paylaşır ve benzer riskleri taşır; senkop gibi yönetilir.", ref: "Senkop sunumu, tanım" },
+    { id: "sk18", card: "senkop", stem: "Senkopla gelen 25 yaşında kadında rutin olarak bakılması gereken test hangisidir (EKG dışında)?",
+      opts: ["Troponin", "Beta-hCG", "D-dimer", "TSH", "Beyin BT"], ans: 1,
+      exp: "Doğurganlık çağındaki kadınlarda gebelik testi bakılır; ektopik gebelik senkopla başvurabilir.", ref: "Senkop sunumu, laboratuvar testleri" },
+    { id: "sk19", card: "senkop", stem: "Senkop değerlendirmesinde iki koldan kan basıncı ölçmenin amacı hangisidir?",
+      opts: ["Ortostazı göstermek", "Aort diseksiyonu ve subklavian çalma gibi damar nedenlerini yakalamak", "Hipertansiyonu tanımak", "Kanada skorunu hesaplamak", "Volüm durumunu ölçmek"], ans: 1,
+      exp: "Her iki koldan tansiyon farkı diseksiyon ve subklavian çalma gibi damar kaynaklı nedenleri düşündürür; olmazsa olmaz muayene parçasıdır.", ref: "Senkop sunumu, olmazsa olmaz testler" },
+    { id: "sk20", card: "senkop", stem: "Kanada skoru hangi hastaya ve ne zaman uygulanır?",
+      opts: ["Tüm senkoplara triyajda", "Acil değerlendirmesi sonunda nedeni belirgin olmayan 16 yaş ve üstü hastaya", "Yalnız kardiyak senkopa", "Yalnız 65 yaş üstüne", "Çocuklara"], ans: 1,
+      exp: "Kanada skoru acildeki değerlendirmenin sonunda nedeni belirgin olmayan 16 yaş ve üstü hastada disposition kararı için kullanılır.", ref: "Senkop sunumu, CSRS" }
+  ]
+});
+
+  // 18-hemoptizi.js
+T({
+  sources: {
+    HEMOP: { name: "Acil tıp ders sunumu: hemoptizi, ampiyem, akciğer absesi", file: "Hemoptizi.pptx", ref: "Klinik ders sunumu", year: 2024 }
+  },
+  card: {
+    id: "hemoptizi",
+    title: "Hemoptizi, ampiyem ve akciğer absesi",
+    cat: "pulmoner",
+    src: "HEMOP",
+    checked: "22 Aralık 2026",
+    tags: "hemoptizi masif hemoptizi bronşiyal arter embolizasyonu selektif entübasyon bronkoskopi ampiyem plevral sıvı akciğer absesi anaerob",
+    lead: "Hemoptizide hastayı kan kaybı değil boğulma öldürür. Havayolu, oksijenasyon, iki geniş damar yolu; entübasyonda en geniş tüp, kanayan taraf biliniyorsa sağlam tarafa selektif entübasyon.",
+    sections: [
+      { h: "Kaynak ve nedenler", items: [
+        "Önce kanın kaynağı ayırt edilir: GİS, burun, orofarinks.",
+        "Akciğer kanamalarının çoğu bronşiyal arter kaynaklıdır (yaklaşık %90).",
+        "Nedenler: enfeksiyon (bronşit, tüberküloz, aspergilloma), bronşektazi, trakeoarteriyel fistül (trakeostomi), PE, kalp yetmezliği, mitral darlık, vaskülit, tümör, iyatrojenik, travma, kokain, katamenial.",
+        "Risk sorgusu: sigara, tromboemboli, akciğer kanseri, koagülopati, bağ doku hastalığı, vaskülit, madde."
+      ]},
+      { h: "Minör ve masif", items: [
+        "Minör hemoptizi tanımı tartışmalıdır; <100 mL, kendini sınırlayan, balgamda çizgi şeklinde, vitali normal, komorbiditesi olmayan olgular minör kabul edilebilir (yaklaşık %80).",
+        "Masif hemoptizide hacimden çok klinik önemlidir: hipoksi, takipne, kardiyopulmoner rezerv. Kan çıkarmayan ama satürasyonu düşen hasta da tehlikededir.",
+        "Masif hemoptizide akciğer grafisi nadiren normaldir; BT ve BT anjiyo kaynağı gösterir.",
+        "Laboratuvar: hemogram, trombosit, koagülasyon, böbrek ve karaciğer testleri, kan grubu."
+      ]},
+      { h: "Masif hemoptizi yönetimi", items: [
+        "ABC, oksijen, en az iki geniş damar yolu; sıvı/kan resüsitasyonu (1:1:1) ve koagülopatinin düzeltilmesi.",
+        "Entübasyonda geniş aspiratör ve glottisten geçebilecek en geniş tüp (8-8,5).",
+        "Kanayan taraf biliniyorsa sağlam akciğere selektif entübasyon; çift lümenli tüp seçenek. Bronkoskopla yönlendirme ya da tüp çevirme tekniği (sol için başarı daha düşük).",
+        "Rijit bronkoskopi havayolu kontrolü ve lokal tedavi sağlar; fleksibl perifere ulaşır ama aspirasyon kapasitesi düşüktür.",
+        "<b>Bronşiyal arter embolizasyonu:</b> başarı %70-90, tekrarlama yaklaşık %30. Komplikasyonlar: transvers miyelit, spinal iskemi. Bronşiyal arter kaynaklıysa önce embolizasyon, sonra bronkoskopik kontrol önerilir."
+      ]},
+      { h: "Ampiyem", items: [
+        "Pnömonilerin %20-40'ında efüzyon, bunların %5-10'u ampiyeme ilerler.",
+        "Risk: aspirasyon, kötü ağız hijyeni, immünsüpresyon, kanser, damar içi madde, alkol.",
+        "Pnömoni tedavisine rağmen düzelmeyen, kilo kaybı ve gece terlemesi olan hastada düşünülür. USG'de ekojen sıvı ± septa.",
+        "Örnekte pü, Gram/kültür pozitifliği, glukoz <40, LDH >1000, pH <7,2.",
+        "Tedavi: drenaj + antibiyotik; lokülasyonda fibrinolitik veya VATS. Kültürlerin yaklaşık %40'ı negatif; anaerobları kapsa (piperasilin-tazobaktam, ampisilin-sulbaktam, karbapenem). Hastane kaynaklıda vankomisin ve psödomonas kapsamı."
+      ]},
+      { h: "Akciğer absesi", items: [
+        "Oral içeriğin aspirasyonu ve kötü ağız hijyeniyle parankimde lokal nekroz; sinsi seyir (2-4 hafta öksürük, ateş, plöritik ağrı, hemoptizi, kilo kaybı).",
+        "Sekonder abselerde (kanser, immünsüpresyon) mortalite %50'yi aşabilir.",
+        "Ampirik tedavi: ampisilin-sulbaktam 3 g IV 6 saatte bir, ya da karbapenem, ya da klindamisin + sefalosporin.",
+        "Çoğu spontan drene olur; %11-21'inde girişim gerekir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "hm1", card: "hemoptizi", stem: "Masif hemoptizili hastada mortalitenin en önemli nedeni hangisidir?",
+      opts: ["Hemorajik şok", "Asfiksi (havayolunun kanla dolması)", "Anemi", "Sepsis", "Aritmi"], ans: 1,
+      exp: "Masif hemoptizide hastayı genellikle kan kaybı değil havayolunun kanla dolması ve oksijenasyonun bozulması öldürür; yönetim ABC ile başlar.", ref: "Hemoptizi sunumu, masif hemoptizi" },
+    { id: "hm2", card: "hemoptizi", stem: "Sağ akciğerden kanadığı bilinen masif hemoptizili hastada entübasyon stratejisi hangisidir?",
+      opts: ["Sağ ana bronşa selektif entübasyon", "Sol (sağlam) ana bronşa selektif entübasyon veya çift lümenli tüp", "Küçük çaplı tüp", "Nazotrakeal entübasyon", "Entübasyondan kaçınılır"], ans: 1,
+      exp: "Kanayan hemitoraks biliniyorsa sağlam akciğer selektif entübasyonla ya da çift lümenli tüple korunur; bronkoskop yönlendirmesi veya tüp çevirme tekniği kullanılabilir.", ref: "Hemoptizi sunumu, ABC" },
+    { id: "hm3", card: "hemoptizi", stem: "Masif hemoptizide entübasyon için tüp seçimi hangisidir?",
+      opts: ["6,0 tüp", "Glottisten geçebilecek en geniş tüp (8-8,5)", "Kafsız tüp", "Nazotrakeal tüp", "Supraglottik cihaz yeterli"], ans: 1,
+      exp: "Geniş tüp bronkoskopi ve kanın aspirasyonuna olanak verir; glottisten geçebilecek en geniş tüp (8-8,5) seçilir.", ref: "Hemoptizi sunumu, ABC" },
+    { id: "hm4", card: "hemoptizi", stem: "Akciğer kaynaklı hemoptizinin en sık kaynağı olan damar sistemi hangisidir?",
+      opts: ["Pulmoner arter", "Bronşiyal arter", "Pulmoner ven", "İnterkostal arter", "Aort"], ans: 1,
+      exp: "Arteriyel hemoptizinin yaklaşık %90'ı bronşiyal arter kaynaklıdır; bu nedenle bronşiyal arter embolizasyonu etkili bir tedavidir.", ref: "Hemoptizi sunumu, bronşiyal arter embolizasyonu" },
+    { id: "hm5", card: "hemoptizi", stem: "Bronşiyal arter embolizasyonunun korkulan komplikasyonu hangisidir?",
+      opts: ["Pnömotoraks", "Transvers miyelit ve spinal iskemi", "Hiperkalemi", "Böbrek taşı", "Pankreatit"], ans: 1,
+      exp: "Bronşiyal arter embolizasyonunda spinal arterlerin etkilenmesiyle transvers miyelit ve spinal iskemi gelişebilir; pulmoner emboli ve embolik materyalin dağılması da görülür.", ref: "Hemoptizi sunumu, BAE komplikasyonları" },
+    { id: "hm6", card: "hemoptizi", stem: "Bronşiyal arter embolizasyonunun başarı ve tekrarlama oranları hangisidir?",
+      opts: ["%30 başarı, %70 tekrar", "%70-90 başarı, yaklaşık %30 tekrar", "%100 başarı, tekrar yok", "%50 başarı, %5 tekrar", "%10 başarı"], ans: 1,
+      exp: "Embolizasyon %70-90 başarı sağlar ama yaklaşık %30 tekrarlama riski vardır.", ref: "Hemoptizi sunumu, BAE" },
+    { id: "hm7", card: "hemoptizi", stem: "Trakeostomili hastada trakeostomiden parlak kırmızı kanama. Akla gelmesi gereken hayati tanı hangisidir?",
+      opts: ["Trakeit", "Trakeoarteriyel (trakeoinnominat) fistül", "Pnömoni", "Bronşektazi", "Mukus tıkacı"], ans: 1,
+      exp: "Trakeostomili hastada kanama trakeoarteriyel fistülün habercisi olabilir; yapısal hemoptizi nedenleri arasında yer alır ve hızla ölümcül seyredebilir.", ref: "Hemoptizi sunumu, nedenler" },
+    { id: "hm8", card: "hemoptizi", stem: "Rijit bronkoskopinin fleksibl bronkoskopiye üstünlüğü hangisidir?",
+      opts: ["Perifere ve üst loblara daha iyi ulaşır", "Daha iyi havayolu kontrolü ve lokal tedavi olanağı", "Sedasyon gerektirmez", "Yatak başında kolay", "Daha ucuz"], ans: 1,
+      exp: "Rijit bronkoskopi gelişmiş havayolu kontrolü ve lokal tedavi sağlar ama genel anestezi/derin sedasyon gerektirir; fleksibl perifere ulaşır ama aspirasyon kapasitesi düşüktür.", ref: "Hemoptizi sunumu, bronkoskopi" },
+    { id: "hm9", card: "hemoptizi", stem: "Minör hemoptizi için hangisi uygun bir tanımdır?",
+      opts: ["600 mL/24 saat", "Kendini sınırlayan, balgamda çizgi şeklinde, vitali normal, komorbiditesi olmayan", "Hipoksi ile birlikte", "Akciğer grafisinde konsolidasyon", "Entübasyon gerektiren"], ans: 1,
+      exp: "Miktar tartışmalı olsa da 100 mL altı, kendini sınırlayan, balgamda çizgi şeklinde, vital bulguları normal ve komorbiditesi olmayan olgular minör kabul edilebilir.", ref: "Hemoptizi sunumu, minör-masif ayrımı" },
+    { id: "hm10", card: "hemoptizi", stem: "Plevral sıvı örneğinde ampiyemi destekleyen bulgu hangisidir?",
+      opts: ["pH 7,45", "Glukoz 90", "LDH >1000 ve pH <7,2", "Berrak sarı sıvı", "Protein 2 g/dL"], ans: 2,
+      exp: "Pü görünümü, pozitif Gram/kültür, glukoz <40, LDH >1000 ve pH <7,2 ampiyemi destekler.", ref: "Hemoptizi sunumu, ampiyem" },
+    { id: "hm11", card: "hemoptizi", stem: "Ampiyemde ampirik antibiyotik seçerken hangisi özellikle kapsanmalıdır?",
+      opts: ["Yalnız pnömokok", "Anaeroblar", "Yalnız atipikler", "Mantarlar", "Virüsler"], ans: 1,
+      exp: "Ampiyem kültürlerinin yaklaşık %40'ı negatiftir ve anaeroblar sıktır; beta-laktam/beta-laktamaz inhibitörü, karbapenem veya klindamisin gibi anaerob kapsamlı rejim seçilir.", ref: "Hemoptizi sunumu, ampiyem tedavisi" },
+    { id: "hm12", card: "hemoptizi", stem: "Lokülasyonlu ampiyemde drenaj ve antibiyotiğe ek seçenek hangisidir?",
+      opts: ["Steroid", "İntraplevral fibrinolitik veya VATS", "Yalnız gözlem", "Antifungal", "Torasentez tekrarı yeterli"], ans: 1,
+      exp: "Lokülasyon veya septa varlığında drenaj ve antibiyotiğe fibrinolitik ya da VATS eklenebilir.", ref: "Hemoptizi sunumu, ampiyem tedavisi" },
+    { id: "hm13", card: "hemoptizi", stem: "Kötü ağız hijyeni olan alkolik hastada 3 haftalık öksürük, ateş ve kilo kaybı; grafide hava-sıvı seviyeli kavite. Ampirik tedavi hangisidir?",
+      opts: ["Amoksisilin oral", "Ampisilin-sulbaktam IV", "Azitromisin", "Antitüberküloz dörtlü hemen", "Flukonazol"], ans: 1,
+      exp: "Aspirasyona bağlı akciğer absesinde anaerob ve fakültatif streptokok kapsamı gerekir: ampisilin-sulbaktam 3 g IV 6 saatte bir, ya da karbapenem ya da klindamisin + sefalosporin.", ref: "Hemoptizi sunumu, akciğer absesi" },
+    { id: "hm14", card: "hemoptizi", stem: "Akciğer absesinde drenaj için hangisi doğrudur?",
+      opts: ["Her hastaya perkütan drenaj", "Çoğu spontan drene olur; %11-21'inde girişim gerekir", "Her zaman cerrahi rezeksiyon", "Drenaj kontrendike", "Yalnız bronkoskopiyle"], ans: 1,
+      exp: "Abselerin çoğu spontan drene olur; yaklaşık %11-21'inde girişim gerekir, başarı yaklaşık %84'tür.", ref: "Hemoptizi sunumu, akciğer absesi tedavisi" },
+    { id: "hm15", card: "hemoptizi", stem: "Masif hemoptizide akciğer grafisi için hangisi doğrudur?",
+      opts: ["Sıklıkla normaldir", "Nadiren normal çıkar", "Çekilmez", "Kaynağı her zaman gösterir", "BT'den üstündür"], ans: 1,
+      exp: "Masif hemoptizide akciğer grafisi nadiren normaldir; kaynağı göstermek için BT ve BT anjiyografi kullanılır.", ref: "Hemoptizi sunumu, görüntüleme" },
+    { id: "hm16", card: "hemoptizi", stem: "Hemoptiziyle gelen hastada ilk adım hangisidir?",
+      opts: ["Bronkoskopi", "Kanın akciğer kaynaklı olduğunu doğrulamak (burun, orofarinks, GİS ayrımı)", "TXA", "BT anjiyo", "Antibiyotik"], ans: 1,
+      exp: "Önce kanın kaynağı ayırt edilir: GİS, burun ve orofarinks kaynaklı kanama hemoptiziyi taklit eder. Öykü olguların yaklaşık yarısında doğru odağı gösterir.", ref: "Hemoptizi sunumu, öykü" },
+    { id: "hm17", card: "hemoptizi", stem: "Pnömoni tedavisi alan hastada ateş ve plevral efüzyon gerilemiyor. Sonraki adım hangisidir?",
+      opts: ["Antibiyotiği değiştirip taburcu", "USG ve plevral sıvı örneklemesi", "Steroid", "Yalnız kontrol grafisi 2 hafta sonra", "Bronkoskopi"], ans: 1,
+      exp: "Pnömoni tedavisine rağmen semptomları gerilemeyen hastada ampiyemden şüphelenilir; USG ile değerlendirilip sıvı örneklenir.", ref: "Hemoptizi sunumu, ampiyem" },
+    { id: "hm18", card: "hemoptizi", stem: "Sekonder akciğer absesinde mortalite için hangisi doğrudur?",
+      opts: ["Primerle aynı", "Primerden belirgin yüksek (%50'yi aşabilir)", "Sıfıra yakın", "Yalnız çocukta yüksek", "Tedaviyle değişmez"], ans: 1,
+      exp: "Primer abselerde mortalite %1-38 iken kanser, immünsüpresyon, sepsis gibi zeminde gelişen sekonder abselerde %50'yi aşabilir.", ref: "Hemoptizi sunumu, akciğer absesi" },
+    { id: "hm19", card: "hemoptizi", stem: "Masif hemoptizide destek tedavisinde hangisi yer almaz?",
+      opts: ["En az iki geniş damar yolu", "Koagülopatinin düzeltilmesi", "Dengeli kan ürünü", "Kan grubu ve çapraz eşleştirme", "Rutin yüksek doz kristaloid ile KB'yi normale zorlamak"], ans: 4,
+      exp: "Masif hemoptizide iki geniş damar yolu, 1:1:1 kan ürünü ve koagülopatinin düzeltilmesi yer alır; büyük hacim kristaloid önerilmez.", ref: "Hemoptizi sunumu, kısaca" },
+    { id: "hm20", card: "hemoptizi", stem: "Bronşiyal arter kaynaklı masif hemoptizide önerilen sıra hangisidir?",
+      opts: ["Önce cerrahi, sonra embolizasyon", "Önce bronşiyal arter embolizasyonu, sonra bronkoskopik kontrol", "Yalnız gözlem", "Önce fibrinolitik", "Önce torakotomi"], ans: 1,
+      exp: "Kaynak bronşiyal arterse önce embolizasyon, ardından bronkoskopik kontrol önerilir; uygun hasta ve girişimsel olanak gerekir.", ref: "Hemoptizi sunumu, BAE" }
+  ]
+});
+
+  // 19-gis.js
+T({
+  sources: {
+    GISK: { name: "Acil tıp ders sunumu: üst ve alt GİS kanamaları", file: "ALT VE ÜST GIS KANAMALARI.pptx", ref: "Klinik ders sunumu", year: 2024 }
+  },
+  cats: [{ id: "gis", name: "Gastroenteroloji", hint: "GİS kanama" }],
+  card: {
+    id: "gis-kanama",
+    title: "Üst ve alt GİS kanaması",
+    cat: "gis",
+    src: "GISK",
+    checked: "22 Aralık 2026",
+    tags: "gis kanama üst gis alt gis hematemez melena hematokezya varis ppi pantoprazol omeprazol oktreotid seftriakson sengstaken endoskopi bun kreatinin divertikül anjiyodisplazi mezenter iskemi",
+    lead: "Stabilizasyon ve tanı birlikte yürür. Restriktif transfüzyon (Hb 7, iskemik/yaşlıda 9), PPI, sirozda varis şüphesinde oktreotid ve profilaktik antibiyotik. TXA etkisiz.",
+    sections: [
+      { h: "Üst GİS kanaması", items: [
+        "Treitz bağı üstü. Nedenler: peptik ülser, eroziv gastrit-özofajit, varis, Mallory-Weiss, Dieulafoy, malignite, aortoenterik fistül (aort grefti öyküsü).",
+        "Melena için en az 50 mL kan gerekir. 50 yaş üstünde melena hematemez olmasa da üst kaynak düşündürür.",
+        "Kusma ve öğürme sonrası parlak kan: Mallory-Weiss.",
+        "Sirotik hastaların yaklaşık %60'ında kanama varis dışı kaynaklıdır.",
+        "Rektal parlak/kahverengi kanamaların yaklaşık %16'sı üst kaynaklıdır.",
+        "Demir ve bizmut melena, pancar hematokezya taklidi yapar."
+      ]},
+      { h: "Değerlendirme", items: [
+        "Kan grubu ve çapraz eşleştirme, hemogram (ilk Hb akut kaybı yansıtmayabilir), BUN, kreatinin, koagülasyon, laktat.",
+        "<b>BUN/kreatinin ≥30</b> üst kaynak lehine (sindirilen kan).",
+        "Beta bloker taşikardiyi maskeler; gençler uzun süre kompanse kalır.",
+        "Negatif nazogastrik aspirat üst kanamayı dışlamaz; aspiratın gözle incelenmesi en güvenilir yoldur. Varis varlığında sonda kanamaya neden olmaz.",
+        "Baryumlu kontrast kontrendikedir. Endoskopi öncesi yüksek risk: ileri yaş, komorbidite, kırmızı hematemez, aspiratta kan, hemodinamik bozukluk."
+      ]},
+      { h: "Tedavi", items: [
+        "İki geniş damar yolu; seçilmiş olguda erken havayolu (indüksiyon minimal dozda).",
+        "<b>Transfüzyon eşiği</b> Hb 7 g/dL; anemiyi tolere edemeyen yaşlı/iskemik hastada 9.",
+        "INR ≥1,5 veya trombosit <50.000 düzeltilir; endoskopi geciktirilmez. <b>TXA etkin değil.</b>",
+        "<b>PPI:</b> omeprazol 80 mg IV bolus, sonra 8 mg/saat; ülser kanamasında cerrahi, yatış süresi ve tekrar kanamayı azaltır.",
+        "<b>Oktreotid:</b> 50 mcg bolus, sonra 25-50 mcg/saat; erken endoskopiyle birlikte kanamayı azaltabilir.",
+        "<b>Sirozda profilaktik antibiyotik</b> (seftriakson 1 g IV veya siprofloksasin 400 mg IV) en kısa sürede: enfeksiyon, tekrar kanama ve ölümü azaltır.",
+        "Midede çok kan varsa endoskopi öncesi eritromisin ya da metoklopramid görüntüyü iyileştirir.",
+        "Endoskopi: stabil olmayanda 6-24, stabilde 12-36 saat içinde. Varis: ligasyon/skleroterapi.",
+        "Hayatı tehdit eden varis kanamasında balon tamponad (Sengstaken-Blakemore, Minnesota) geçici köprüdür."
+      ]},
+      { h: "Alt GİS kanaması", items: [
+        "Treitz altı; en sık divertikül, kolit, hemoroid, polip/malignite. Yaklaşık %80'i kendiliğinden durur.",
+        "Hematokezyanın en sık 'alt' görünümlü kaynağı aslında üst GİS kanaması olabilir; hematemez eşlik ediyorsa üst kaynak.",
+        "Divertikül kanaması ağrısızdır; sağ taraftakiler daha çok kanar, yarısı tekrarlar.",
+        "Kritik hasta: hemodinamik bozukluk, tekrarlayan hematokezya, ilk muayenede bol kan, Htc <%35, senkop, yüksek kreatinin, aspirin/NSAİİ, ikiden fazla komorbidite.",
+        "Tanı: BT anjiyo yüksek duyarlılık (yaklaşık 0,4 mL/dk kanamayı gösterir); sintigrafi 0,1 mL/dk ile en duyarlı; anjiyografi en az 0,5 mL/dk gerektirir.",
+        "Mezenter iskemi: 60 yaş üstü, AF, kalp yetmezliği, yemek sonrası ağrı; BT özgül ama duyarlılığı sınırlı, altın standart anjiyografi. Polipektomi sonrası kanama 3 haftaya kadar gecikebilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "gk1", card: "gis-kanama", stem: "Hematemezle gelen sirotik hastada varis kanaması düşünülüyor. Endoskopi öncesi en kısa sürede başlanması gereken ve mortaliteyi azaltan tedavi hangisidir?",
+      opts: ["TXA", "Profilaktik antibiyotik (seftriakson 1 g IV)", "Vitamin K", "Propranolol IV", "Laktuloz"], ans: 1,
+      exp: "Sirozda akut kanama sırasında bakteriyel translokasyon riski artar; profilaktik antibiyotik enfeksiyon, tekrar kanama, yatış süresi ve enfeksiyona bağlı ölümleri azaltır, mümkün olan en kısa sürede başlanır.", ref: "GİS kanama sunumu, tedavi" },
+    { id: "gk2", card: "gis-kanama", stem: "Üst GİS kanamasında traneksamik asit için hangisi doğrudur?",
+      opts: ["Rutin önerilir", "Etkin değil", "Yalnız varis kanamasında etkili", "Endoskopi yerine geçer", "Yüksek doz önerilir"], ans: 1,
+      exp: "GİS kanamasında traneksamik asit etkin değildir; tedavinin temeli resüsitasyon, PPI, gerektiğinde oktreotid ve erken endoskopidir.", ref: "GİS kanama sunumu, tedavi" },
+    { id: "gk3", card: "gis-kanama", stem: "Hemodinamisi stabil, iskemik kalp hastalığı olmayan üst GİS kanamalı hastada transfüzyon eşiği hangisidir?",
+      opts: ["Hb 10 g/dL", "Hb 9 g/dL", "Hb 7 g/dL", "Hb 5 g/dL", "Htc %35"], ans: 2,
+      exp: "Restriktif strateji kullanılır: eşik Hb 7 g/dL; anemiyi tolere edemeyen yaşlı hastalarda 9 g/dL. Kararı hastanın durumu belirler.", ref: "GİS kanama sunumu, transfüzyon" },
+    { id: "gk4", card: "gis-kanama", stem: "Peptik ülser kanamasında PPI dozu hangisidir?",
+      opts: ["Omeprazol 20 mg oral", "Omeprazol 80 mg IV bolus, ardından 8 mg/saat", "40 mg IV günde bir, bolus yok", "Ranitidin 50 mg IV", "PPI verilmez"], ans: 1,
+      exp: "Pıhtı oluşumu pH >6'ya bağlıdır; omeprazol 80 mg IV bolus ve 8 mg/saat infüzyon önerilir. Ülser kanamasında cerrahi ihtiyacını, yatış süresini ve tekrar kanamayı azaltır.", ref: "GİS kanama sunumu, PPI" },
+    { id: "gk5", card: "gis-kanama", stem: "Varis kanamasında oktreotid dozu hangisidir?",
+      opts: ["50 mcg bolus, ardından 25-50 mcg/saat", "500 mcg bolus", "1 mg/saat", "100 mcg SC günde bir", "5 mcg/kg/dk"], ans: 0,
+      exp: "Oktreotid 50 mcg bolus ve 25-50 mcg/saat infüzyonla verilir; splanknik vazokonstriksiyon yapar, erken endoskopiyle birlikte kanamayı azaltabilir.", ref: "GİS kanama sunumu, somatostatin analogları" },
+    { id: "gk6", card: "gis-kanama", stem: "Rektal kanamayla gelen hastada BUN 84, kreatinin 1,0 mg/dL. Yorum hangisidir?",
+      opts: ["Alt GİS kaynağı kesin", "BUN/kreatinin ≥30; üst GİS kaynağı lehine", "Böbrek yetmezliği", "Dehidratasyon yok", "Hemoroid"], ans: 1,
+      exp: "Sindirilen hemoglobin BUN'u yükseltir; BUN/kreatinin oranının ≥30 olması kanamanın üst GİS kaynaklı olduğunu düşündürür.", ref: "GİS kanama sunumu, laboratuvar" },
+    { id: "gk7", card: "gis-kanama", stem: "Nazogastrik aspiratta kan olmaması hakkında hangisi doğrudur?",
+      opts: ["Üst GİS kanamasını dışlar", "Üst GİS kanamasını dışlamaz", "Varisli hastada sonda kontrendike", "Gizli kan testi en güvenilirdir", "Sıcak su ile yıkanmalı"], ans: 1,
+      exp: "Aralıklı kanama, pilor spazmı veya duodenal reflüyü engelleyen ödem nedeniyle negatif aspirat üst kanamayı dışlamaz. Aspiratın gözle incelenmesi gizli kan testinden güvenilirdir.", ref: "GİS kanama sunumu, nazogastrik lavaj" },
+    { id: "gk8", card: "gis-kanama", stem: "Aort grefti öyküsü olan hastada masif üst GİS kanaması. Düşünülmesi gereken tanı hangisidir?",
+      opts: ["Mallory-Weiss", "Aortoenterik fistül", "Dieulafoy", "Anjiyodisplazi", "Hemoroid"], ans: 1,
+      exp: "Aort grefti olan hastada GİS kanaması nadir ama ölümcül aortoenterik fistülü düşündürmelidir.", ref: "GİS kanama sunumu, fizyopatoloji" },
+    { id: "gk9", card: "gis-kanama", stem: "Tekrarlayan kusma ve öğürme sonrası parlak kırmızı hematemez gelişen alkolik hastada en olası tanı hangisidir?",
+      opts: ["Varis", "Mallory-Weiss yırtığı", "Peptik ülser perforasyonu", "Boerhaave", "Dieulafoy"], ans: 1,
+      exp: "Mallory-Weiss sendromu gastroözofageal bileşkede kusmaya bağlı yırtıktır; tipik öykü tekrarlayan kusmanın ardından parlak hematemezdir.", ref: "GİS kanama sunumu, Mallory-Weiss" },
+    { id: "gk10", card: "gis-kanama", stem: "Hemodinamisi bozuk üst GİS kanamalı hastada endoskopi zamanlaması hangisidir?",
+      opts: ["72 saat içinde", "6-24 saat içinde", "Taburculuk sonrası", "1 hafta içinde", "Yalnız kanama durursa"], ans: 1,
+      exp: "Erken endoskopi stabil olmayan hastada 6-24 saat, stabil hastada 12-36 saat içinde önerilir; mortaliteyi, yatış süresini ve maliyeti azaltır.", ref: "GİS kanama sunumu, endoskopi" },
+    { id: "gk11", card: "gis-kanama", stem: "Hayatı tehdit eden varis kanamasında endoskopi yapılamıyorsa geçici köprü tedavisi hangisidir?",
+      opts: ["Baryumlu grafi", "Balon tamponad (Sengstaken-Blakemore/Minnesota)", "TXA", "Yalnız PPI", "Laparotomi"], ans: 1,
+      exp: "Balon tamponad hayatı tehdit eden varis kanamasında etkili, kısa vadeli geçici stabilizasyon sağlar.", ref: "GİS kanama sunumu, balon tamponad" },
+    { id: "gk12", card: "gis-kanama", stem: "Midede bol kan olduğu düşünülen hastada endoskopi görüntüsünü iyileştirmek için verilebilecek ajan hangisidir?",
+      opts: ["Oktreotid", "Eritromisin", "Ondansetron", "Hiyosin", "Loperamid"], ans: 1,
+      exp: "Eritromisin ve metoklopramid gibi promotilite ajanları üst GİS'teki kanı boşaltarak endoskopik görüntüyü iyileştirir.", ref: "GİS kanama sunumu, promotilite ajanları" },
+    { id: "gk13", card: "gis-kanama", stem: "Melenanın oluşması için gereken en az kan miktarı yaklaşık ne kadardır?",
+      opts: ["5 mL", "50 mL", "500 mL", "1000 mL", "10 mL"], ans: 1,
+      exp: "Melena en az yaklaşık 50 mL kanla oluşur; 50 yaş üstünde hematemez olmasa da üst kaynak düşündürür.", ref: "GİS kanama sunumu, öykü" },
+    { id: "gk14", card: "gis-kanama", stem: "Alt GİS kanamasında kanama yerini en düşük akım hızında gösterebilen yöntem hangisidir?",
+      opts: ["Konvansiyonel anjiyografi", "Teknesyum işaretli eritrosit sintigrafisi", "Düz grafi", "Baryumlu kolon grafisi", "USG"], ans: 1,
+      exp: "Sintigrafi 0,1 mL/dk kadar düşük kanamayı lokalize edebilir; BT anjiyo yaklaşık 0,4, konvansiyonel anjiyografi en az 0,5 mL/dk gerektirir.", ref: "GİS kanama sunumu, sintigrafi ve anjiyografi" },
+    { id: "gk15", card: "gis-kanama", stem: "Alt GİS kanamalarının ne kadarı kendiliğinden durur?",
+      opts: ["%10", "%30", "%50", "Yaklaşık %80", "%100"], ans: 3,
+      exp: "Alt GİS kanamalarının yaklaşık %80'i kendiliğinden durur, ancak hangisinin duracağını öngörmek mümkün değildir.", ref: "GİS kanama sunumu, alt GİS" },
+    { id: "gk16", card: "gis-kanama", stem: "Ağrısız, bol, parlak rektal kanamayla gelen 75 yaşında hastada en olası neden hangisidir?",
+      opts: ["İskemik kolit", "Divertikül kanaması", "Anal fissür", "Crohn", "Meckel"], ans: 1,
+      exp: "Divertikül kanaması ağrısızdır ve penetran arterin erozyonuna bağlıdır; çoğu kendiliğinden durur ama büyük olabilir ve yarısında tekrarlar.", ref: "GİS kanama sunumu, divertikülozis" },
+    { id: "gk17", card: "gis-kanama", stem: "AF'li 72 yaşında hastada şiddetli karın ağrısı, muayenesi görece normal ve kanlı dışkılama. Altın standart tanı yöntemi hangisidir?",
+      opts: ["Düz grafi", "Anjiyografi", "Laktat", "Kolonoskopi", "USG"], ans: 1,
+      exp: "Mezenter iskemide BT özgüllüğü %92 ama duyarlılığı %64'tür; altın standart anjiyografidir. 24 saat içinde tanı konsa bile sağkalım yaklaşık %50'dir.", ref: "GİS kanama sunumu, mezenter iskemi" },
+    { id: "gk18", card: "gis-kanama", stem: "Polipektomiden 2 hafta sonra rektal kanama. Yorum hangisidir?",
+      opts: ["Polipektomiyle ilişkisiz", "Polipektomi sonrası gecikmiş kanama 3 haftaya kadar görülebilir", "Kesin malignite", "Hemoroid", "Divertikül"], ans: 1,
+      exp: "Polipektomi sonrası gecikmiş kanama 3 haftaya kadar ortaya çıkabilir.", ref: "GİS kanama sunumu, diğer nedenler" },
+    { id: "gk19", card: "gis-kanama", stem: "GİS kanamasında koagülopati için hangisi doğrudur?",
+      opts: ["Endoskopi INR normale dönene kadar ertelenir", "INR ≥1,5 veya trombosit <50.000 düzeltilir ama endoskopi geciktirilmez", "Hiçbir zaman düzeltilmez", "Rutin TXA", "Vitamin K yeterli"], ans: 1,
+      exp: "Hayati durumlarda kontrendikasyon yoksa koagülopati düzeltilir; INR ≥1,5 ve trombosit <50.000 hedeflenir. Endoskopi bunun için geciktirilmez.", ref: "GİS kanama sunumu, koagülopati" },
+    { id: "gk20", card: "gis-kanama", stem: "Hangisi alt GİS kanamasında kritik hasta göstergesi değildir?",
+      opts: ["İlk Htc <%35", "Senkop", "Aspirin kullanımı", "İkiden fazla komorbidite", "Tek seferlik az miktarda kanlı dışkı, vital normal"], ans: 4,
+      exp: "Kritik hasta göstergeleri: hemodinamik bozukluk, tekrarlayan hematokezya, ilk muayenede bol kan, Htc <%35, senkop, yüksek kreatinin, aspirin/NSAİİ ve ikiden fazla komorbidite.", ref: "GİS kanama sunumu, alt GİS tanı" }
+  ]
+});
+
+  // 20-pnomotoraks.js
+T({
+  sources: {
+    PNX: { name: "Acil tıp ders sunumu: pnömotoraks", file: "Pnomothorax.pptx", ref: "Klinik ders sunumu; İngiliz Toraks Derneği tanımları", year: 2024 }
+  },
+  card: {
+    id: "pnomotoraks",
+    title: "Pnömotoraks",
+    cat: "pulmoner",
+    src: "PNX",
+    checked: "22 Aralık 2026",
+    tags: "pnömotoraks spontan primer sekonder tansiyon iğne dekompresyonu aspirasyon göğüs tüpü pigtail derin sulkus usg akciğer kayması bül cilt kıvrımı reekspansiyon dalış uçuş",
+    lead: "Tansiyon pnömotoraks klinik tanıdır, grafiyi bekleme. Küçük, stabil primer pnömotoraksta oksijen ve gözlem ya da aspirasyon; sekonder ve büyükte tüp ve yatış.",
+    sections: [
+      { h: "Tipler ve klinik", items: [
+        "<b>Primer spontan:</b> belirgin akciğer hastalığı yok, apikal bül rüptürü; sigara, erkek cinsiyet, Marfan, mitral prolapsus risk.",
+        "<b>Sekonder:</b> altta akciğer hastalığı var; en sık KOAH. HIV/pneumocystiste nekroz nedeniyle basit aspirasyon başarısız.",
+        "Ani dispne ve aynı tarafta plöritik ağrı; en sık muayene bulgusu sinüs taşikardisi.",
+        "<b>Tansiyon:</b> tek yönlü kapak; trakeanın karşı tarafa kayması, hiperrezonans, hipotansiyon, ağır dispne. Tanı klinik; grafide şift olmasa da klinik belirleyicidir."
+      ]},
+      { h: "Görüntüleme", items: [
+        "Ayakta PA grafi: periferde akciğer işaretlerinin kaybı ve göğüs duvarına paralel plevral çizgi.",
+        "Sırtüstü grafide duyarlılık yaklaşık %75; <b>derin sulkus belirtisi</b> aranır.",
+        "Taklitçiler: cilt kıvrımı (çizgi göğüs dışına taşar, ötesinde akciğer işareti vardır, çizgi kalındır) ve büller (medial konkav, tek lobu izler). Büle tüp takmak bronkoplevral fistül yapar; şüphede BT.",
+        "<b>USG:</b> travmada duyarlılık yaklaşık %98, özgüllük %99; akciğer kayması ve kuyruklu yıldız artefaktı kaybolur. Adezyon ve bül yanıltabilir.",
+        "BT grafide görülmeyen pnömotoraksların %25-40'ını ek olarak yakalar.",
+        "<b>Boyut:</b> İngiliz Toraks Derneği'ne göre akciğer kenarı ile göğüs duvarı arası <2 cm küçük, ≥2 cm büyük; apeks-kubbe <3 cm küçük."
+      ]},
+      { h: "Tedavi seçenekleri", items: [
+        "Oksijen (>%28) plevral hava emilimini 3-4 kat artırır; oksijensiz %25'lik pnömotoraks yaklaşık 20 günde emilir. KOAH'ta hiperkapniye dikkat.",
+        "<b>Küçük, asemptomatik primer</b> (<%20 veya <3 cm): oksijenle ≥3-4 saat gözlem, kontrol grafi; ya da küçük kateterle aspirasyon. Değişmezse taburcu, 1-2 haftada kontrol.",
+        "<b>Küçük sekonder:</b> küçük kateter/göğüs tüpü (Heimlich valf veya su altı drenaj) ve yatış.",
+        "<b>Büyük ya da bilateral:</b> orta çaplı tüp (16-22F) ve yatış; sıvı veya hemotoraks varsa geniş tüp.",
+        "<b>Tansiyon:</b> hemen iğne dekompresyonu, ardından göğüs tüpü ve yatış.",
+        "Aspirasyonda 4 L'den fazla hava gelmesi süren kaçağı ve başarısızlığı gösterir.",
+        "Nontravmatik pnömotoraksta çoğu kılavuz 10-14F tüp önerir; mekanik ventilasyon veya büyük kaçakta daha geniş."
+      ]},
+      { h: "Stabil hasta ölçütleri", items: [
+        "Solunum sayısı <24, istirahatte dispne yok ve tam cümle konuşabiliyor.",
+        "Nabız 60-120, KB hastanın normali, oda havasında SpO2 >%90, hemotoraks yok."
+      ]},
+      { h: "İğne dekompresyonu ve komplikasyonlar", items: [
+        "Erişkinde en az 5 cm uzunlukta 14G iğne; 51 mm iğneyle başarı yaklaşık %65, daha uzunu gerekebilir.",
+        "Yer: ATLS 11'e göre 5. aralık ön aksiller hat (göğüs duvarı daha ince). Orta klavikula hattının medialine girilirse mediasten damarları yaralanabilir.",
+        "Reekspansiyon ödemi: kollaps >72 saat, büyük pnömotoraks, hızlı açılma, >20 cmH2O negatif emme ile daha sık.",
+        "İyatrojenik pnömotoraksta uzun dönem tekrarlama sorun değildir; çoğu gözlem veya aspirasyonla düzelir.",
+        "Pnömotoraks düzeldikten sonra 7-14 gün yüksek irtifa uçuşu önerilmez. Spontan pnömotoraks öyküsü, cerrahi plörektomi yapılmadıkça dalış için kontrendikasyondur."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "px1", card: "pnomotoraks", stem: "Mekanik ventilasyondaki travma hastasında ani hipotansiyon, sağda solunum sesi yok, trakea sola deviye. İlk adım hangisidir?",
+      opts: ["Akciğer grafisi ile doğrulamak", "Hemen iğne dekompresyonu, ardından göğüs tüpü", "BT", "PEEP'i artırmak", "Sıvı bolusu ve gözlem"], ans: 1,
+      exp: "Tansiyon pnömotoraks klinik tanıdır ve ideal olarak grafiden önce konur; hemen iğne dekompresyonu ve/veya tüp torakostomi yapılır.", ref: "Pnömotoraks sunumu, tedavi" },
+    { id: "px2", card: "pnomotoraks", stem: "22 yaşında sigara içen erkek, ilk primer spontan pnömotoraks; apeks-kubbe mesafesi 2 cm, vital bulgular normal, dispnesi yok. Uygun yaklaşım hangisidir?",
+      opts: ["Geniş göğüs tüpü ve yatış", "Oksijenle en az 3-4 saat gözlem, kontrol grafi; değişmezse taburcu ve 1-2 haftada kontrol", "Hemen VATS", "Oksijensiz taburcu", "İğne dekompresyonu"], ans: 1,
+      exp: "Küçük (<3 cm apeks-kubbe veya <%20), asemptomatik primer pnömotoraksta oksijenle gözlem ve kontrol grafi uygundur; alternatif olarak küçük kateterle aspirasyon yapılabilir.", ref: "Pnömotoraks sunumu, tedavi tablosu" },
+    { id: "px3", card: "pnomotoraks", stem: "KOAH'lı hastada küçük pnömotoraks. Önerilen tedavi hangisidir?",
+      opts: ["Oksijen ve taburcu", "Küçük kateter veya küçük göğüs tüpü ve yatış", "Yalnız gözlem 1 saat", "Tek seferlik aspirasyon ve taburcu", "Plörodezis hemen"], ans: 1,
+      exp: "Küçük sekonder pnömotoraksta küçük kateter veya küçük göğüs tüpü (Heimlich valf veya su altı drenaj) takılır ve hasta yatırılır; altta hastalık tekrarlama ve kötüleşme riskini artırır.", ref: "Pnömotoraks sunumu, tedavi tablosu" },
+    { id: "px4", card: "pnomotoraks", stem: "Sırtüstü çekilen grafide pnömotoraksı düşündüren bulgu hangisidir?",
+      opts: ["Kerley B çizgisi", "Derin sulkus belirtisi", "Hava bronkogramı", "Kardiyomegali", "Westermark"], ans: 1,
+      exp: "Ayağa kaldırılamayan kritik hastada etkilenen tarafta derin ve keskin lateral kostofrenik açı (derin sulkus belirtisi) aranır; sırtüstü AP grafinin duyarlılığı yaklaşık %75'tir.", ref: "Pnömotoraks sunumu, akciğer grafisi" },
+    { id: "px5", card: "pnomotoraks", stem: "Yaşlı hastanın portabl grafisinde göğüs duvarına paralel bir çizgi var; çizginin ötesinde akciğer işaretleri görülüyor ve çizgi karşı hemitoraksa uzanıyor. Yorum hangisidir?",
+      opts: ["Pnömotoraks, tüp tak", "Cilt kıvrımı taklidi", "Tansiyon pnömotoraks", "Hemotoraks", "Pnömomediasten"], ans: 1,
+      exp: "Pnömotoraks plevranın şeklini izler, göğüs dışına veya karşı tarafa taşmaz, çizginin ötesinde akciğer işareti olmaz ve plevral çizgi incedir. Bu bulgular cilt kıvrımını gösterir.", ref: "Pnömotoraks sunumu, taklitçiler" },
+    { id: "px6", card: "pnomotoraks", stem: "Büllöz amfizemli hastada grafide büyük lüsensi var; pnömotoraks mı bül mü ayırt edilemiyor. Doğru adım hangisidir?",
+      opts: ["Hemen göğüs tüpü", "Toraks BT", "İğne dekompresyonu", "Taburcu", "Plörodezis"], ans: 1,
+      exp: "Bül medial konkavdır ve tek lobu izler; ayırt edilemiyorsa BT çekilir. Büle tüp takmak büyük pnömotoraks ve bronkoplevral fistüle yol açar.", ref: "Pnömotoraks sunumu, akciğer grafisi" },
+    { id: "px7", card: "pnomotoraks", stem: "Pnömotoraksta oksijen tedavisinin etki mekanizması hangisidir?",
+      opts: ["Plevrayı yapıştırır", "Alveol ile hapsolan hava arasında nitrojen gradyanı oluşturup emilimi 3-4 kat artırır", "Bronkodilatasyon", "Akciğeri pozitif basınçla açar", "Enfeksiyonu önler"], ans: 1,
+      exp: "%28'in üzerinde oksijen nitrojen basınç gradyanı oluşturarak günlük %1,25'lik emilimi 3-4 kat artırır; oksijensiz %25'lik pnömotoraks yaklaşık 20 günde emilir.", ref: "Pnömotoraks sunumu, oksijen" },
+    { id: "px8", card: "pnomotoraks", stem: "Küçük kateterle aspirasyonda başarısızlığı ve süren hava kaçağını düşündüren miktar hangisidir?",
+      opts: ["500 mL", "1 L", "2 L", ">4 L", "100 mL"], ans: 3,
+      exp: "4 L'den fazla hava aspire edilmesi süren hava kaçağını ve basit aspirasyonun başarısızlığını gösterir; akciğer açılmazsa tüp torakostomi ve yatış gerekir.", ref: "Pnömotoraks sunumu, küçük kateter" },
+    { id: "px9", card: "pnomotoraks", stem: "Hangisi pnömotorakslı hastada stabil ölçütlerinden biri değildir?",
+      opts: ["Solunum sayısı <24", "Nabız 60-120", "Oda havasında SpO2 >%90", "Tam cümle konuşabilme", "Grafide hemotoraks varlığı"], ans: 4,
+      exp: "Stabil hasta: solunum sayısı <24, istirahatte dispne yok ve tam cümle konuşma, nabız 60-120, normal KB, oda havasında SpO2 >%90 ve hemotoraks olmaması.", ref: "Pnömotoraks sunumu, stabil hasta ölçütleri" },
+    { id: "px10", card: "pnomotoraks", stem: "Travmatik pnömotoraks tanısında yatak başı USG için hangisi doğrudur?",
+      opts: ["Duyarlılığı düşük", "Duyarlılığı yaklaşık %98, özgüllüğü %99; akciğer kayması kaybolur", "Yalnız sıvıyı gösterir", "BT'den üstün değil, kullanılmaz", "Adezyonlar duyarlılığı artırır"], ans: 1,
+      exp: "Travmatik pnömotoraksta USG duyarlılığı yaklaşık %98, özgüllüğü %99'dur; akciğer kayması ve kuyruklu yıldız artefaktı kaybolur. Adezyon ve bül özgüllüğü sınırlayabilir.", ref: "Pnömotoraks sunumu, USG" },
+    { id: "px11", card: "pnomotoraks", stem: "Reekspansiyon pulmoner ödemi riskini artıran durum hangisidir?",
+      opts: ["Kollapsın 12 saatten kısa sürmesi", "Kollaps >72 saat, büyük pnömotoraks, hızlı açılma, >20 cmH2O negatif emme", "Küçük pnömotoraks", "Oksijen tedavisi", "İğne aspirasyonu"], ans: 1,
+      exp: "Reekspansiyon hasarı nadirdir; kollaps 72 saatten uzun sürdüyse, pnömotoraks büyükse, akciğer hızla açılırsa ya da 20 cmH2O'dan fazla negatif emme uygulanırsa daha sık görülür.", ref: "Pnömotoraks sunumu, komplikasyonlar" },
+    { id: "px12", card: "pnomotoraks", stem: "Pnömotoraksı düzelen hastaya uçak yolculuğu için öneri hangisidir?",
+      opts: ["Hemen uçabilir", "Düzelmeden sonra 7-14 gün yüksek irtifa uçuşu önerilmez", "Ömür boyu uçamaz", "Yalnız oksijenle uçar", "24 saat sonra uçabilir"], ans: 1,
+      exp: "Boyle yasasına göre irtifada gaz hacmi artar ve tansiyon riski doğar; pnömotoraks düzeldikten sonra en az 7-14 gün yüksek irtifa uçuşu önerilmez.", ref: "Pnömotoraks sunumu, hava yolculuğu" },
+    { id: "px13", card: "pnomotoraks", stem: "Spontan pnömotoraks öyküsü olan hasta tüplü dalış yapmak istiyor. Öneri hangisidir?",
+      opts: ["Sakıncası yok", "Cerrahi plörektomi yapılmadıkça ve akciğer fonksiyonu normal değilse kontrendike", "6 ay sonra serbest", "Yalnız sığ dalış", "Oksijenli tüple serbest"], ans: 1,
+      exp: "Derinde gelişen pnömotoraks çıkışta tansiyona dönebilir; spontan pnömotoraks öyküsü, cerrahi plörektomi ve normal akciğer fonksiyonu yoksa dalış için kontrendikasyondur.", ref: "Pnömotoraks sunumu, dalış" },
+    { id: "px14", card: "pnomotoraks", stem: "İngiliz Toraks Derneği tanımına göre büyük pnömotoraks hangisidir?",
+      opts: ["Akciğer kenarı ile göğüs duvarı arası ≥2 cm", "≥1 cm", "Apeks-kubbe ≥1 cm", "≥%10", "Yalnız tansiyon olan"], ans: 0,
+      exp: "İngiliz Toraks Derneği akciğer kenarı ile göğüs duvarı arasında <2 cm olanı küçük, ≥2 cm olanı büyük kabul eder.", ref: "Pnömotoraks sunumu, boyut" },
+    { id: "px15", card: "pnomotoraks", stem: "Erişkinde iğne dekompresyonu için hangisi doğrudur?",
+      opts: ["20G, 2 cm iğne", "En az 5 cm uzunlukta 14G iğne; 51 mm ile başarı yaklaşık %65, daha uzunu gerekebilir", "Orta klavikula hattının medialinden", "Kaburganın alt kenarından", "Yalnız sırtüstü grafiden sonra"], ans: 1,
+      exp: "Erişkinde en az 5 cm 14G iğne kullanılır; 51 mm iğneyle başarı yaklaşık %65'tir. Kaburganın üst kenarından girilir; orta klavikula hattının medialine girmek mediasten damarlarını yaralayabilir.", ref: "Pnömotoraks sunumu, iğne dekompresyonu" },
+    { id: "px16", card: "pnomotoraks", stem: "HIV ve pneumocystis pnömonisi olan hastada pnömotoraks için hangisi doğrudur?",
+      opts: ["Basit aspirasyon yeterli", "Süren kaçak nedeniyle basit aspirasyon başarısız olur; tüp gerekir", "Gözlem yeterli", "Primer pnömotoraks gibi taburcu", "Oksijen kontrendike"], ans: 1,
+      exp: "Subplevral nekroz nedeniyle hava kaçağı sürer ve basit aspirasyon başarısız olur; mortalite yüksektir.", ref: "Pnömotoraks sunumu, sekonder spontan pnömotoraks" },
+    { id: "px17", card: "pnomotoraks", stem: "Nontravmatik pnömotoraksta çoğu kılavuzun önerdiği tüp çapı hangisidir?",
+      opts: ["28-36F", "10-14F", "6F", "40F", "Tüp gerekmez"], ans: 1,
+      exp: "Nontravmatik pnömotoraksta çoğu kılavuz 10-14F tüp önerir; mekanik ventilasyon veya altta akciğer hastalığı gibi büyük kaçak beklenen durumlarda 14-22F seçilir.", ref: "Pnömotoraks sunumu, tüp torakostomi" },
+    { id: "px18", card: "pnomotoraks", stem: "Grafide görülmeyip BT'de saptanan pnömotoraks oranı yaklaşık ne kadardır?",
+      opts: ["%1-2", "%5", "%25-40", "%80", "Hiç"], ans: 2,
+      exp: "BT düz grafide görülmeyen pnömotoraksların %25-40'ını ek olarak saptar; klinik şüphe yüksek, altta akciğer hastalığı veya pozitif basınçlı ventilasyon varsa BT çekilir.", ref: "Pnömotoraks sunumu, toraks BT" },
+    { id: "px19", card: "pnomotoraks", stem: "Gözlem veya aspirasyonla tedavi edilen primer spontan pnömotoraksta taburculuk koşulu hangisidir?",
+      opts: ["Hemen", "3-6 saatte pnömotoraks büyümüyor ve semptomlar düzeliyor ya da kötüleşmiyorsa", "24 saat yatış zorunlu", "Pnömotoraks tamamen kaybolunca", "Yalnız BT normal ise"], ans: 1,
+      exp: "Gözlem veya kateter aspirasyonu ile başarılı tedavi edilen primer spontan pnömotoraks, 3-6 saat içinde büyümüyor ve semptomlar düzeliyor ya da kötüleşmiyorsa taburcu edilebilir.", ref: "Pnömotoraks sunumu, disposition" },
+    { id: "px20", card: "pnomotoraks", stem: "Plörodezis ile tekrarlamanın önlenmesi hangi durumda önerilir?",
+      opts: ["İlk küçük primer pnömotoraks, kaçak yok", "İkinci spontan pnömotoraks veya ilk sekonder pnömotoraks", "İyatrojenik pnömotoraks", "Travmatik pnömotoraks", "Her hasta"], ans: 1,
+      exp: "Plörodezis süren kaçaklı ilk atak, ikinci spontan pnömotoraks, bilateral olgu, ilk sekonder pnömotoraks ve uçuş/dalış gibi riskli etkinliği olanlarda tekrarlamayı önlemeye yardımcı olur.", ref: "Pnömotoraks sunumu, tüp torakostomi" }
+  ]
+});
 })();
