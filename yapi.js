@@ -32,7 +32,7 @@ window.ACILX_YAPI = {
     { id: "arrest", ad: "Arrest, havayolu ve girişimler", algos: [], cards: [], calcs: [], yakinda: ["Kardiyak arrest ve ACLS", "Gebelikte resüsitasyon", "Havayolu ve RSI", "Kardiyoversiyon ve pacing"] },
     { id: "analjezi", ad: "Ağrı, anestezi ve sedasyon", algos: [], cards: [], calcs: [] },
     { id: "yara", ad: "Yara bakımı", algos: [], cards: [], calcs: [] },
-    { id: "kardiyo", ad: "Kalp ve damar acilleri", algos: ["gogus", "stemi", "aort", "pe"], cards: ["gogus-agrisi", "aks", "perikardit", "tamponad", "pe", "aort"], calcs: ["stemi-litik", "addrs", "spesi", "pe-kategori", "perikardit-tani", "perikardit-doz"], yakinda: ["Senkop", "Akut kalp yetmezliği", "Kardiyojenik şok"] },
+    { id: "kardiyo", ad: "Kardiyoloji ve KVC", algos: ["gogus", "stemi", "aort", "pe"], cards: ["gogus-agrisi", "aks", "perikardit", "tamponad", "pe", "aort"], calcs: ["stemi-litik", "addrs", "spesi", "pe-kategori", "perikardit-tani", "perikardit-doz"], yakinda: ["Senkop", "Akut kalp yetmezliği", "Kardiyojenik şok"] },
     { id: "pulmoner", ad: "Solunum acilleri", algos: [], cards: [], calcs: [], yakinda: ["Hemoptizi", "Pnömoni", "Pnömotoraks", "Astım", "KOAH alevlenmesi"] },
     { id: "gis", ad: "Sindirim sistemi acilleri", algos: [], cards: [], calcs: [] },
     { id: "renal", ad: "Böbrek ve ürogenital aciller", algos: [], cards: [], calcs: [] },
