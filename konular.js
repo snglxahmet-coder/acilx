@@ -2823,4 +2823,442 @@ T({
       exp: "Travma dışı FAST'ta serbest sıvının nedenleri arasında rüptüre ektopik gebelik ve over kisti rüptürü vardır; gebelik testi bakılır.", ref: "StatPearls FAST (klasör dışı)" }
   ]
 });
+
+  // 25-akutkarin.js
+T({
+  sources: {
+    AKARIN: { name: "Acil tıp ders sunumu: akut karın ağrısı", file: "Akut karın ağrısı.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "akut-karin",
+    title: "Akut karın ağrısına yaklaşım",
+    cat: "gis",
+    src: "AKARIN",
+    checked: "22 Aralık 2026",
+    tags: "akut karın karın ağrısı visseral paryetal yansıyan ağrı kehr peritonit rijidite apandisit mezenter iskemi aaa ektopik epiploik apandajit abdominal kompartman bariatrik dumping yaşlı",
+    lead: "Önce iki soru: hasta resüsitasyon istiyor mu, tabloyu maskeleyen bir durum var mı? Ağrının şiddeti hastalığın ağırlığını göstermez; yaşlı, bağışıklığı baskılanmış ve doğurganlık çağındaki kadın en çok yanıltan gruptur.",
+    sections: [
+      { h: "Ağrının tipi", items: [
+        "<b>Visseral:</b> gerilme, iskemi ya da inflamasyonla miyelinsiz lifler uyarılır; kramp tarzı, iyi lokalize edilemez. Çift taraflı innervasyon nedeniyle orta hatta hissedilir (apendiks: T10, başlangıçta göbek çevresi).",
+        "<b>Paryetal (somatik):</b> paryetal periton tahrişi; miyelinli lifler, dermatomda lokalize. Hastalık ilerledikçe visseral ağrının yerini alır; defans, rijidite, rebound. Peritonitli hasta kıpırdamaz.",
+        "<b>Yansıyan:</b> embriyolojik segment paylaşımı; aynı tarafta hissedilir. Üreter taşı ile aynı taraf testis ağrısı; diyafram tahrişi ile omuz ağrısı (Kehr bulgusu).",
+        "Aniden en şiddetli düzeye çıkan ağrı damar patolojisi ya da obstrüksiyonu; zamanla artan ağrı inflamatuvar veya enfeksiyöz nedeni düşündürür."
+      ]},
+      { h: "Resüsitasyon ve risk", items: [
+        "Resüsitasyon göstergeleri: ileri yaş, ani ve şiddetli ağrı, anormal vitaller, ağır dehidratasyon, solukluk-terleme-kusma, değişken mental durum, yaygın peritonit.",
+        "Ağrıdan sonra hızla gelişen şok çoğunlukla karın içi kanamadır. Taşikardinin olmaması kan kaybını dışlamaz; ateş duyarlı ya da özgül değildir.",
+        "Kritik hastada: monitör, oksijen, geniş damar yolu ve izotonik bolus; böbrek fonksiyonu, koagülasyon, hemogram, kan grubu ve çapraz eşleme; instabilse yatak başı USG (AAA, IVC, kalp).",
+        "Tabloyu maskeleyenler: demans, zehirlenme, psikoz, iletişim engeli, omurilik yaralanması, asplenik, nötropenik, nakilli ya da bağışıklığı baskılanmış hasta."
+      ]},
+      { h: "Muayene ve tetkik", items: [
+        "Ağrılı kadran en son palpe edilir; dizleri büktürmek istemli defansı kırar. İstemsiz defans (rijidite) periton tahrişidir; lokalize şiddetli ağrı + rijidite + öksürükle ağrı peritonit için yeterlidir, rebound ek bilgi vermez.",
+        "Üreme çağı kadında alt karın ağrısında pelvik muayene; 50 yaş üstünde karın-bel-yan ağrısında AAA; erkekte fıtık, testis ve prostat muayenesi.",
+        "Rektal tuşe ek tanı bilgisi vermez; melena-hematokezyayı göstermede yararlıdır.",
+        "Yaşlıda ve üst karın ağrısında EKG. Yüksek lökosit önemlidir, normal lökosite güvenilmez. Mezenter iskemide laktat başta normal olabilir.",
+        "Analjezi tanıyı beklemeden verilir; gerekirse metoklopramid ya da ondansetron."
+      ]},
+      { h: "Görüntüleme", items: [
+        "Klinik açıkça ameliyatı gösteriyorsa görüntüleme beklenmeden cerrahi konsültasyon.",
+        "Ayakta akciğer grafisi diyafram altı serbest havada ADBG'den iyidir ama duyarlılık düşüktür; ADBG obstrüksiyon, kabızlık, perforasyon ve sigmoid volvulusta sınırlı rol oynar. Grafi kasıkları içermelidir.",
+        "Kontrastsız BT: üriner taşta tercih edilen yöntem. IV kontrastlı BT: AAA ve mezenter iskemi şüphesinde ilk test; obstrüksiyon ve geçiş zonunu gösterir.",
+        "Oral kontrast acil süreyi uzatır; apse, perforasyon, fistül şüphesinde seçilebilir. Distal kolon obstrüksiyonunda rektal kontrast.",
+        "Negatif görüntülemeye rağmen şüphe sürüyorsa en iyi yaklaşım acilde gözlemdir."
+      ]},
+      { h: "Özel gruplar", items: [
+        "<b>Doğurganlık çağı kadın:</b> her karın ağrısında gebelik testi; pozitifse ilk soru gebeliğin uterin olup olmadığı. İnstabil hastada rüptüre ektopik.",
+        "<b>Yaşlı:</b> geç ve atipik başvuru, yanlış tanıda yüksek mortalite; en sık cerrahi neden kolesistit. Görüntüleme ve yatış eşiği düşük tutulur.",
+        "<b>Epiploik apandajit:</b> epiploik uzantının torsiyonu; divertikülit ya da apandisiti taklit eder. BT'de ince parlak kenarlı oval yağ dansitesi; tedavi analjezi, antibiyotik gerekmez, 2 haftada düzelir.",
+        "<b>Abdominal kompartman:</b> karın içi basınç >20 mmHg ve organ işlev bozukluğu; agresif sıvı alan sepsis, travma, yanık, ameliyat sonrası hasta. Yanıtsızsa cerrahi dekompresyon.",
+        "<b>Bariatrik cerrahi:</b> erken komplikasyonlar kaçak, kanama, darlık; Roux-en-Y'de kaçak en sık gastrojejunostomi anastomozunda, sepsis benzeri tablo. Safralı kusma ve ileus acil cerrahi ister. Erken dumping yemekten 30-60 dakika, geç dumping 1-3 saat sonra."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ak1", card: "akut-karin", stem: "Apandisitin erken döneminde ağrının göbek çevresinde hissedilmesinin nedeni hangisidir?",
+      opts: ["Paryetal periton tahrişi", "Visseral liflerin çift taraflı ve segmental (T10) innervasyonu", "Yansıyan ağrının karşı tarafa geçmesi", "Psoas kası tahrişi", "Diyafram tahrişi"], ans: 1,
+      exp: "Visseral ağrı miyelinsiz liflerle taşınır, çift taraflı innervasyon nedeniyle orta hatta hissedilir. Apendiks uyarıları omuriliğe T10'dan girer; distansiyon önce periumblikal ağrı yapar.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak2", card: "akut-karin", stem: "Sol omuz ağrısı ve karın ağrısıyla gelen hastada omuz ağrısı en olası hangi mekanizmayla açıklanır?",
+      opts: ["Visseral ağrı", "Diyafram tahrişine bağlı yansıyan ağrı (Kehr bulgusu)", "Paryetal ağrı", "Kas-iskelet ağrısı", "Nöropatik ağrı"], ans: 1,
+      exp: "Diyafram tahrişinin omuzda hissedilmesi Kehr bulgusudur; yansıyan ağrı çift taraflı liflerle taşınmadığından organla aynı tarafta olur (ör. dalak kanaması, sol omuz).", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak3", card: "akut-karin", stem: "Karın ağrısından birkaç dakika sonra hızla şoka giren hastada en olası mekanizma hangisidir?",
+      opts: ["Sepsis", "Karın içi kanama", "Dehidratasyon", "Vazovagal", "Anafilaksi"], ans: 1,
+      exp: "Akut karın ağrısından sonra hızla gelişen şok genellikle karın içi kanamaya bağlıdır (rüptüre AAA, ektopik, dalak).", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak4", card: "akut-karin", stem: "Beta bloker kullanan 74 yaşında hasta karın ağrısıyla geliyor; nabız 78/dk. Hangisi doğrudur?",
+      opts: ["Taşikardi olmadığından kanama dışlanır", "Taşikardinin yokluğu kan veya sıvı kaybını dışlamaz", "Ateş yoksa cerrahi neden yoktur", "Ağrı hafifse hastalık hafiftir", "Normal lökosit cerrahi nedeni dışlar"], ans: 1,
+      exp: "Taşikardi volüm değerlendirmesinde yararlıdır ama yokluğu kaybı dışlamaz; ateş duyarlı-özgül değildir, ağrının şiddeti hastalığın ağırlığıyla ilişkili olmayabilir, normal lökosite güvenilmez.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak5", card: "akut-karin", stem: "Peritonit düşünülen hastada hangi muayene yaklaşımı önerilir?",
+      opts: ["Rebound mutlaka bakılmalı", "Lokalize şiddetli ağrı, rijidite ve öksürükle ağrı peritonit için yeterli; rebound ek bilgi sağlamaz", "Ağrılı kadrandan başlanır", "Rektal tuşe tanı koydurur", "Oskültasyon en değerli bulgudur"], ans: 1,
+      exp: "Lokalize şiddetli ağrı + rijidite + öksürükle oluşan ağrı peritonit için yeterlidir; rebound gereksiz ağrı verir. Ağrılı kadran en son palpe edilir; oskültasyon özgül değildir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak6", card: "akut-karin", stem: "Karın muayenesinde istemli defansı ayırmaya yardımcı manevra hangisidir?",
+      opts: ["Hastayı yüzüstü yatırmak", "Dizleri fleksiyona getirmek ve hastayla konuşarak dikkatini dağıtmak", "Derin palpasyonla başlamak", "Hastayı oturtmak", "Rektal tuşe"], ans: 1,
+      exp: "Dizlerin bükülmesi ve sohbet istemli defansı kırar; istemsiz defans (rijidite) periton tahrişini gösterir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak7", card: "akut-karin", stem: "Tanısı netleşmemiş şiddetli karın ağrısında analjezi için doğru yaklaşım hangisidir?",
+      opts: ["Cerrah görene kadar verilmez", "Tanı beklenmeden ağrı kesilir", "Yalnız NSAİİ verilir", "Yalnız gebelerde verilir", "Görüntülemeden sonra verilir"], ans: 1,
+      exp: "Kesin tanısı olmayan akut karın ağrısında analjezi bekletilmez; ağrının kesilmesi önceliklidir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak8", card: "akut-karin", stem: "60 yaşında diyabetik hasta epigastrik ağrıyla geliyor. Hangi tetkik ilk dakikalarda mutlaka yapılmalıdır?",
+      opts: ["Amilaz", "EKG", "ADBG", "Üst endoskopi", "Kontrastsız BT"], ans: 1,
+      exp: "Yaşlı hastada ve üst karın ağrısında akut koroner sendromu dışlamak için EKG çekilir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak9", card: "akut-karin", stem: "Akut mezenter iskemi şüphesinde laktat için doğru ifade hangisidir?",
+      opts: ["Normalse tanı dışlanır", "Başlangıçta normal olabilir", "Her zaman 10 mmol/L üzerindedir", "Tanı koydurur", "Bakılmaz"], ans: 1,
+      exp: "Akut mezenter iskemide laktat erken dönemde normal olabilir; normal değer tanıyı dışlamaz.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak10", card: "akut-karin", stem: "Mezenter iskemi ve AAA şüphesinde tercih edilen ilk görüntüleme hangisidir?",
+      opts: ["ADBG", "Kontrastsız BT", "IV kontrastlı abdominopelvik BT", "Oral kontrastlı BT", "MR"], ans: 2,
+      exp: "IV kontrastlı BT AAA ve mezenter iskemi şüphesinde ilk testtir; mukozayı, organları ve damar yapılarını en iyi gösterir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak11", card: "akut-karin", stem: "Böbrek-üreter taşı şüphesinde tercih edilen görüntüleme hangisidir?",
+      opts: ["IV kontrastlı BT", "Kontrastsız BT", "ADBG", "Oral kontrastlı BT", "Rektal kontrastlı BT"], ans: 1,
+      exp: "Kontrastsız abdominopelvik BT üriner taş tanısında tercih edilir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak12", card: "akut-karin", stem: "Diyafram altı serbest havayı göstermede direkt grafilerle ilgili hangisi doğrudur?",
+      opts: ["ADBG ayakta akciğer grafisinden üstündür", "Ayakta akciğer grafisi ADBG'den etkilidir ama duyarlılık düşüktür", "Grafi duyarlılığı %100'dür", "Grafi kasıkları içermemelidir", "Grafinin hiçbir yeri yoktur"], ans: 1,
+      exp: "Ayakta akciğer grafisi serbest havada ADBG'den daha etkilidir ama duyarlılığı düşüktür; grafi boğulmuş fıtık için kasıkları içermelidir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak13", card: "akut-karin", stem: "Klinik olarak acil ameliyat ihtiyacı açık olan hastada doğru sıra hangisidir?",
+      opts: ["Önce BT, sonra konsültasyon", "Görüntüleme beklenmeden cerrahi konsültasyon", "Önce 6 saat gözlem", "Önce USG ve tekrar USG", "Önce endoskopi"], ans: 1,
+      exp: "Klinik izlem açıkça operasyonu öngörüyorsa cerrahi konsültasyon hemen başlatılır; görüntüleme beklenmez.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak14", card: "akut-karin", stem: "28 yaşında kadın alt karın ağrısı ve hipotansiyonla geliyor. İlk yapılması gereken tetkiklerden biri hangisidir?",
+      opts: ["Amilaz", "Gebelik testi", "Kolonoskopi", "Kontrastsız BT", "Gaita kültürü"], ans: 1,
+      exp: "Histerektomi geçmişi olmayan doğurganlık çağı kadında her karın ağrısında gebelik testi bakılır; instabil hastada rüptüre ektopik düşünülür.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak15", card: "akut-karin", stem: "Yaşlı hastada cerrahi gerektiren en sık karın ağrısı nedeni hangisidir?",
+      opts: ["Apandisit", "Kolesistit", "Divertikülit", "İnce barsak obstrüksiyonu", "Mezenter iskemi"], ans: 1,
+      exp: "Sunumda kolesistit yaşlı hastada en sık cerrahi gerektiren durum olarak verilir; yaşlıda görüntüleme ve yatış eşiği düşük tutulur.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak16", card: "akut-karin", stem: "Sol alt kadran ağrısı olan, ateşsiz hastada BT'de ince parlak kenarlı oval yağ dansitesi. Tedavi hangisidir?",
+      opts: ["Acil kolektomi", "Analjezi ve destek; antibiyotik gerekmez", "IV geniş spektrumlu antibiyotik", "Perkütan drenaj", "Kolonoskopi"], ans: 1,
+      exp: "Bu görünüm epiploik apandajittir; kendini sınırlar, tedavi destekleyicidir, antibiyotik gerekmez, 2 haftada düzelir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak17", card: "akut-karin", stem: "Masif sıvı resüsitasyonu yapılan yanık hastasında karın gergin, oligüri ve hipotansiyon. Mesane basıncı 26 mmHg. Tanı ve son basamak tedavi hangisidir?",
+      opts: ["Prerenal ABH, sıvı artırma", "Abdominal kompartman sendromu, yanıtsızsa cerrahi dekompresyon", "Sepsis, antibiyotik", "Kardiyojenik şok, inotrop", "İleus, NG"], ans: 1,
+      exp: "Karın içi basınç >20 mmHg ve organ işlev bozukluğu abdominal kompartman sendromudur; nedene yönelik tedavi, lümen boşaltma ve perfüzyonla düzelmezse cerrahi dekompresyon.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak18", card: "akut-karin", stem: "Roux-en-Y gastrik bypass sonrası 5. günde taşikardi, ateş, karın ağrısı ve hipotansiyon. En olası tanı ve en sık yeri hangisidir?",
+      opts: ["Dumping, ince barsak", "Anastomoz kaçağı, gastrojejunostomi", "Pankreatit, pankreas başı", "Kolesistit, safra kesesi", "İnternal herni, Petersen"], ans: 1,
+      exp: "Enterik kaçak sepsis benzeri tabloyla gelir; Roux-en-Y'de en sık gastrojejunostomi anastomozunda olur, oral kontrastlı BT gösterir.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak19", card: "akut-karin", stem: "Bariatrik cerrahi sonrası yemekten 30-60 dakika sonra bulantı, şişkinlik, ishal ve terleme. Tanı ve tedavi hangisidir?",
+      opts: ["Geç dumping, glukoz", "Erken dumping; diyet değişikliği, gerekirse subkutan oktreotid", "Anastomoz kaçağı, cerrahi", "İnternal herni, cerrahi", "Gastroenterit, antibiyotik"], ans: 1,
+      exp: "Erken dumping yemekten 30-60 dakika, geç dumping 1-3 saat sonra görülür; tedavide diyet değişikliği ve subkutan oktreotid.", ref: "Akut karın ağrısı sunumu" },
+    { id: "ak20", card: "akut-karin", stem: "IV kontrastlı BT için sunumdaki dikkat eşiği hangisidir?",
+      opts: ["Kreatinin >0,5", "Kreatinin >1,5 veya eGFR <60 mL/dk ise yaşamı tehdit eden tanılar dışında önerilmez", "eGFR <90", "Her hastada kontrendike", "Yalnız diyabetiklerde"], ans: 1,
+      exp: "Kreatinin >1,5 ya da eGFR <60 mL/dk olduğunda IV kontrast yaşamı tehdit eden tanılar dışında önerilmez; iyot alerjisi kontrendikasyondur.", ref: "Akut karın ağrısı sunumu" }
+  ]
+});
+
+  // 26-adrenal.js
+T({
+  sources: {
+    ADRENAL: { name: "Acil tıp ders sunumu: adrenal yetmezlik", file: "ADRENAL YETMEZLİK.pdf", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "adrenal",
+    title: "Adrenal yetmezlik ve adrenal kriz",
+    cat: "endokrin",
+    src: "ADRENAL",
+    checked: "22 Aralık 2026",
+    tags: "adrenal yetmezlik adrenal kriz addison hidrokortizon deksametazon fludrokortizon hiponatremi hiperkalemi hipoglisemi hiperpigmentasyon waterhouse friderichsen sheehan etomidat stres dozu",
+    lead: "Sıvıya ve vazopressöre yanıtsız açıklanamayan hipotansiyonda, özellikle steroid kullanan hastada adrenal kriz düşün. Tedavi beklemez: sıvı, gerekirse dekstroz, 100 mg IV hidrokortizon.",
+    sections: [
+      { h: "Nedenler", items: [
+        "<b>Primer:</b> bezin %90'ı harap olmalıdır. En sık neden otoimmün adrenalit. Diğerleri: adrenal kanama veya tromboz (meningokoksemi, Waterhouse-Friderichsen), tüberküloz, fungal sepsis, HIV, infiltratif hastalık, metastaz, bilateral adrenalektomi, konjenital adrenal hiperplazi, ilaçlar (etomidat, ketokonazol, mitotan).",
+        "Enfeksiyon ve metastazda bez büyüyebilir, enfeksiyona bağlı kalsifikasyon görülebilir; diğer nedenlerde bez küçülür.",
+        "<b>Sekonder:</b> CRH/ACTH eksikliği; yalnız kortizol eksiktir. En sık neden uzun süreli glukokortikoid kullanımı. Diğerleri: Sheehan, hipofiz tümörü, ışınlama, cerrahi, kafa travması, infiltratif hastalık, SSS enfeksiyonu.",
+        "Topikal, intranazal, inhaler ve rektal steroid HPA aksını baskılamaz; sistemik steroid kesildikten sonra aksın toparlanması yaklaşık bir ay sürer."
+      ]},
+      { h: "Klinik ve laboratuvar", items: [
+        "Kortizol eksikliği: halsizlik, kilo kaybı, iştahsızlık, bulantı-kusma, akut karını taklit eden karın ağrısı, konfüzyon, hipoglisemi, katekolaminlere vasküler duyarsızlık.",
+        "Aldosteron eksikliği (yalnız primerde): dehidratasyon, ortostatik hipotansiyon, tuz aşermesi, hiponatremi, hiperkalemi, asidoz, prerenal ABH.",
+        "Yüksek ACTH ve MSH yalnız primerde hiperpigmentasyon yapar.",
+        "Kan tablosu: eozinofili, lenfositoz; nötropeni, anemi.",
+        "Sekonderde hiperkalemi ve hiperpigmentasyon yoktur; diğer hipofiz eksiklikleri ve cushingoid görünüm olabilir."
+      ]},
+      { h: "Adrenal kriz", items: [
+        "Tetikleyiciler: en sık enfeksiyon (özellikle GİS), cerrahi, travma, yanık, aşırı efor, steroidin kesilmesi.",
+        "Vazopressöre yanıtsız şiddetli hipotansiyon, karın ağrısı, kusma, bilinç değişikliği; ateş olmasa da sepsisle birlikte olabilir.",
+        "<b>Tedavi:</b> IV sıvı; hipoglisemide dekstrozlu salin (D5/SF).",
+        "<b>Hidrokortizon 100 mg IV bolus</b> (damar yolu yoksa IM), sonra 200 mg/24 saat infüzyon ya da 6 saatte bir 100 mg. Hem glukokortikoid hem mineralokortikoid etki sağlar; primer yetmezlikte tercih.",
+        "Alternatif deksametazon 4 mg IV: hızlı ACTH uyarı testi planlanıyorsa tercih edilir; mineralokortikoid etkisi olmadığından fludrokortizon 100 mikrogram/gün eklenir.",
+        "Vazopressör yalnız agresif sıvıya yanıtsız hastada ve steroidden sonra. Potasyum, sodyum, kalsiyum düzeltilir; neden araştırılır (sepsis, adrenal kanama, SSS).",
+        "Krizdeki hasta yoğun bakıma yatırılır."
+      ]},
+      { h: "İdame ve özel durumlar", items: [
+        "Günlük fizyolojik kortizol yaklaşık 20 mg hidrokortizon. Primer yetmezlikte glukokortikoid + fludrokortizon; sekonderde yalnız glukokortikoid. Deksametazon idamede kullanılmaz.",
+        "Minör hastalık veya yaralanmada glukokortikoid dozu 24-48 saat boyunca 3 katına çıkarılır; mineralokortikoid dozu değişmez. 24 saat içinde kontrol; kusma, ateş veya ilacı alamama durumunda geri dönüş.",
+        "Gebelik: üçüncü trimesterde doz ihtiyacı %50 artar; doğumda 100 mg hidrokortizon bolus; hiperemezis varsa parenterale geçilir.",
+        "Septik şok: sıvı ve vazopressörle stabilite sağlanamıyorsa hidrokortizon 200 mg/gün.",
+        "Etomidat 11-beta hidroksilazı inhibe eder; tek doz etomidat sepsisli hastada mortaliteyi artırmaz."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ad1", card: "adrenal", stem: "Romatoid artrit nedeniyle yıllardır prednizolon kullanan hasta pnömoniyle geliyor; 3 L sıvı ve norepinefrine rağmen KB 75/40. İlk eklenmesi gereken tedavi hangisidir?",
+      opts: ["Dobutamin", "Hidrokortizon 100 mg IV", "Fludrokortizon oral", "Vazopressin artırımı tek başına", "Albumin"], ans: 1,
+      exp: "Kronik steroid kullanan, sıvı ve vazopressöre yanıtsız hipotansif hastada adrenal kriz düşünülür; tedavi beklemeden 100 mg IV hidrokortizon verilir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad2", card: "adrenal", stem: "Primer adrenal yetmezliğin en sık nedeni hangisidir?",
+      opts: ["Tüberküloz", "Otoimmün adrenalit", "Metastaz", "Adrenal kanama", "Konjenital adrenal hiperplazi"], ans: 1,
+      exp: "Primer adrenal yetmezliğin en sık nedeni otoimmün adrenalittir; klinik yetmezlik için bezin %90'ı harap olmalıdır.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad3", card: "adrenal", stem: "Sekonder adrenal yetmezliğin en sık nedeni hangisidir?",
+      opts: ["Sheehan sendromu", "Uzun süreli glukokortikoid kullanımı", "Hipofiz adenomu", "Kafa travması", "Sarkoidoz"], ans: 1,
+      exp: "Kronik steroid kullanımı CRH ve ACTH üretimini baskılar; sekonder yetmezliğin en sık nedenidir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad4", card: "adrenal", stem: "Primer ve sekonder adrenal yetmezliği ayırmada en yararlı klinik-laboratuvar ikilisi hangisidir?",
+      opts: ["Hipoglisemi ve halsizlik", "Hiperpigmentasyon ve hiperkalemi", "Hiponatremi ve kusma", "Hipotansiyon ve taşikardi", "Eozinofili ve lenfositoz"], ans: 1,
+      exp: "Yüksek ACTH/MSH hiperpigmentasyon, aldosteron eksikliği hiperkalemi yapar; ikisi yalnız primerde görülür. Hipoglisemi, hiponatremi ve halsizlik her ikisinde olabilir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad5", card: "adrenal", stem: "Ateş, peteşiyal döküntü ve dirençli şokla gelen gençte adrenal yetmezliğin olası mekanizması hangisidir?",
+      opts: ["Sheehan sendromu", "Meningokoksemiye bağlı adrenal kanama (Waterhouse-Friderichsen)", "Otoimmün adrenalit", "Kafa travması", "Hipofiz apopleksisi"], ans: 1,
+      exp: "Meningokokal sepsiste adrenal kanama ve nekroz (Waterhouse-Friderichsen) primer adrenal yetmezlik yapar.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad6", card: "adrenal", stem: "Adrenal krizde hızlı ACTH uyarı testi planlanıyorsa tercih edilecek steroid ve ek ilaç hangisidir?",
+      opts: ["Hidrokortizon tek başına", "Deksametazon 4 mg IV + fludrokortizon 100 mikrogram/gün", "Metilprednizolon 1 g", "Prednizolon oral", "Fludrokortizon tek başına"], ans: 1,
+      exp: "Deksametazon kortizol ölçümünü bozmadığı için test planlanıyorsa tercih edilir; mineralokortikoid etkisi olmadığından fludrokortizon eklenir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad7", card: "adrenal", stem: "Adrenal krizde hidrokortizonun ilk bolustan sonraki dozu hangisidir?",
+      opts: ["Günde 20 mg oral", "200 mg/24 saat infüzyon ya da 6 saatte bir 100 mg IV", "Tek doz yeterli", "Günde 1 g", "12 saatte bir 10 mg"], ans: 1,
+      exp: "100 mg IV bolustan sonra 200 mg/24 saat infüzyon veya 6 saatte bir 100 mg IV uygulanır.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad8", card: "adrenal", stem: "Adrenal krizde vazopressörün yeri için hangisi doğrudur?",
+      opts: ["Sıvıdan önce başlanır", "Agresif sıvıya yanıtsız hastada ve steroidden sonra", "Hiç kullanılmaz", "Yalnız dopamin kullanılır", "Steroidin yerine geçer"], ans: 1,
+      exp: "Vazopressörler yalnız agresif sıvı resüsitasyonuna yanıt vermeyen hastada steroid verildikten sonra kullanılır; kortizol eksikliğinde katekolamin yanıtı zayıftır.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad9", card: "adrenal", stem: "Addison hastası, hidrokortizon 20 mg/gün alıyor; üst solunum yolu enfeksiyonuyla geldi, vitalleri normal, oral alabiliyor. Doğru öneri hangisidir?",
+      opts: ["Doz değiştirilmez", "Glukokortikoid dozu 24-48 saat 3 katına çıkarılır, fludrokortizon aynı kalır", "Fludrokortizon dozu 3 katına çıkarılır", "Steroid kesilir", "IV hidrokortizon için yatış zorunlu"], ans: 1,
+      exp: "Minör hastalıkta semptomlar düzelene kadar 24-48 saat glukokortikoid dozu üç katına çıkarılır; mineralokortikoid artırımı genellikle gereksizdir. 24 saatte kontrol; kusarsa geri dönmeli.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad10", card: "adrenal", stem: "Hangi steroid kullanımı HPA aksı baskılanması açısından risk oluşturmaz?",
+      opts: ["3 aydır oral prednizolon", "İnhaler steroid", "IV metilprednizolon kürü", "Oral deksametazon", "Oral hidrokortizon idamesi"], ans: 1,
+      exp: "Topikal, intranazal, inhaler veya rektal steroid kullananlar HPA aks baskılanması için risk altında değildir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad11", card: "adrenal", stem: "Sistemik steroid kesildikten sonra HPA aksının toparlanması yaklaşık ne kadar sürer?",
+      opts: ["24 saat", "1 hafta", "Yaklaşık 1 ay, bazen daha uzun", "1 yıl", "Hiç toparlanmaz"], ans: 2,
+      exp: "Aksın toparlanması son dozdan yaklaşık bir ay sonra gerçekleşir; bazı vakalarda daha uzun sürer.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad12", card: "adrenal", stem: "72 yaşında erkek, 3 gündür ishal; KB 70/40, Na 129, K 6,1, glukoz 59. En olası tanı hangisidir?",
+      opts: ["Sekonder adrenal yetmezlik", "Primer adrenal yetmezlikte enfeksiyonla tetiklenen adrenal kriz", "SIADH", "Hipotiroidi", "DKA"], ans: 1,
+      exp: "Hipotansiyon, hiponatremi, hiperkalemi ve hipoglisemi aldosteron ve kortizol eksikliğini birlikte gösterir; GİS enfeksiyonu en sık tetikleyicilerdendir.", ref: "Adrenal yetmezlik sunumu, vaka" },
+    { id: "ad13", card: "adrenal", stem: "Sekonder adrenal yetmezlikte serum sodyum ve potasyum için hangisi beklenir?",
+      opts: ["Belirgin hiperkalemi", "Hiperkalemi olmaz; sodyum normal-yüksek ya da su tutulumuna bağlı düşük olabilir", "Her zaman hipernatremi ve hiperkalemi", "Hipokalsemi", "Hipermagnezemi"], ans: 1,
+      exp: "Sekonderde aldosteron korunduğu için hiperkalemi olmaz; hiponatremi su tutulumuna bağlı görülebilir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad14", card: "adrenal", stem: "Adrenal yetmezlikte beklenen kan tablosu bulgusu hangisidir?",
+      opts: ["Eozinopeni", "Eozinofili ve lenfositoz", "Polisitemi", "Trombositoz ve lökositoz", "Bazopeni"], ans: 1,
+      exp: "Kortizol eksikliğinde eozinofili, lenfositoz; ayrıca nötropeni ve anemi görülebilir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad15", card: "adrenal", stem: "Primer adrenal yetmezliği olan gebede doğum sırasında önerilen yaklaşım hangisidir?",
+      opts: ["Steroid kesilir", "100 mg hidrokortizon bolus", "Yalnız fludrokortizon", "Deksametazon 20 mg", "Yalnız sıvı"], ans: 1,
+      exp: "Doğum sırasında 100 mg hidrokortizon bolus verilir; üçüncü trimesterde doz ihtiyacı %50 artar.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad16", card: "adrenal", stem: "Septik şokta hidrokortizon endikasyonu ve dozu hangisidir?",
+      opts: ["Tüm sepsis hastalarına 50 mg", "Sıvı ve vazopressörle stabilite sağlanamıyorsa 200 mg/gün IV", "Yalnız ateşli hastada", "Kortizol düzeyi düşükse 1 g", "Hiç önerilmez"], ans: 1,
+      exp: "Yeterli sıvı ve vazopressörle stabilite sağlanıyorsa hidrokortizon gerekmez; sağlanamıyorsa 200 mg/gün IV önerilir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad17", card: "adrenal", stem: "Etomidatla ilgili sunumdaki ifade hangisidir?",
+      opts: ["21-hidroksilazı inhibe eder", "11-beta hidroksilazı inhibe eder; tek doz sepsiste mortaliteyi artırmaz", "Sepsiste kontrendikedir", "Aldosteronu artırır", "ACTH salınımını uyarır"], ans: 1,
+      exp: "Etomidat 11-deoksikortizolden kortizole dönüşümü sağlayan 11-beta hidroksilazı inhibe eder; sepsisli hastada tek doz mortaliteyi artırmaz.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad18", card: "adrenal", stem: "İdame tedavide deksametazon neden tercih edilmez?",
+      opts: ["Mineralokortikoid etkisi çok güçlü", "Doz titrasyonu zor ve cushingoid etkiler belirgin", "Oral formu yok", "Hipoglisemi yapar", "Pahalıdır"], ans: 1,
+      exp: "Deksametazonun dozunu ayarlamak zordur ve cushingoid etkileri belirgindir; idamede hidrokortizon veya prednizolon kullanılır.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad19", card: "adrenal", stem: "Tüberküloz öyküsü olan hastada adrenal bezle ilgili hangi görüntüleme bulgusu beklenebilir?",
+      opts: ["Her zaman atrofik bez", "Büyümüş bez ve kalsifikasyon", "Normal bez", "Adrenal kist", "Feokromositoma"], ans: 1,
+      exp: "Çoğu nedende bez küçülürken enfeksiyon ve metastazda büyüyebilir; enfeksiyona sekonder kalsifikasyon görülebilir.", ref: "Adrenal yetmezlik sunumu" },
+    { id: "ad20", card: "adrenal", stem: "Adrenal krizde hipoglisemi saptanan hastada başlangıç sıvısı hangisidir?",
+      opts: ["Ringer laktat", "%5 dekstrozlu serum fizyolojik (D5/SF)", "%3 NaCl", "Albumin", "Sıvı verilmez"], ans: 1,
+      exp: "Hipoglisemisi olan adrenal krizde dekstroz içeren salinle (D5/SF) başlanır, ardından steroid verilir.", ref: "Adrenal yetmezlik sunumu" }
+  ]
+});
+
+  // 27-deliryum.js
+T({
+  sources: {
+    DELIR: { name: "Acil tıp ders sunumu: deliryum ve yönetimi", file: "Deliryum ve yönetimi.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "deliryum",
+    title: "Deliryum: tanı ve acil yönetim",
+    cat: "noro",
+    src: "DELIR",
+    checked: "22 Aralık 2026",
+    tags: "deliryum konfüzyon akut konfüzyonel durum hipoaktif hiperaktif CAM CAM-ICU RASS haloperidol antikolinerjik yaşlı ajitasyon",
+    lead: "Bazale göre akut başlayan, gün içinde dalgalanan dikkat bozukluğu deliryum için neredeyse tanısaldır. Deliryum bir hastalığın belirtisidir: nedeni bul ve tedavi et. En sık kaçan tip sessiz (hipoaktif) deliryumdur.",
+    sections: [
+      { h: "Tanım ve tipler", items: [
+        "Bilişte günler içinde gelişen, dalgalı, çoğunlukla geri döndürülebilir akut değişiklik; bilinç düzeyi, dikkat, düşünce ve algı bozulur.",
+        "<b>Hipoaktif:</b> psikomotor aktivite azalmış, uykulu; en çok gözden kaçan tip, depresyonla karışır.",
+        "<b>Hiperaktif:</b> ajite, endişeli, bazen saldırgan. <b>Karma:</b> ikisi arasında dalgalanır.",
+        "Acile başvuran yaşlıların %7-10'unda vardır; acilde vakaların %57-83'ü kaçırılır. Uzun yatış, komplikasyon ve kalıcı bilişsel bozuklukla ilişkilidir.",
+        "Uyku-uyanıklık döngüsü bozulur; halüsinasyonlar genellikle görseldir; tremor, asteriksis, taşikardi, terleme, hipertansiyon görülebilir."
+      ]},
+      { h: "Değerlendirme", items: [
+        "Bazal fonksiyon ve zihinsel durum aile veya bakım verenden öğrenilir.",
+        "Beta bloker yaşlıda stres yanıtındaki taşikardiyi maskeleyebilir; yaşlının bazal ısısı düşüktür (ortalama 36,2-36,5 °C), 'normal' ısı ateş olabilir.",
+        "Gizli travma, dekübit ve ayak parmak arası enfeksiyonu, fokal nörolojik bulgu, üriner retansiyon ve fekal impaksiyon aranır.",
+        "Geldiğinde en kısa sürede kapiller glukoz. Temel biyokimya, karaciğer testleri, tam idrar (İYE sık neden), kardiyak belirteçler; kronik akciğer hastasında kan gazı. Akciğer grafisi ve EKG.",
+        "Beyin BT: travma, fokal defisit, bilinç bozukluğu ya da başka açıklaması olmayan tablo.",
+        "<b>CAM</b> en yaygın doğrulanmış tarama aracı; konuşamayan veya ventilatördeki hastada <b>CAM-ICU</b>. <b>RASS</b> uyanıklık-ajitasyon düzeyini tanımlar."
+      ]},
+      { h: "Risk faktörleri ve önleme", items: [
+        "Risk: bilişsel uyaran eksikliği, uykusuzluk, hareketsizlik, görme ve işitme bozukluğu, dehidratasyon.",
+        "Antikolinerjik ve antihistaminiklerden kaçın; analjeziği titre et, sedasyondan kaçın.",
+        "Gözlük ve işitme cihazı, yakınların yanında kalması, rahat tuvalet erişimi; gereksiz mesane kateterinden kaçın."
+      ]},
+      { h: "Tedavi", items: [
+        "Altta yatan neden: enfeksiyon, dehidratasyon (IV sıvı), hipoglisemi ve metabolik bozukluk, ağrı.",
+        "Ajitasyonda önce ilaç dışı yaklaşım.",
+        "İlaç gerekirse <b>düşük doz haloperidol</b> birinci seçenek; yaşlıda 'düşük başla, yavaş git'.",
+        "Alkol veya sedatif-hipnotik yoksunluğu değilse yaşlıda benzodiazepinden kaçın; tek başına benzodiazepin genel deliryumda etkili değildir, yoksunluk deliryumunda etkilidir.",
+        "Atipik antipsikotikler (risperidon, olanzapin, ziprasidon) ajitasyon ve psikotik semptomlarda kullanılabilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "de1", card: "deliryum", stem: "Deliryumu demanstan ayıran en önemli iki özellik hangisidir?",
+      opts: ["Bellek kaybı ve afazi", "Akut başlangıç-dalgalı seyir ve dikkat bozukluğu", "Halüsinasyon ve sanrı", "Kişilik değişikliği ve apati", "Yürüme bozukluğu ve inkontinans"], ans: 1,
+      exp: "Bazale göre akut başlayan, izlemde dalgalanan dikkat bozukluğu ve bilişsel anormallik deliryum için neredeyse tanısaldır.", ref: "Deliryum sunumu" },
+    { id: "de2", card: "deliryum", stem: "Acilde en sık gözden kaçan deliryum tipi ve karıştığı durum hangisidir?",
+      opts: ["Hiperaktif, psikoz", "Hipoaktif, depresyon", "Karma, mani", "Hiperaktif, alkol yoksunluğu", "Hipoaktif, inme"], ans: 1,
+      exp: "Hipoaktif (sessiz) deliryumda psikomotor aktivite azalır, hasta uykuludur; en çok kaçırılan tiptir ve sıklıkla depresyonla karışır.", ref: "Deliryum sunumu" },
+    { id: "de3", card: "deliryum", stem: "Acilde deliryum tanısının kaçırılma oranı yaklaşık ne kadardır?",
+      opts: ["%5-10", "%20-30", "%57-83", "%95", "%1"], ans: 2,
+      exp: "Acil serviste deliryum vakalarının %57-83'ünde tanı kaçırılmaktadır; yaşlıların %7-10'unda deliryum vardır.", ref: "Deliryum sunumu" },
+    { id: "de4", card: "deliryum", stem: "Konfüze 82 yaşında hasta geldiğinde ilk dakikalarda yapılması gereken tetkik hangisidir?",
+      opts: ["Beyin MR", "Kapiller kan glukozu", "Lomber ponksiyon", "EEG", "Tiroid testleri"], ans: 1,
+      exp: "Hasta gelir gelmez en kısa sürede yatak başı glukoz kontrol edilmelidir.", ref: "Deliryum sunumu" },
+    { id: "de5", card: "deliryum", stem: "Yaşlı deliryum hastasında ateş 37,3 °C. Yorum hangisidir?",
+      opts: ["Ateş yok, enfeksiyon dışlanır", "Yaşlının bazal ısısı düşük olduğundan bu değer ateş yanıtı olabilir", "Hipotermidir", "Yalnız ilaç ateşidir", "Ölçüm hatasıdır"], ans: 1,
+      exp: "Yaşlılarda bazal vücut ısısı düşüktür (ortalama 36,2-36,5 °C); 'normal' kabul edilen ısı enfeksiyon belirtisi olabilir.", ref: "Deliryum sunumu" },
+    { id: "de6", card: "deliryum", stem: "Beta bloker kullanan yaşlı deliryum hastasında nabız 72/dk. Hangisi doğrudur?",
+      opts: ["Sepsis dışlanır", "Beta bloker fizyolojik stresteki taşikardiyi maskeleyebilir", "Hipovolemi yoktur", "Ağrı yoktur", "Tiroid fırtınası dışlanır"], ans: 1,
+      exp: "Beta bloker kullanımı yaşlıda stres durumunda bile taşikardi yanıtını maskeleyebilir.", ref: "Deliryum sunumu" },
+    { id: "de7", card: "deliryum", stem: "Deliryumlu yaşlıda sık atlanan ve muayenede mutlaka aranması gereken bulgu hangisidir?",
+      opts: ["Papil ödemi", "Mesane distansiyonu ve fekal impaksiyon", "Kernig bulgusu", "Splenomegali", "Tiroid nodülü"], ans: 1,
+      exp: "Üriner retansiyon ve fekal impaksiyon, ayrıca gizli travma, dekübit ve ayak parmak arası enfeksiyonu aranmalıdır.", ref: "Deliryum sunumu" },
+    { id: "de8", card: "deliryum", stem: "Deliryumda idrar tetkiki neden rutindir?",
+      opts: ["Böbrek taşını göstermek için", "İdrar yolu enfeksiyonu deliryumun sık nedenidir", "Gebelik için", "İlaç düzeyi için", "Gerekli değildir"], ans: 1,
+      exp: "İdrar yolu enfeksiyonları deliryumun sık nedenlerindendir; tam idrar tahlili istenir.", ref: "Deliryum sunumu" },
+    { id: "de9", card: "deliryum", stem: "Deliryumda beyin BT endikasyonu olmayan hangisidir?",
+      opts: ["Düşme öyküsü", "Fokal nörolojik defisit", "Bilinç düzeyi bozukluğu", "Açıklanamayan tablo", "İdrar tetkikiyle açıklanan, bilinci açık, travmasız hafif konfüzyon"], ans: 4,
+      exp: "BT travma belirti veya öyküsü, fokal defisit, bilinç bozukluğu ya da başka şekilde açıklanamayan durumlarda önerilir.", ref: "Deliryum sunumu" },
+    { id: "de10", card: "deliryum", stem: "Ventilatöre bağlı veya konuşamayan hastada deliryum taramasında kullanılan araç hangisidir?",
+      opts: ["MMSE", "CAM-ICU", "GKS", "NIHSS", "Mini-Cog"], ans: 1,
+      exp: "CAM en yaygın doğrulanmış tarama aracıdır; CAM-ICU ventilatöre bağlı veya konuşamayan hastalar için geliştirilmiştir.", ref: "Deliryum sunumu" },
+    { id: "de11", card: "deliryum", stem: "RASS skalasının amacı hangisidir?",
+      opts: ["Deliryum tanısı koymak", "Uyanıklık ve ajitasyon-sedasyon düzeyini tanımlamak", "Ağrı şiddetini ölçmek", "İnme şiddetini ölçmek", "Düşme riskini ölçmek"], ans: 1,
+      exp: "RASS uyanıklık veya ajitasyon düzeyini tanımlar; acilde ajitasyonu belirlemek, yoğun bakımda aşırı/yetersiz sedasyondan kaçınmak için kullanılır.", ref: "Deliryum sunumu" },
+    { id: "de12", card: "deliryum", stem: "Deliryumlu yaşlı hastada uykusuzluk için hangi ilaçtan özellikle kaçınılmalıdır?",
+      opts: ["Difenhidramin gibi antihistaminikler", "Parasetamol", "Ondansetron", "Pantoprazol", "Serum fizyolojik"], ans: 0,
+      exp: "Antihistaminikler güçlü antikolinerjik etkili olduğundan yaşlıda deliryuma neden olabilir veya kötüleştirebilir.", ref: "Deliryum sunumu" },
+    { id: "de13", card: "deliryum", stem: "Ajite deliryumda ilk basamak yaklaşım hangisidir?",
+      opts: ["IM benzodiazepin", "İlaç dışı yaklaşım: rahat ortam, yakınlar, ihtiyaçların karşılanması", "Fiziksel kısıtlama", "IV haloperidol yüksek doz", "Entübasyon"], ans: 1,
+      exp: "Ajitasyonda önce ilaç dışı yaklaşımlar denenmelidir: ihtiyaçların karşılanması, rahat ortam, yakınların varlığı.", ref: "Deliryum sunumu" },
+    { id: "de14", card: "deliryum", stem: "İlaç gerekirse deliryumda birinci seçenek hangisidir?",
+      opts: ["Lorazepam", "Düşük doz haloperidol", "Difenhidramin", "Ketamin", "Fenobarbital"], ans: 1,
+      exp: "Haloperidol etkinliği, reseptör profili, güvenliği ve farklı uygulama yolları nedeniyle rehberlerde birinci seçenektir; düşük dozla başlanır.", ref: "Deliryum sunumu" },
+    { id: "de15", card: "deliryum", stem: "Benzodiazepinlerin deliryumda tek başına etkili olduğu durum hangisidir?",
+      opts: ["Hipoaktif deliryum", "Alkol veya sedatif-hipnotik yoksunluğu deliryumu", "Demans hastasında deliryum", "Ameliyat sonrası deliryum", "Hiçbiri"], ans: 1,
+      exp: "Tek başına benzodiazepin alkol ve sedatif-hipnotik yoksunluğu deliryumunda etkilidir; genel deliryumda etkili değildir ve yaşlıda kaçınılır.", ref: "Deliryum sunumu" },
+    { id: "de16", card: "deliryum", stem: "Yaşlı ajite hastada psikiyatrik ilaç kullanırken önerilen ilke hangisidir?",
+      opts: ["Yüksek dozla hızlı kontrol", "Düşük başla, yavaş git", "İlk dozda maksimum", "İki ilacı birlikte başla", "Dozu kiloya göre iki katına çıkar"], ans: 1,
+      exp: "Akut ajite yaşlıda psikiyatrik ilaçlar için 'düşük başla ve yavaş git' ilkesi önerilir.", ref: "Deliryum sunumu" },
+    { id: "de17", card: "deliryum", stem: "Deliryumda mesane kateteri için doğru yaklaşım hangisidir?",
+      opts: ["Her hastaya takılır", "Çok gerekmedikçe kaçınılır", "Ajitasyonu azaltır", "Enfeksiyonu önler", "İdrar takibi için zorunludur"], ans: 1,
+      exp: "Çok gerekmedikçe mesane kateterinden kaçınılmalıdır; hareketsizlik ve enfeksiyon riskini artırır.", ref: "Deliryum sunumu" },
+    { id: "de18", card: "deliryum", stem: "Deliryum riskini azaltmak için hangisi önerilir?",
+      opts: ["Gözlük ve işitme cihazını almak", "Gözlük ve işitme cihazına erişim sağlamak", "Yakınları uzak tutmak", "Hastayı sürekli yatakta tutmak", "Rutin sedasyon"], ans: 1,
+      exp: "Görme ve işitme bozukluğu risk faktörüdür; cihazlara erişim, yakınların yanında kalması ve rahat tuvalet erişimi önerilir.", ref: "Deliryum sunumu" },
+    { id: "de19", card: "deliryum", stem: "Deliryumda halüsinasyonların en sık tipi hangisidir?",
+      opts: ["İşitsel", "Görsel", "Koku", "Tat", "Dokunma"], ans: 1,
+      exp: "Deliryumda halüsinasyonlar genellikle görseldir; primer psikotik bozukluklarda işitsel daha tipiktir.", ref: "Deliryum sunumu" },
+    { id: "de20", card: "deliryum", stem: "Kronik akciğer hastası konfüze hastada tanıya en çok katkı verecek ek tetkik hangisidir?",
+      opts: ["Tiroid testi", "Kan gazı", "EEG", "Lomber ponksiyon", "Vitamin B12"], ans: 1,
+      exp: "Özellikle kronik akciğer hastalarında hiperkapniyi değerlendirmek için kan gazı düşünülmelidir.", ref: "Deliryum sunumu" }
+  ]
+});
+
+  // 28-pnomoni.js
+T({
+  sources: {
+    PNOM: { name: "Acil tıp ders sunumu: toplum kökenli pnömoni, aspirasyon pnömonisi ve enfeksiyöz olmayan infiltrasyonlar", file: "Toplum kökenli pnömoni sunumu.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "pnomoni",
+    title: "Toplum kökenli ve aspirasyon pnömonisi",
+    cat: "pulmoner",
+    src: "PNOM",
+    checked: "22 Aralık 2026",
+    tags: "pnömoni toplum kökenli TKP aspirasyon pnömokok legionella mycoplasma klebsiella stafilokok pseudomonas atipik makrolid florokinolon PSI prokalsitonin q ateşi",
+    lead: "Tanı klinik: ateş, öksürük, balgam, ral ve grafide infiltrasyon. Antibiyotik tanıdan hemen sonra başlar ve hem pnömokoku hem Legionella'yı kapsar. Yatış kararında PSI en iyi çalışılmış araçtır.",
+    sections: [
+      { h: "Etken ve klinik", items: [
+        "Olguların yarısında etken bulunmaz; en sık saptanan pnömokok, sonra virüsler ve atipikler. Sağlıklı erişkinde en ağır iki etken pnömokok ve Legionella.",
+        "<b>Pnömokok:</b> lober pnömoni, %25 parapnömonik efüzyon; asplenik ve bağışıklığı baskılanmışta hızla septik şoka gidebilir.",
+        "<b>S. aureus:</b> kronik akciğer hastalığı, evde bakım, aspirasyon riski; ampiyem, efüzyon, çok odaklı infiltrasyon. Sağlık bakımı ilişkili hastada MRSA riski.",
+        "<b>Klebsiella:</b> alkolik, yaşlı, aspirasyon riski; ani, ağır başlangıç; apse olabilir. <b>Pseudomonas:</b> tipik TKP etkeni değildir; uzun yatış, geniş spektrum antibiyotik, yüksek doz steroid, yapısal akciğer hastalığı, huzurevi.",
+        "<b>Atipikler</b> (Legionella, Chlamydophila, Mycoplasma, virüsler): hücre duvarı yok, beta-laktama yanıtsız; makrolid ya da florokinolon. Grafi ve muayene uyumsuz olabilir.",
+        "<b>Legionella:</b> mevsimsellik yok (yazın öne çıkar), GİS semptomları sık; tanıda idrar antijeni. <b>Mycoplasma:</b> retrosternal ağrı, GİS semptomu yok; büllöz miringit, döküntü, hematolojik bulgular.",
+        "<b>Q ateşi (Coxiella):</b> kurumuş hayvan idrarı veya pastörize edilmemiş süt; endokardit ve hepatit yapabilir; doksisiklin veya kinolon; izolasyon gerekmez."
+      ]},
+      { h: "Tanı", items: [
+        "Dehidratasyon, HIV veya nötropenide grafi başlangıçta negatif olabilir; klinik ve radyolojik bulgular uyuşmayabilir.",
+        "Ayaktan hastada ek tetkik gerekmeyebilir; kan kültürü ayaktan hastada nadiren pozitiftir ve tedaviyi değiştirmez.",
+        "Kan kültürü önerilenler: yoğun bakım, lökopeni, kaviter lezyon, ağır karaciğer hastalığı, alkol kullanımı, aspleni. Legionella idrar antijeni: yoğun bakım, alkolik, son 2 haftada seyahat.",
+        "Prokalsitonin antibiyotik başlama kararında klinik değerlendirmeye üstünlük göstermemiştir; kesme kararında yardımcı olabilir.",
+        "BT: grafi negatifken klinik şüphe sürüyorsa, opasitenin nedenini ayırmak, komplikasyon (apse) ve fırsatçı enfeksiyonda."
+      ]},
+      { h: "Tedavi", items: [
+        "<b>Ayaktan:</b> makrolid ya da solunum florokinolonu; doksisiklin de kullanılabilir. Komorbiditesi olana ek tedavi gerekebilir. Miyastenia graviste florokinolon verilmez.",
+        "<b>Yatan:</b> aminopenisilin ya da sefalosporin + makrolid veya doksisiklin; ya da tek başına solunum florokinolonu. Makrolid veya doksisiklin monoterapisi yatan hastada kullanılmaz.",
+        "Çoğu hasta 3-5 günde iyileşir, yatanların çoğu 3 günde orala geçer; hastaların yarısı 30. günde hâlâ semptomatiktir."
+      ]},
+      { h: "Aspirasyon ve diğerleri", items: [
+        "Aspirasyon tek başına pnömoni değildir. Huzurevinde İYE'den sonra ikinci enfeksiyon nedeni; olay çoğunlukla görülmez.",
+        "Belirtiler saatler içinde: dispne, bronkospazm, hipoksi, düşük ateş. Apse veya yabancı cisim için BT gerekebilir.",
+        "Kan kültüründen sonra antibiyotik: klindamisin, karbapenem, ampisilin-sulbaktam veya moksifloksasin.",
+        "Az miktarda toksik olmayan materyalin tanıklı aspirasyonu: 1-2 saat gözlem, stabilse taburcu; belirtiler 24-48 saatte düzeliyorsa antibiyotik gerekmez. Toplumdan aspirasyon pnömonisi olanların çoğu yatırılır.",
+        "Enfeksiyöz olmayan infiltrasyon: antibiyotiğe yanıt yoksa düşün; ana belirti dispne; çoğu metilprednizolon 0,5-1 g IV ile akut tedavi edilir.",
+        "Alkolikte en sık etken yine pnömokok, Klebsiella ve Haemophilus önemli; diyabetikte S. aureus, gram negatif, mukor ve tüberküloz."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "pn1", card: "pnomoni", stem: "Sağlıklı erişkinde TKP'de ampirik tedavinin mutlaka kapsaması gereken iki ağır etken hangisidir?",
+      opts: ["Pseudomonas ve MRSA", "Pnömokok ve Legionella", "Klebsiella ve Haemophilus", "Mycoplasma ve Chlamydophila", "Virüsler ve anaeroplar"], ans: 1,
+      exp: "Sağlıklı erişkinde TKP'den sorumlu en ağır iki organizma pnömokok ve Legionella'dır; tedavinin amacı bu ikisini kapsamaktır.", ref: "Pnömoni sunumu" },
+    { id: "pn2", card: "pnomoni", stem: "Atipik etkenlerin beta-laktamlara yanıt vermemesinin nedeni hangisidir?",
+      opts: ["Beta-laktamaz üretmeleri", "Hücre duvarlarının olmaması veya hücre içi yerleşim", "Kapsülleri", "Biyofilm", "Efluks pompası"], ans: 1,
+      exp: "Atipik ajanların (Mycoplasma, Chlamydophila, Legionella) hücre duvarı olmadığı için beta-laktamlara yanıt yoktur; makrolid veya florokinolon kullanılır.", ref: "Pnömoni sunumu" },
+    { id: "pn3", card: "pnomoni", stem: "Yaz aylarında ishal, karın ağrısı ve yüksek ateşle gelen sigara içicisinde pnömoni. Tanıyı en hızlı destekleyen test hangisidir?",
+      opts: ["Soğuk aglütinin", "İdrarda Legionella antijeni", "Balgam gram boyası", "Prokalsitonin", "ASO"], ans: 1,
+      exp: "Legionella mevsimsellik göstermez, yazın öne çıkar ve GİS semptomları sıktır; tanıda üriner antijen testi kullanılır.", ref: "Pnömoni sunumu" },
+    { id: "pn4", card: "pnomoni", stem: "Genç erişkinde kuru öksürük, retrosternal ağrı, kulakta büllöz miringit ve yamalı infiltrasyon. En olası etken hangisidir?",
+      opts: ["Legionella", "Mycoplasma pneumoniae", "Pnömokok", "Klebsiella", "S. aureus"], ans: 1,
+      exp: "Mycoplasma retrosternal ağrıyla ilişkilidir, Legionella'nın aksine GİS semptomu yapmaz; büllöz miringit, döküntü, hematolojik bulgular görülebilir.", ref: "Pnömoni sunumu" },
+    { id: "pn5", card: "pnomoni", stem: "Yatan TKP hastasında kullanılmaması gereken rejim hangisidir?",
+      opts: ["Seftriakson + azitromisin", "Ampisilin + klaritromisin", "Levofloksasin monoterapisi", "Azitromisin monoterapisi", "Seftriakson + doksisiklin"], ans: 3,
+      exp: "Yatan hastada makrolid veya doksisiklin monoterapisi kullanılmaz; aminopenisilin/sefalosporin + makrolid/doksisiklin ya da solunum florokinolonu monoterapisi kullanılır.", ref: "Pnömoni sunumu" },
+    { id: "pn6", card: "pnomoni", stem: "Miyastenia gravisli ayaktan TKP hastasında hangi antibiyotik grubundan kaçınılmalıdır?",
+      opts: ["Makrolidler", "Florokinolonlar", "Tetrasiklinler", "Penisilinler", "Sefalosporinler"], ans: 1,
+      exp: "Sunumda miyastenia graviste florokinolon verilmemesi vurgulanır (kas güçsüzlüğünü artırır).", ref: "Pnömoni sunumu" },
+    { id: "pn7", card: "pnomoni", stem: "Dehidrate yaşlı hastada ateş, ral ve öksürük var ama akciğer grafisi temiz. Doğru yorum hangisidir?",
+      opts: ["Pnömoni dışlanır", "Dehidratasyonda grafi başlangıçta negatif olabilir; şüphe sürüyorsa BT veya tekrar grafi", "Yalnız bronşittir", "Antibiyotik verilmez", "Kalp yetmezliğidir"], ans: 1,
+      exp: "Dehidratasyon, HIV veya nötropenide pnömoni radyografik bulgu vermeyebilir; klinik-radyolojik uyum şart değildir. Negatif grafiye rağmen şüphede BT tanıyı doğrular.", ref: "Pnömoni sunumu" },
+    { id: "pn8", card: "pnomoni", stem: "Hangi TKP hastasında kan kültürü önerilmez?",
+      opts: ["Yoğun bakıma yatan", "Lökopenik", "Kaviter lezyonu olan", "Aspleni", "Komorbiditesi olmayan, ayaktan tedavi edilecek genç hasta"], ans: 4,
+      exp: "Ayaktan TKP'de kan kültürü pozitifliği düşüktür ve tedaviyi değiştirmez; yoğun bakım, lökopeni, kavite, ağır karaciğer hastalığı, alkol ve aspleni kültür endikasyonudur.", ref: "Pnömoni sunumu" },
+    { id: "pn9", card: "pnomoni", stem: "Prokalsitoninin pnömonideki yeri için hangisi doğrudur?",
+      opts: ["Antibiyotik başlama kararında klinik değerlendirmeden üstündür", "Başlama kararında fark göstermemiş, kesme kararında yardımcı olabilir", "Viral-bakteriyel ayrımında kesin tanı koydurur", "Her hastada zorunludur", "Mortaliteyi azaltır"], ans: 1,
+      exp: "Acilde prokalsitoninin klinik değerlendirmeye eklenmesi antibiyotik kullanımını veya sonucu değiştirmemiştir; tedaviyi kesme kararında yardımcı olabilir.", ref: "Pnömoni sunumu" },
+    { id: "pn10", card: "pnomoni", stem: "Alkolik hastada ani başlangıçlı ateş, titreme, göğüs ağrısı ve üst lobda lober infiltrasyon; apse gelişimi. Pnömokok dışında düşünülmesi gereken önemli etken hangisidir?",
+      opts: ["Mycoplasma", "Klebsiella", "Chlamydophila", "Coxiella", "Influenza"], ans: 1,
+      exp: "Klebsiella alkolik, yaşlı ve aspirasyon riskli hastada ani, ağır pnömoni yapar; apse gelişebilir. Alkolikte en sık etken yine pnömokoktur.", ref: "Pnömoni sunumu" },
+    { id: "pn11", card: "pnomoni", stem: "Pseudomonas pnömonisi için hangisi doğrudur?",
+      opts: ["Tipik TKP etkenidir", "Uzun yatış, geniş spektrum antibiyotik, yüksek doz steroid, yapısal akciğer hastalığı ve huzurevinde düşünülür", "Hafif seyirlidir", "Makrolidle tedavi edilir", "Yalnız çocuklarda görülür"], ans: 1,
+      exp: "Pseudomonas tipik TKP nedeni değildir; risk faktörleri olan hastada siyanoz ve bilinç bulanıklığıyla ağır pnömoni yapar.", ref: "Pnömoni sunumu" },
+    { id: "pn12", card: "pnomoni", stem: "Evde bakım alan, aspirasyon riskli hastada ampiyem, efüzyon ve çok odaklı infiltrasyon. Sağlık bakımı ilişkiliyse hangi etken mutlaka kapsanmalıdır?",
+      opts: ["Mycoplasma", "MRSA", "Legionella", "Chlamydophila", "Q ateşi"], ans: 1,
+      exp: "S. aureus kronik akciğer hastası, immünsüprese, evde bakım ve aspirasyon riskli hastada önemlidir; sağlık bakımı ilişkili pnömonide MRSA riski vardır.", ref: "Pnömoni sunumu" },
+    { id: "pn13", card: "pnomoni", stem: "Çiftlik işçisinde pnömoni, hepatit ve sonradan endokardit gelişiyor; pastörize edilmemiş süt öyküsü. Tedavi hangisidir?",
+      opts: ["Ampisilin", "Doksisiklin veya kinolon", "Seftriakson", "Vankomisin", "Oseltamivir"], ans: 1,
+      exp: "Q ateşi (Coxiella burnetii) kurumuş hayvan idrarı veya pastörize edilmemiş sütle bulaşır; doksisiklin veya kinolon birinci basamaktır, izolasyon gerekmez.", ref: "Pnömoni sunumu" },
+    { id: "pn14", card: "pnomoni", stem: "TKP hastasının yatış kararında en iyi çalışılmış ve önerilen skor hangisidir?",
+      opts: ["CURB-65", "Pnömoni Şiddet İndeksi (PSI)", "qSOFA", "Wells", "NEWS"], ans: 1,
+      exp: "Sunumda PSI en iyi çalışılmış ve önerilen sınıflama olarak verilir; en büyük yararı ayaktan tedavi edilebilecek hasta sayısını artırmaktır.", ref: "Pnömoni sunumu" },
+    { id: "pn15", card: "pnomoni", stem: "Huzurevinde yaşayan hastalarda aspirasyon pnömonisi için hangisi doğrudur?",
+      opts: ["Nadir bir enfeksiyondur", "İYE'den sonra ikinci sık enfeksiyondur; olay çoğu zaman görülmez", "Her zaman tanıklı aspirasyon vardır", "Antibiyotik gerekmez", "Grafi her zaman normaldir"], ans: 1,
+      exp: "Huzurevinde aspirasyon pnömonisi İYE'den sonra ikinci enfeksiyon nedeni ve transfer-ölümün önde gelen nedenidir; aspirasyon olayına tanık olunmayabilir.", ref: "Pnömoni sunumu" },
+    { id: "pn16", card: "pnomoni", stem: "Toplum kaynaklı aspirasyon pnömonisinde uygun antibiyotik hangisi değildir?",
+      opts: ["Klindamisin", "Ampisilin-sulbaktam", "Moksifloksasin", "Karbapenem", "Azitromisin monoterapisi"], ans: 4,
+      exp: "Klindamisin, karbapenem, ampisilin-sulbaktam ve moksifloksasin toplum kaynaklı aspirasyon pnömonisi için uygundur; antibiyotik kan kültüründen sonra başlanır.", ref: "Pnömoni sunumu" },
+    { id: "pn17", card: "pnomoni", stem: "Sağlıklı kişi az miktarda su aspire etti, öksürük var, vitaller normal. Yaklaşım hangisidir?",
+      opts: ["Yatış ve IV antibiyotik", "1-2 saat gözlem, stabilse uyarılarla taburcu; antibiyotik gerekmez", "Bronkoskopi", "Profilaktik steroid", "BT ve yatış"], ans: 1,
+      exp: "Az miktarda toksik olmayan materyal aspire eden sağlıklı kişi 1-2 saat gözlenir; belirtiler 24-48 saatte düzeliyorsa antibiyotik gerekmez.", ref: "Pnömoni sunumu" },
+    { id: "pn18", card: "pnomoni", stem: "Antibiyotiğe yanıtsız, enfeksiyon bulgusu olmayan dispneli hastada pulmoner infiltrasyon. Acil akut tedavide çoğu durumda kullanılan ilaç hangisidir?",
+      opts: ["Geniş spektrumlu antibiyotik eklemek", "Metilprednizolon 0,5-1 g IV", "Furosemid", "Antifungal", "Trombolitik"], ans: 1,
+      exp: "Enfeksiyöz olmayan infiltrasyonların çoğu metilprednizolon (0,5-1 g IV) gibi kortikosteroidlerle akut tedavi edilebilir; kesin tedavi nedene yöneliktir.", ref: "Pnömoni sunumu" },
+    { id: "pn19", card: "pnomoni", stem: "Pnömokok pnömonisinin hızla septik şok ve çoklu organ yetmezliğine ilerleme riski en yüksek hasta hangisidir?",
+      opts: ["Sağlıklı genç", "Asplenik hasta", "Hafif astımlı", "Sigara içmeyen yetişkin", "Gebe olmayan kadın"], ans: 1,
+      exp: "Asplenik, İBH, bağ dokusu hastalığı veya nakil nedeniyle immünsüpresif alan hastalarda pnömokok pnömonisi hızla septik şoka ilerleyebilir.", ref: "Pnömoni sunumu" },
+    { id: "pn20", card: "pnomoni", stem: "Pnömoni sonrası taburcu edilen hastaya iyileşme süreci için verilecek doğru bilgi hangisidir?",
+      opts: ["3 günde tamamen iyileşirsin", "Yarısı 30. günde hâlâ semptomatiktir; bazılarında 2-3 ay halsizlik ve hafif dispne sürebilir", "Semptom sürerse antibiyotik başarısızdır", "Grip aşısı önerilmez", "Sigara etkisizdir"], ans: 1,
+      exp: "Hastaların yaklaşık yarısı 30. günde hâlâ semptomatiktir; bir kısmında 2-3 ay göğüs ağrısı, halsizlik veya hafif dispne sürer. Sigara-alkol bırakma ve grip aşısı önerilir.", ref: "Pnömoni sunumu" }
+  ]
+});
 })();
