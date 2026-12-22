@@ -5548,4 +5548,463 @@ T({
       exp: "Egzersizde kas geçici şişer ve basınç yükselir; egzersiz bitince geçer ve kalıcı iskemi gelişmez. Ağrı istirahatle geçmiyorsa ya da orantısızsa akut kompartman sendromuna dönüşüp dönüşmediği sorgulanır.", ref: "Bacak yaralanmaları sunumu" }
   ]
 });
+
+  // 51-trakeo-peg.js
+T({
+  sources: {
+    TRAKEO: { name: "Acil tıp ders sunumu: acil serviste trakeostomili hasta", file: "ACİL SERVİS'TE TRAKEOSTOMİ'Lİ HASTA.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 },
+    PEG: { name: "Acil tıp ders sunumu: acil serviste PEG'li hasta", file: "ACİL SERVİSTE PEG'Lİ HASTA.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "trakeo-peg",
+    title: "Trakeostomili ve PEG'li hasta",
+    cat: "havayolu",
+    src: "TRAKEO",
+    checked: "22 Aralık 2026",
+    tags: "trakeostomi mukus tıkacı iç kanül dekanülasyon trakeoinnominat arter fistülü trakea stenozu trakeoözofageal fistül aspirasyon peg gastrostomi jejunostomi tüp tıkanması tüp çıkması kanal olgunlaşması gastrografin foley balon",
+    lead: "Trakeostomili hastada solunum sıkıntısında önce tıkaç: aspire et, iç kanülü değiştir. Çıkan kanülü zorlama; olmazsa stomayı kapatıp maskeyle solut ve ağızdan entübasyona hazırlan. Geç dönem kanamada trakeoinnominat fistül. PEG çıktıysa kanal kapanmadan birkaç saat içinde yeniden yerleştir.",
+    sections: [
+      { h: "Trakeostomi temel", items: [
+        "Endikasyonlar: üst havayolu tıkanıklığı (tümör, yabancı cisim, anafilaktik ödem); uzun süreli mekanik ventilasyon (>10 gün), ALS, MS, inme.",
+        "Erken komplikasyonlar (ilk 7 gün): en sık kanama (%3), enfeksiyon, istenmeden dekanülasyon, cilt altı amfizem, pnömotoraks, pnömomediasten, tıkanma, arka trakea duvarı perforasyonu, yanlış yerleşim.",
+        "Geç komplikasyonlar: en sık trakea stenozu (aşırı kaf basıncı), trakeomalazi, granülasyon dokusu, trakeoözofageal fistül, kronik enfeksiyon; nadir ama ölümcül trakeoinnominat arter fistülü (masif hemoptizi)."
+      ]},
+      { h: "Aspirasyon ve tıkaç", items: [
+        "Aspirasyon öncesi preoksijenasyon; sonda ilerletilir, döndürülerek ve vakumla geri çekilir.",
+        "Sonda kalınlığı kanül çapının yarısını geçmez; hasta 10-15 saniyeden uzun oksijensiz kalmaz.",
+        "Nemlendirilmemiş (kuru) oksijen ölümcül mukus tıkacına zemin hazırlar.",
+        "Tıkaçta aspire et; iç kanül varsa değiştirmek tıkanmayı çoğunlukla çözer. Açıklık sağlanınca balonla 3-4 kurtarıcı soluk."
+      ]},
+      { h: "Dekanülasyon", items: [
+        "Boyun ekstansiyona getirilir, stoma aydınlatılır; kılavuzla aynı ya da bir küçük kanül nazikçe yerleştirilir.",
+        "Başarısızsa zorlanmaz: stoma gazlı bezle kapatılır, balon-valf-maske ile solutulur, acil entübasyona hazırlanılır."
+      ]},
+      { h: "Kanama ve fistüller", items: [
+        "Erken dönem sızıntı genellikle masumdur (cerrahi alan, mukoza hasarı, aspirasyon travması): lokal bası, nemlendirme, aspirasyon basıncını düşürmek.",
+        "Geç dönem kanamada trakeoinnominat arter fistülü düşünülür. Kontrol: stomadan parmakla fistülü bastırmak, trakeostomi kafını ya da endotrakeal tüp kafını aşırı şişirmek, rijit bronkoskopla bası. Kan grubu ve cross, KVC/göğüs cerrahisi.",
+        "Trakeoözofageal fistül (arka duvar nekrozu): aspiratta mama ya da gıda, yerken boğulma ve öksürük, açıklanamayan tekrarlayan pnömoni. Oral ve tüple beslenme durdurulur, kaf şişirilir, baş 30-45 derece yukarıda.",
+        "Enfeksiyöz başvurular: aspirasyon pnömonisi, trakeit, sepsis, peristomal dermatit."
+      ]},
+      { h: "PEG ve beslenme tüpleri", items: [
+        "Sık minör sorunlar: pürülan akıntı (selülit ya da nekrotizan fasiit yoksa lokal bakım), stoma çevresinden sızıntı, tıkanma, yer değiştirme, kusma ve ishal. Granülom kanamasına gümüş nitrat.",
+        "Sızıntıda dış destek ayarlanır, tüp değiştirilir ya da kanal olgunsa 24-48 saat çıkarılır; cerrahi konsültasyon. Tüpten gastrografin verip grafi ya da BT ile yer doğrulanabilir.",
+        "Tıkanmayı önlemek için sık su ile yıkama ve ilaçları ezerek vermek; açmak için ılık su, karbonatlı sıvı ya da alkali pankreas enzimi.",
+        "Tüp çıktıysa kanal kapanmadan birkaç saat içinde yeniden yerleştirilir. Kanallar çoğunlukla 2-3 haftada olgunlaşır; olgunlaşmamış kanala tüp sokulmaz.",
+        "Tüp tipi bilinmiyorsa 16-18F gastrostomi tüpü ya da Foley ile başlanır; dirençle karşılaşınca işlem bırakılır. Kanalı açık tutmak için geçici olarak daha küçük tüp kullanılabilir.",
+        "Yerleştirme sonrası doğrulama: 20-30 mL gastrografin ve 1-2 dakika içinde grafide mide kıvrımları ya da ince barsak; USG'de tüp ucuna 10 mL salinle mideye geçiş; ya da gastrik sıvı pH'sı.",
+        "İç destekli tüp değişiminde iç destek endoskopik kesilir ya da distalden kesilip barsaktan geçmesine izin verilir; bu durumda 1 hafta sonra grafiyle geçiş doğrulanır, obstrüksiyon şüphesinde endoskopik çıkarma.",
+        "Jejunostomi tüpleri küçük (8-14F) ve dikilmediği için sık çıkar. Foley kullanılırsa balon asla şişirilmez; yaklaşık 20 cm ilerletilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "tp1", card: "trakeo-peg", stem: "Evde nemlendirilmemiş oksijen alan trakeostomili hasta ani solunum sıkıntısı ve desatürasyonla geliyor. İlk yapılması gereken hangisidir?",
+      opts: ["Hemen ağızdan entübasyon", "Aspirasyon ve iç kanülün değiştirilmesi", "Kanülü çıkarıp yenisini zorla takmak", "Nebül salbutamol", "Akciğer grafisi"], ans: 1,
+      exp: "Kuru oksijen ölümcül mukus tıkacına zemin hazırlar. Tıkaçta aspirasyon yapılır; iç kanül varsa değiştirilmesi tıkanmayı büyük ölçüde çözer. Açıklık sağlanınca 3-4 kurtarıcı soluk verilir.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp2", card: "trakeo-peg", stem: "Trakeostomiden aspirasyonda doğru uygulama hangisidir?",
+      opts: ["Sonda kanül çapına eşit olmalı", "Sonda kalınlığı kanül çapının yarısını geçmemeli ve hasta 10-15 saniyeden uzun oksijensiz kalmamalı", "Aspirasyon 30 saniye sürmeli", "Preoksijenasyon gerekmez", "Sonda ilerletilirken vakum yapılmalı"], ans: 1,
+      exp: "Preoksijenasyon sonrası sonda ilerletilir ve döndürülerek vakumla geri çekilir. Sonda kalınlığı kanül çapının yarısını geçmemeli, oksijensiz süre 10-15 saniyeyi aşmamalıdır.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp3", card: "trakeo-peg", stem: "Trakeostomi kanülü yerinden çıkmış hastada aynı boy kanül kılavuzla yerleştirilemedi. Sonraki adım hangisidir?",
+      opts: ["Daha büyük kanülle zorlamak", "Stomayı gazlı bezle kapatıp balon-valf-maske ile solutmak ve acil entübasyona hazırlanmak", "Kör olarak Foley sokmak", "Krikotirotomi", "Hastayı yalnız oksijenle izlemek"], ans: 1,
+      exp: "Boyun ekstansiyonda, stoma aydınlatılarak aynı ya da bir küçük kanül denenir. Başarısızsa zorlanmaz; stoma kapatılıp maskeyle solutulur ve entübasyon setleri hazırlanır.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp4", card: "trakeo-peg", stem: "Trakeostomisi 3 hafta önce açılmış hastada stomadan önce az miktarda parlak kırmızı kanama, ardından masif kanama başladı. En olası tanı ve ilk müdahale hangisidir?",
+      opts: ["Granülasyon dokusu; gümüş nitrat", "Trakeoinnominat arter fistülü; kafı aşırı şişirmek ya da stomadan parmakla bastırmak, kan grubu-cross ve acil cerrahi", "Trakeit; antibiyotik", "Mukoza travması; aspirasyon basıncını düşürmek", "Pnömoni; grafi"], ans: 1,
+      exp: "Geç dönem kanamada nadir ama ölümcül trakeoinnominat arter fistülü düşünülür. Parmakla fistül alanına bası, trakeostomi ya da endotrakeal tüp kafının aşırı şişirilmesi ve rijit bronkoskopla kompresyon yapılabilir; KVC/göğüs cerrahisi konsülte edilir.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp5", card: "trakeo-peg", stem: "Trakeostominin en sık erken ve en sık geç komplikasyonları hangileridir?",
+      opts: ["Erken: trakea stenozu; geç: kanama", "Erken: kanama; geç: aşırı kaf basıncına bağlı trakea stenozu", "Erken: trakeoözofageal fistül; geç: pnömotoraks", "Erken: granülasyon; geç: enfeksiyon", "Erken: dekanülasyon; geç: trakeoinnominat fistül"], ans: 1,
+      exp: "En yaygın erken komplikasyon kanamadır (%3); en sık geç komplikasyon aşırı kaf basıncına bağlı trakea stenozudur.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp6", card: "trakeo-peg", stem: "Trakeostomili hastada aspirasyonda mama artıkları geliyor, beslenirken öksürük krizleri ve tekrarlayan pnömoni öyküsü var. Tanı ve acil yaklaşım hangisidir?",
+      opts: ["Trakeit; antibiyotik ve beslenmeye devam", "Trakeoözofageal fistül; oral ve tüple beslenmeyi durdurmak, kafı şişirmek, baş 30-45 derece yukarı", "Mukus tıkacı; aspirasyon", "Trakea stenozu; dilatasyon", "Trakeoinnominat fistül; parmak basısı"], ans: 1,
+      exp: "Arka trakea duvarı nekrozuyla oluşan trakeoözofageal fistülde aspiratta gıda, yemek sırasında boğulma ve tekrarlayan enfeksiyon görülür. Beslenme durdurulur, kaf şişirilir ve baş yukarı pozisyon verilir.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp7", card: "trakeo-peg", stem: "Trakeostominin erken döneminde stoma çevresinden hafif kanama sızıntısı olan hastada uygun yaklaşım hangisidir?",
+      opts: ["Acil cerrahi", "Lokal bası, nemlendirme ve aspirasyon basıncını düşürmek", "Kafı aşırı şişirmek", "Rijit bronkoskopi", "Kanülü çıkarmak"], ans: 1,
+      exp: "Erken dönem sızıntılar çoğunlukla masumdur (cerrahi alan, mukoza tahribi, aspirasyon travması); lokal bası, nemlendirme ve aspirasyon basıncını düşürmek yeterli olabilir.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp8", card: "trakeo-peg", stem: "Trakeostomili hastayı taburcu ederken hangi durumda yeniden başvurması gerektiği söylenmelidir?",
+      opts: ["Yalnız kanül çıkarsa", "Sekresyonun renk değiştirmesi ya da pürülanlaşması, stoma çevresinde taze kan, ateş ve beslenirken öksürük krizi", "Yalnız ateş 40 °C üzerindeyse", "Sekresyon artınca evde aspirasyon yeterli, başvuru gerekmez", "Yalnız ses değişikliği"], ans: 1,
+      exp: "Sekresyon renginde değişiklik ve pürülan akıntı, stoma çevresinde taze kanlı balgam ya da kanama, ateş ve beslenme sırasında öksürük krizi başvuru nedenleridir.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp9", card: "trakeo-peg", stem: "Uzun süreli mekanik ventilasyon nedeniyle trakeostomi açılması için hangi süre eşik olarak kabul edilir?",
+      opts: [">2 gün", ">10 gün", ">30 gün", ">90 gün", "Süre önemsiz"], ans: 1,
+      exp: "Kronik endikasyonlar arasında 10 günü aşan mekanik ventilasyon, ALS, MS ve inme bulunur; acil endikasyon üst havayolu obstrüksiyonudur.", ref: "Trakeostomili hasta sunumu" },
+    { id: "tp10", card: "trakeo-peg", stem: "PEG tüpü 6 saat önce kazara çıkmış, 3 ay önce takılmış. Doğru yaklaşım hangisidir?",
+      opts: ["Ertesi gün gastroenteroloji polikliniğine yönlendirmek", "Kanal kapanmadan en kısa sürede yeni tüp (aynı tüp yoksa 16-18F gastrostomi ya da Foley) yerleştirip yerini doğrulamak", "Stomayı dikmek", "Yalnız pansuman", "Nazogastrik tüp ile beslemeye geçip PEG'i bırakmak"], ans: 1,
+      exp: "Kanal olgunsa (çoğu 2-3 haftada olgunlaşır) tüp kanalın kapanmasını önlemek için birkaç saat içinde yeniden yerleştirilmelidir. Tüp tipi bilinmiyorsa 16-18F gastrostomi ya da Foley ile başlanır, dirençte bırakılır.", ref: "PEG'li hasta sunumu" },
+    { id: "tp11", card: "trakeo-peg", stem: "PEG'i 10 gün önce takılan hastada tüp çıktı. Acil serviste hangisi doğrudur?",
+      opts: ["Foley ile körlemesine yerleştirilir", "Olgunlaşmamış kanala tüp yerleştirmeye çalışılmaz; konsültasyon", "Daha büyük tüple zorlanır", "Kanal 2 günde olgunlaştığı için yerleştirilir", "Stoma kendiliğinden kapanmaz, beklenir"], ans: 1,
+      exp: "Kanallar çoğunlukla 2-3 haftada olgunlaşır; olgunlaşmamış kanala tüp yerleştirilmeye çalışılmaz, yanlış yerleştirme riski vardır.", ref: "PEG'li hasta sunumu" },
+    { id: "tp12", card: "trakeo-peg", stem: "Gastrostomi kanalına Foley yerleştirildikten sonra yer doğrulaması için uygun yöntem hangisidir?",
+      opts: ["Yalnız dinleyerek hava verme", "20-30 mL gastrografin verip 1-2 dakika içinde grafi; mide kıvrımları ya da ince barsak görülmeli", "Yalnız tüpten kolay su verilebilmesi", "Doğrulama gerekmez", "Karın BT anjiyografi"], ans: 1,
+      exp: "Yerleştirme sonrası 20-30 mL gastrografin bolusu ve 1-2 dakika içinde grafi yapılır. USG'de tüp ucundan salinin mideye geçişi ya da gastrik sıvı pH'sı da yer doğrulamada kullanılabilir.", ref: "PEG'li hasta sunumu" },
+    { id: "tp13", card: "trakeo-peg", stem: "Jejunostomi tüpü çıkan hastada kanalı korumak için Foley kullanılacaksa hangisi doğrudur?",
+      opts: ["Balon gastrostomide olduğu gibi şişirilir", "Balon asla şişirilmez; jejunum hasarı ve obstrüksiyon yapabilir", "24F Foley tercih edilir", "Yalnız 2 cm ilerletilir", "Jejunostomi tüpleri hiç çıkmaz"], ans: 1,
+      exp: "Jejunostomi kanalları küçüktür (8-14F) ve tüpler dikilmediği için sık çıkar. Foley kullanılırsa balon şişirilmez; tüp yaklaşık 20 cm ilerletilir, olgun kanalda direnç olmaz.", ref: "PEG'li hasta sunumu" },
+    { id: "tp14", card: "trakeo-peg", stem: "Tıkanan PEG tüpünü açmak için önerilen yöntem hangisidir?",
+      opts: ["Kılavuz telle zorlamak", "Ilık su, karbonatlı sıvı ya da alkali pankreas enzimi", "Asit solüsyon", "Yüksek basınçlı enjektörle hava", "Tüpü kesmek"], ans: 1,
+      exp: "Tıkanıklık ılık su, karbonatlı sıvı ya da alkali pankreas enzimleriyle açılmaya çalışılır; açılmazsa tüp değiştirilir. Sık su ile yıkama ve ezilmiş ilaç tıkanmayı önler.", ref: "PEG'li hasta sunumu" },
+    { id: "tp15", card: "trakeo-peg", stem: "PEG stomasından pürülan akıntı olan, ateşi olmayan ve çevrede selülit bulgusu bulunmayan hastada yaklaşım hangisidir?",
+      opts: ["Acil cerrahi debridman", "Lokal cilt bakımı; sık görülen yabancı cisim reaksiyonudur", "IV geniş spektrumlu antibiyotik", "Tüpü hemen çıkarmak", "BT çekmek"], ans: 1,
+      exp: "Stomadan pürülan drenaj sıktır ve kateterle ilişkili yabancı cisim reaksiyonunu gösterir; selülit ya da nekrotizan fasiit yoksa lokal cilt bakımı sorunu giderir.", ref: "PEG'li hasta sunumu" },
+    { id: "tp16", card: "trakeo-peg", stem: "PEG stomasındaki granülom dokusundan kaynaklanan lokal kanamada uygun tedavi hangisidir?",
+      opts: ["Acil endoskopi", "Gümüş nitrat ile koterizasyon", "Tüpün çıkarılması", "Traneksamik asit IV", "Sistemik antikoagülanın kesilmesi şarttır"], ans: 1,
+      exp: "Granülom oluşumundan kaynaklanan lokal kanamalar gümüş nitrat ile tedavi edilebilir.", ref: "PEG'li hasta sunumu" },
+    { id: "tp17", card: "trakeo-peg", stem: "PEG çevresinden mide içeriği sızan hastada yönetim seçeneklerinden biri DEĞİLDİR?",
+      opts: ["Tüpü yavaşça geri çekip dış desteği ayarlamak", "Tüpü değiştirmek", "Kanal olgunsa iyileşme için tüpü 24-48 saat çıkarmak", "Sızıntıyı durdurmak için daha büyük tüpe geçmek", "Cerrahi konsültasyon"], ans: 3,
+      exp: "Sızıntıda dış destek ayarlanır, tüp değiştirilir ya da kanal olgunsa 24-48 saat çıkarılarak iyileşmeye izin verilir; cerrahi konsültasyon istenir. Daha büyük tüp sızıntı yönetim stratejisi olarak verilmez.", ref: "PEG'li hasta sunumu" },
+    { id: "tp18", card: "trakeo-peg", stem: "İç destekli PEG tüpü distalden kesilip iç parçasının barsaktan geçmesine izin verildi. Sonraki izlem hangisidir?",
+      opts: ["İzlem gerekmez", "1 hafta sonra ayakta direkt karın grafisiyle geçişin doğrulanması; obstrüksiyon şüphesinde endoskopik çıkarma tercih edilir", "Hemen kolonoskopi", "Günlük BT", "Laksatif ve taburcu, kontrol yok"], ans: 1,
+      exp: "Tüp kesilirse içerdeki bileşenin geçişini doğrulamak için 1 hafta sonra grafi çekilir; şüpheli ya da olası obstrüksiyonda endoskopik çıkarma tercih edilir.", ref: "PEG'li hasta sunumu" },
+    { id: "tp19", card: "trakeo-peg", stem: "PEG ile beslenen hastada kusma ve ishal gelişmesini önlemek için ne yapılabilir?",
+      opts: ["Beslenme hızını artırmak", "Beslenme miktarını azaltmak ya da beslenmeyi seyreltmek", "Tüpü büyütmek", "Antibiyotik vermek", "Bolus beslemeye geçmek"], ans: 1,
+      exp: "Beslenme miktarı azaltılarak ya da seyreltilerek kusma ve ishal engellenebilir.", ref: "PEG'li hasta sunumu" },
+    { id: "tp20", card: "trakeo-peg", stem: "Tipi bilinmeyen, çıkmış bir beslenme tüpü için hangisi doğrudur?",
+      opts: ["Karın duvarındaki yerine bakarak gastrostomi ve jejunostomi kesin ayrılır", "Karın duvarındaki yer güvenilir ayrım sağlamaz; mümkünse eski kayıtlara ulaşılır, gastrostomi tüpleri genelde daha büyüktür", "Her zaman jejunostomi kabul edilir", "Tüp yerleştirilmez", "Her zaman 24F tüp konur"], ans: 1,
+      exp: "Kanalın gastrostomi mi jejunostomi mi olduğunu karın duvarındaki konum net ayırmaz; gastrostomi tüpü genelde daha büyüktür, hasta kayıtlarına ulaşılmaya çalışılır. Önce hastanın tüpü tanımlanır, aynı tüp varsa değişim genellikle mümkündür.", ref: "PEG'li hasta sunumu" }
+  ]
+});
+
+  // 52-transplant.js
+T({
+  sources: {
+    TRANSP: { name: "Acil tıp ders sunumu: transplant hastası", file: "Transplant Hastası.pptx", ref: "Klinik ders sunumu (asistan klasörü), 2025", year: 2025 }
+  },
+  card: {
+    id: "transplant",
+    title: "Transplant hastası",
+    cat: "enf",
+    src: "TRANSP",
+    checked: "22 Aralık 2026",
+    tags: "organ nakli immünsüpresyon kalsinörin inhibitörü takrolimus siklosporin sirolimus rejeksiyon fırsatçı enfeksiyon cmv graft versus host transfüzyon ilişkili gvh ışınlanmış kan ptld böbrek nakli rezistif indeks karaciğer nakli biliyer kalp nakli denervasyon adenozin yarım doz akciğer nakli",
+    lead: "Nakilli hasta ömür boyu immünsüpresedir: en sık sorun enfeksiyondur ve ateş ile lökositoz olmayabilir. Enfeksiyonla rejeksiyon aynı tabloyu verir, ikisi birlikte de olabilir. İlaç etkileşimlerine dikkat ve hastanın nakil ekibine ulaş.",
+    sections: [
+      { h: "Genel", items: [
+        "Acil başvuru nedenleri: enfeksiyon (%39), enfeksiyon dışı GİS/GÜS (%15), dehidratasyon (%15), elektrolit bozukluğu (%10), kardiyopulmoner (%10), rejeksiyon (%6).",
+        "İmmünsüpresif ilaçlar metabolik sendrom, yeni diyabet, koroner arter hastalığı ve malignite riskini artırır. Çoğu hasta 2-3 ilaç kullanır.",
+        "Nakil hekimine ulaşılır; görüntüleme, tedavi ve taburculuk kararı nakil ekibiyle verilir."
+      ]},
+      { h: "Enfeksiyon", items: [
+        "İlk yılda %25-80; en sık idrar yolu enfeksiyonu. En sık semptom ateş, ama enfekte hastaların yarısında yok; düşük ateş ve hafif lökositoz bile agresif araştırılır.",
+        "Zaman çizelgesi: ilk ay hastane kaynaklı, cerrahi alan ve donör organ kaynaklı; 1-6 ay fırsatçı (CMV, HSV, VZV, EBV, mantar); 6 aydan sonra toplum kökenli.",
+        "Böbrek naklinde ilk 6 hafta üreteral stent bulunur. Nakilli böbrekte İYE'ye en az iki antibiyotik başlanır.",
+        "Odak yoksa idrar ve kan kültürü, akciğer grafisi, laktat; gerekirse CMV PCR ve viral panel. Akciğer grafisi negatif ve şüphe varsa toraks BT."
+      ]},
+      { h: "Rejeksiyon ve ilaçlar", items: [
+        "Hiperakut dakikalar-saatler, akut ilk 6 ay, kronik aylar-yıllar sonra.",
+        "Kalsinörin inhibitörleri ve sirolimus düzeyini artıranlar (kalsiyum kanal blokerleri, amiodaron, makrolidler): nefrotoksisite.",
+        "Düzeyi düşürenler (fenobarbital, fenitoin, karbamazepin, rifampin, izoniazid): akut rejeksiyon.",
+        "Kalsinörin inhibitörü ve statin birlikte: rabdomiyoliz."
+      ]},
+      { h: "Graft versus host hastalığı", items: [
+        "Allojenik kök hücre nakillerinin yarısında; ince barsak ve karaciğer naklinde ve ışınlanmamış kan transfüzyonunda da görülür.",
+        "Akut (ilk 100 gün): en sık döküntü (avuç içi ve ayak tabanından başlayan, kaşıntılı-ağrılı, büllöz olabilir), ikinci sık ishal; karaciğerde sarılık ve hepatit.",
+        "Tedavi: sıvı ve ışınlanmış kan ürünü, metilprednizolon ya da prednizon 1-2 mg/kg/gün, immünsüpresif doz ayarı. Yaklaşık yarısı kronikleşir.",
+        "Kronik (100 günden sonra) otoimmün hastalıkları taklit eder.",
+        "Transfüzyon ilişkili GVH neredeyse her zaman ölümcüldür: immünsüprese hastaya ışınlanmış kan ürünü."
+      ]},
+      { h: "Organa özgü", items: [
+        "Nakil sonrası lenfoproliferatif hastalık: iki tepeli (ilk 2 yıl ve 5-15 yıl); en düşük risk böbrek naklinde.",
+        "Böbrek nakli: ateş, idrar azalması, ödem, greft bölgesinde ağrı, hipertansiyon. Kreatininde %20 artış greft disfonksiyonudur. Piyüri rejeksiyonu düşündürebilir; ilaç düzeyi bakılır.",
+        "Böbrek greftinde USG üriner obstrüksiyonda en iyisi; vasküler sorun, hematom, abse ve idrar kaçağını gösterir. Rezistif indeks normal 0,5-0,7; 0,9 ve üzeri artmış.",
+        "Karaciğer nakli: en sık ateş ve karın ağrısı. Rejeksiyonda önce ALP ve bilirubin, sonra AST-ALT yükselir. Biliyer komplikasyon %4-25: erken dönemde kaçak, sonra darlık; ERCP ile tanı ve tedavi.",
+        "Kalp nakli: denerve kalp. Koroner vaskülopati çoğunlukla ağrısız; terleme, dispne, senkop MI belirtisi olabilir. Bradikardide atropin etkisiz, adrenalin ya da transkütan pacing. En sık disritmi VES; AF ya da flutter rejeksiyonla ilişkili olabilir. SVT'de vagal manevra etkisiz, adenozin yarım doz (3 mg). Kalsiyum kanal blokerinden kaçınılır.",
+        "Akciğer nakli: ateş, öksürük, dispne; rejeksiyon en çok ilk yılda. Pulmoner ven trombozu erken, pulmoner arter darlığı her dönemde."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "tn1", card: "transplant", stem: "Böbrek nakli olan, takrolimus ve mikofenolat kullanan hastada 37,4 °C ateş, halsizlik ve lökosit 11.000 var. Yaklaşım hangisidir?",
+      opts: ["Ateş düşük, viral enfeksiyon kabul edip taburcu", "İmmünsüpresyon nedeniyle enfeksiyon agresif araştırılır; ateş ve lökositoz baskılanmış olabilir", "Yalnız parasetamol", "İmmünsüpresifleri kesip izlem", "Steroid pulse başlamak"], ans: 1,
+      exp: "Nakil sonrası enfekte hastaların yarısında ateş yoktur; ilaç etkisi yanıtı baskılar. Hafif ateş ve lökositoz bile yüksek şüpheyle agresif araştırılmalıdır.", ref: "Transplant hastası sunumu" },
+    { id: "tn2", card: "transplant", stem: "Böbrek naklinden 3 ay sonra ateş, lökopeni ve hepatit tablosuyla gelen hastada öncelikle düşünülmesi gereken enfeksiyon grubu hangisidir?",
+      opts: ["Toplum kökenli pnömokok", "Fırsatçı enfeksiyonlar (CMV başta olmak üzere)", "Cerrahi alan enfeksiyonu yalnız", "Donör kaynaklı enfeksiyon", "Hastane kaynaklı MRSA"], ans: 1,
+      exp: "1-6. aylarda fırsatçı enfeksiyonlar (CMV, HSV, VZV, EBV, mantar) öne çıkar. İlk ay hastane, cerrahi alan ve donör kaynaklı; 6 aydan sonra toplum kökenli enfeksiyonlar baskındır.", ref: "Transplant hastası sunumu" },
+    { id: "tn3", card: "transplant", stem: "Nakilli hastalarda en sık görülen enfeksiyon hangisidir?",
+      opts: ["Pnömoni", "İdrar yolu enfeksiyonu", "Menenjit", "Endokardit", "Gastroenterit"], ans: 1,
+      exp: "Nakil sonrası tipik olarak en sık görülen enfeksiyon İYE'dir; böbrek naklinde ilk 6 hafta üreteral stent bulunur.", ref: "Transplant hastası sunumu" },
+    { id: "tn4", card: "transplant", stem: "Siklosporin kullanan böbrek nakilli hastaya pnömoni için klaritromisin başlandı; birkaç gün sonra kreatinin yükseldi. Mekanizma hangisidir?",
+      opts: ["Klaritromisinin doğrudan böbrek toksisitesi", "Makrolidin kalsinörin inhibitörü düzeyini artırması ve nefrotoksisite", "Akut rejeksiyon nedeniyle ilaç düzeyinin düşmesi", "Pnömoniye bağlı prerenal ABY", "Statin etkileşimi"], ans: 1,
+      exp: "Kalsiyum kanal blokerleri, amiodaron ve makrolidler kalsinörin inhibitörü ve sirolimus düzeyini artırarak nefrotoksisiteye yol açar.", ref: "Transplant hastası sunumu" },
+    { id: "tn5", card: "transplant", stem: "Takrolimus kullanan karaciğer nakilli hastaya tüberküloz nedeniyle rifampin başlandı. Beklenen risk hangisidir?",
+      opts: ["Takrolimus toksisitesi", "İlaç düzeyinin düşmesi ve akut rejeksiyon", "Rabdomiyoliz", "Hiperkalemi", "QT kısalması"], ans: 1,
+      exp: "Fenobarbital, fenitoin, karbamazepin, rifampin ve izoniazid immünsüpresif metabolizmasını artırır; düzey düşer ve akut rejeksiyon gelişebilir.", ref: "Transplant hastası sunumu" },
+    { id: "tn6", card: "transplant", stem: "Siklosporin kullanan hastaya yüksek doz statin başlandıktan sonra kas ağrısı ve koyu idrar gelişti. Olası tanı hangisidir?",
+      opts: ["Akut rejeksiyon", "Kalsinörin inhibitörü ve statin etkileşimine bağlı rabdomiyoliz", "CMV miyoziti", "GVH", "Hipokalemik paralizi"], ans: 1,
+      exp: "Kalsinörin inhibitörü ile statin birlikte kullanımı rabdomiyolize neden olabilir.", ref: "Transplant hastası sunumu" },
+    { id: "tn7", card: "transplant", stem: "Allojenik kök hücre naklinden 40 gün sonra avuç içi ve ayak tabanından başlayıp yayılan kaşıntılı döküntü, ishal ve sarılık gelişen hastada tanı ve ilk tedavi hangisidir?",
+      opts: ["İlaç reaksiyonu; antihistaminik", "Akut graft versus host hastalığı; sıvı-ışınlanmış kan ürünü desteği ve 1-2 mg/kg/gün steroid", "CMV hepatiti; gansiklovir", "Kronik GVH; fototerapi", "Viral ekzantem; izlem"], ans: 1,
+      exp: "Akut GVH ilk 100 günde deri (en sık döküntü), GİS (ikinci sık, ishal) ve karaciğeri tutar. Tedavi sıvı ve ışınlanmış kan ürünü desteği, metilprednizolon ya da prednizon 1-2 mg/kg/gün ve immünsüpresif doz ayarıdır.", ref: "Transplant hastası sunumu" },
+    { id: "tn8", card: "transplant", stem: "Kemoterapi alan immünsüprese hastaya transfüzyon gerekecek. Transfüzyon ilişkili GVH'yi önlemek için ne yapılmalıdır?",
+      opts: ["Lökosit filtresi yeterlidir, ek işlem gerekmez", "Kan ürünleri ışınlanmalıdır", "Taze tam kan verilir", "Premedikasyon yeterlidir", "Plazma değişimi"], ans: 1,
+      exp: "Transfüze edilen immünokompetan T lenfositler tutunup çoğalırsa transfüzyon ilişkili GVH gelişir ve neredeyse her zaman ölümcüldür; kan ürünleri ışınlanmalıdır.", ref: "Transplant hastası sunumu" },
+    { id: "tn9", card: "transplant", stem: "Akut ve kronik GVH ayrımında kullanılan zaman sınırı hangisidir?",
+      opts: ["30 gün", "100 gün", "6 ay", "1 yıl", "2 yıl"], ans: 1,
+      exp: "Akut GVH ilk 100 günde, kronik GVH 100 günden sonra görülür; kronik tablo otoimmün hastalıklara benzer.", ref: "Transplant hastası sunumu" },
+    { id: "tn10", card: "transplant", stem: "Nakil sonrası lenfoproliferatif hastalıkla ilgili hangisi doğrudur?",
+      opts: ["Yalnız ilk ayda görülür", "İki tepelidir (ilk 2 yıl ve 5-15 yıl); en düşük risk böbrek naklindedir", "En yüksek risk böbrek naklindedir", "Prognozu çok iyidir", "Yalnız kök hücre naklinde görülür"], ans: 1,
+      exp: "PTLD solid organ ve allojenik kök hücre nakli sonrası görülür, iki tepeli dağılım gösterir, sonuçları kötüdür ve en düşük risk böbrek naklindedir.", ref: "Transplant hastası sunumu" },
+    { id: "tn11", card: "transplant", stem: "Böbrek nakilli hastada idrar yolu enfeksiyonu saptandı. Antibiyotik yaklaşımı hangisidir?",
+      opts: ["Tek oral antibiyotik ve taburcu", "En az iki antibiyotikle tedavi başlanır", "Antibiyotik verilmez, immünsüpresif azaltılır", "Yalnız kültür sonucu beklenir", "Yalnız fosfomisin tek doz"], ans: 1,
+      exp: "Nakilli böbrekte İYE için en az iki antibiyotik başlanması önerilir; idrar ve kan kültürü alınır.", ref: "Transplant hastası sunumu" },
+    { id: "tn12", card: "transplant", stem: "Böbrek nakilli hastada idrar çıkışı azaldı ve kreatinin 1,0'dan 1,3'e yükseldi. İlk görüntüleme ve olası bulgular için hangisi doğrudur?",
+      opts: ["BT anjiyo ilk tercih", "Greft USG; üriner obstrüksiyonda en iyi yöntem, rezistif indeks 0,9 ve üzeri artmış kabul edilir", "MR anjiyo her zaman güvenli", "Görüntüleme gerekmez", "Yalnız sintigrafi"], ans: 1,
+      exp: "Kreatininde %20 artış greft disfonksiyonudur. USG üriner obstrüksiyonda en iyisidir ve vasküler sorunları, hematomu, abseyi gösterir; rezistif indeks normal 0,5-0,7, 0,9 ve üzeri artmıştır.", ref: "Transplant hastası sunumu" },
+    { id: "tn13", card: "transplant", stem: "Böbrek nakli olan hastada greft disfonksiyonu tanımı hangisidir?",
+      opts: ["Kreatininde %5 artış", "Kreatininde %20 artış", "Kreatinin >4 mg/dL", "Yalnız oligüri", "Proteinüri varlığı"], ans: 1,
+      exp: "Kreatininde %20 artış (örneğin 1,0'dan 1,2'ye) greft disfonksiyonunu gösterir; nedenler mekanik, vasküler, enfeksiyon, rejeksiyon ve nefrotoksik ilaçlardır.", ref: "Transplant hastası sunumu" },
+    { id: "tn14", card: "transplant", stem: "Karaciğer naklinden 2 ay sonra hastada ALP ve bilirubin yükselmeye başladı, transaminazlar henüz normal. Hangisi düşünülmelidir?",
+      opts: ["Bu tablo rejeksiyonu dışlar", "Erken rejeksiyon olabilir; önce ALP-bilirubin, sonra AST-ALT yükselir, biyopsi gerekebilir", "Yalnız ilaç toksisitesi", "Normal iyileşme", "Kesin biliyer kaçak"], ans: 1,
+      exp: "Karaciğer nakli rejeksiyonunda erken dönemde ALP ve bilirubin artışını AST ve ALT artışı izler; tanı biyopsiyle konur. Biliyer komplikasyonlar da benzer kolestatik tablo yapabilir.", ref: "Transplant hastası sunumu" },
+    { id: "tn15", card: "transplant", stem: "Karaciğer nakilli hastada sağ üst kadran ağrısı, ateş ve sarılık var. Biliyer komplikasyonun zamanlaması ve tedavisi için hangisi doğrudur?",
+      opts: ["Erken dönemde darlık, geç dönemde kaçak; cerrahi", "Erken dönemde kaçak, sonra darlık; ERCP ile stent ve biloma drenajı, antibiyotik", "Biliyer komplikasyon görülmez", "Yalnız antibiyotik yeterli", "Yalnız ursodeoksikolik asit"], ans: 1,
+      exp: "Biliyer komplikasyonlar %4-25 sıklıktadır: erken dönemde kaçak, sonra darlık. ERCP ile tanı ve stent tedavisi, biloma boşaltılması ve antibiyotik uygulanır.", ref: "Transplant hastası sunumu" },
+    { id: "tn16", card: "transplant", stem: "Kalp nakilli hastada semptomatik bradikardi var. Hangi tedavi etkisizdir?",
+      opts: ["Adrenalin", "Atropin", "Transkütan pacing", "İzoproterenol infüzyonu", "Dopamin"], ans: 1,
+      exp: "Nakil sırasında otonom sinirler kesildiği için vagal tonus yoktur; atropin işe yaramaz. Adrenalin ile hızlandırılabilir, acil durumda transkütan pacing uygulanır.", ref: "Transplant hastası sunumu" },
+    { id: "tn17", card: "transplant", stem: "Kalp nakilli hastada dar QRS'li düzenli taşikardi (SVT) var. Doğru yaklaşım hangisidir?",
+      opts: ["Vagal manevra ve 6 mg adenozin", "Vagal manevra etkisizdir; adenozin yarım dozda (3 mg)", "Verapamil", "12 mg adenozin", "Diltiazem infüzyonu"], ans: 1,
+      exp: "Denerve kalpte vagal manevralar etkisizdir; adenozine duyarlılık arttığından doz yarıya (3 mg IV) indirilir. Kalsiyum kanal blokerlerinden kaçınılır.", ref: "Transplant hastası sunumu" },
+    { id: "tn18", card: "transplant", stem: "Kalp nakilli hastada yeni başlayan atriyal flutter hangi durumla ilişkili olabilir?",
+      opts: ["Normal postoperatif bulgu", "Rejeksiyon", "Hipotiroidi", "Digoksin toksisitesi", "Hiperkalsemi"], ans: 1,
+      exp: "Kalp naklinde disritmiler sıktır; en sık VES görülür. Atriyal flutter ya da AF rejeksiyonla ilişkili olabilir.", ref: "Transplant hastası sunumu" },
+    { id: "tn19", card: "transplant", stem: "Kalp nakilli hastada miyokard enfarktüsünün tanınmasının zor olmasının nedeni hangisidir?",
+      opts: ["Troponin yükselmez", "Denervasyon nedeniyle göğüs ağrısı olmayabilir; terleme, dispne, senkop, bulantı-kusma tek belirti olabilir", "EKG değişikliği hiç olmaz", "Koroner hastalık gelişmez", "Ağrı her zaman sırta yayılır"], ans: 1,
+      exp: "Nakil kalbinde koroner vaskülopati hastaların %30-70'inde gelişir ve çoğu asemptomatiktir; denervasyon nedeniyle göğüs ağrısı olmayabilir.", ref: "Transplant hastası sunumu" },
+    { id: "tn20", card: "transplant", stem: "Nakilli hastada enfeksiyon ve rejeksiyon birlikte düşünülüyorsa doğru yaklaşım hangisidir?",
+      opts: ["Yalnız rejeksiyon tedavi edilir", "İkisi birlikte olabilir ve birlikte tedavi edilir; nakil ekibiyle görüşülür", "Önce kültür sonucu beklenir, tedavi ertelenir", "İmmünsüpresifler tamamen kesilir", "Yalnız antibiyotik verilir"], ans: 1,
+      exp: "Rejeksiyon ya da GVH ile enfeksiyon benzer bulgular verir ve ikisi birlikte olabilir; birlikte tedavi edilmelidir. Hastanın nakil hekimine ulaşılır.", ref: "Transplant hastası sunumu" }
+  ]
+});
+
+  // 53-ako.js
+T({
+  sources: {
+    AKO: { name: "Acil tıp ders sunumu: ani kardiyak ölüm", file: "Ani Kardiyak Ölüm.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "ani-kardiyak-olum",
+    title: "Ani kardiyak ölüm",
+    cat: "kardiyo",
+    src: "AKO",
+    checked: "22 Aralık 2026",
+    tags: "ani kardiyak ölüm koroner arter hastalığı ejeksiyon fraksiyonu icd hipertrofik kardiyomiyopati arvc brugada erken repolarizasyon uzun qt kısa qt jervell lange nielsen romano ward cpvt koroner anomali aort stenozu nabızsız elektriksel aktivite asistoli kamu erişimli defibrilasyon",
+    lead: "Ani kardiyak ölümün %80'i koroner arter hastalığına bağlıdır ve çoğunda daha önce tanı yoktur. EF ≤%35 ICD adayıdır, ama ölümlerin yarısı normal EF'li hastadadır. Gençte senkop ya da ailede genç ani ölüm varsa EKG'de Brugada, uzun-kısa QT, erken repolarizasyon ve ARVC aranır.",
+    sections: [
+      { h: "Epidemiyoloji ve nedenler", items: [
+        "Çoğu evde olur; kamusal alanda olanlarda başlangıç ritmi daha sık VF ve sağkalım daha yüksek. Düşük sosyoekonomik düzeyde %30-80 daha sık.",
+        "Uyanmayı izleyen ilk saatlerde sık (sempatik artış); beta bloker koroner hastalıkta, MI sonrası ve düşük EF'de ani ölümü azaltır.",
+        "Nedenler: koroner arter hastalığı %80, kardiyomiyopatiler %10-15, diğerleri (kanalopatiler, kapak, doğuştan) %5-10.",
+        "Başlangıç ritmi çoğunlukla VF'dir, ancak geç ulaşıldığından arrestlerin yalnız %23'ünde VF görülür."
+      ]},
+      { h: "Sol ventrikül ve kardiyomiyopatiler", items: [
+        "Düşük EF en iyi öngörücü; EF ≤%35 primer ICD adayı. Ani ölümlerin %50'si normal sol ventrikül işlevli hastalardadır.",
+        "NYHA sınıf 2-3 kalp yetmezliğinde ani ölüm pompa yetmezliği ölümünden sık; sınıf 4'te pompa yetmezliği daha sık.",
+        "Hipertrofik KMP: dilatasyonsuz açıklanamayan sol ventrikül hipertrofisi; yıllık %1 ani ölüm riski, genç sporcularda en sık ani ölüm nedeni (yaklaşık üçte biri). ICD: VF, anlamlı ya da sürekli olmayan VT, birinci derece yakında ani ölüm, açıklanamayan senkop, duvar kalınlığı ≥30 mm, egzersizde anormal kan basıncı yanıtı.",
+        "ARVC: sağ ventrikül kaynaklı, sol dal bloğu morfolojili VT, senkop; EKG'de sağ prekordiyal T negatifliği. Beta bloker ve antiaritmikler çoğu zaman yetmez: ICD."
+      ]},
+      { h: "Doğuştan ve kapak", items: [
+        "En sık koroner anomali: sol ana koronerin aorta ile pulmoner arter arasında seyri; egzersizde bası, iskemi ve ani ölüm.",
+        "Ciddi aort stenozu: eforla dispne, iskemi, senkop, ani ölüm; sternum sağ üstünden boyuna yayılan sert, geç tepe yapan sistolik üfürüm."
+      ]},
+      { h: "Kanalopatiler", items: [
+        "Ani aritmik ölüm sendromu: genç erkek, uyku ya da istirahatte, otopsi normal; çoğu karakteristik EKG ile tanınır. Birinci derece akrabaların yaklaşık yarısında saptanabilir.",
+        "Brugada: çoğunlukla erkek, otozomal dominant, sodyum kanalı; V1-V3'te belirgin J dalgasıyla aşağı eğimli ST yükselmesi (sağ dal bloğuna benzer). Güneydoğu Asya'da sık. Sodyum kanal blokerleri ve beta bloker ST yükselmesini artırır, izoproterenol ve hafif egzersiz azaltır. Tedavi ICD.",
+        "Erken repolarizasyon: erişkinlerin %1-2'si, sporcularda %10'a kadar; J benzeri çentik ve yukarı eğimli ST, aVR'de karşılık gelen çökme. Açıklanamayan senkop ya da ailede genç ani ölümde kardiyoloji.",
+        "Uzun QT (normal QTc 0,35-0,44 s): senkop, torsade, VF. Jervell-Lange-Nielsen otozomal resesif ve sağırlıkla; Romano-Ward otozomal dominant, sağırlık yok. Kazanılmış: hipokalemi, hipomagnezemi, hipokalsemi, anoreksi, iskemi, SSS olayı, levofloksasin, terfenadin-ketokonazol, bazı antipsikotik ve antiaritmikler. Beta bloker; buna rağmen senkop, torsade ya da VF varsa ICD.",
+        "Kısa QT: QTc <0,34 s; hiperkalsemi, hiperkalemi, asidoz, iskemi, vagal tonus artışı da yapar. AF dahil atriyal aritmi, senkop, polimorfik VT. Senkop ve ciddi ventriküler aritmide ICD.",
+        "KPVT: egzersiz ve stresle VT ve senkop, çocukluk ve erken erişkinlik; EKG çoğunlukla normal ama açıklanamayan sinüs bradikardisi sık. Hastaların yarısı tanıya kadar epilepsi diye izlenir. Beta bloker, tekrarlayan senkopta ICD."
+      ]},
+      { h: "Önleme ve resüsitasyon", items: [
+        "Prodrom yaygın ama özgül değil: göğüs rahatsızlığı, nefes darlığı, kendini iyi hissetmeme. Hiçbir risk testi yeterince duyarlı ve özgül değil.",
+        "Güçlü sınıf 1C antiaritmikler (enkainid, flekainid, morisizin) proaritmik etkiyle kardiyak ölümü artırmıştır. ICD yüksek riskli ve VF/VT'den kurtarılmış hastada mortaliteyi azaltır.",
+        "Kamusal alanda OED eğitimi almış gönüllüler, yalnız KPR yapanlara göre taburculuğu iki katına çıkarmıştır.",
+        "VF/nabızsız VT'de sağkalım zamanla ters orantılı; başlangıç ritmi VF/VT değilse sağkalım çoğu seride <%5.",
+        "Monitörde düz çizgide başka derivasyona geç (ince VF'yi kaçırma); varsa USG kullan.",
+        "NEA nedenleri: hipovolemi, tansiyon pnömotoraks, tamponad, PE, iskemi, toksinler (beta bloker, KKB, TSA), hipoksi, asidoz, otoPEEP, hipotermi, hiperkalemi; psödo-NEA'yı ayırt et."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ks1", card: "ani-kardiyak-olum", stem: "Ani kardiyak ölümün en sık nedeni ve oranı hangisidir?",
+      opts: ["Kardiyomiyopatiler, %50", "Koroner arter hastalığı, yaklaşık %80; çoğunda önceden tanı yok", "Kanalopatiler, %30", "Kapak hastalığı, %20", "Miyokardit, %40"], ans: 1,
+      exp: "Ani kardiyak ölümün yaklaşık %80'i koroner arter hastalığına, %10-15'i kardiyomiyopatilere, %5-10'u kanalopati, kapak ve doğuştan hastalıklara bağlıdır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks2", card: "ani-kardiyak-olum", stem: "Ani kardiyak ölüm için en iyi öngörücü risk faktörü ve primer ICD eşiği hangisidir?",
+      opts: ["LDL; >190 mg/dL", "Düşük ejeksiyon fraksiyonu; EF ≤%35", "QRS genişliği; >100 ms", "Yaş; >75", "Sol atriyum çapı"], ans: 1,
+      exp: "Düşük EF ani kardiyak ölümün en iyi öngörücüsüdür; EF ≤%35 primer ICD adayıdır. Yine de ani ölümlerin yarısı normal sol ventrikül işlevli hastalarda olur.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks3", card: "ani-kardiyak-olum", stem: "NYHA sınıf 2-3 ve sınıf 4 kalp yetmezliğinde ölüm biçimi için hangisi doğrudur?",
+      opts: ["Her iki grupta pompa yetmezliği ölümü baskındır", "Sınıf 2-3'te ani kardiyak ölüm, sınıf 4'te pompa yetmezliği ölümü daha sıktır", "Sınıf 4'te ani ölüm daha sık", "Kalp yetmezliğinde ani ölüm görülmez", "Sınıf 1'de ani ölüm en sık"], ans: 1,
+      exp: "NYHA 2 ve 3'te ani kardiyak ölüm oranları pompa yetmezliği ölümlerinden yüksektir; sınıf 4'te pompa yetmezliğine bağlı ölümler baskındır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks4", card: "ani-kardiyak-olum", stem: "Futbol antrenmanında ani kollaps geçiren 17 yaşındaki sporcuda en olası neden hangisidir?",
+      opts: ["Koroner aterosklerozu", "Hipertrofik kardiyomiyopati", "Mitral kapak prolapsusu", "Aort diseksiyonu", "Miyokardit"], ans: 1,
+      exp: "Hipertrofik KMP genç sporcularda en sık ani kardiyak ölüm nedenidir (yaklaşık üçte biri) ve yıllık yaklaşık %1 ani ölüm riski taşır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks5", card: "ani-kardiyak-olum", stem: "Hipertrofik kardiyomiyopatide aşağıdakilerden hangisi ICD endikasyonlarından biri DEĞİLDİR?",
+      opts: ["Geçirilmiş VF", "Birinci derece yakında ani kardiyak ölüm", "Açıklanamayan senkop", "Sol ventrikül duvar kalınlığı ≥30 mm", "Asemptomatik hafif septal hipertrofi (15 mm) ve risk faktörü yok"], ans: 4,
+      exp: "VF, anlamlı ya da sürekli olmayan VT, ailede ani ölüm, açıklanamayan senkop, duvar kalınlığı ≥30 mm ve egzersizde anormal kan basıncı yanıtı ICD endikasyonlarıdır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks6", card: "ani-kardiyak-olum", stem: "Genç hastada efor sırasında senkop; EKG'de V1-V3'te T negatifliği ve sol dal bloğu morfolojili VT kaydı var. Tanı ve tedavi hangisidir?",
+      opts: ["Brugada; kinidin", "Aritmojenik sağ ventrikül kardiyomiyopatisi; ICD", "Uzun QT; beta bloker", "Hipertrofik KMP; verapamil", "WPW; ablasyon"], ans: 1,
+      exp: "ARVC sağ ventrikül kaynaklı, sol dal bloğu morfolojili VT, senkop ve sağ prekordiyal T negatifliğiyle karakterizedir. Beta bloker ve antiaritmikler çoğunlukla yetersizdir; ICD takılır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks7", card: "ani-kardiyak-olum", stem: "Egzersiz sırasında senkop geçiren gençte ani ölümle ilişkili en sık doğuştan koroner anomali hangisidir?",
+      opts: ["Sağ koronerin sağ sinüsten çıkışı", "Sol ana koronerin aorta ile pulmoner arter arasında seyri", "Miyokard köprüsü", "Koroner fistül", "Tek koroner"], ans: 1,
+      exp: "En sık ilişkili anomali sol ana koronerin aorta ile ana pulmoner arter arasında seyretmesidir; egzersizde artan dönüşle pulmoner arter koronere bası yapar, iskemi ve ventriküler aritmi gelişir.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks8", card: "ani-kardiyak-olum", stem: "Eforla dispne ve senkop tarifleyen yaşlı hastada sternum sağ üstünden boyuna yayılan sert, geç tepe yapan sistolik üfürüm var. Ani ölüm riski taşıyan bu hastalık hangisidir?",
+      opts: ["Mitral yetmezlik", "Ciddi aort stenozu", "Triküspit yetmezlik", "Pulmoner stenoz", "VSD"], ans: 1,
+      exp: "Hemodinamik olarak ciddi aort stenozu eforla dispne, iskemi, ventriküler aritmi, senkop ve ani ölümle ilişkilidir; tipik üfürüm sert ve geç tepe yapan, boyuna yayılan sistolik üfürümdür.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks9", card: "ani-kardiyak-olum", stem: "35 yaşında erkek ateşli hastalık sırasında senkop geçirdi; EKG'de V1-V3'te belirgin J dalgasıyla aşağı eğimli ST yükselmesi var. Tanı ve hayat kurtarıcı tedavi hangisidir?",
+      opts: ["Anterior STEMI; tromboliz", "Brugada sendromu; ICD", "Erken repolarizasyon; izlem", "Perikardit; NSAİİ", "Sağ dal bloğu; izlem"], ans: 1,
+      exp: "Brugada sendromunda V1-V3'te J dalgasıyla aşağı eğimli ST yükselmesi görülür, sağ dal bloğunu taklit eder; ölümcül ventriküler aritmi riski yüksektir ve ICD hayat kurtarıcıdır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks10", card: "ani-kardiyak-olum", stem: "Brugada EKG paternini belirginleştiren ilaçlar hangileridir?",
+      opts: ["İzoproterenol", "Sodyum kanal blokerleri ve beta blokerler", "Hafif egzersiz", "Atropin", "Kalsiyum"], ans: 1,
+      exp: "Sodyum kanal blokerleri ve beta blokerler ST yükselmesini artırır; izoproterenol ve hafif egzersiz azaltır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks11", card: "ani-kardiyak-olum", stem: "Brugada sendromunun genetik ve epidemiyolojik özelliği hangisidir?",
+      opts: ["Otozomal resesif, potasyum kanalı, kadınlarda sık", "Otozomal dominant, sodyum kanalı, erkeklerde ve Güneydoğu Asya'da sık", "X'e bağlı, kalsiyum kanalı", "Mitokondriyal kalıtım", "Edinsel, yalnız ilaçla"], ans: 1,
+      exp: "Brugada otozomal dominant geçer, sodyum kanalı işlev kaybıyla ilişkilidir, çoğunlukla erkekleri etkiler ve Güneydoğu Asya'da daha sıktır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks12", card: "ani-kardiyak-olum", stem: "Doğuştan sağırlığı olan çocukta egzersiz sırasında senkop; EKG'de QTc uzun. Tanı ve kalıtım hangisidir?",
+      opts: ["Romano-Ward; otozomal dominant", "Jervell-Lange-Nielsen; otozomal resesif", "Brugada; otozomal dominant", "KPVT; X'e bağlı", "Kısa QT; otozomal dominant"], ans: 1,
+      exp: "Jervell-Lange-Nielsen sendromu sağırlıkla birlikte, otozomal resesif uzun QT'dir. Romano-Ward sağırlık olmadan, otozomal dominant geçer.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks13", card: "ani-kardiyak-olum", stem: "Uzun QT sendromunda beta blokere rağmen senkop tekrarlayan hastada uygun tedavi hangisidir?",
+      opts: ["Doz artırmak yeterli", "ICD", "Amiodaron eklemek", "Levofloksasin profilaksisi", "Sotalol"], ans: 1,
+      exp: "Uzun QT'de QT'yi uzatan ilaçlardan ve yoğun spordan kaçınılır, beta bloker verilir; buna rağmen senkop, torsade ya da VF varsa ICD takılır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks14", card: "ani-kardiyak-olum", stem: "Aşağıdakilerden hangisi kazanılmış uzun QT nedeni DEĞİLDİR?",
+      opts: ["Hipokalemi", "Hipomagnezemi", "Hiperkalsemi", "Levofloksasin", "Terfenadin ve ketokonazol birlikte"], ans: 2,
+      exp: "Hipokalemi, hipomagnezemi, hipokalsemi, anoreksi, iskemi, SSS patolojileri, levofloksasin ve terfenadin-ketokonazol uzun QT yapar. Hiperkalsemi QT'yi kısaltır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks15", card: "ani-kardiyak-olum", stem: "Kısa QT sendromu için QTc eşiği ve eşlik eden aritmiler hangisidir?",
+      opts: ["<0,40 s; yalnız bradikardi", "<0,34 s; AF dahil atriyal aritmiler, polimorfik VT ve VF", "<0,44 s; torsade", "<0,30 s; tam AV blok", ">0,46 s; VF"], ans: 1,
+      exp: "Kısa QT'de QTc anormal kısadır (<0,34 s); AF dahil atriyal aritmiler, senkop, polimorfik VT, VF ve ani ölüm görülebilir. Senkop ve ciddi ventriküler aritmide ICD gerekir.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks16", card: "ani-kardiyak-olum", stem: "12 yaşında çocuk heyecan ve koşu sırasında tekrarlayan bayılmalar nedeniyle epilepsi tanısıyla izleniyor; istirahat EKG'si sinüs bradikardisi dışında normal. Akla gelmesi gereken tanı ve profilaksi hangisidir?",
+      opts: ["Vazovagal senkop; tuz", "Katekolaminerjik polimorfik VT; beta bloker", "Brugada; kinidin", "Absans epilepsi; etosüksimid", "Uzun QT; meksiletin"], ans: 1,
+      exp: "KPVT egzersiz ve stresle VT ve senkop yapar; EKG çoğunlukla normaldir ama açıklanamayan sinüs bradikardisi sıktır. Hastaların yarısı tanıya kadar epilepsi diye izlenir. Beta blokerler profilaksinin temelidir.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks17", card: "ani-kardiyak-olum", stem: "Ani kardiyak ölümü önlemede güçlü sınıf 1C antiaritmikler (enkainid, flekainid, morisizin) için hangisi doğrudur?",
+      opts: ["Mortaliteyi azaltır", "Proaritmik etkiyle plaseboya göre kardiyak ölümü artırmıştır", "ICD'den üstündür", "Yalnız gençlerde etkilidir", "Brugada'da tedavi edicidir"], ans: 1,
+      exp: "Güçlü sodyum kanal blokajı yapan sınıf 1C ilaçlar proaritmiktir ve kardiyak ölümü artırmıştır. ICD yüksek riskli hastalarda mortaliteyi azaltır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks18", card: "ani-kardiyak-olum", stem: "Kamu erişimli defibrilasyon çalışmasında OED eğitimi almış gönüllülerin etkisi hangisidir?",
+      opts: ["Sağkalımda fark yok", "Yalnız KPR yapanlara göre hastaneden taburculuğu iki katına çıkarmıştır", "Nörolojik sonuçları kötüleştirmiştir", "Yalnız hastane içinde etkili", "Yalnız asistolide etkili"], ans: 1,
+      exp: "Hastane dışı arrestlerde OED kullanma eğitimi almış gönüllüler, ambulansı beklerken yalnız KPR yapanlara göre taburculuk oranını iki katına çıkarmıştır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks19", card: "ani-kardiyak-olum", stem: "Resüsitasyon sırasında monitörde düz çizgi görüldü. İlk yapılması gereken hangisidir?",
+      opts: ["Hemen resüsitasyonu sonlandırmak", "Başka derivasyona geçip ince VF'yi dışlamak; varsa USG ile kalp aktivitesine bakmak", "Defibrilasyon", "Atropin 3 mg", "Pacing"], ans: 1,
+      exp: "VF'nin asistoli gibi görünmediğinden emin olmak için başka derivasyona geçilir; USG varsa kullanılır.", ref: "Ani kardiyak ölüm sunumu" },
+    { id: "ks20", card: "ani-kardiyak-olum", stem: "Hastane dışı arrestte başlangıç ritmi VF/nabızsız VT değilse sağkalım için hangisi doğrudur?",
+      opts: ["VF ile aynıdır", "Çoğu seride %5'in altındadır; tanıksız asistoliden nörolojik sağlam taburculuk nadirdir", "%50 civarındadır", "Asistoli her zaman iyi prognozludur", "Tanık olunması önemsizdir"], ans: 1,
+      exp: "Başlangıç ritmi VT/VF değilse sağkalım çoğu seride %5'in altındadır. İstisna, vagal tonus artışı ya da kısa süreli hipoksiye bağlı tanıklı asistolidir.", ref: "Ani kardiyak ölüm sunumu" }
+  ]
+});
+
+  // 54-dispne.js
+T({
+  sources: {
+    NEFES: { name: "Acil tıp ders sunumu: nefes darlığı olan hastaya yaklaşım; hipoksi ve hiperkapni", file: "Nefes_Darligina_Yaklasim.pptx", ref: "Klinik ders sunumu (asistan klasörü), güncel literatürle", year: 2026 },
+    DISPNE: { name: "Acil tıp ders sunumu: dispne, hemoptizi, pnömoni", file: "Dispne.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "dispne-yaklasim",
+    title: "Nefes darlığına yaklaşım, hipoksemi ve hiperkapni",
+    cat: "pulmoner",
+    src: "NEFES",
+    checked: "22 Aralık 2026",
+    tags: "dispne nefes darlığı solunum sıkıntısı ortopne pnd trepopne platipne sessiz akciğer mutlu hipoksi oksijen hedefi nazal kanül rezervuarlı maske yüksek akımlı nazal oksijen niv entübasyon akciğer usg b çizgisi a-a gradyanı şant v/q uyumsuzluğu hipoventilasyon hiperkapni bikarbonat kompanzasyon kapnografi",
+    lead: "Dispne öznel, hipoksemi ve hiperkapni ölçülebilir. Tanı tedaviyi geciktirmez: oturt, monitörize et, gerekiyorsa oksijen (hedef %94-98, hiperkapni riskinde %88-92). Sessiz akciğer ve azalan solunum çabası arrest habercisidir. Oksijene yanıt vermeyen hipoksemi şanttır.",
+    sections: [
+      { h: "Tanımlar ve epidemiyoloji", items: [
+        "Dispne hastanın hissi, solunum sıkıntısı hekimin gördüğü, ventilasyon yetmezliği ölçülen sonuçtur.",
+        "Acil başvuruların %4-7'si; yaklaşık üçte ikisi kardiyak ya da pulmoner. Dağılım: kalp yetmezliği %25, KOAH %15, pnömoni %13, PE %4. Hastane içi mortalite %9.",
+        "Ortopne: çoğunlukla sol ventrikül yetmezliği, diyafram felci, KOAH. PND: kalp yetmezliği. Trepopne: tek akciğer hastalığı. Platipne (dik pozisyonda): sağdan sola intrakardiyak şant (PFO), karın kas tonusu kaybı. Hiperpne: metabolik asidoz ve artmış metabolik talep."
+      ]},
+      { h: "Hasta başı", items: [
+        "Ciddiyet: bilinç değişikliği, konuşamama, terleme, retraksiyon, burun kanadı solunumu, paradoks karın hareketi.",
+        "Arrest habercisi: sessiz akciğer, azalan solunum çabası, bradipne ve bradikardi; 'hasta sakinleşti' diye yorumlanmaz.",
+        "Başlangıç: saniye-dakika yabancı cisim, tansiyon pnömotoraks, PE, anafilaksi; saatler astım-KOAH alevlenmesi, pulmoner ödem; günler pnömoni, kalp yetmezliği, efüzyon; haftalar-aylar malignite, interstisyel hastalık, anemi.",
+        "Algı ile ciddiyet uyuşmayabilir. Hipoksemiye rağmen dispne yok: COVID-19, atelektazi, hepatopulmoner sendrom, kronik adaptasyon, ileri yaş, diyabetik nöropati. Satürasyon normal ama ciddi hastalık: PE, ağır anemi, metabolik asidoz, CO zehirlenmesi.",
+        "Kalp yetmezliğini kuvvetle düşündürenler: S3, juguler venöz dolgunluk, grafide venöz konjesyon ya da alveoler ödem. Hışıltı, efor dispnesi, ortopne, PND ve bacak ödemi ayrımda yararlı değil; yoklukları da dışlamaz.",
+        "Psikojenik dispne dışlama tanısıdır; hipoksi ve serebral hipoperfüzyon da ajitasyon yapar. Yaşlı ve diyabetikte izole dispne anjina eşdeğeri olabilir."
+      ]},
+      { h: "Tanı araçları", items: [
+        "Çoğu hastada öykü, muayene, EKG, POCUS ve grafi yeterli. Nabız oksimetresi duyarlı olmayan bir tarama testidir; kan gazı metabolik asidoza bağlı hiperventilasyonu da gösterir.",
+        "Akciğer USG: A çizgisi ve kayma (normal havalanma, astım, KOAH, PE); bir aralıkta ≥3 B çizgisi (ödem, ARDS, pnömoni); kayma yok ve akciğer noktası (pnömotoraks, akciğer noktası tanısal); doku görünümü ve shred (konsolidasyon); anekoik alan ve sinüzoid (efüzyon). Akut dekompanse KY'de akciğer USG grafiden daha duyarlı ve özgül.",
+        "Kapnografi: obstrüksiyonda köpekbalığı yüzgeci; PE'de ölü boşluk artışıyla düşük EtCO2; bilinci bulanık hastada hiperkapniyi kan gazından önce gösterebilir.",
+        "Laktat beta agonist tedavisi ve karaciğer hastalığında da yükselir; prokalsitonin acil serviste rutin değil."
+      ]},
+      { h: "Tedavi", items: [
+        "İlk hedef PaO2 >60 mmHg ve/veya SaO2 ≥%90; sonra nedene yönelik tedavi.",
+        "Oksijen: nazal kanül 2-6 L/dk (FiO2 %24-44), basit maske 5-10 L/dk (%35-60), rezervuarlı maske 10-15 L/dk (%60-90), Venturi kontrollü FiO2, yüksek akımlı nazal 30-60 L/dk (ısıtılmış, nemli, hafif PEEP).",
+        "Hedef %94-98; KOAH, obezite-hipoventilasyon ve nöromüsküler hastalıkta %88-92. Liberal oksijen hastane içi mortaliteyi artırır.",
+        "NIV endikasyonları: kardiyojenik pulmoner ödem, solunumsal asidozlu KOAH alevlenmesi (pH <7,35 ve PaCO2 >45), hipoksemik yetmezlik, obezite-hipoventilasyon. Kontrendikasyonlar: arrest, hemodinamik instabilite, havayolunu koruyamama ve bilinç bozukluğu, aşırı sekresyon, üst GİS kanama, yüz travması, üst havayolu tıkanıklığı, drene edilmemiş pnömotoraks.",
+        "Entübasyon klinik karardır: havayolu korunamıyor, oksijenasyon ya da ventilasyon sağlanamıyor, solunum kasları yoruldu, beklenen seyir kötü.",
+        "Terminal dönem hastada opioid ya da benzodiazepin rahatlatır."
+      ]},
+      { h: "Hipoksemi", items: [
+        "Hipoksemi: PaO2 <60 mmHg ya da SaO2 <%90. Hipoksi doku düzeyinde yetersiz oksijendir; ikisi eş anlamlı değil.",
+        "CaO2 = 1,38 x Hb x SaO2 + 0,0031 x PaO2; DO2 = CaO2 x kalp debisi.",
+        "A-a gradyanı (deniz seviyesi, oda havası) yaklaşık 145 - PaCO2 - PaO2. Yaşa göre normal 2,5 + 0,21 x yaş; gençte <10 mmHg. Sırtüstü pozisyon gradyanı artırır.",
+        "Hipoventilasyon ve düşük solunan oksijende A-a normal; şant, V/Q uyumsuzluğu ve difüzyon bozukluğunda artmış.",
+        "Şant dışındaki tüm mekanizmalar oksijene yanıt verir; yüksek akımlı oksijene rağmen düzelmeyen hipoksemi sağdan sola şanttır (pulmoner ödem, ARDS, konsolidasyon)."
+      ]},
+      { h: "Hiperkapni", items: [
+        "PaCO2 >45 mmHg; her zaman alveoler hipoventilasyondan kaynaklanır, hiçbir zaman yalnız artmış CO2 üretiminden değil.",
+        "Nedenler: solunum merkezi baskılanması (beyin sapı lezyonu, opioid, sedatif), göğüs kafesi ve nöromüsküler hastalık (kifoskolyoz, morbid obezite, MG, GBS, organofosfat, botulizm), artmış ölü boşluk (KOAH), üst havayolu tıkanıklığı.",
+        "Akut yükselmede baş ağrısı, konfüzyon, letarji, nöbet, koma; akut PaCO2 >100 kardiyovasküler kollaps yapabilir, kronikte 80 üzeri tolere edilebilir. Belirleyici olan yükselme hızıdır.",
+        "Bikarbonat her 10 mmHg PaCO2 artışında akutta yaklaşık 1, kronikte yaklaşık 3,5 mEq/L artar.",
+        "Tedavi dakika ventilasyonunu artırmaktır (NIV, mekanik ventilasyon, antidot). Kronik akciğer hastasında gereken minimum oksijen kesilmez.",
+        "Yatış: yeni asidoz ya da SSS belirtisi yapan hiperkapni, akut hiperkapnili nöromüsküler hastalık, tedaviye rağmen kötüleşen ya da ek solunumsal asidozlu KOAH."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ny1", card: "dispne-yaklasim", stem: "KOAH alevlenmesiyle SpO2 %84 gelen hastaya rezervuarlı maskeyle 12 L/dk oksijen verildi, SpO2 %98'e çıktı. 3 saat sonra hasta uykuya daldı. En olası açıklama ve doğru yaklaşım hangisidir?",
+      opts: ["Hasta rahatladı, izlem", "Kontrolsüz oksijene bağlı CO2 retansiyonu; kan gazı, hedef %88-92'ye titrasyon ve gerekirse NIV", "Hipoglisemi; dekstroz", "Sepsis; antibiyotik", "Uyku apnesi; sedasyon"], ans: 1,
+      exp: "KOAH'ta kontrolsüz yüksek FiO2 CO2 retansiyonuna yol açar; bilinç baskılanması 'hasta rahatladı' diye yorumlanmamalıdır. Hiperkapni riskinde hedef %88-92'dir; solunumsal asidozda NIV endikedir.", ref: "Nefes darlığı sunumu" },
+    { id: "ny2", card: "dispne-yaklasim", stem: "Ağır astım atağında hastanın göğsünde hışıltı kayboldu, solunum çabası azaldı ve hasta konuşamıyor. Yorum hangisidir?",
+      opts: ["Bronkodilatöre yanıt, iyileşme", "Sessiz akciğer ve solunum kaslarının tükenmesi; arrest habercisi, entübasyon hazırlığı", "Anksiyete geçti", "Pnömotoraks kesin", "Uykuya geçiş, normal"], ans: 1,
+      exp: "Sessiz akciğer, azalan solunum çabası, bradipne ve konuşamama arrest habercisi bulgulardır; solunum kaslarının yorulduğunu gösterir ve entübasyon endikasyonudur.", ref: "Nefes darlığı sunumu" },
+    { id: "ny3", card: "dispne-yaklasim", stem: "Ayağa kalkınca ya da otururken artan, yatınca rahatlayan nefes darlığına ne ad verilir ve hangi durum düşünülür?",
+      opts: ["Ortopne; sol kalp yetmezliği", "Platipne; patent foramen ovale ile sağdan sola şant", "Trepopne; tek taraflı akciğer hastalığı", "PND; kalp yetmezliği", "Hiperpne; metabolik asidoz"], ans: 1,
+      exp: "Platipne ortopnenin tersidir: dik pozisyonda oluşan nefes darlığıdır; PFO ile sağdan sola intrakardiyak şant ve karın kas tonusu kaybında görülür.", ref: "Nefes darlığı sunumu" },
+    { id: "ny4", card: "dispne-yaklasim", stem: "Dispneik hastada kalp yetmezliğini en kuvvetle düşündüren bulgu hangisidir?",
+      opts: ["Bacak ödemi", "Ortopne", "S3 galo ritmi ve juguler venöz dolgunluk", "Hışıltılı solunum", "Efor dispnesi"], ans: 2,
+      exp: "S3, juguler venöz dolgunluk ve grafide venöz konjesyon ya da alveoler ödem kalp yetmezliğini kuvvetle düşündürür. Hışıltı, efor dispnesi, ortopne, PND ve bacak ödemi ayrımda yararlı değildir.", ref: "Nefes darlığı sunumu" },
+    { id: "ny5", card: "dispne-yaklasim", stem: "Nefes darlığıyla gelen hastada SpO2 %99. Aşağıdakilerden hangisinde satürasyon normal olmasına rağmen ciddi patoloji bulunabilir?",
+      opts: ["Yalnız psikojenik hiperventilasyon", "Pulmoner emboli, ağır anemi, metabolik asidoz ve karbonmonoksit zehirlenmesi", "Yalnız astım", "Hiçbiri; normal satürasyon ciddi hastalığı dışlar", "Yalnız pnömotoraks"], ans: 1,
+      exp: "PE, ağır anemi, metabolik asidoz (DKA, salisilat, sepsis) ve CO zehirlenmesinde satürasyon normal olabilir; normal satürasyona dayanarak ciddi patoloji dışlanmaz.", ref: "Nefes darlığı sunumu" },
+    { id: "ny6", card: "dispne-yaklasim", stem: "Ağır dispnesi olan hastada ilk tedavi hedefi hangisidir?",
+      opts: ["SaO2 %100", "PaO2 >60 mmHg ve/veya SaO2 ≥%90 olacak şekilde havayolu ve oksijenasyonun sürdürülmesi; ardından nedene yönelik tedavi", "Önce kesin tanı, sonra oksijen", "PaCO2 <35 mmHg", "Solunum sayısı <12"], ans: 1,
+      exp: "İlk hedef havayolu ve oksijenasyonu PaO2 >60 mmHg ya da SaO2 ≥%90 düzeyinde sürdürmektir; sonra altta yatan neden tedavi edilir. Tanı tedavinin önüne geçmez.", ref: "Nefes darlığı sunumu" },
+    { id: "ny7", card: "dispne-yaklasim", stem: "Rezervuarlı (geri solumasız) maske ile 10-15 L/dk akımda sağlanan yaklaşık FiO2 hangisidir?",
+      opts: ["%24-44", "%35-60", "%60-90", "%100 sabit", "%21-30"], ans: 2,
+      exp: "Nazal kanül 2-6 L/dk ile %24-44, basit maske 5-10 L/dk ile %35-60, rezervuarlı maske 10-15 L/dk ile %60-90 FiO2 sağlar.", ref: "Nefes darlığı sunumu" },
+    { id: "ny8", card: "dispne-yaklasim", stem: "Hangi hasta grubunda hedef satürasyon %88-92 olmalıdır?",
+      opts: ["Tüm pnömoni hastaları", "KOAH, obezite-hipoventilasyon sendromu ve nöromüsküler hastalık gibi hiperkapni riski olanlar", "Gebeler", "Çocuklar", "Akut MI"], ans: 1,
+      exp: "Genel hedef %94-98'dir; KOAH, obezite-hipoventilasyon ve nöromüsküler hastalık gibi hiperkapni riski olan hastalarda %88-92 hedeflenir. Liberal oksijen mortaliteyi artırır.", ref: "Nefes darlığı sunumu" },
+    { id: "ny9", card: "dispne-yaklasim", stem: "KOAH alevlenmesinde NIV başlamak için kan gazı ölçütü hangisidir?",
+      opts: ["pH <7,45 ve PaCO2 >40", "pH <7,35 ve PaCO2 >45 mmHg", "PaO2 <80", "pH >7,45", "Yalnız SpO2 <%94"], ans: 1,
+      exp: "Solunumsal asidozla seyreden KOAH alevlenmesi (pH <7,35 ve PaCO2 >45 mmHg) NIV endikasyonudur; kardiyojenik pulmoner ödem, hipoksemik yetmezlik ve obezite-hipoventilasyon da endikasyondur.", ref: "Nefes darlığı sunumu" },
+    { id: "ny10", card: "dispne-yaklasim", stem: "Aşağıdakilerden hangisi NIV için kontrendikasyon DEĞİLDİR?",
+      opts: ["Bilinç bozukluğu ve havayolunu koruyamama", "Hemodinamik instabilite", "Üst GİS kanama", "Drene edilmemiş pnömotoraks", "Kardiyojenik pulmoner ödem"], ans: 4,
+      exp: "Kardiyojenik pulmoner ödem NIV'in temel endikasyonlarındandır ve entübasyon gereksinimini azaltır. Diğerleri kontrendikasyondur.", ref: "Nefes darlığı sunumu" },
+    { id: "ny11", card: "dispne-yaklasim", stem: "Dispneik hastada akciğer USG'de iki tarafta her aralıkta 3'ten fazla B çizgisi görülüyor. Bu bulgu neyi düşündürür?",
+      opts: ["Pnömotoraks", "İnterstisyel sendrom: pulmoner ödem, ARDS ya da pnömoni", "Normal havalanma", "Plevral efüzyon", "KOAH alevlenmesi"], ans: 1,
+      exp: "Bir aralıkta ≥3 B çizgisi interstisyel sendromu gösterir (pulmoner ödem, ARDS, pnömoni). A çizgisi ve korunmuş kayma normal havalanma, astım, KOAH ya da PE ile uyumludur.", ref: "Nefes darlığı sunumu" },
+    { id: "ny12", card: "dispne-yaklasim", stem: "Akciğer USG'de pnömotoraks için tanısal bulgu hangisidir?",
+      opts: ["B çizgileri", "Akciğer noktası (plevral kaymanın olduğu ve olmadığı alanın sınırı)", "Shred işareti", "Sinüzoid işaret", "A çizgisi"], ans: 1,
+      exp: "Plevral kaymanın yokluğu pnömotoraksı düşündürür; akciğer noktası tanısaldır.", ref: "Nefes darlığı sunumu" },
+    { id: "ny13", card: "dispne-yaklasim", stem: "Deniz seviyesinde oda havasında PaO2 60, PaCO2 40 mmHg olan 30 yaşında hastada A-a gradyanı yaklaşık ne kadardır ve yorumu nedir?",
+      opts: ["5 mmHg; normal", "45 mmHg; artmış, akciğer parankim ya da vasküler patoloji düşündürür", "100 mmHg; hipoventilasyon", "0; normal", "20 mmHg; yaşa göre normal"], ans: 1,
+      exp: "Basit formül: 145 - PaCO2 - PaO2 = 145 - 40 - 60 = 45 mmHg. Gençte normal <10 mmHg; artmış gradyan şant, V/Q uyumsuzluğu ya da difüzyon bozukluğunu düşündürür.", ref: "Nefes darlığı sunumu" },
+    { id: "ny14", card: "dispne-yaklasim", stem: "Opioid zehirlenmesine bağlı hipoksemide A-a gradyanı ve oksijene yanıt nasıldır?",
+      opts: ["Artmış; yanıtsız", "Normal; oksijene iyi yanıt", "Artmış; iyi yanıt", "Normal; yanıtsız", "Ölçülemez"], ans: 1,
+      exp: "Hipoventilasyonda artan PaCO2 alveolde oksijenin yerini alır; A-a gradyanı normaldir ve hipoksemi oksijene iyi yanıt verir. Düşük solunan oksijende de gradyan normaldir.", ref: "Nefes darlığı sunumu" },
+    { id: "ny15", card: "dispne-yaklasim", stem: "Yüksek akımlı oksijene rağmen hipoksemisi düzelmeyen hastada en olası mekanizma hangisidir?",
+      opts: ["Hipoventilasyon", "Sağdan sola şant", "V/Q uyumsuzluğu", "Difüzyon bozukluğu", "Düşük solunan oksijen"], ans: 1,
+      exp: "Şant dışındaki tüm mekanizmalar oksijene yanıt verir; oksijene rağmen düzelmeyen hipoksemi sağdan sola şantın ayırt edici özelliğidir (pulmoner ödem, ARDS, konsolidasyon).", ref: "Nefes darlığı sunumu" },
+    { id: "ny16", card: "dispne-yaklasim", stem: "Hiperkapninin mekanizmasıyla ilgili hangisi doğrudur?",
+      opts: ["Çoğunlukla artmış CO2 üretimine bağlıdır", "Her zaman alveoler hipoventilasyondan kaynaklanır", "Yalnız KOAH'ta görülür", "Oksijen tedavisi hiperkapniyi önler", "Hiperventilasyon yapar"], ans: 1,
+      exp: "Hiperkapni (PaCO2 >45 mmHg) daima alveoler hipoventilasyondan kaynaklanır; hiçbir zaman tek başına CO2 üretimindeki artıştan değildir.", ref: "Nefes darlığı sunumu" },
+    { id: "ny17", card: "dispne-yaklasim", stem: "PaCO2 40'tan 70 mmHg'ye yükselen hastada bikarbonat 26 mEq/L ölçüldü (bazal 24). Bu tablo hangisiyle uyumludur?",
+      opts: ["Kronik solunumsal asidoz", "Akut solunumsal asidoz", "Metabolik alkaloz", "Tam kompanze kronik durum", "Metabolik asidoz"], ans: 1,
+      exp: "Akutta her 10 mmHg PaCO2 artışında bikarbonat yaklaşık 1 mEq/L, kronikte yaklaşık 3,5 mEq/L artar. 30 mmHg artışta 3 mEq/L civarı artış akut tabloyla uyumludur; kronikte yaklaşık 10 mEq/L beklenirdi.", ref: "Nefes darlığı sunumu" },
+    { id: "ny18", card: "dispne-yaklasim", stem: "Hiperkapnide klinik ağırlığı belirleyen esas etken hangisidir?",
+      opts: ["PaCO2'nin mutlak değeri", "PaCO2'nin yükselme hızı", "Bikarbonat düzeyi", "Hemoglobin", "Solunum sayısı"], ans: 1,
+      exp: "Akut PaCO2 >100 mmHg kardiyovasküler kollaps yapabilirken kronik hiperkapni 80 mmHg üzerinde bile tolere edilebilir; belirleyici olan yükselme hızıdır.", ref: "Nefes darlığı sunumu" },
+    { id: "ny19", card: "dispne-yaklasim", stem: "Bilinci bulanık, somnolan dispneik hastada kan gazı sonucu beklenmeden hiperkapniyi gösterebilecek ve obstrüksiyonda köpekbalığı yüzgeci dalgası veren yöntem hangisidir?",
+      opts: ["Nabız oksimetresi", "Kapnografi (EtCO2)", "Peak flow", "Akciğer grafisi", "BNP"], ans: 1,
+      exp: "Kapnografi ventilasyonu sürekli izler; obstrüktif hastalıkta plato eğimlenir (köpekbalığı yüzgeci), PE'de ölü boşluk artışıyla düşük EtCO2 görülebilir ve bilinç bulanıklığında hiperkapniyi erken gösterebilir.", ref: "Nefes darlığı sunumu" },
+    { id: "ny20", card: "dispne-yaklasim", stem: "Kronik hiperkapnik KOAH hastasında oksijen tedavisiyle ilgili hangisi doğrudur?",
+      opts: ["Solunumu uyarmak için oksijen kesilir", "Hiperkapniyi azaltmak amacıyla gereken minimum oksijen kesilmez; hedef %88-92 ve gerekirse ventilasyon desteği", "Her zaman %100 oksijen", "Oksijen kontrendikedir", "Yalnız nebül tedavisi"], ans: 1,
+      exp: "Kronik akciğer hastasında hiperkapniyi azaltmak için minimum satürasyonu koruyan oksijen kesilmez; tedavi dakika ventilasyonunu artırmaktır (NIV ya da mekanik ventilasyon).", ref: "Nefes darlığı sunumu" }
+  ]
+});
 })();
