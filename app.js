@@ -7,13 +7,16 @@
   const ALG = window.ACILX_ALGOS || [];
   const VAKA = window.ACILX_VAKA || {};
   const SQ = window.ACILX_SORULAR || [];
+  const Y = window.ACILX_YAPI || { semptom: [], tintinalli: [] };
+  const SEGNAV = cur => `<nav class="seg" aria-label="Başucu girişleri">${[["ara", "Semptoma göre"], ["tintinalli", "Tintinalli"], ["tumu", "Tümü"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+  const SUBNAV = cur => `<nav class="subnav" aria-label="Tüm içerik">${[["tumu", "Kartlar"], ["algoritmalar", "Algoritmalar"], ["hesapla", "Hesaplayıcılar"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   const PRO = window.ACILX_PRO || { free: { sinavGunluk: 10, vakaAcik: 2, algoAcik: [] }, ozellikler: [], ucretsiz: [] };
   // Ödeme altyapısı yok: kilitler yalnız "Kilitleri önizle" açıkken görünür; açık değilse herkes Pro gibi kullanır.
   const locksOn = () => !!store.get("kilitOnizle", false);
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.8.0";
+  const SHELL = "0.9.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -213,19 +216,20 @@
   }
 
   // ---------- görünümler ----------
-  function home() {
+  function home(mode = "semptom") {
+    if (state.qMode !== mode) { state.q = ""; state.qMode = mode; }
     const favs = store.get("favs", []);
     const recent = store.get("recent", []);
     view.innerHTML = `
       <h1>Ne arıyorsun?</h1>
-      <nav class="seg" aria-label="Başucu bölümleri"><a href="#ara" aria-current="page">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla">Hesaplayıcılar</a></nav>
+      ${SEGNAV(mode === "semptom" ? "ara" : mode)}
       ${patientBar()}
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
-      <div class="cats" role="group" aria-label="Kategoriler">
+      ${mode === "tumu" ? SUBNAV("tumu") + `<div class="cats" role="group" aria-label="Kategoriler">
         <button type="button" data-cat="" aria-pressed="${!state.cat}">Tümü</button>
         ${D.cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${esc(c.name)}</button>`).join("")}
-      </div>
+      </div>` : ""}
       <div id="res"></div>
       ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.map(r => { const [t, c] = byKey(r); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
       <footer>Kaynaklar yalnızca senin Drive kılavuz klasörün. Son kontrol: ${esc(D.checked)}. AcilX eğitim amaçlıdır; klinik kararın yerine geçmez.</footer>`;
@@ -234,9 +238,10 @@
     const draw = () => {
       state.q = q.value; snap();
       const t = norm(q.value).trim();
+      if (!t && mode !== "tumu") { $("#res").innerHTML = groupsHTML(mode); return; }
       let hits = index;
-      if (state.cat === "skor") hits = hits.filter(h => h.type === "hesap");
-      else if (state.cat) hits = hits.filter(h => h.c.cat === state.cat);
+      if (mode === "tumu" && state.cat === "skor") hits = hits.filter(h => h.type === "hesap");
+      else if (mode === "tumu" && state.cat) hits = hits.filter(h => h.c.cat === state.cat);
       if (t) { const words = t.split(/\s+/); hits = hits.filter(h => words.every(w => h.text.includes(w))); }
       $("#res").innerHTML = hits.length
         ? `<h2>${t ? hits.length + " sonuç" : "Kartlar, algoritmalar ve hesaplayıcılar"}</h2><div class="list">${hits.map(h => itemHTML(h.type, h.c)).join("")}</div>`
@@ -248,7 +253,45 @@
       view.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
       draw();
     }));
-    draw(); bindPatient(home);
+    draw(); bindPatient(() => home(mode));
+  }
+
+  // ---------- iki giriş: semptom ve Tintinalli grupları ----------
+  function groupItems(g) {
+    return { algos: (g.algos || []).map(algo).filter(Boolean), cards: (g.cards || []).map(card).filter(Boolean), calcs: (g.calcs || []).map(calc).filter(Boolean) };
+  }
+  function groupsHTML(kind) {
+    const list = kind === "tintinalli" ? Y.tintinalli : Y.semptom;
+    const pre = kind === "tintinalli" ? "bolum" : "semptom";
+    return `<p class="mut small">${kind === "tintinalli" ? "Tintinalli'nin ana bölüm düzeni. Her bölümde kart, algoritma, hesaplayıcı ve soru bankası birlikte." : "Hastanın başvuru yakınmasından başla. Her yakınmada ilgili algoritma, kart, hesaplayıcı ve sorular birlikte."}</p>
+      <div class="grid2">${list.map(g => { const it = groupItems(g), qn = SQ.filter(q => (g.cards || []).includes(q.card)).length, has = it.algos.length + it.cards.length + it.calcs.length;
+        return `<a class="tile${has ? "" : " soon"}" href="#${pre}-${g.id}">${g.ikon ? `<span class="ti">${esc(g.ikon)}</span>` : ""}<b>${esc(g.ad)}</b><span>${has ? [it.algos.length && it.algos.length + " algoritma", it.cards.length && it.cards.length + " kart", qn && qn + " soru"].filter(Boolean).join(" · ") : "Yakında"}</span></a>`; }).join("")}</div>`;
+  }
+  function showGroup(kind, id) {
+    const list = kind === "tintinalli" ? Y.tintinalli : Y.semptom;
+    const g = list.find(x => x.id === id);
+    if (!g) return notFound();
+    const it = groupItems(g), qs = SQ.filter(q => (g.cards || []).includes(q.card));
+    const vk = Object.entries(window.ACILX_VAKA || {}).filter(([, v]) => (v.cards || []).some(c => (g.cards || []).includes(c)));
+    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "tintinalli" ? "tintinalli" : "ara"}">‹ ${kind === "tintinalli" ? "Tintinalli bölümleri" : "Semptomlar"}</a></p><h1>${esc(g.ad)}</h1>
+      ${it.calcs.length ? patientBar() : ""}
+      ${it.algos.length ? `<h2>Algoritmalar</h2><div class="list">${it.algos.map(a => itemHTML("algo", a)).join("")}</div>` : ""}
+      ${it.cards.length ? `<h2>Kartlar</h2><div class="list">${it.cards.map(c => itemHTML("kart", c)).join("")}</div>` : ""}
+      ${it.calcs.length ? `<h2>Hesaplayıcılar</h2><div class="list">${it.calcs.map(c => itemHTML("hesap", c)).join("")}</div>` : ""}
+      ${qs.length ? `<h2>Sınav</h2><div class="stack"><button class="btn" type="button" id="gq">Bu konudan 10 soru çöz</button></div><p class="mut small">${qs.length} soru, ${new Set(qs.map(q => q.card)).size} karttan.</p>` : ""}
+      ${vk.length ? `<h2>Vaka</h2><div class="calls">${vk.map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ ${esc(v.title)}</a>`).join("")}</div>` : ""}
+      ${(g.yakinda || []).length ? `<h2>Yakında</h2><div class="list">${g.yakinda.map(y => `<div class="item soon"><span class="ic">○</span><span><b>${esc(y)}</b><span>Günlük konu planında</span></span></div>`).join("")}</div>` : ""}
+      ${!(it.algos.length + it.cards.length + it.calcs.length) && !(g.yakinda || []).length ? `<div class="empty">Bu bölüm için henüz içerik yok.</div>` : ""}`;
+    const gq = $("#gq"); if (gq) gq.addEventListener("click", () => startQuiz(pickQ(qs)));
+    bindPatient(() => showGroup(kind, id));
+  }
+  // Bir kartın bulunduğu gruplar (kart sayfasında gösterilir)
+  const groupsOf = id => [...Y.semptom.filter(g => (g.cards || []).includes(id)).map(g => ["semptom", g]), ...Y.tintinalli.filter(g => (g.cards || []).includes(id)).map(g => ["bolum", g])];
+  // önce hiç çözülmemiş, sonra yanlış, sonra en eski çözülen
+  function pickQ(pool, n = 10) {
+    const db = sDB();
+    const score = q => { const r = db.q[q.id]; return r ? (r.last === 0 ? 1 : 2) + (r.at || 0) / 1e14 : 0; };
+    return pool.slice().sort((a, b) => score(a) - score(b) || Math.random() - .5).slice(0, n).map(q => q.id);
   }
 
   function pushRecent(key) {
@@ -279,6 +322,7 @@
       <div class="card-h"><div><p class="mut small" style="margin:6px 0 0">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div>
       <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}</div>
       ${freshBadge(c)}
+      ${groupsOf(id).length ? `<div class="gchips">${groupsOf(id).map(([k, g]) => `<a href="#${k}-${g.id}">${k === "bolum" ? "Tintinalli: " : ""}${esc(g.ad)}</a>`).join("")}</div>` : ""}
       <p class="lead">${c.lead}</p>
       ${(c.calc || []).length || ALG.some(a => a.card === id) || vakaFor("cards", id).length ? `<div class="calls">${ALG.filter(a => a.card === id).map(a => `<a class="btn" href="#algo-${a.id}">⇢ ${esc(a.title)}</a>`).join("")}${(c.calc || []).map(k => `<a class="btn ghost" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}${vakaBtns("cards", id)}</div>` : ""}
       <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
@@ -488,7 +532,7 @@
 
   // ---------- etkileşimli algoritmalar ----------
   function algos() {
-    view.innerHTML = `<h1>Algoritmalar</h1><nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar" aria-current="page">Algoritmalar</a><a href="#hesapla">Hesaplayıcılar</a></nav><p class="mut">Soru soru ilerle; her adım kartlardaki kılavuz önerilerine dayanır.</p><div class="list">${ALG.map(a => itemHTML("algo", a)).join("")}</div>`;
+    view.innerHTML = `<h1>Algoritmalar</h1>${SEGNAV("tumu")}${SUBNAV("algoritmalar")}<p class="mut">Soru soru ilerle; her adım kartlardaki kılavuz önerilerine dayanır.</p><div class="list">${ALG.map(a => itemHTML("algo", a)).join("")}</div>`;
   }
   function walk(a, path) {
     const v = {}, trail = [];
@@ -599,11 +643,7 @@
       <footer>Soru bankası büyüdükçe konular eklenecek. Yanlış bulduğun soruyu açıklamasındaki ⚑ ile bildirebilirsin.</footer>`;
     view.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { state.sTopic = b.dataset.t; sinav(); }));
     $("#stimed").addEventListener("change", e => { state.sTimed = e.target.checked; });
-    const pick = (pool) => {
-      // önce hiç çözülmemiş, sonra yanlış, sonra en eski çözülen
-      const score = q => { const r = db.q[q.id]; return r ? (r.last === 0 ? 1 : 2) + (r.at || 0) / 1e14 : 0; };
-      return pool.slice().sort((a, b) => score(a) - score(b) || Math.random() - .5).slice(0, 10).map(q => q.id);
-    };
+    const pick = pool => pickQ(pool);
     $("#sgo").addEventListener("click", () => { const pool = SQ.filter(q => !tsel || q.card === tsel); startQuiz(pick(pool)); });
     $("#swr").addEventListener("click", () => startQuiz(wrong.slice(0, 10)));
   }
@@ -659,7 +699,7 @@
   }
 
   function calcs() {
-    view.innerHTML = `<h1>Hesaplayıcılar</h1>${patientBar()}<nav class="seg" aria-label="Başucu bölümleri"><a href="#ara">Kartlar</a><a href="#algoritmalar">Algoritmalar</a><a href="#hesapla" aria-current="page">Hesaplayıcılar</a></nav><p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+    view.innerHTML = `<h1>Hesaplayıcılar</h1>${patientBar()}${SEGNAV("tumu")}${SUBNAV("hesapla")}<p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
     bindPatient(calcs);
   }
 
@@ -724,7 +764,11 @@
     document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
     const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler" || h === "pro") ? "ben" : h === "sinav" ? "sinav" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
-    if (h === "ara") home();
+    if (h === "ara") home("semptom");
+    else if (h === "tintinalli") home("tintinalli");
+    else if (h === "tumu") home("tumu");
+    else if (h.startsWith("semptom-")) showGroup("semptom", h.slice(8));
+    else if (h.startsWith("bolum-")) showGroup("tintinalli", h.slice(6));
     else if (h === "hesapla") calcs();
     else if (h === "algoritmalar") algos();
     else if (h === "sinav") { clearInterval(qTimer); state.quiz = null; sinav(); }

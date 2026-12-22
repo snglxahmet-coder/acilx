@@ -187,3 +187,19 @@ input.fromPt,label.fromPt{box-shadow:0 0 0 2px var(--soft)}
 .probadge{font-style:normal;font-size:11px;font-weight:800;color:var(--acc-ink);background:var(--acc);border-radius:6px;padding:1px 6px;vertical-align:middle;margin-left:4px}
 .item.locked{opacity:.8}
 .btn[disabled]{opacity:.5}
+
+/* v0.9: iki giriş (semptom ve Tintinalli) */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--s1);text-decoration:none;color:var(--ink)}
+.tile:hover,.tile:focus-visible{border-color:var(--acc)}
+.tile .ti{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--acc);font-weight:800}
+.tile b{font-size:16px;line-height:1.25}
+.tile span:last-child{font-size:13px;color:var(--mut)}
+.tile.soon{opacity:.6}
+.item.soon{opacity:.65}
+.subnav{display:flex;gap:16px;margin:4px 0 10px;font-size:14px}
+.subnav a{text-decoration:none;color:var(--mut);padding:6px 0;border-bottom:2px solid transparent}
+.subnav a[aria-current]{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.gchips a{font-size:13px;text-decoration:none;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+@media (min-width:720px){.grid2{grid-template-columns:repeat(3,minmax(0,1fr))}}
