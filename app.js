@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.11.0";
+  const SHELL = "0.11.1";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -28,6 +28,7 @@
   const norm = s => (s || "").toLocaleLowerCase("tr").replace(/<[^>]+>/g, " ")
     .replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const unesc = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const srcName = k => D.sources[k] ? D.sources[k].name : k;
   const card = id => D.cards.find(c => c.id === id);
@@ -157,7 +158,7 @@
       "Not: " + (r.note || "-"), "Kaynak: " + (r.file || "-"), "Sürüm: içerik " + D.version + ", uygulama " + SHELL + ", " + new Date(r.at).toLocaleString("tr-TR")].filter(Boolean).join("\n");
   }
   function reportSheet(type, item, presetType) {
-    const sections = type === "kart" ? (item.sections || []).map(x => x.h.replace(/\s*\[.*\]$/, "")) : [];
+    const sections = type === "kart" ? (item.sections || []).map(x => unesc(x.h).replace(/\s*\[.*\]$/, "")) : [];
     const o = sheet(`<h2>Hata bildir</h2>
       <p class="mut small">${esc(item.title)}</p>
       <form id="rf">
@@ -262,7 +263,7 @@
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
     const pre = kind;
     return `<nav class="index" aria-label="${kind === "sistem" ? "Sistemler" : "Semptomlar"}">${list.map((g, i) => { const it = groupItems(g), has = it.algos.length + it.cards.length + it.calcs.length;
-        return `${i ? '<i aria-hidden="true">·</i>' : ""}<a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>`; }).join("")}</nav>
+        return `<a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>${i < list.length - 1 ? '<i aria-hidden="true">·</i>' : ""}`; }).join(" ")}</nav>
       <p class="hint">${kind === "sistem" ? "Bir sisteme dokun; kartlar, algoritmalar ve sorular orada." : "Yakınmaya dokun; kartlar, algoritmalar ve sorular orada."}</p>`;
   }
   function showGroup(kind, id) {
@@ -335,7 +336,7 @@
       ${primary}
       ${links.length ? `<div class="links">${links.join("")}</div>` : ""}
       <h2 class="detail-h">Ayrıntı</h2>
-      ${c.sections.map((x, i) => `<details id="s${i}"><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
+      ${c.sections.map((x, i) => `<details id="s${i}"><summary>${esc(unesc(x.h))}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
       <div class="meta">
         ${freshBadge(c)}
         <span>Kaynak: ${esc(s.name)}${s2 ? " · " + esc(s2.name) : ""}</span>

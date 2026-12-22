@@ -228,11 +228,11 @@ main{padding:0 20px 24px}
 .seg{display:flex;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:8px 0 4px}
 .seg a{flex:1;min-height:46px;border-radius:0;font-weight:600;font-size:15px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
 .seg a[aria-current=page]{background:transparent;color:var(--ink);border-bottom-color:var(--gold)}
-.index{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;margin:18px 0 6px;font-size:clamp(25px,6.4vw,32px);line-height:1.3}
+.index{display:block;margin:18px 0 6px;font-size:clamp(25px,6.4vw,32px);line-height:1.3}
 .index a{text-decoration:none;color:var(--ink)}
 .index a sup{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:var(--gold);margin-left:3px;letter-spacing:0;vertical-align:super}
 .index a.soon{color:var(--mut);opacity:.7}
-.index i{font-style:normal;color:var(--gold);padding:0 .38em;user-select:none}
+.index i{font-style:normal;color:var(--gold);padding-left:.38em;user-select:none}
 .index a:active,.index a:focus-visible{color:var(--gold)}
 .list{gap:0;border-top:1px solid var(--line)}
 .item{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;min-height:58px}
