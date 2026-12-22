@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.12.0";
+  const SHELL = "0.12.1";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -741,7 +741,7 @@
       <label class="opt"><input type="checkbox" id="kilit" ${locksOn() ? "checked" : ""}><span>Kilitleri önizle<small>Ücretsiz kullanıcının göreceği kilitleri gösterir. Ödeme açılana kadar kapalıyken her şey açık.</small></span></label>
       <h2 id="ayarlar">Ayarlar</h2>
       <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
-      <p><button class="btn ghost" type="button" id="palette">Renk: ${store.get("palette", "") === "sade" ? "Sade (gri-beyaz)" : "Zeytin"}</button></p>
+      <p><button class="btn ghost" type="button" id="palette">Renk: ${store.get("palette", "") === "zeytin" ? "Zeytin" : "Sade (gri-beyaz)"}</button></p>
       <h2 id="hakkinda">AcilX</h2>
       <p class="mission">Doğru ve güncel bilgiyi, en çok gerektiği anda hekime ulaştırmak.</p>
       <ul class="pillars">${PILLARS.map(([b, t]) => `<li><span><b>${esc(b)}</b><span>${esc(t)}</span></span></li>`).join("")}</ul>
@@ -753,7 +753,7 @@
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
     bindPro();
     $("#kilit").addEventListener("change", e => { store.set("kilitOnizle", e.target.checked); toast(e.target.checked ? "Kilitler görünüyor" : "Kilitler kapalı"); });
-    $("#palette").addEventListener("click", () => { store.set("palette", store.get("palette", "") === "sade" ? "" : "sade"); applyTheme(); ben("ayarlar"); });
+    $("#palette").addEventListener("click", () => { store.set("palette", store.get("palette", "") === "zeytin" ? "sade" : "zeytin"); applyTheme(); ben("ayarlar"); });
     $("#theme").addEventListener("click", () => {
       const order = ["", "light", "dark"]; const cur = store.get("theme", "");
       store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
@@ -764,7 +764,7 @@
     if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: "start" }); }
   }
   const themeLabel = () => ({ "": "Otomatik (telefona göre)", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
-  function applyTheme() { const t = store.get("theme", ""), r = document.documentElement; if (t) r.dataset.theme = t; else delete r.dataset.theme; if (store.get("palette", "") === "sade") r.dataset.palette = "sade"; else delete r.dataset.palette; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", r.dataset.palette ? "#F4F4F2" : "#3D4630"); }
+  function applyTheme() { const t = store.get("theme", ""), r = document.documentElement; if (t) r.dataset.theme = t; else delete r.dataset.theme; if (store.get("palette", "") !== "zeytin") r.dataset.palette = "sade"; else delete r.dataset.palette; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", r.dataset.palette ? "#F4F4F2" : "#3D4630"); }
 
   function notFound() { view.innerHTML = `<div class="empty">Bu sayfa bulunamadı. <a href="#konular">Konulara dön</a></div>`; }
 
