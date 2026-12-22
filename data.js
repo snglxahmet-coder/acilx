@@ -24,7 +24,8 @@ window.ACILX = {
   },
 
   cats: [
-    { id: "kardiyo", name: "Kardiyoloji", hint: "Göğüs ağrısı, perikardit, aort" },
+    { id: "kardiyo", name: "Kardiyoloji", hint: "Göğüs ağrısı, AKS, perikardit" },
+    { id: "kvc", name: "KVC", hint: "Aort diseksiyonu" },
     { id: "pulmoner", name: "Pulmoner", hint: "Pulmoner emboli" },
     { id: "resus", name: "Resüsitasyon", hint: "Şok, tamponad" },
     { id: "enf", name: "Enfeksiyon", hint: "Menenjit, ensefalit" },
@@ -333,7 +334,7 @@ window.ACILX = {
     {
       id: "aort",
       title: "Aort diseksiyonu: ADD-RS ile dışlama",
-      cat: "kardiyo",
+      cat: "kvc",
       src: "G06",
       tags: "aort diseksiyonu aad akut aort sendromu add-rs d-dimer focus pocus bt anjiyo göğüs ağrısı sırt ağrısı nabız farkı",
       lead: "Düşük riskli hastada (ADD-RS ≤1) yüksek duyarlıklı D-dimer &lt;500 ng/mL FEU ise ileri görüntüleme olmadan dışlanabilir.",

@@ -76,7 +76,7 @@ window.ACILX_ALGOS = [
 
   {
     id: "aort",
-    cat: "kardiyo",
+    cat: "kvc",
     title: "Aort diseksiyonu şüphesi",
     src: "G06",
     card: "aort",
