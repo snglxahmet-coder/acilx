@@ -4090,4 +4090,215 @@ T({
       exp: "Sağlık bakımı ilişkili ventrikülit ve menenjitte ampirik tedavi vankomisin + antipsödomonal beta-laktamdır; enfekte dren çıkarılır.", ref: "IDSA 2017 sağlık bakımı ilişkili ventrikülit ve menenjit kılavuzu" }
   ]
 });
+
+  // 38-kompartman.js
+T({
+  sources: {
+    KOMP: { name: "Acil tıp ders sunumu: akut kompartman sendromu", file: "Akut kompartman sendromu sunumu.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2026 }
+  },
+  card: {
+    id: "kompartman",
+    title: "Akut kompartman sendromu",
+    cat: "travma",
+    src: "KOMP",
+    checked: "22 Aralık 2026",
+    tags: "kompartman sendromu fasyotomi tibia kırığı ön kol orantısız ağrı pasif germe delta p kompartman basıncı rabdomiyoliz volkmann 6P",
+    lead: "Yaralanmayla orantısız, pasif germeyle artan ağrı en erken ve en güvenilir bulgudur; nabız varlığı dışlamaz. Ekstremiteyi kalp seviyesinde tut, sıkıştıranları çıkar, ortopediyi hemen çağır: hedef semptom başlangıcından 6 saat içinde fasyotomi.",
+    sections: [
+      { h: "Risk ve patofizyoloji", items: [
+        "En sık uzun kemik kırıkları (tibia ve ön kol); bacakta en sık anterior kompartman.",
+        "Risk: hipotansiyon (perfüzyon gradyanını düşürür), sıkı alçı-bandaj, şiddetli künt travma, uzun süreli bası (ilaç zehirlenmesinde yerde kalma), yanık, yılan ısırığı.",
+        "Deplase kırık fasyayı yırtıp kompartmanı açabilir; nondeplase kırıkta fasya sağlam kalır ve risk sürer. Kırıksız hastada tanı 13 saate kadar gecikebilir.",
+        "Bilinci bozuk, entübe, sedatize hasta ve küçük çocukta tanı gecikir: seri muayene ve basınç ölçümü."
+      ]},
+      { h: "Klinik: 6P", items: [
+        "<b>Ağrı:</b> orantısız, pasif germeyle artar; en erken ve en güvenilir. Sürekli artan analjezik ihtiyacı ipucudur.",
+        "<b>Parestezi:</b> sinir iskemisi; erken de görülebilir.",
+        "<b>Paralizi:</b> geç bulgu. <b>Nabızsızlık:</b> çok geç ve güvenilmez; nabız olması dışlamaz.",
+        "Solukluk ve soğukluk da eklenebilir; şişlik özgül değildir."
+      ]},
+      { h: "Basınç ölçümü", items: [
+        "Arter hattı manometresine bağlı 18G iğne; hasta sırtüstü, ekstremite kalp seviyesinde.",
+        "Kırık seviyesinde ve 5 cm proksimal-distalinde, dört kompartmanın hepsinde ölçülür (anterior, lateral, yüzeyel ve derin posterior).",
+        "Mutlak basınç >30 mmHg şüpheli; <b>delta P (diyastolik KB − kompartman basıncı) ≤30 mmHg tanısal</b>.",
+        "Endikasyon: bilinci kapalı veya küçük çocuk, şüpheli ama net olmayan tablo, seri muayenenin zor olduğu hasta."
+      ]},
+      { h: "Acil yönetim", items: [
+        "Ekstremite kalp seviyesinde tutulur; yükseltme perfüzyonu azaltır.",
+        "Alçı, bandaj ve sıkı giysiler çıkarılır; yeterli analjezi; hipotansiyon düzeltilir; oksijen ve monitör.",
+        "CK, BUN-kreatinin, potasyum, miyoglobin (rabdomiyoliz).",
+        "Acil ortopedi konsültasyonu; 6 saatlik pencere basınç ölçümünü beklemez. Gecikme kas nekrozu, rabdomiyoliz, Volkmann kontraktürü, amputasyon ve ölüme yol açar.",
+        "Fasyotomi yarası sabit bir süreye göre değil yumuşak doku durumuna göre kapatılır; genellikle 3-5 günde gecikmiş primer kapama.",
+        "Ayırıcı tanı: DVT, selülit, arter tıkanıklığı (nabızsız, soluk, soğuk), kas hematomu, nekrotizan fasiit."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "km1", card: "kompartman", stem: "Akut kompartman sendromunun en erken ve en güvenilir bulgusu hangisidir?",
+      opts: ["Nabız yokluğu", "Yaralanmayla orantısız, pasif germeyle artan ağrı", "Lokal şişlik", "Tam uyuşukluk", "Paralizi"], ans: 1,
+      exp: "Orantısız ve pasif germeyle artan ağrı en erken ve en güvenilir bulgudur; nabız kaybı geç ve nadir, duyu kaybı ileri sinir iskemisinin göstergesidir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km2", card: "kompartman", stem: "Tibia kırığı olan hastada distal nabızlar palpabl. Kompartman sendromu için doğru yorum hangisidir?",
+      opts: ["Dışlanır", "Nabız varlığı dışlamaz; nabızsızlık çok geç bulgudur", "Yalnız Doppler normalse dışlanır", "Basınç ölçümü gereksizdir", "Yalnız ön kolda görülür"], ans: 1,
+      exp: "Nabızsızlık çok geç ve güvenilmez bir bulgudur; nabız varlığı kompartman sendromunu dışlamaz.", ref: "Kompartman sendromu sunumu" },
+    { id: "km3", card: "kompartman", stem: "Kompartman sendromu riskini artıran sistemik durum hangisidir?",
+      opts: ["Hipertansiyon", "Hipotansiyon", "Hiperglisemi", "Taşikardi", "Ateş"], ans: 1,
+      exp: "Hipotansiyon kompartmandaki kapiller perfüzyon gradyanını düşürerek riski artırır; bu yüzden normotansiyon sağlanmalıdır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km4", card: "kompartman", stem: "Kompartman sendromu tanısını koyduran basınç kriteri hangisidir?",
+      opts: ["Mutlak basınç >10 mmHg", "Delta P (diyastolik KB − kompartman basıncı) ≤30 mmHg", "Delta P ≥50 mmHg", "Ortalama arter basıncı <65", "Kompartman basıncı <20 mmHg"], ans: 1,
+      exp: "Delta P ≤30 mmHg tanısaldır; mutlak basınç >30 mmHg şüpheli kabul edilir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km5", card: "kompartman", stem: "Diyastolik KB 70 mmHg, anterior kompartman basıncı 45 mmHg. Yorum hangisidir?",
+      opts: ["Normal", "Delta P 25 mmHg; kompartman sendromu ile uyumlu, acil fasyotomi", "Delta P 115; normal", "Tekrar ölçüm 24 saat sonra", "Yalnız elevasyon"], ans: 1,
+      exp: "Delta P = 70 − 45 = 25 mmHg; ≤30 mmHg olduğu için tanısaldır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km6", card: "kompartman", stem: "Kompartman sendromu şüphesinde ekstremitenin pozisyonu nasıl olmalıdır?",
+      opts: ["Kalbin üstüne yükseltilir", "Kalp seviyesinde tutulur", "Aşağı sarkıtılır", "Turnike uygulanır", "Sıkı bandajla sarılır"], ans: 1,
+      exp: "Ekstremite kalp seviyesinde tutulur; yükseltmek perfüzyonu azaltır. Sıkıştıran alçı, bandaj ve giysiler çıkarılır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km7", card: "kompartman", stem: "Kalıcı hasarı önlemek için semptom başlangıcından fasyotomiye önerilen en geç süre hangisidir?",
+      opts: ["2 saat", "6 saat", "12 saat", "24 saat", "48 saat"], ans: 1,
+      exp: "Semptom başlangıcından itibaren 6 saat içinde cerrahi dekompresyon önerilir; gecikme kas nekrozu, kronik sakatlık ve rabdomiyoliz riskini belirgin artırır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km8", card: "kompartman", stem: "Klinik olarak açık kompartman sendromu olan hastada kompartman basıncı ölçülemiyor. Doğru yaklaşım hangisidir?",
+      opts: ["Ölçüm yapılana kadar bekle", "Acil ortopedi konsültasyonu; 6 saatlik pencere basınç ölçümünü beklemez", "Elevasyon ve takip", "Sabaha kadar analjezi", "MR çek"], ans: 1,
+      exp: "Tanı klinik olarak açıksa acil ortopedi çağrılır; basınç ölçümü şüpheli veya değerlendirilemeyen hastalarda yardımcıdır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km9", card: "kompartman", stem: "Kompartman basıncı ölçümünün özellikle endike olduğu hasta hangisidir?",
+      opts: ["Bilinci açık, belirgin pasif germe ağrısı olan hasta", "Entübe ve sedatize multitravma hastası", "Ayak bileği burkulması", "Sağlam deri ve normal muayene", "Yalnız şişlik olan koopere hasta"], ans: 1,
+      exp: "Tanı büyük ölçüde hastanın bildirdiği semptomlara dayanır; bilinci kapalı, entübe, sedatize hastada ve küçük çocukta objektif ölçüm gerekir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km10", card: "kompartman", stem: "Bacakta kompartman basıncı ölçülürken doğru teknik hangisidir?",
+      opts: ["Yalnız anterior kompartman, kırığın 20 cm uzağından", "Dört kompartmanın hepsinde, kırık seviyesinde ve 5 cm proksimal-distalinde", "Yalnız ağrılı noktadan tek ölçüm", "Ekstremite yükseltilmiş pozisyonda", "Arteriyel ponksiyon"], ans: 1,
+      exp: "Arter hattı manometresine bağlı 18G iğneyle, ekstremite kalp seviyesindeyken kırık seviyesinde ve 5 cm proksimal-distalinde, dört kompartmanda ölçüm yapılır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km11", card: "kompartman", stem: "Tibia kırıklarında en sık tutulan kompartman hangisidir?",
+      opts: ["Lateral", "Anterior", "Yüzeyel posterior", "Derin posterior", "Hepsi eşit"], ans: 1,
+      exp: "Bacakta dört kompartman vardır; tibia kırıklarında en sık anterior kompartman tutulur.", ref: "Kompartman sendromu sunumu" },
+    { id: "km12", card: "kompartman", stem: "Nondeplase tibia kırığında kompartman sendromu riskinin deplase kırıktan farklı olmasının nedeni hangisidir?",
+      opts: ["Kanama olmaması", "Fasyanın sağlam kalıp kompartmanın dekomprese olmaması", "Kasın etkilenmemesi", "Ağrının az olması", "Fark yoktur"], ans: 1,
+      exp: "Deplase kırıklar fasyayı yırtarak kompartmanı dekomprese edebilir; nondeplase kırıklar fasyayı sağlam bırakarak riski artırabilir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km13", card: "kompartman", stem: "Saatlerce yerde yatar halde bulunan opioid zehirlenmesi hastasında uyluk şiş ve sert. Bu tabloda kompartman sendromuna ek olarak bakılması gereken tetkikler hangisidir?",
+      opts: ["Yalnız hemogram", "CK, BUN-kreatinin, potasyum ve miyoglobin", "Amilaz ve lipaz", "Tiroid testleri", "D-dimer tek başına"], ans: 1,
+      exp: "Uzun süreli bası kompartman sendromu riskidir; rabdomiyoliz açısından CK, böbrek fonksiyonu, potasyum ve miyoglobin gönderilir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km14", card: "kompartman", stem: "Kırık olmayan hastalarda kompartman sendromu tanısı ne kadar gecikebilir?",
+      opts: ["30 dakika", "2 saat", "13 saate kadar", "3 gün", "Gecikmez"], ans: 2,
+      exp: "Kırıksız hastalarda (bası, yanık, yılan ısırığı) şüphe düşük olduğundan tanı 13 saate kadar gecikebilir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km15", card: "kompartman", stem: "Fasyotomi yarasının kapatılma zamanlaması için doğru yaklaşım hangisidir?",
+      opts: ["12 saat içinde kapatılır", "Basınç normalleşir normalleşmez kapatılır", "Yumuşak doku durumuna göre; genellikle 3-5 günde gecikmiş primer kapama", "Taburculuğa kadar açık bırakılır", "Hiç kapatılmaz"], ans: 2,
+      exp: "Şişlik azalıp doku uygun olunca kapatılır; çok erken kapama basıncı tekrar yükseltir, çok geç kapama enfeksiyon ve uzun yatış getirir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km16", card: "kompartman", stem: "Ön kol kırığına alçı yapılan hastada saatler içinde artan, analjeziğe yanıtsız ağrı ve parmak ekstansiyonunda şiddetli ağrı. İlk yapılacak hangisidir?",
+      opts: ["Analjezik dozunu artırıp taburcu etmek", "Alçıyı ve bandajı açmak, ekstremiteyi kalp seviyesinde tutmak ve acil ortopedi çağırmak", "Kolu yükseltip buz uygulamak", "Ertesi gün kontrol", "Yalnız grafi"], ans: 1,
+      exp: "Sıkı alçı risk faktörüdür; artan analjezik ihtiyacı ve pasif germe ağrısı kompartman sendromunu düşündürür. Sıkıştıranlar çıkarılır, yükseltilmez, acil ortopedi çağrılır.", ref: "Kompartman sendromu sunumu" },
+    { id: "km17", card: "kompartman", stem: "Tedavi gecikirse gelişebilecek geç komplikasyon hangisidir?",
+      opts: ["Dupuytren kontraktürü", "Volkmann iskemik kontraktürü", "Charcot eklemi", "Paget hastalığı", "De Quervain"], ans: 1,
+      exp: "Gecikmiş tedavide Volkmann iskemik kontraktürü, kalıcı motor-duyu kaybı, rabdomiyoliz, ABY, hiperkalemi, sepsis, amputasyon ve ölüm görülebilir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km18", card: "kompartman", stem: "Bacakta soluk, soğuk ve nabızsız ekstremiteyle gelen hastada öncelikli ayırıcı tanı hangisidir?",
+      opts: ["Selülit", "Akut arter tıkanıklığı", "DVT", "Kas hematomu", "Gut"], ans: 1,
+      exp: "Nabızsız, soluk ve soğuk ekstremite arter tıkanıklığını düşündürür; kompartman sendromunda nabız çoğunlukla korunur.", ref: "Kompartman sendromu sunumu" },
+    { id: "km19", card: "kompartman", stem: "Kompartman sendromunda mutlak kompartman basıncının hangi değerin üzerinde olması şüpheli kabul edilir?",
+      opts: [">10 mmHg", ">20 mmHg", ">30 mmHg", ">60 mmHg", ">90 mmHg"], ans: 2,
+      exp: "Mutlak basınç >30 mmHg şüphelidir; tanısal ölçüt delta P ≤30 mmHg'dir.", ref: "Kompartman sendromu sunumu" },
+    { id: "km20", card: "kompartman", stem: "Paralizi ve nabızsızlık bulgularının kompartman sendromundaki yeri hangisidir?",
+      opts: ["Erken tanı bulguları", "Geç bulgular; bunları beklemek tanıyı geciktirir", "Tanı için zorunlu", "Yalnız çocuklarda görülür", "Fasyotomi kontrendikasyonu"], ans: 1,
+      exp: "Paralizi geç, nabızsızlık çok geç bulgudur; bunların beklenmesi geri dönüşsüz hasara yol açar.", ref: "Kompartman sendromu sunumu" }
+  ]
+});
+
+  // 39-antikoag.js
+T({
+  sources: {
+    ANTIKOAG: { name: "Acil tıp ders sunumu: antikoagülan ilaçlar", file: "Antikoagülan ilaçlar sunumu.pptx", ref: "Klinik ders sunumu (asistan klasörü); Türk Hematoloji Derneği önerileriyle", year: 2026 }
+  },
+  card: {
+    id: "antikoag",
+    title: "Antikoagülanlar: kanama, antidot ve HİT",
+    cat: "resus",
+    src: "ANTIKOAG",
+    checked: "22 Aralık 2026",
+    tags: "antikoagülan yoak doak dabigatran rivaroksaban apiksaban edoksaban varfarin inr pcc k vitamini heparin dmah protamin hit idarusizumab andeksanet",
+    lead: "Kanayan antikoagüle hastada önce ilacı ve son dozu öğren. Varfarinde K vitamini ve PCC, heparinde protamin, dabigatranda idarusizumab, Xa inhibitörlerinde andeksanet. Heparin altında yeni tromboz veya trombositte %50 düşüş HİT'tir.",
+    sections: [
+      { h: "YOAK (DOAK)", items: [
+        "<b>Dabigatran:</b> oral direkt trombin inhibitörü (öncül ilaç); %80 böbrekle atılır, yarı ömür 12-17 saat. CrCl <30 mL/dk'da kontrendike. Antidot <b>idarusizumab</b>.",
+        "<b>Rivaroksaban, apiksaban, edoksaban:</b> direkt Xa inhibitörleri. Rivaroksabanın %51'i karaciğerde metabolize, %36'sı böbrekle atılır; CrCl <15'te kontrendike, 15-50'de doz ayarı. Antidot <b>andeksanet alfa</b>.",
+        "Endikasyon: nonvalvüler AF'de inme ve emboli önleme, DVT-PE tedavisi, kalça-diz protez cerrahisinde profilaksi.",
+        "Aspirin, NSAİİ ve alkol kanama riskini artırır; gebelik ve emzirmede önerilmez. Rivaroksaban karbamazepin, fenitoin, rifampisin, klaritromisin, siprofloksasin, diltiazem, verapamil ile etkileşir. Dabigatran ketokonazol, itrakonazol, siklosporin, takrolimusla birlikte kullanılmaz."
+      ]},
+      { h: "Varfarin", items: [
+        "K vitamini antagonisti: II, VII, IX, X, protein C ve S yapımını engeller. Etki en az 48 saatte başlar, yaklaşık 5. günde hedefe ulaşır; başlangıçta heparinle köprülenir.",
+        "PT uzar, INR ile izlenir. DVT-PE ve inmede hedef INR 2-3.",
+        "INR'yi yükselten ilaçlar: florokinolon, amoksisilin, sülfonamid, metronidazol, amiodaron, NSAİİ.",
+        "Antidot K vitamini; hızlı geri döndürmede <b>PCC</b> (II, VII, IX, X): volüm yükü yok, kan grubu uyumu gerekmez, 10-15 dakikada etki; INR 30 dakika sonra kontrol."
+      ]},
+      { h: "Heparin ve DMAH", items: [
+        "UFH antitrombin III'e bağlanarak trombin ve Xa'yı yaklaşık eşit inhibe eder; etkisi 3 saate kadar sürer. aPTT kontrolün 1,5-2,5 katı veya anti-Xa 0,3-0,7 U/mL hedeflenir. Plasentayı geçmez.",
+        "DMAH Xa'yı daha güçlü inhibe eder, subkutan verilir, böbrekle atılır. CrCl <30'da yarım doz ya da UFH. İzlem: enjeksiyondan 3-4 saat sonra anti-Xa. HİT riski UFH'den düşüktür.",
+        "<b>Protamin:</b> UFH'yi geri çevirir; DMAH'ın anti-trombin etkisini nötralize eder, anti-Xa etkisini tam geri çeviremez. En fazla 5 mg/dk yavaş IV (hipotansiyon, bradikardi, anafilaktoid reaksiyon); 5-15 dakika sonra aPTT.",
+        "UFH alanların üçte birinde kanama, %2-6 ciddi kanama; eşlik eden risklerle %20'ye çıkar. Kanama her zaman supraterapötik aPTT ile olmaz: kanamada heparin durdurulur."
+      ]},
+      { h: "Heparinle indüklenen trombositopeni (HİT)", items: [
+        "Heparin-trombosit faktör 4 kompleksine antikor; hem trombositopeni hem tromboz (venöz ve arteriyel).",
+        "Genellikle tedavinin 5-10. gününde; yakın zamanda heparin almış hastada daha erken. IV bolus sonrası akut sistemik reaksiyon (ateş, hipertansiyon, taşikardi, dispne, göğüs ağrısı, anafilaksi) erken bulgu olabilir.",
+        "Trombosit normal sınırda olsa bile başlangıca göre ≥%50 düşüş HİT kanıtıdır. Başlangıçta, 24. saatte ve 2-3 günde bir trombosit sayılır.",
+        "Yeni venöz trombozda yakın zamanda heparin kullanımı sorgulanır.",
+        "Tedavi: tüm heparinler kesilir; fondaparinuks veya bivalirudin gibi heparin dışı antikoagülan. Trombosit transfüzyonu (tromboz riski), DMAH (çapraz reaksiyon), protamin (etkisiz) ve trombositler düzelene kadar varfarin verilmez."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ak21", card: "antikoag", stem: "Dabigatran kullanan hastada kafa içi kanama. Spesifik antidot hangisidir?",
+      opts: ["Protamin", "İdarusizumab", "Andeksanet alfa", "K vitamini", "Taze donmuş plazma tek başına"], ans: 1,
+      exp: "Dabigatran direkt trombin inhibitörüdür; antidotu idarusizumabdır. Xa inhibitörlerinin antidotu andeksanet alfa, UFH'nin protamin, varfarinin K vitaminidir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak22", card: "antikoag", stem: "Dabigatranın kontrendike olduğu böbrek fonksiyonu eşiği hangisidir?",
+      opts: ["CrCl <60", "CrCl <30 mL/dk", "CrCl <15", "CrCl <90", "Böbrek fonksiyonu önemsiz"], ans: 1,
+      exp: "Dabigatranın %80'i böbrekle atılır; ağır böbrek yetmezliğinde (CrCl <30 mL/dk) kontrendikedir. Rivaroksabanda eşik CrCl <15'tir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak23", card: "antikoag", stem: "Varfarin başlanan hastada ilk günlerde heparinle köprüleme yapılmasının nedeni hangisidir?",
+      opts: ["Varfarin hemen etki eder", "Varfarinin etkisi en az 48 saatte başlar, yaklaşık 5. günde hedefe ulaşır", "Heparin varfarinin emilimini artırır", "INR'yi düşürmek için", "Kanamayı önlemek için"], ans: 1,
+      exp: "Varfarin K vitaminine bağımlı faktörlerin yapımını engeller; etkisi en az 48 saatte başlar ve yaklaşık 5. günde istenen düzeye gelir, bu sürede heparin gerekir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak24", card: "antikoag", stem: "Varfarin kullanan, INR 7 olan ve masif GİS kanaması olan hastada en hızlı geri döndürme yöntemi hangisidir?",
+      opts: ["Yalnız oral K vitamini", "PCC + IV K vitamini", "Protamin", "İdarusizumab", "Yalnız gözlem"], ans: 1,
+      exp: "PCC II, VII, IX, X faktörlerini içerir, volüm yükü oluşturmaz, kan grubu uyumu gerektirmez ve 10-15 dakikada etki eder; kalıcı etki için K vitamini eklenir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak25", card: "antikoag", stem: "PCC verildikten sonra INR ne zaman kontrol edilebilir?",
+      opts: ["5 dakika", "30 dakika sonra", "6 saat", "24 saat", "3 gün"], ans: 1,
+      exp: "PCC 10-15 dakikada etki eder; PT/INR 30 dakika sonra kontrol edilebilir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak26", card: "antikoag", stem: "Varfarin kullanan hastada INR'yi yükseltebilecek ilaç hangisidir?",
+      opts: ["Rifampisin", "Metronidazol", "Karbamazepin", "K vitamini", "Fenobarbital"], ans: 1,
+      exp: "Florokinolon, amoksisilin, sülfonamid, metronidazol, amiodaron ve NSAİİ INR'yi yükseltir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak27", card: "antikoag", stem: "UFH tedavisinde hedeflenen aPTT düzeyi hangisidir?",
+      opts: ["Kontrolün 1-1,2 katı", "Kontrolün 1,5-2,5 katı", "Kontrolün 4 katı", "Normal aPTT", "aPTT izlenmez"], ans: 1,
+      exp: "UFH izleminde aPTT kontrolün 1,5-2,5 katı ya da anti-Xa 0,3-0,7 U/mL hedeflenir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak28", card: "antikoag", stem: "Enoksaparin kullanan hastada kanama. Protaminin etkisi için hangisi doğrudur?",
+      opts: ["Etkiyi tamamen geri çevirir", "Anti-trombin etkisini nötralize eder ama anti-Xa etkisini tam geri çeviremez", "Hiç etkisi yoktur", "HİT'i tedavi eder", "Yalnız oral verilir"], ans: 1,
+      exp: "Protamin DMAH'ın trombin üzerindeki etkisini nötralize eder, Xa üzerindeki etkisini nötralize edemez; bu yüzden DMAH'ı tamamen geri çeviremez.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak29", card: "antikoag", stem: "Protamin uygulamasında dikkat edilmesi gereken hangisidir?",
+      opts: ["Hızlı IV bolus", "En fazla 5 mg/dk yavaş IV; hipotansiyon ve bradikardi açısından izlem", "Subkutan", "IM", "Oral"], ans: 1,
+      exp: "Protamin hipotansiyon, bradikardi, dispne, ürtiker yapabilir; en fazla 5 mg/dk hızda yavaş IV verilir ve 5-15 dakika sonra aPTT izlenir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak30", card: "antikoag", stem: "Ağır böbrek yetmezliği (CrCl <30) olan hastada DMAH için öneri hangisidir?",
+      opts: ["Doz iki katına çıkarılır", "Yarım doz DMAH ya da UFH", "DMAH değişmeden devam", "Varfarine geçilir", "Antikoagülan kesilir"], ans: 1,
+      exp: "DMAH böbrekle atılır; CrCl <30'da kanama riski artar, normal dozun yarısı ya da UFH önerilir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak31", card: "antikoag", stem: "DMAH etkisini izlemek için altın standart test ve zamanlaması hangisidir?",
+      opts: ["aPTT, 1 saat sonra", "Kromojenik anti-Xa, enjeksiyondan 3-4 saat sonra", "INR, 24 saat sonra", "PT, hemen", "Trombosit sayısı"], ans: 1,
+      exp: "DMAH izlemi için altın standart subkutan enjeksiyondan 3-4 saat sonra çekilen kromojenik anti-Xa testidir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak32", card: "antikoag", stem: "UFH altında kanayan hastada aPTT terapötik aralıkta. Doğru yaklaşım hangisidir?",
+      opts: ["aPTT normal olduğu için heparin sürdürülür", "Kanama her zaman supraterapötik aPTT ile olmaz; heparin durdurulur", "Doz artırılır", "Varfarine geçilir", "Trombosit verilir"], ans: 1,
+      exp: "Heparinle ilişkili kanama her zaman supraterapötik aPTT'yi yansıtmaz; kanama gelişirse UFH durdurulur ve seri aPTT izlenir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak33", card: "antikoag", stem: "UFH başlanan hastada trombosit 320 binden 150 bine düştü, sol bacakta yeni DVT gelişti. En olası tanı hangisidir?",
+      opts: ["Dilüsyonel trombositopeni", "Heparinle indüklenen trombositopeni (HİT)", "İTP", "DİK", "Laboratuvar hatası"], ans: 1,
+      exp: "Trombosit normal aralıkta olsa bile başlangıca göre ≥%50 düşüş HİT kanıtıdır; HİT trombositopeniyle birlikte tromboz eğilimi yaratır.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak34", card: "antikoag", stem: "HİT doğrulanan hastada tromboz tedavisi için uygun seçenek hangisidir?",
+      opts: ["Enoksaparine geçmek", "Fondaparinuks veya bivalirudin", "Hemen varfarin", "Trombosit transfüzyonu", "Protamin"], ans: 1,
+      exp: "Tüm heparinler kesilir ve heparin dışı antikoagülan (fondaparinuks, bivalirudin) verilir. DMAH çapraz reaksiyon, trombosit transfüzyonu tromboz riski nedeniyle önerilmez; protamin etkisizdir; varfarin trombositler düzelene kadar başlanmaz.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak35", card: "antikoag", stem: "HİT'in tipik başlangıç zamanı hangisidir ve istisnası nedir?",
+      opts: ["İlk saat; istisna yok", "Tedavinin 5-10. günü; yakın zamanda heparin almışsa daha erken", "1 ay sonra", "Yalnız tedavi kesilince", "İlk gün; tekrar maruziyette geç"], ans: 1,
+      exp: "HİT genellikle 5-10. günde başlar; önceden maruz kalıp antikor gelişmiş hastada daha erken görülebilir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak36", card: "antikoag", stem: "Yakın zamanda heparin almış hastaya acilde IV UFH bolusu sonrası ateş, taşikardi, hipertansiyon ve dispne gelişti. Hangisi düşünülmelidir?",
+      opts: ["Pulmoner ödem", "HİT'e bağlı akut sistemik reaksiyon", "İlaç ateşi", "Sepsis", "Panik atak"], ans: 1,
+      exp: "IV bolus sonrası akut sistemik reaksiyon ve anafilaksi HİT'in en erken bulgularındandır; geçici trombosit düşüşü geç bakılırsa kaçabilir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak37", card: "antikoag", stem: "Gebe hastada venöz tromboemboli tedavisinde güvenli antikoagülan hangisidir?",
+      opts: ["Rivaroksaban", "Varfarin", "DMAH veya UFH", "Apiksaban", "Dabigatran"], ans: 2,
+      exp: "UFH ve DMAH plasentayı geçmez, gebelikte güvenlidir; YOAK'lar gebelik ve emzirmede önerilmez.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak38", card: "antikoag", stem: "Rivaroksabanın kontrendike olduğu ve doz ayarı gereken böbrek fonksiyonu aralıkları hangisidir?",
+      opts: ["CrCl <30 kontrendike; 30-60 doz ayarı", "CrCl <15 kontrendike; 15-50 doz ayarı", "CrCl <60 kontrendike", "Böbrekten bağımsız", "CrCl <90 doz ayarı"], ans: 1,
+      exp: "Rivaroksaban CrCl <15 mL/dk'da kontrendikedir, 15-50 mL/dk'da doz ayarı gerekir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak39", card: "antikoag", stem: "Rivaroksaban kullanan hastaya eklenmesi etkileşim açısından dikkat gerektiren ilaç hangisidir?",
+      opts: ["Parasetamol", "Klaritromisin", "Pantoprazol", "Metoklopramid", "Ondansetron"], ans: 1,
+      exp: "Rivaroksaban karbamazepin, fenitoin, rifampisin, klaritromisin, siprofloksasin, diltiazem ve verapamil ile etkileşir.", ref: "Antikoagülan ilaçlar sunumu" },
+    { id: "ak40", card: "antikoag", stem: "UFH'nin etki mekanizması hangisidir?",
+      opts: ["Doğrudan Xa'yı inhibe eder", "Antitrombin III'e bağlanarak trombin ve Xa inhibisyonunu hızlandırır", "K vitamini antagonistidir", "Plazminojeni inhibe eder", "Trombosit ADP reseptörünü bloke eder"], ans: 1,
+      exp: "Heparin ATIII'e bağlanarak trombin, faktör X ve diğer aktive faktörlerin inhibisyonunu hızlandırır; trombin ve Xa'yı yaklaşık eşit oranda inhibe eder.", ref: "Antikoagülan ilaçlar sunumu" }
+  ]
+});
 })();
