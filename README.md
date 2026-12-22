@@ -43,5 +43,5 @@ Dr. Ahmet Şengül
 - PE 12, AKS 13, perikardit 11, SSS enfeksiyonları 12, göğüs ağrısı 7, aort 7, tamponad 7. Yalnız kart içeriğinden; her soruda kaynak bölümü.
 
 ## v0.9.0: iki giriş
-- Başucu: "Semptoma göre" (göğüs ağrısı, nefes darlığı, şok, ateş-baş ağrısı, bilinç değişikliği, arrest, çarpıntı, nöbet, fokal defisit, karın-sırt ağrısı, travma) ve "Tintinalli" (kitabın ana bölümleri). Her grup sayfasında algoritma, kart, hesaplayıcı, o gruptan 10 soru ve vaka bağlantısı; henüz kartı olmayan konular "Yakında".
+- Başucu: "Semptoma göre" (göğüs ağrısı, nefes darlığı, şok, ateş-baş ağrısı, bilinç değişikliği, arrest, çarpıntı, nöbet, fokal defisit, karın-sırt ağrısı, travma) ve "Sistemlere göre" (organ sistemi ve konu alanı). Her grup sayfasında algoritma, kart, hesaplayıcı, o gruptan 10 soru ve vaka bağlantısı; henüz kartı olmayan konular "Yakında".
 - "Tümü" eski düz liste (kartlar, algoritmalar, hesaplayıcılar). Gruplar yapi.js'te.

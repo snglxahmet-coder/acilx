@@ -188,7 +188,7 @@ input.fromPt,label.fromPt{box-shadow:0 0 0 2px var(--soft)}
 .item.locked{opacity:.8}
 .btn[disabled]{opacity:.5}
 
-/* v0.9: iki giriş (semptom ve Tintinalli) */
+/* v0.9: iki giriş (semptom ve sistem) */
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
 .tile{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--s1);text-decoration:none;color:var(--ink)}
 .tile:hover,.tile:focus-visible{border-color:var(--acc)}
@@ -203,5 +203,3 @@ input.fromPt,label.fromPt{box-shadow:0 0 0 2px var(--soft)}
 .gchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .gchips a{font-size:13px;text-decoration:none;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 @media (min-width:720px){.grid2{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* v0.9.1 Tintinalli bölüm bilgisi */
-.tile .tmeta{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}

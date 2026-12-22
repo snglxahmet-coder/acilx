@@ -7,9 +7,8 @@
   const ALG = window.ACILX_ALGOS || [];
   const VAKA = window.ACILX_VAKA || {};
   const SQ = window.ACILX_SORULAR || [];
-  const Y = window.ACILX_YAPI || { semptom: [], tintinalli: [] };
-  const KCH = Y.kartCh || {};
-  const SEGNAV = cur => `<nav class="seg" aria-label="Başucu girişleri">${[["ara", "Semptoma göre"], ["tintinalli", "Tintinalli"], ["tumu", "Tümü"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+  const Y = window.ACILX_YAPI || { semptom: [], sistem: [] };
+  const SEGNAV = cur => `<nav class="seg" aria-label="Başucu girişleri">${[["ara", "Semptoma göre"], ["sistem", "Sistemlere göre"], ["tumu", "Tümü"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   const SUBNAV = cur => `<nav class="subnav" aria-label="Tüm içerik">${[["tumu", "Kartlar"], ["algoritmalar", "Algoritmalar"], ["hesapla", "Hesaplayıcılar"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   const PRO = window.ACILX_PRO || { free: { sinavGunluk: 10, vakaAcik: 2, algoAcik: [] }, ozellikler: [], ucretsiz: [] };
   // Ödeme altyapısı yok: kilitler yalnız "Kilitleri önizle" açıkken görünür; açık değilse herkes Pro gibi kullanır.
@@ -17,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.9.1";
+  const SHELL = "0.9.2";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -257,30 +256,27 @@
     draw(); bindPatient(() => home(mode));
   }
 
-  // ---------- iki giriş: semptom ve Tintinalli grupları ----------
+  // ---------- iki giriş: semptom ve sistem grupları ----------
   function groupItems(g) {
     return { algos: (g.algos || []).map(algo).filter(Boolean), cards: (g.cards || []).map(card).filter(Boolean), calcs: (g.calcs || []).map(calc).filter(Boolean) };
   }
   function groupsHTML(kind) {
-    const list = kind === "tintinalli" ? Y.tintinalli : Y.semptom;
-    const pre = kind === "tintinalli" ? "bolum" : "semptom";
-    return `<p class="mut small">${kind === "tintinalli" ? "Tintinalli 9. baskının 26 bölümü, kitaptaki sırayla. Her bölümde chapter aralığı, kitapta başladığı sayfa ve hazır içerik birlikte." : "Hastanın başvuru yakınmasından başla. Her yakınmada ilgili algoritma, kart, hesaplayıcı ve sorular birlikte."}</p>
+    const list = kind === "sistem" ? Y.sistem : Y.semptom;
+    const pre = kind;
+    return `<p class="mut small">${kind === "sistem" ? "Organ sistemine ve konu alanına göre. Her konuda kart, algoritma, hesaplayıcı ve soru bankası birlikte." : "Hastanın başvuru yakınmasından başla. Her yakınmada ilgili algoritma, kart, hesaplayıcı ve sorular birlikte."}</p>
       <div class="grid2">${list.map(g => { const it = groupItems(g), qn = SQ.filter(q => (g.cards || []).includes(q.card)).length, has = it.algos.length + it.cards.length + it.calcs.length;
-        const tno = g.no ? `<span class="ti">${g.no}</span>` : (g.ikon ? `<span class="ti">${esc(g.ikon)}</span>` : "");
-        const meta = g.ch ? `<span class="tmeta">ch ${g.ch[0]}–${g.ch[1]} · s. ${g.sayfa}</span>` : "";
-        return `<a class="tile${has ? "" : " soon"}" href="#${pre}-${g.id}">${tno}<b>${esc(g.ad)}</b>${meta}<span>${has ? [it.algos.length && it.algos.length + " algoritma", it.cards.length && it.cards.length + " kart", qn && qn + " soru"].filter(Boolean).join(" · ") : ((g.yakinda || []).length ? "Yakında" : "Henüz içerik yok")}</span></a>`; }).join("")}</div>`;
+        return `<a class="tile${has ? "" : " soon"}" href="#${pre}-${g.id}">${g.ikon ? `<span class="ti">${esc(g.ikon)}</span>` : ""}<b>${esc(g.ad)}</b><span>${has ? [it.algos.length && it.algos.length + " algoritma", it.cards.length && it.cards.length + " kart", qn && qn + " soru"].filter(Boolean).join(" · ") : ((g.yakinda || []).length ? "Yakında" : "Henüz içerik yok")}</span></a>`; }).join("")}</div>`;
   }
   function showGroup(kind, id) {
-    const list = kind === "tintinalli" ? Y.tintinalli : Y.semptom;
+    const list = kind === "sistem" ? Y.sistem : Y.semptom;
     const g = list.find(x => x.id === id);
     if (!g) return notFound();
     const it = groupItems(g), qs = SQ.filter(q => (g.cards || []).includes(q.card));
     const vk = Object.entries(window.ACILX_VAKA || {}).filter(([, v]) => (v.cards || []).some(c => (g.cards || []).includes(c)));
-    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "tintinalli" ? "tintinalli" : "ara"}">‹ ${kind === "tintinalli" ? "Tintinalli bölümleri" : "Semptomlar"}</a></p><h1>${g.no ? `<span class="mut">${g.no}.</span> ` : ""}${esc(g.ad)}</h1>
-      ${g.ch ? `<p class="mut small" style="margin-top:-4px">${esc(g.en)} · chapter ${g.ch[0]}–${g.ch[1]} · kitapta başladığı sayfa: ${g.sayfa}</p>` : ""}
+    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "sistem" : "ara"}">‹ ${kind === "sistem" ? "Sistemler" : "Semptomlar"}</a></p><h1>${esc(g.ad)}</h1>
       ${it.calcs.length ? patientBar() : ""}
       ${it.algos.length ? `<h2>Algoritmalar</h2><div class="list">${it.algos.map(a => itemHTML("algo", a)).join("")}</div>` : ""}
-      ${it.cards.length ? `<h2>Kartlar</h2><div class="list">${it.cards.map(c => itemHTML("kart", c)).join("")}</div>${kind === "tintinalli" ? `<p class="mut small">${it.cards.map(c => KCH[c.id] ? esc(c.title) + ": ch" + esc(KCH[c.id].ch) : "").filter(Boolean).join(" · ")}</p>` : ""}` : ""}
+      ${it.cards.length ? `<h2>Kartlar</h2><div class="list">${it.cards.map(c => itemHTML("kart", c)).join("")}</div>` : ""}
       ${it.calcs.length ? `<h2>Hesaplayıcılar</h2><div class="list">${it.calcs.map(c => itemHTML("hesap", c)).join("")}</div>` : ""}
       ${qs.length ? `<h2>Sınav</h2><div class="stack"><button class="btn" type="button" id="gq">Bu konudan 10 soru çöz</button></div><p class="mut small">${qs.length} soru, ${new Set(qs.map(q => q.card)).size} karttan.</p>` : ""}
       ${vk.length ? `<h2>Vaka</h2><div class="calls">${vk.map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ ${esc(v.title)}</a>`).join("")}</div>` : ""}
@@ -290,7 +286,7 @@
     bindPatient(() => showGroup(kind, id));
   }
   // Bir kartın bulunduğu gruplar (kart sayfasında gösterilir)
-  const groupsOf = id => [...Y.semptom.filter(g => (g.cards || []).includes(id)).map(g => ["semptom", g]), ...Y.tintinalli.filter(g => (g.cards || []).includes(id)).map(g => ["bolum", g])];
+  const groupsOf = id => [...Y.semptom.filter(g => (g.cards || []).includes(id)).map(g => ["semptom", g]), ...Y.sistem.filter(g => (g.cards || []).includes(id)).map(g => ["sistem", g])];
   // önce hiç çözülmemiş, sonra yanlış, sonra en eski çözülen
   function pickQ(pool, n = 10) {
     const db = sDB();
@@ -326,7 +322,7 @@
       <div class="card-h"><div><p class="mut small" style="margin:6px 0 0">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div>
       <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}</div>
       ${freshBadge(c)}
-      ${groupsOf(id).length ? `<div class="gchips">${groupsOf(id).map(([k, g]) => `<a href="#${k}-${g.id}">${k === "bolum" ? `Tintinalli ${g.no}${KCH[id] ? " · ch" + esc(KCH[id].ch) : ""}: ` : ""}${esc(g.ad)}</a>`).join("")}</div>` : ""}
+      ${groupsOf(id).length ? `<div class="gchips">${groupsOf(id).map(([k, g]) => `<a href="#${k}-${g.id}">${esc(g.ad)}</a>`).join("")}</div>` : ""}
       <p class="lead">${c.lead}</p>
       ${(c.calc || []).length || ALG.some(a => a.card === id) || vakaFor("cards", id).length ? `<div class="calls">${ALG.filter(a => a.card === id).map(a => `<a class="btn" href="#algo-${a.id}">⇢ ${esc(a.title)}</a>`).join("")}${(c.calc || []).map(k => `<a class="btn ghost" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}${vakaBtns("cards", id)}</div>` : ""}
       <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
@@ -769,10 +765,10 @@
     const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler" || h === "pro") ? "ben" : h === "sinav" ? "sinav" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
     if (h === "ara") home("semptom");
-    else if (h === "tintinalli") home("tintinalli");
+    else if (h === "sistem") home("sistem");
     else if (h === "tumu") home("tumu");
     else if (h.startsWith("semptom-")) showGroup("semptom", h.slice(8));
-    else if (h.startsWith("bolum-")) showGroup("tintinalli", h.slice(6));
+    else if (h.startsWith("sistem-")) showGroup("sistem", h.slice(7));
     else if (h === "hesapla") calcs();
     else if (h === "algoritmalar") algos();
     else if (h === "sinav") { clearInterval(qTimer); state.quiz = null; sinav(); }
