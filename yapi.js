@@ -21,7 +21,7 @@ window.ACILX_YAPI = {
     { id: "nobet", ad: "Nöbet", ikon: "※", algos: [], cards: ["status"], calcs: [] },
     { id: "fokal", ad: "Fokal nörolojik defisit", ikon: "◧", algos: ["aort"], cards: ["aort", "inme"], calcs: ["addrs"] },
     { id: "karin", ad: "Karın ve sırt ağrısı", ikon: "◎", algos: ["aort"], cards: ["aort", "gis-kanama", "akut-karin", "kostik", "akut-agri"], calcs: ["addrs"] },
-    { id: "travma", ad: "Travma", ikon: "✚", algos: [], cards: ["travma", "fast", "psa", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite"], calcs: [] }
+    { id: "travma", ad: "Travma", ikon: "✚", algos: [], cards: ["travma", "fast", "psa", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak"], calcs: [] }
   ],
   sistem: [
     { id: "prehospital", ad: "Hastane öncesi acil bakım", algos: [], cards: [], calcs: [] },
@@ -45,8 +45,8 @@ window.ACILX_YAPI = {
     { id: "hemonko", ad: "Hematoloji ve onkoloji acilleri", algos: [], cards: ["antikoag"], calcs: [] },
     { id: "kbb", ad: "Göz, KBB ve ağız acilleri", algos: [], cards: [], calcs: [] },
     { id: "derm", ad: "Deri acilleri", algos: [], cards: ["yde"], calcs: [] },
-    { id: "travma", ad: "Travma", algos: [], cards: ["travma", "fast", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite"], calcs: [], yakinda: ["Kafa travması"] },
-    { id: "ortopedi", ad: "Ortopedik yaralanmalar", algos: [], cards: ["kompartman", "pelvis", "ekstremite"], calcs: [] },
+    { id: "travma", ad: "Travma", algos: [], cards: ["travma", "fast", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak"], calcs: [], yakinda: ["Kafa travması"] },
+    { id: "ortopedi", ad: "Ortopedik yaralanmalar", algos: [], cards: ["kompartman", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak"], calcs: [] },
     { id: "kas", ad: "Kas-iskelet ağrıları", algos: [], cards: [], calcs: [] },
     { id: "psiko", ad: "Psikiyatrik aciller", algos: [], cards: ["deliryum"], calcs: [] },
     { id: "istismar", ad: "İstismar ve şiddet", algos: [], cards: [], calcs: [] },

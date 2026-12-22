@@ -5212,4 +5212,340 @@ T({
       exp: "20 dakikayı aşan arrest genelde kötü sonuçlu olsa da kesin sonlandırma süresi yoktur. Hipotermi arrest nedeni olarak düşünülüyor ve elektriksel aktivite varsa 30 °C kor ısısına ulaşılana kadar devam edilir. Ailenin bulunması sınıf 1 öneridir.", ref: "Çocuk resüsitasyonu sunumu" }
   ]
 });
+
+  // 48-omuz.js
+T({
+  sources: {
+    OMUZ: { name: "Acil tıp ders sunumu: omuz ve humerus yaralanmaları", file: "Omuz ve humerus yaralanmaları.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "omuz",
+    title: "Omuz ve humerus yaralanmaları",
+    cat: "travma",
+    src: "OMUZ",
+    checked: "22 Aralık 2026",
+    tags: "omuz çıkığı glenohumeral anterior posterior inferior luxatio erecta aksiller sinir skapular y kocher stimson fares milch cunningham klavikula kırığı sternoklaviküler akromiyoklaviküler skapula kırığı skapulotorasik ayrışma proksimal humerus neer humerus şaft radyal sinir",
+    lead: "Arka sternoklaviküler çıkık ve arkaya kaymış proksimal klavikula kırığı mediasteni tehdit eder: BT ve acil ortopedi. Ön omuz çıkığında redüksiyon öncesi ve sonrası aksiller sinir muayenesi; ağrıyı en iyi hızlı redüksiyon geçirir. Humerus şaft kırığında radyal sinir.",
+    sections: [
+      { h: "Sternoklaviküler eklem", items: [
+        "Arka çıkıkta omuz kısalmış ve öne gelmiş görünebilir; üst mediasten basısıyla stridor, disfaji, dispne. Mediasten yaralanması şüphesinde BT önerilir; pnömotoraks, trakea ya da özofagus yaralanması olabilir, ortopedi konsültasyonu gerekir.",
+        "Ön çıkıkta medial klavikula ele gelir. Komplike değilse redüksiyonsuz sekiz bandaj ya da askı, soğuk, analjezi ve poliklinik; kapalı redüksiyon ilk 10 günde yapılabilir ve redüksiyon sonrası yarı yarıya yeniden çıkar.",
+        "Rutin grafinin duyarlılığı düşük, ancak pnömotoraks, hemotoraks ve pnömomediastini dışlamak için akciğer grafisi çekilir."
+      ]},
+      { h: "Klavikula ve skapula", items: [
+        "Klavikula orta üçte bir kırığı en sık tiptir: askı ya da sekiz bandaj, ağrı geçene kadar (genellikle 4-8 hafta), 1-2 haftada ortopedi kontrolü. Sporcu, mesleki gereksinim ya da estetik kaygıda birkaç gün içinde ortopedi; cerrahi kaynamama ve yanlış kaynamayı azaltır.",
+        "Açık, nörovasküler hasarlı ya da cildi çadırlaştıran klavikula kırığında acil ortopedi. Uç kırıkları gözden kaçabilir: 45 derece sefalik açılı grafi ya da BT.",
+        "Arkaya yer değiştirmiş proksimal klavikula kırığı mediasten için acildir.",
+        "Skapula kırığı yüksek enerji göstergesidir; en sık glenoid boyun kırılır ve en sık eşlik eden yaralanma kaburga kırığıdır. AP grafide gizlenebilir, toraks BT ile görülür. Çoğu cerrahisiz tedavi edilir.",
+        "Skapulotorasik ayrışma: şiddetli traksiyon, PA grafide skapula laterale kaymış; subklavyen ya da aksiller arter ve brakiyal pleksus yaralanması eşlik edebilir."
+      ]},
+      { h: "Akromiyoklaviküler eklem", items: [
+        "Addüksiyondaki kol üzerine düşme; tanı kliniktir, karşı taraf ile karşılaştırılır.",
+        "Tip 1-2: analjezi, soğuk, kısa sabitleme ve erken hareket. Tip 3: çoğunda askı denenir, cerrahi seçilmiş hastalarda. Tip 4-6: ağır, çoğunlukla cerrahi."
+      ]},
+      { h: "Glenohumeral çıkıklar", items: [
+        "Ön çıkık: abdüksiyon, ekstansiyon ve dış rotasyonla; en sık subkorakoid. Kol hafif abdüksiyon ve dış rotasyonda; en sık sinir hasarı aksiller sinir (deltoid ve teres minör, omuz lateralinde duyu).",
+        "İlk çıkıkta ya da kırık şüphesinde redüksiyon öncesi AP ile aksiller ya da skapular Y grafi; redüksiyon sonrası grafi başarıyı gösterir. Kırıklı çıkık riski 30'lu yaşlarda yaklaşık %1, her 10 yılda katlanarak artar.",
+        "Teknikler traksiyon, kaldıraç ve skapular manipülasyon; iki-üç teknik bilinmeli. Fares tekniği sedasyonsuz yüksek başarılıdır, akut arka çıkıkta da başarılı. Redüksiyon sonrası kol iç rotasyon ve addüksiyonda askıya alınır.",
+        "En sık komplikasyon tekrarlayan çıkık; çocuk ve genç erişkinde %90'ın üzerinde. İlk kez çıkan omuz ortopediye yönlendirilir.",
+        "Yaşlıda rotator manşet yırtığı eşlik eder (dış rotasyon zayıflığı) ve aksiller arter yaralanabilir (radyal nabız kaybı, aksiller hematom). Sinir hasarı çıkıkların %10-25'inde, çoğu geçici aksiller nöropraksi.",
+        "Arka çıkık: ön omuza darbe ya da zorlu iç rotasyon-addüksiyon; önde kontur silinmesi, arkada çıkıntı, dış rotasyon ve abdüksiyon kısıtlı. Tanı aksiller ya da skapular Y grafiyle.",
+        "Alt çıkık: hiperabdüksiyon; kol tamamen yukarıda, el başın üstünde ya da arkasında, humerus başı göğüs yan duvarında ele gelir. Ağır yumuşak doku ve kırıklarla ilişkili."
+      ]},
+      { h: "Humerus", items: [
+        "Proksimal humerusta en sık cerrahi boyun ve tüberkülüm majus kırılır. Neer sınıflaması parçaları sayar: baş, tüberkülüm majus, tüberkülüm minus, şaft; bir parçanın yer değiştirmiş sayılması için >1 cm deplasman ya da >45 derece açılanma gerekir.",
+        "Tek parçalı proksimal humerus kırığı: sabitleme, soğuk, analjezi, ortopedi; ağrı izin verince erken hareket.",
+        "Humerus şaft kırığı iki tepeli: 30 yaşta genç erkek, 70 yaşta osteoporotik kadın; en sık orta üçte bir. En sık radyal sinir hasarı: el bileği düşüklüğü, 1-2. parmak arası dorsalde duyu kaybı. Nörovasküler hasarda acil ortopedi.",
+        "Distal humerus kırıkları acil ortopedi konsültasyonu gerektirir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "om1", card: "omuz", stem: "Ragbi oyuncusu omzunun önüne darbe sonrası boğazda sıkışma hissi ve yutma güçlüğü tarifliyor. En olası tanı ve ilk görüntüleme hangisidir?",
+      opts: ["Ön sternoklaviküler çıkık; omuz grafisi", "Arka sternoklaviküler çıkık; BT", "AK ayrışma; stres grafisi", "Klavikula orta üçte bir kırığı; grafi", "Ön omuz çıkığı; skapular Y"], ans: 1,
+      exp: "Arka sternoklaviküler çıkıkta üst mediasten basısıyla stridor, disfaji ve dispne görülebilir. Rutin grafinin duyarlılığı düşüktür; mediasten yaralanması şüphesinde BT önerilir ve ortopedi konsültasyonu gerekir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om2", card: "omuz", stem: "Komplike olmayan ön sternoklaviküler çıkıkta acil servis yaklaşımı hangisidir?",
+      opts: ["Acil açık redüksiyon", "Redüksiyonsuz sekiz bandaj ya da askı, soğuk, analjezi ve ortopedi kontrolü", "BT anjiyografi ve damar cerrahisi", "Hemen kapalı redüksiyon zorunludur, yoksa 24 saatte kalıcı olur", "Yatış ve traksiyon"], ans: 1,
+      exp: "Komplike olmayan ön çıkık redüksiyonsuz sabitleme ve poliklinik kontrolüyle izlenebilir; kapalı redüksiyon ilk 10 günde uygulanabilir ama yaklaşık yarısı yeniden çıkar.", ref: "Omuz ve humerus sunumu" },
+    { id: "om3", card: "omuz", stem: "Klavikula orta üçte bir kırığı olan ofis çalışanında başlangıç tedavisi ve kontrol zamanı hangisidir?",
+      opts: ["Acil cerrahi", "Askı ya da sekiz bandaj; 1-2 hafta içinde ortopedi kontrolü", "Alçı ve 6 hafta sonra kontrol", "Tedavisiz taburcu", "Traksiyon"], ans: 1,
+      exp: "Orta üçte bir kırıkların ilk tedavisi askı ya da sekiz bandajdır, ağrı geçene kadar (genellikle 4-8 hafta). Konservatif tedavide kontrol 1-2 hafta içindedir; sporcu ya da estetik kaygıda birkaç gün içinde ortopedi düşünülür.", ref: "Omuz ve humerus sunumu" },
+    { id: "om4", card: "omuz", stem: "Aşağıdaki klavikula kırıklarından hangisi acil ortopedi konsültasyonu gerektirir?",
+      opts: ["Deplase olmayan orta üçte bir kırık", "Cildi çadırlaştıran kırık", "Ağrısı askıyla azalan kırık", "Çocukta yeşil ağaç kırığı", "Distal tip 1 kırık"], ans: 1,
+      exp: "Açık, nörovasküler yaralanmanın eşlik ettiği ve ciltte çadırlaşma yapan kırıklar acil ortopedi gerektirir; arkaya kaymış proksimal kırık da mediasten riski nedeniyle acildir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om5", card: "omuz", stem: "Yüksek enerjili travmada skapula kırığı saptanan hastada en sık eşlik eden yaralanma hangisidir?",
+      opts: ["Humerus şaft kırığı", "Kaburga kırığı", "Servikal omurga kırığı", "Dalak yaralanması", "Klavikula kırığı"], ans: 1,
+      exp: "Skapula kırığına aynı taraf akciğer, omuz kuşağı ve göğüs kafesi yaralanmaları sıklıkla eşlik eder; en sık kaburga kırığıdır. AP grafide gizlenebilir, toraks BT ile değerlendirilir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om6", card: "omuz", stem: "Kolu makineye kapılan hastada PA akciğer grafisinde skapula laterale kaymış, radyal nabız alınamıyor ve kolda güç kaybı var. Tanı hangisidir?",
+      opts: ["Ön omuz çıkığı", "Skapulotorasik ayrışma", "AK tip 3 ayrışma", "İzole glenoid kırığı", "Humerus boyun kırığı"], ans: 1,
+      exp: "Skapulotorasik ayrışma şiddetli traksiyonla olur; grafide skapula laterale kayar. Subklavyen ya da aksiller arter ve brakiyal pleksus yaralanması eşlik edebilir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om7", card: "omuz", stem: "Bisikletten addüksiyondaki omzu üzerine düşen hastada AK eklem tip 2 yaralanması düşünülüyor. Tedavi hangisidir?",
+      opts: ["Acil cerrahi", "Analjezi, soğuk uygulama, kısa sabitleme ve erken hareket egzersizleri", "6 hafta alçı", "Kapalı redüksiyon", "Hiçbir tedavi gerekmez"], ans: 1,
+      exp: "Tip 1 ve 2 AK yaralanmaları analjezi, soğuk, istirahat ve sabitlemeyi izleyen erken hareketle tedavi edilir; tip 4-6 çoğunlukla cerrahi gerektirir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om8", card: "omuz", stem: "Ön omuz çıkığında redüksiyon öncesi mutlaka muayene edilmesi gereken ve en sık yaralanan sinir hangisidir; nasıl test edilir?",
+      opts: ["Radyal sinir; el bileği ekstansiyonu", "Aksiller sinir; omuz lateralinde duyu ve deltoid kasılması", "Ulnar sinir; parmak abdüksiyonu", "Median sinir; başparmak opozisyonu", "Uzun torasik sinir; kanat skapula"], ans: 1,
+      exp: "Ön çıkıkta en sık aksiller sinir hasarı görülür; deltoid ve teres minörü uyarır ve omuz lateraline duyu verir. Defisit redüksiyondan önce belgelenmelidir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om9", card: "omuz", stem: "68 yaşında kadın düşme sonrası ilk kez omzunu çıkardı. Redüksiyondan önce hangi görüntüleme yapılmalıdır?",
+      opts: ["Görüntüleme gerekmez", "AP ile aksiller ya da skapular Y grafi", "Yalnız BT", "Yalnız ultrason", "MR"], ans: 1,
+      exp: "İlk çıkıkta ya da kırık şüphesinde çıkığın tipini belirlemek ve eşlik eden kırığı görmek için redüksiyon öncesi AP ve aksiller ya da skapular Y grafi istenir. Kırıklı çıkık riski yaşla katlanarak artar.", ref: "Omuz ve humerus sunumu" },
+    { id: "om10", card: "omuz", stem: "Ön omuz çıkığı redükte edilen 72 yaşındaki hastada sonraki kontrolde omuz dış rotasyonu zayıf. En olası eşlik eden yaralanma hangisidir?",
+      opts: ["Aksiller arter trombozu", "Rotator manşet yırtığı", "Klavikula kırığı", "Bankart lezyonu", "Servikal radikülopati"], ans: 1,
+      exp: "Rotator manşet yaşla zayıfladığından yaşlıda çıkığa yırtık eşlik eder; acil serviste fark edilmeyebilir, dış rotasyonda zayıflık şüphe uyandırmalıdır.", ref: "Omuz ve humerus sunumu" },
+    { id: "om11", card: "omuz", stem: "Yaşlı hastada ön omuz çıkığı sonrası radyal nabız yok, aksillada hematom ve göğüs yan duvarında ekimoz var. Düşünülmesi gereken yaralanma hangisidir?",
+      opts: ["Aksiller sinir nöropraksisi", "Aksiller arter yaralanması", "Rotator manşet yırtığı", "Brakiyal ven trombozu", "Subakromiyal bursit"], ans: 1,
+      exp: "Damar yaralanması nadirdir ancak yaşlıda aksiller arteri içerebilir; radyal nabız kaybı, aksiller hematom ve lateral göğüs duvarında ekimozla kendini gösterir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om12", card: "omuz", stem: "Ön omuz çıkığının en sık komplikasyonu nedir ve genç hastada ne yapılmalıdır?",
+      opts: ["Avasküler nekroz; MR", "Tekrarlayan çıkık; ilk çıkıkta ortopediye yönlendirme", "Aksiller arter yaralanması; anjiyografi", "Donuk omuz; uzun süreli immobilizasyon", "Kompartman sendromu; fasyotomi"], ans: 1,
+      exp: "En sık komplikasyon tekrarlayan çıkıktır ve çocuk ile genç erişkinde %90'ı aşar. Erken cerrahi tekrarı azalttığından ilk kez çıkan omuz ortopediye yönlendirilir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om13", card: "omuz", stem: "Sedasyon uygulanamayan hastada ön omuz çıkığı için yüksek başarılı, sedasyonsuz uygulanabilen ve akut arka çıkıkta da başarılı olan teknik hangisidir?",
+      opts: ["Hipokrat", "Fares (modifiye Milch) tekniği", "Kocher", "Allis", "Bigelow"], ans: 1,
+      exp: "Fares tekniği sedasyon ya da anestezi olmadan yaklaşık %90 başarı bildirir ve akut arka çıkıklarda da başarılıdır. Allis ve Bigelow kalça çıkığı manevralarıdır.", ref: "Omuz ve humerus sunumu" },
+    { id: "om14", card: "omuz", stem: "Ön omuz çıkığı redüksiyonundan sonra kol hangi pozisyonda sabitlenir?",
+      opts: ["Abdüksiyon ve dış rotasyon", "İç rotasyon ve addüksiyon", "Tam fleksiyon", "90 derece abdüksiyon", "Ekstansiyon ve dış rotasyon"], ans: 1,
+      exp: "Redüksiyon sonrası omuz iç rotasyon ve addüksiyonda kalacak şekilde askıyla sabitlenir; redüksiyon sonrası grafi başarıyı belgeler.", ref: "Omuz ve humerus sunumu" },
+    { id: "om15", card: "omuz", stem: "Epileptik nöbet sonrası omuz ağrısı olan hastada omzun önü düzleşmiş, arkada çıkıntı var, kol iç rotasyonda kilitli ve dış rotasyon yapılamıyor. Tanı ve doğrulayıcı görüntüleme hangisidir?",
+      opts: ["Ön çıkık; AP grafi yeterli", "Arka çıkık; aksiller ya da skapular Y grafi", "Alt çıkık; BT", "AK ayrışma; stres grafisi", "Proksimal humerus kırığı; MR"], ans: 1,
+      exp: "Arka çıkık ön omuza darbe ya da zorlu iç rotasyon-addüksiyonla olur; dış rotasyon ve abdüksiyon kısıtlıdır. AP grafide gözden kaçabilir; aksiller ya da skapular Y grafi tanı koydurur.", ref: "Omuz ve humerus sunumu" },
+    { id: "om16", card: "omuz", stem: "Hasta kolu tamamen yukarı kalkmış, eli başının üstünde, indiremeden geliyor; humerus başı göğüs yan duvarında ele geliyor. Tanı ve redüksiyon yönü hangisidir?",
+      opts: ["Arka çıkık; dış rotasyon", "Alt çıkık (luxatio erecta); humerus doğrultusunda dışa ve yukarı çekme", "Ön çıkık; Stimson", "Skapula kırığı; askı", "AK tip 5; cerrahi"], ans: 1,
+      exp: "Alt çıkık hiperabdüksiyonla olur ve ağır yumuşak doku yaralanması ve kırıklarla ilişkilidir. Redüksiyon humerus ile aynı doğrultuda dışa ve yukarı çekme kuvvetiyle yapılır.", ref: "Omuz ve humerus sunumu" },
+    { id: "om17", card: "omuz", stem: "Neer sınıflamasında bir proksimal humerus parçasının 'parça' sayılması için hangi ölçüt gerekir?",
+      opts: ["Her kırık çizgisi bir parçadır", ">1 cm yer değiştirme ya da >45 derece açılanma", ">5 mm yer değiştirme", "Eklem içine uzanım", ">20 derece açılanma"], ans: 1,
+      exp: "Neer sistemi yer değiştirmeyi parçalarla tanımlar; parçalar kırık çizgisi sayısına göre belirlenmez. <1 cm deplase ve <45 derece açılı kırık, birçok fragman içerse de tek parçalı kabul edilir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om18", card: "omuz", stem: "Humerus orta üçte bir kırığı olan hastada el bileğini kaldıramıyor ve başparmakla işaret parmağı arasındaki dorsal ciltte uyuşma var. Etkilenen sinir hangisidir?",
+      opts: ["Median sinir", "Radyal sinir", "Ulnar sinir", "Aksiller sinir", "Muskulokutanöz sinir"], ans: 1,
+      exp: "Humerus şaft kırığında en sık radyal sinir hasarı görülür: el bileği ekstansiyonu azalır ve 1-2. parmak arası dorsal yüzde hipoestezi olur. Nörovasküler yaralanmada acil ortopedi konsültasyonu gerekir.", ref: "Omuz ve humerus sunumu" },
+    { id: "om19", card: "omuz", stem: "Humerus şaft kırıklarının yaş dağılımı için hangisi doğrudur?",
+      opts: ["Yalnız çocuklarda görülür", "İki tepelidir: 30 yaş civarı genç erkekler ve 70 yaş civarı osteoporotik kadınlar", "Yalnız yaşlı erkeklerde", "Yaşla ilişkisi yoktur", "Tek tepe 50 yaşta"], ans: 1,
+      exp: "Humerus şaft kırıkları iki tepeli dağılım gösterir; en sık orta üçte birden kırılır.", ref: "Omuz ve humerus sunumu" },
+    { id: "om20", card: "omuz", stem: "Klinik olarak klavikula kırığı düşünülen ancak standart omuz grafisinde kırık görülmeyen hastada sonraki adım hangisidir?",
+      opts: ["Taburcu", "45 derece sefalik açılı grafi; gerekirse BT", "MR zorunlu", "Kemik sintigrafisi", "Yalnız ultrason ve taburcu"], ans: 1,
+      exp: "Özellikle klavikula uçlarının kırıkları rutin grafide atlanabilir; şüphede 45 derece sefalik açılı grafi ve kesin tanı için BT kullanılır.", ref: "Omuz ve humerus sunumu" }
+  ]
+});
+
+  // 49-kalca.js
+T({
+  sources: {
+    KALCA: { name: "Acil tıp ders sunumu: kalça ve femur yaralanmaları", file: "kalça ve femur yaralanmaları.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "kalca",
+    title: "Kalça ve femur yaralanmaları",
+    cat: "travma",
+    src: "KALCA",
+    checked: "22 Aralık 2026",
+    tags: "kalça kırığı femur boyun intrakapsüler ekstrakapsüler intertrokanterik subtrokanterik avasküler nekroz gizli kırık mr femur şaft traksiyon splinti kalça çıkığı posterior anterior obturator dashboard siyatik sinir femoral sinir allis bigelow captain morgan 6 saat",
+    lead: "Yaşlıda düşük enerjili düşme ve kısalmış, dışa dönük bacak: kalça kırığı. Grafi negatif, ağrı sürüyorsa MR. Boyun kırığında traksiyon yok; izole femur şaftında traksiyon splinti. Kalça çıkığı ortopedik acildir: siyatik sinir ve 6 saat içinde redüksiyon.",
+    sections: [
+      { h: "Genel", items: [
+        "Kalça kırığı yaşlıda önemli mortalite nedenidir; ilk yıl mortalitesi yaklaşık %14-36.",
+        "Yaşlıda en sık düşük enerjili düşme; gençte trafik kazası, yüksekten düşme ve ezilme.",
+        "Tipik muayene: kısalık ve dış rotasyon deformitesi, kalça hareketlerinde şiddetli ağrı. Distal nabız, kapiller dolum, motor ve duyu; siyatik ve peroneal sinir."
+      ]},
+      { h: "Proksimal femur kırıkları", items: [
+        "İntrakapsüler: femur boynu ve başı. Boyun kırığı yaşlıda en sık kalça kırığı, osteoporozla ilişkili; femur başı avasküler nekroz riski yüksek, çoğunlukla cerrahi.",
+        "Femur başı kırığı nadir, yüksek enerjili; genellikle kalça çıkığıyla birlikte, siyatik sinir yaralanması eşlik edebilir.",
+        "Ekstrakapsüler: intertrokanterik kırık büyük ve küçük trokanter arasında, yaşlıda sık; kanlanma korunur, kaynama iyi, avasküler nekroz riski düşük.",
+        "Subtrokanterik kırık küçük trokanterin distalinde, yüksek enerjiyle ilişkili; cerrahisi teknik olarak daha zor.",
+        "Femur boyun kırığında traksiyon önerilmez: femur başının kanlanmasını daha da bozabilir."
+      ]},
+      { h: "Görüntüleme", items: [
+        "İlk tercih AP pelvis, kalça lateral ve femur grafileri.",
+        "BT: şüpheli ama negatif grafi, femur başı kırığı, asetabulum ve eşlik eden pelvis yaralanması, çıkık sonrası redüksiyonun yeterliliği ve eklem içi parça.",
+        "MR gizli femur boyun kırığında en duyarlı yöntemdir: negatif grafiye rağmen süren ağrıda."
+      ]},
+      { h: "Femur şaft kırığı", items: [
+        "Yüksek enerji, en sık trafik kazası, genç erişkin. Tek taraflı kırıkta yaklaşık 1-1,5 L kan kaybı; iki taraflıda daha fazla.",
+        "Aynı ekstremitede kalça ve diz mutlaka değerlendirilir.",
+        "Analjezi, nörovasküler değerlendirme ve geçici immobilizasyon. İzole şaft kırığında traksiyon splinti ağrıyı ve kan kaybını azaltır; ek kırık ya da nörovasküler yaralanmada kullanılmaz. Kesin tedavi çoğunlukla cerrahi."
+      ]},
+      { h: "Kalça çıkıkları", items: [
+        "Yüksek enerjili, ortopedik acil; yaklaşık %90'ı arka çıkık. Redüksiyon ideal olarak 6 saat içinde.",
+        "Arka çıkık: araç içi kazada dizin ön panele çarpması. Kalça fleksiyon, addüksiyon ve iç rotasyonda; siyatik sinir değerlendirilir. AP pelviste femur başı asetabulum dışında, sıklıkla süperolateralde.",
+        "Arka çıkık redüksiyonu analjezi ve sedasyonla: Allis (kalça ve diz 90 derece fleksiyonda, pelvis sabitlenip femur ekseninde yukarı traksiyon), Bigelow, Captain Morgan.",
+        "Ön çıkık yaklaşık %10: abdüksiyon, dış rotasyon ve çoğunlukla ekstansiyonda kuvvet. Alt (obturator) tip en sık: kalça fleksiyon, abdüksiyon, dış rotasyonda. Üst (pubik) tip: ekstansiyon, abdüksiyon, dış rotasyonda.",
+        "Ön çıkıkta femoral sinir: diz ekstansiyonu (kuadriseps) gücü, ön uyluk ve medial bacak duyusu.",
+        "Ön çıkık redüksiyonu: longitudinal traksiyon, hafif fleksiyon, addüksiyon ve iç rotasyon (modifiye Allis).",
+        "Redüksiyon sonrası BT: femur başı ve asetabulum kırığı, eklem içi parça, redüksiyonun yeterliliği. Kalça çıkığı femur başı avasküler nekrozu yapabilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "kf1", card: "kalca", stem: "84 yaşında kadın evde kaydı düştü; sağ bacağı kısa ve dışa dönük, kalça hareketiyle şiddetli ağrı var. İlk görüntüleme hangisidir?",
+      opts: ["MR", "AP pelvis ve kalça lateral grafisi", "Kemik sintigrafisi", "Ultrason", "Doğrudan BT anjiyografi"], ans: 1,
+      exp: "Kısalık ve dış rotasyon deformitesi kalça kırığının tipik bulgularıdır. İlk tercih AP pelvis, kalça lateral ve gerekirse femur grafileridir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf2", card: "kalca", stem: "Düşme sonrası kalça ağrısı süren ve yük veremeyen yaşlı hastada grafiler normal. Gizli femur boyun kırığını en duyarlı gösteren yöntem hangisidir?",
+      opts: ["Tekrar grafi 2 hafta sonra", "MR", "Ultrason", "Lateral grafi", "Kemik dansitometrisi"], ans: 1,
+      exp: "Negatif grafiye rağmen süren ağrıda gizli femur boyun kırığı için MR en duyarlı yöntemdir; BT de şüpheli negatif grafide kullanılabilir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf3", card: "kalca", stem: "Aşağıdaki kalça kırıklarından hangisinde femur başı avasküler nekroz riski en yüksektir?",
+      opts: ["İntertrokanterik kırık", "Femur boyun kırığı", "Subtrokanterik kırık", "Büyük trokanter avülsiyonu", "Femur şaft kırığı"], ans: 1,
+      exp: "İntrakapsüler (boyun ve baş) kırıklarda femur başı kanlanması bozulabildiğinden avasküler nekroz riski yüksektir; intertrokanterik kırıkta kanlanma korunur ve risk düşüktür.", ref: "Kalça ve femur sunumu" },
+    { id: "kf4", card: "kalca", stem: "Femur boyun kırığı olan hastada acil serviste traksiyon uygulanmamasının nedeni hangisidir?",
+      opts: ["Ağrıyı artırması", "Femur başının kanlanmasını daha da bozabilmesi", "Siyatik siniri germesi", "Cilt nekrozu yapması", "Kanamayı artırması"], ans: 1,
+      exp: "Femur boyun kırıklarında traksiyon femur başına giden kan akımını daha da bozabileceği için önerilmez.", ref: "Kalça ve femur sunumu" },
+    { id: "kf5", card: "kalca", stem: "İntertrokanterik kırık için hangisi doğrudur?",
+      opts: ["İntrakapsülerdir", "Kanlanma korunduğu için kaynama potansiyeli yüksek, avasküler nekroz riski düşüktür", "Yalnız gençlerde görülür", "Traksiyonla kesin tedavi edilir", "Küçük trokanterin distalindedir"], ans: 1,
+      exp: "İntertrokanterik kırık büyük ve küçük trokanter arasında, ekstrakapsülerdir; yaşlıda sıktır, kanlanma korunur ve avasküler nekroz riski düşüktür.", ref: "Kalça ve femur sunumu" },
+    { id: "kf6", card: "kalca", stem: "Küçük trokanterin distalinde, yüksek enerjiyle oluşan ve cerrahisi teknik olarak daha zor olan kırık hangisidir?",
+      opts: ["Femur boyun kırığı", "Subtrokanterik kırık", "İntertrokanterik kırık", "Femur başı kırığı", "Asetabulum kırığı"], ans: 1,
+      exp: "Subtrokanterik kırıklar küçük trokanterin distalinde oluşur, yüksek enerjili travmayla ilişkilidir ve cerrahi tedavisi daha zordur.", ref: "Kalça ve femur sunumu" },
+    { id: "kf7", card: "kalca", stem: "Motosiklet kazası geçiren 25 yaşındaki hastada izole kapalı femur şaft kırığı var; TA 100/60, nabız 115. Kan kaybı ve immobilizasyon için hangisi doğrudur?",
+      opts: ["Kan kaybı ihmal edilebilir; uzun bacak atel", "Tek taraflı kırıkta yaklaşık 1-1,5 L kayıp olabilir; izole kırıkta traksiyon splinti ağrıyı ve kanamayı azaltır", "Traksiyon splinti her femur kırığında kullanılır", "Kan kaybı en az 3 L'dir; hemen laparotomi", "İmmobilizasyon gerekmez"], ans: 1,
+      exp: "Femur vücudun en büyük kemiğidir; tek taraflı şaft kırığında yaklaşık 1-1,5 L kan kaybedilebilir. İzole şaft kırığında traksiyon splinti ağrıyı ve kan kaybını azaltır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf8", card: "kalca", stem: "Traksiyon splinti hangi durumda kullanılmamalıdır?",
+      opts: ["İzole orta şaft femur kırığı", "Aynı ekstremitede ek kırık ya da nörovasküler yaralanma varlığı", "Genç hasta", "Kapalı kırık", "Hastane öncesi taşıma"], ans: 1,
+      exp: "Traksiyon splinti izole femur şaft kırıkları içindir; ek kırık ya da nörovasküler yaralanmada kullanılmaz. Boyun kırığında da traksiyon önerilmez.", ref: "Kalça ve femur sunumu" },
+    { id: "kf9", card: "kalca", stem: "Femur şaft kırığı olan hastada aynı ekstremitede mutlaka değerlendirilmesi gereken yapılar hangileridir?",
+      opts: ["Yalnız ayak bileği", "Kalça ve diz eklemleri", "Yalnız pelvis", "Lomber omurga", "Karşı femur"], ans: 1,
+      exp: "Femur kırığında aynı ekstremitenin kalça ve diz eklemleri mutlaka değerlendirilir; distal nabız, kapiller dolum, motor ve duyu muayenesi yapılır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf10", card: "kalca", stem: "Araç içi kazada dizini ön panele çarpan sürücünün sol bacağı fleksiyon, addüksiyon ve iç rotasyonda kilitli. Tanı ve özellikle değerlendirilmesi gereken sinir hangisidir?",
+      opts: ["Ön kalça çıkığı; femoral sinir", "Arka kalça çıkığı; siyatik sinir", "Femur boyun kırığı; obturator sinir", "Asetabulum ön kolon kırığı; femoral sinir", "Patella çıkığı; peroneal sinir"], ans: 1,
+      exp: "Ön panel yaralanması arka kalça çıkığının tipik mekanizmasıdır; kalça fleksiyon, addüksiyon ve iç rotasyondadır. Siyatik sinir değerlendirilmelidir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf11", card: "kalca", stem: "Kalça çıkıklarının yüzde kaçı arka çıkıktır?",
+      opts: ["Yaklaşık %10", "Yaklaşık %50", "Yaklaşık %90", "Yaklaşık %25", "Yaklaşık %99"], ans: 2,
+      exp: "Kalça çıkıklarının yaklaşık %90'ı arka, %10'u ön çıkıktır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf12", card: "kalca", stem: "Kalça çıkığında redüksiyon zamanlaması için önerilen süre hangisidir?",
+      opts: ["İdeal olarak 6 saat içinde", "24 saat içinde", "48 saat içinde", "Bir hafta içinde elektif", "Önce MR sonra"], ans: 0,
+      exp: "Kalça çıkığı ortopedik acildir; redüksiyon ideal olarak 6 saat içinde yapılmalıdır. Gecikme femur başı avasküler nekroz riskini artırır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf13", card: "kalca", stem: "Arka kalça çıkığında Allis manevrası nasıl uygulanır?",
+      opts: ["Hasta yüzüstü, bacak masadan sarkıtılır", "Hasta sırtüstü, kalça ve diz 90 derece fleksiyonda, pelvis sabitlenirken femur ekseninde yukarı traksiyon", "Kalça ekstansiyonda dış rotasyon", "Bacak abdüksiyonda yana çekme", "Diz ekstansiyonda aşağı traksiyon"], ans: 1,
+      exp: "Allis'te hasta sırtüstüdür, kalça ve diz 90 derece fleksiyona getirilir; yardımcı pelvisi bastırırken hekim femur ekseninde yukarı traksiyon uygular, hafif rotasyon yapılabilir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf14", card: "kalca", stem: "Kalça çıkığı redüksiyonundan sonra BT çekilmesinin amacı hangisidir?",
+      opts: ["Yumuşak doku ödemini görmek", "Femur başı ve asetabulum kırığı, eklem içi parça ve redüksiyon yeterliliğini değerlendirmek", "Avasküler nekrozu hemen göstermek", "Siyatik siniri görüntülemek", "Gerekli değildir"], ans: 1,
+      exp: "BT femur başı kırığı, asetabular kırık, eklem içi fragman ve redüksiyonun yeterliliğini değerlendirmek için kullanılır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf15", card: "kalca", stem: "Kalçası fleksiyon, abdüksiyon ve dış rotasyonda kilitli gelen hastada en olası çıkık tipi hangisidir?",
+      opts: ["Arka çıkık", "Ön alt (obturator) çıkık", "Ön üst (pubik) çıkık", "Santral çıkık", "Femur boyun kırığı"], ans: 1,
+      exp: "Ön çıkıkların en sık tipi alt (obturator) çıkıktır; kalça fleksiyon, abdüksiyon ve dış rotasyondadır. Üst (pubik) tipte kalça ekstansiyondadır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf16", card: "kalca", stem: "Ön kalça çıkığında hangi sinir yaralanması değerlendirilmelidir ve nasıl?",
+      opts: ["Siyatik; ayak dorsifleksiyonu", "Femoral; diz ekstansiyonu (kuadriseps) gücü, ön uyluk ve medial bacak duyusu", "Obturator; kalça addüksiyonu", "Peroneal; ayak eversiyonu", "Pudendal; perine duyusu"], ans: 1,
+      exp: "Ön çıkıkta femoral sinir yaralanması önemlidir; kuadriseps gücü ve ön uyluk ile medial bacak duyusu değerlendirilir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf17", card: "kalca", stem: "Ön kalça çıkığının redüksiyonunda (modifiye Allis) uygulanan hareketler hangileridir?",
+      opts: ["Abdüksiyon ve dış rotasyon", "Longitudinal traksiyon, hafif fleksiyon, addüksiyon ve iç rotasyon", "Ekstansiyon ve dış rotasyon", "Yalnız lateral traksiyon", "Tam fleksiyon ve abdüksiyon"], ans: 1,
+      exp: "Ön çıkıkta femur ekseninde traksiyon, hafif kalça fleksiyonu, çıkığın oluştuğu abdüksiyonun tersine addüksiyon ve iç rotasyon uygulanır.", ref: "Kalça ve femur sunumu" },
+    { id: "kf18", card: "kalca", stem: "Femur başı kırığı için hangisi doğrudur?",
+      opts: ["Yaşlıda en sık kalça kırığıdır", "Nadirdir, yüksek enerjiyle ve genellikle kalça çıkığıyla birliktedir; siyatik sinir yaralanması eşlik edebilir", "Ekstrakapsülerdir", "Avasküler nekroz riski yoktur", "Traksiyonla tedavi edilir"], ans: 1,
+      exp: "Femur başı kırıkları nadirdir, yüksek enerjili travmayla ve çoğunlukla kalça çıkığıyla birlikte görülür; siyatik sinir yaralanması eşlik edebilir ve BT ile değerlendirilir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf19", card: "kalca", stem: "Kalça kırığı sonrası birinci yıl mortalitesi için bildirilen aralık hangisidir?",
+      opts: ["%1-3", "%14-36", "%50-60", "%70-80", "%5-8"], ans: 1,
+      exp: "Kalça kırığı yaşlılarda önemli mortalite ve morbidite nedenidir; ilk yıl mortalitesi yaklaşık %14-36 olarak bildirilmiştir.", ref: "Kalça ve femur sunumu" },
+    { id: "kf20", card: "kalca", stem: "Kalça kırığı olan yaşlı hastada acil servis öncelikleri hangileridir?",
+      opts: ["Yalnız görüntüleme ve taburcu", "Ağrı kontrolü, immobilizasyon, nörovasküler değerlendirme ve erken ortopedi konsültasyonu", "Traksiyon ve 1 hafta yatak istirahati", "Kapalı redüksiyon", "Yalnız oral analjezik"], ans: 1,
+      exp: "Acil serviste öncelikler ağrı kontrolü, immobilizasyon, nörovasküler değerlendirme ve erken ortopedik konsültasyondur; kesin tedavi çoğu hastada cerrahidir.", ref: "Kalça ve femur sunumu" }
+  ]
+});
+
+  // 50-diz-bacak.js
+T({
+  sources: {
+    DIZ: { name: "Acil tıp ders sunumu: diz yaralanmaları", file: "Diz Yaralanmaları.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 },
+    BACAK: { name: "Acil tıp ders sunumu: bacak yaralanmaları ve kompartman sendromu", file: "Bacak_Yaralanmalari_ve_Kompartman_Sendromu.pdf", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "diz-bacak",
+    title: "Diz ve bacak yaralanmaları",
+    cat: "travma",
+    src: "DIZ",
+    checked: "22 Aralık 2026",
+    tags: "diz çıkığı popliteal arter peroneal sinir anjiyografi ön çapraz bağ arka çapraz bağ çekmece testi menisküs kollateral bağ septik artrit patella kırığı patella çıkığı tibia şaft kırığı radyolusen atel pilon maisonneuve fibula stres kırığı aşil tendon rüptürü thompson gastroknemius zorlanması",
+    lead: "Diz çıkığı çoğunlukla kendiliğinden yerine oturmuş gelir: popliteal arter çıkıkların üçte birinde yaralanır, nabız olsa da iskemi ya da peroneal sinir hasarı varsa anjiyografi. Tibia en sık kırılan uzun kemiktir: grafiden önce atel ve kompartman takibi.",
+    sections: [
+      { h: "Diz çıkığı", items: [
+        "Ön çıkık en sık (%60), hiperekstansiyonla; yaklaşık 50 derecede arka çapraz bağ ve popliteal arter yırtılır.",
+        "Arka çıkık: diz 90 derecedeyken ön tibiaya darbe; ön çapraz bağ çoğunlukla korunur. Medial çıkık varus (ACL, PCL, LCL); lateral çıkık valgus (ACL, PCL, MCL).",
+        "Popliteal arter yaralanması çıkıkların %35'inde. Ön çıkık intimayı gerip gecikmiş trombozun zeminini hazırlar; arka çıkık intimayı doğrudan yırtıp ani tromboz yapar.",
+        "Peroneal sinir hasarı daha seyrektir; varsa eşlik eden arter yaralanması dışlanır.",
+        "Anjiyografi: popliteal arter şüphesi yüksek, redüksiyon sonrası nabız ya da perfüzyon kötü, nabız normal ama iskemi bulgusu var, ya da peroneal sinir hasarı var."
+      ]},
+      { h: "Bağ, menisküs, eklem", items: [
+        "ACL: sabit ayak üzerinde dönme, ani yön değiştirme; ani ağrı, kopma hissi, yürüyememe. PCL: hiperekstansiyon ya da fleksiyondaki dize önden darbe; kopma hissi yok, efüzyon, emniyetsizlik.",
+        "Çekmece testlerinin doğruluğu %75-100; en değerli tanı MR. Çapraz bağ yırtığında tedavi rekonstrüksiyon.",
+        "MCL ve grade I-II LCL konservatif; grade III LCL cerrahi.",
+        "Menisküs: gençte ani batıcı ağrı ve efüzyon, eklem çizgisinde ağrı, merdiven ve çömelmede artış, takılma; tanı MR.",
+        "Septik artrit ortopedik acil: en sık hematojen yol ve S. aureus; drenaj ve antibiyotik."
+      ]},
+      { h: "Patella", items: [
+        "Patella kırığı kırıkların %1'i, en sık 20-50 yaş erkek; en sık transvers tip. En belirgin bulgu aktif diz ekstansiyonu yapamama; deplase değilse ekstansiyon korunabilir.",
+        "Ekstansör mekanizma sağlam ve ayrışma <2 mm ise ekstansiyonda uzun bacak atel; ekstansör kayıp, açık kırık ya da belirgin deplasmanda cerrahi.",
+        "Patella çıkığı genç kadınlarda sık, en sık lateral; diz hafif fleksiyonda kilitli. Redüksiyon: sedasyon, kalça fleksiyonda (kuadriseps gevşer), diz yavaşça ekstansiyona getirilirken patella mediale itilir. Sonrasında ekstansiyonda atel ve osteokondral kırık için grafi."
+      ]},
+      { h: "Tibia ve fibula", items: [
+        "Tibia en sık kırılan uzun kemik; cilt altı dokusu ince olduğundan açık kırık sık. Transvers direkt darbe, spiral rotasyon, parçalı yüksek enerji.",
+        "Grafiden önce radyolusen atel; atel öncesi ve sonrası nabız, hareket, duyu. Grafiler diz ve ayak bileğini içerir. Açık kırıkta irrigasyon ve sefazolin gibi parenteral antibiyotik.",
+        "Kabul edilebilir redüksiyon: en az %50 kortikal temas, lateral görünümde 10-15 dereceden, AP'de 10 dereceden az açılanma, 5 dereceden az rotasyon. Belirgin ödemde alçı yerine elastik bandajlı atel; sıkı atel kompartman riskini artırır.",
+        "Pilon kırığı: talus tibia eklem yüzeyine sürülür; atel içinde BT. L1 vertebra kırığı ve kompartman sendromu eşlik edebilir.",
+        "Maisonneuve: dış rotasyonla medial ayak bileğinden (bağ ya da medial malleol) başlar, interosseöz membranı yırtar ve proksimal fibulayı kırar. Medial ayak bileği yaralanmasında proksimal fibula muayene edilir.",
+        "İzole fibula orta şaft kırığında tibia sağlamsa yük verilebilir: kısa bacak alçısı ve koltuk değneği."
+      ]},
+      { h: "Stres ve yumuşak doku", items: [
+        "Stres kırığı: ağrı önce aktiviteyle, sonra sürekli; ilk grafi sıklıkla normal, 10-15 günde periost reaksiyonu; en duyarlı MR ve kemik sintigrafisi. Tedavi aktiviteyi kesmek.",
+        "Aşil rüptürü: kalkaneusun 2-6 cm üstü (en zayıf kanlanma), 30-50 yaş hafta sonu sporcusu; florokinolon ve steroid enjeksiyonu risk. Thompson testinde baldır sıkılınca plantar fleksiyon olmaz. Plantar fleksiyonda atel, koltuk değneği, ortopedi.",
+        "Medial gastroknemius zorlanması: 40-60 yaş, baldırda ani sopa darbesi hissi, Aşil sağlam. Ayırıcı tanıda DVT, yırtılmış Baker kisti, kompartman sendromu.",
+        "Egzersize bağlı kompartman sendromu istirahatle geçer; ağrı geçmiyor ya da orantısızsa akut kompartman sendromu düşünülür."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "dz1", card: "diz-bacak", stem: "Motosiklet kazası sonrası dizde belirgin instabilite olan hastanın dizi acile gelmeden kendiliğinden yerine oturmuş; dorsalis pedis nabzı alınıyor ancak ayakta soğukluk ve solukluk var. Sonraki adım hangisidir?",
+      opts: ["Nabız var, ortopedi polikliniği", "Anjiyografi ile popliteal arterin değerlendirilmesi", "MR ve elektif rekonstrüksiyon", "Elastik bandaj ve taburcu", "Yalnız peroneal sinir muayenesi"], ans: 1,
+      exp: "Popliteal arter yaralanması diz çıkıklarının %35'inde görülür. Nabız normal olsa bile iskemi bulgusu, kötü perfüzyon ya da peroneal sinir hasarı varsa anjiyografi yapılır.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz2", card: "diz-bacak", stem: "Diz çıkığı tipleri ve damar yaralanma biçimi eşleşmesinde hangisi doğrudur?",
+      opts: ["Ön çıkık intimayı doğrudan yırtıp ani tromboz yapar", "Ön çıkık arteri gererek intima hasarı ve gecikmiş tromboz yapabilir; arka çıkık doğrudan intima yırtığı ve ani tromboz yapar", "Arka çıkıkta damar yaralanması görülmez", "Medial çıkık hiç bağ yırtığı yapmaz", "Lateral çıkıkta MCL korunur"], ans: 1,
+      exp: "Ön çıkık popliteal artere gerilim uygulayarak ezilme ya da intima yaralanmasına ve gecikmiş tromboza neden olabilir; arka çıkık doğrudan intima yırtılması ve ani tromboz yapar.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz3", card: "diz-bacak", stem: "Diz çıkığı sonrası ayakta dorsifleksiyon kaybı ve ayak sırtında uyuşma olan hastada hangisi doğrudur?",
+      opts: ["Yalnız sinir hasarıdır, damar değerlendirmesi gerekmez", "Peroneal sinir hasarı varlığında eşlik eden popliteal arter yaralanması dışlanmalıdır; anjiyografi endikasyonudur", "Kesin tibial sinir hasarıdır", "Hemen sinir onarımı", "Yalnız NSAİİ"], ans: 1,
+      exp: "Peroneal sinir yaralanması arter yaralanmasından daha seyrek görülür; varsa eş zamanlı arter yaralanması dışlanmalıdır ve anjiyografi endikasyonları arasındadır.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz4", card: "diz-bacak", stem: "Diz çıkıklarının en sık tipi ve mekanizması hangisidir?",
+      opts: ["Arka çıkık; ön panele darbe", "Ön çıkık; hiperekstansiyon", "Medial çıkık; valgus", "Lateral çıkık; varus", "Rotasyonel çıkık; düşme"], ans: 1,
+      exp: "Ön çıkık çıkıkların yaklaşık %60'ıdır ve hiperekstansiyonla olur; yaklaşık 50 derecede arka çapraz bağ ve popliteal arter yırtılabilir.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz5", card: "diz-bacak", stem: "Basketbolcu sabit ayağı üzerinde dönerken dizinden 'kopma' hissetti, hemen şişlik oldu ve yürüyemiyor. En olası yaralanma ve en değerli tanı yöntemi hangisidir?",
+      opts: ["PCL; grafi", "ACL; MR", "MCL; ultrason", "Patella kırığı; grafi", "Menisküs; artroskopi zorunlu"], ans: 1,
+      exp: "Sabit ayak üzerinde dönme ve ani yön değiştirmede ani ağrı, kopma hissi ve yürüyememe ACL yaralanmasını düşündürür. Çekmece testlerinin doğruluğu %75-100 olsa da en değerli tanı yöntemi MR'dır.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz6", card: "diz-bacak", stem: "Kollateral bağ yaralanmalarında tedavi için hangisi doğrudur?",
+      opts: ["Tüm MCL yaralanmaları cerrahi", "MCL ve grade I-II LCL konservatif; grade III LCL cerrahi", "LCL hiç cerrahi gerektirmez", "Hepsi acil rekonstrüksiyon", "Grade I MCL cerrahi"], ans: 1,
+      exp: "MCL yaralanmaları ve grade I-II LCL yaralanmaları konservatif, grade III LCL yaralanması cerrahi tedavi edilir.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz7", card: "diz-bacak", stem: "Travma öyküsü olmayan 60 yaşında hastada dizde ateş, kızarıklık, ısı artışı ve hareketle şiddetli ağrı var. En olası etken ve tedavi hangisidir?",
+      opts: ["Gut; kolşisin", "S. aureus septik artriti; drenaj ve antibiyotik", "Menisküs yırtığı; MR", "Psödogut; NSAİİ", "Bursit; soğuk uygulama"], ans: 1,
+      exp: "Septik artrit ortopedik acildir; en sık hematojen yayılımla ve S. aureus ile olur. Tedavi drenaj ve antibiyotiktir.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz8", card: "diz-bacak", stem: "Dizi üzerine düşen hastada patella kırığı var ve aktif diz ekstansiyonu yapamıyor. Tedavi hangisidir?",
+      opts: ["Konservatif uzun bacak atel", "Ekstansör mekanizma kaybı olduğu için cerrahi", "Yalnız soğuk uygulama", "Elastik bandaj ve erken yük", "Kısa bacak alçısı"], ans: 1,
+      exp: "Aktif ekstansiyon kaybı ekstansör mekanizma kaybını gösterir ve cerrahi endikasyondur. Ekstansör mekanizma sağlam ve ayrışma <2 mm ise ekstansiyonda uzun bacak atel yeterlidir.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz9", card: "diz-bacak", stem: "Patella kırıklarında en sık görülen tip hangisidir?",
+      opts: ["Vertikal", "Transvers", "Parçalı", "Osteokondral", "Avülsiyon"], ans: 1,
+      exp: "En sık tip transvers kırıktır; parçalı kırık yüksek enerjide görülür, dikey kırıklar genellikle stabildir.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz10", card: "diz-bacak", stem: "16 yaşında kız dans ederken dizinin döndüğünü söylüyor; diz hafif fleksiyonda kilitli, patella lateralde ele geliyor. Redüksiyon nasıl yapılır?",
+      opts: ["Diz fleksiyona zorlanır, patella laterale itilir", "Sedasyonla, kalça fleksiyonda diz yavaşça ekstansiyona getirilirken patella mediale itilir", "Redüksiyon yapılmaz, cerrahi beklenir", "Diz tam fleksiyonda dış rotasyon", "Yalnız elastik bandaj"], ans: 1,
+      exp: "Lateral patella çıkığında kalça fleksiyona getirilerek kuadriseps gevşetilir; diz ekstansiyona getirilirken patella nazikçe mediale itilir. Sonrasında ekstansiyonda atel ve osteokondral kırık için kontrol grafisi.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz11", card: "diz-bacak", stem: "Patella çıkığı redüksiyonundan sonra kontrol grafisinin amacı hangisidir?",
+      opts: ["Bağ yırtığını göstermek", "Osteokondral kırığı dışlamak", "Popliteal arteri değerlendirmek", "Menisküsü görmek", "Gerekli değildir"], ans: 1,
+      exp: "Redüksiyon sonrası diz ekstansiyonda atellenir ve kontrol grafisiyle osteokondral kırık dışlanır.", ref: "Diz yaralanmaları sunumu" },
+    { id: "dz12", card: "diz-bacak", stem: "Tibia şaft kırığı şüphesi olan hastada grafiden önce yapılması gereken hangisidir?",
+      opts: ["Kapalı redüksiyon", "Radyolusen atelle immobilizasyon ve atel öncesi-sonrası nörovasküler kontrol", "Sirküler alçı", "Hemen yük verdirme", "Yalnız analjezi, atel gerekmez"], ans: 1,
+      exp: "Fragman hareketinin damar, sinir ve kasa vereceği zararı önlemek için grafiden önce radyolusen atel uygulanır; atelleme öncesi ve sonrası nabız, hareket ve duyu kontrol edilir.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz13", card: "diz-bacak", stem: "Kapalı tibia şaft kırığının kabul edilebilir redüksiyonu için hangisi doğrudur?",
+      opts: ["Kortikal temas %10 yeterli", "En az %50 kortikal temas, AP'de 10 dereceden az açılanma ve 5 dereceden az rotasyon", "20 derece açılanma kabul edilir", "Rotasyon önemsizdir", "Kortikal temas gerekmez"], ans: 1,
+      exp: "Yeterli redüksiyon: en az %50 kortikal temas, lateral görünümde 10-15 dereceden, AP görünümde 10 dereceden az açılanma ve 5 dereceden az rotasyon.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz14", card: "diz-bacak", stem: "Tibia kırığında belirgin ödem varsa ilk immobilizasyon nasıl olmalıdır?",
+      opts: ["Sirküler alçı", "Elastik bandajlı atel; sıkı atel ya da alçı kompartman riskini artırır", "Yalnız elevasyon", "Eksternal fiksatör acil serviste", "Sıkı sargı"], ans: 1,
+      exp: "Belirgin ya da beklenen ödemde kompartman sendromu riski nedeniyle alçı yerleştirilmez; elastik bandajlı atel tercih edilir.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz15", card: "diz-bacak", stem: "Yüksekten ayakları üzerine düşen hastada distal tibia eklem yüzeyinde parçalı kırık (pilon) saptandı. Eşlik edebilecek ve aranması gereken yaralanma hangisidir?",
+      opts: ["Klavikula kırığı", "L1 vertebra kırığı", "Skafoid kırığı", "Humerus kırığı", "Pelvis avülsiyonu"], ans: 1,
+      exp: "Pilon kırığında aksiyel yük talusu tibia eklem yüzeyine sürer; L1 vertebra kırığı ve kompartman sendromu eşlik edebilir. Kırık planlaması için atel içinde BT çekilir.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz16", card: "diz-bacak", stem: "Ayak bileğinin dış rotasyonu sonrası medial malleol hassasiyeti olan hastada grafide ayak bileğinde kırık yok, ancak diz lateralinde fibula başı hassas. Tanı hangisidir?",
+      opts: ["Basit ayak bileği burkulması", "Maisonneuve kırığı", "Pilon kırığı", "İzole fibula stres kırığı", "Tibia plato kırığı"], ans: 1,
+      exp: "Maisonneuve yaralanması dış rotasyonla medial ayak bileğinde başlar, interosseöz membranı yırtarak proksimal fibula kırığıyla sonlanır. Medial ayak bileği yaralanmasında proksimal fibula mutlaka muayene edilir.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz17", card: "diz-bacak", stem: "Askeri acemi, son haftalarda artan yürüyüşlerle başlayan ve artık istirahatte de süren tibia ağrısı tarifliyor; grafi normal. Doğru yaklaşım hangisidir?",
+      opts: ["Grafi normal, stres kırığı dışlandı", "Stres kırığı düşünülür; en duyarlı MR ya da kemik sintigrafisi, aktivite kesilir", "Hemen cerrahi", "Kompartman basıncı ölçümü ve fasyotomi", "Steroid enjeksiyonu"], ans: 1,
+      exp: "Stres kırığında ilk grafi sıklıkla normaldir; 10-15 gün sonra periost reaksiyonu görülür. En duyarlı testler kemik sintigrafisi ve MR'dır. Tedavi aktivitenin kesilmesidir.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz18", card: "diz-bacak", stem: "45 yaşında hafta sonu tenis oynayan ve siprofloksasin kullanan hastada topuğun birkaç santim üstünde ani ağrı ve parmak ucunda duramama var. Yüzüstü yatarken baldır sıkıldığında ayak plantar fleksiyona gelmiyor. Tanı ve tedavi hangisidir?",
+      opts: ["Gastroknemius zorlanması; RICE", "Aşil tendon rüptürü; plantar fleksiyonda atel, koltuk değneği ve ortopedi", "DVT; antikoagülan", "Kalkaneus kırığı; BT", "Plantar fasiit; NSAİİ"], ans: 1,
+      exp: "Thompson testi pozitiftir. Aşil rüptürü en sık kalkaneusun 2-6 cm üstünde olur; florokinolon ve steroid enjeksiyonu risk faktörüdür. Plantar fleksiyonda immobilizasyon ve ortopedi sevki yapılır.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz19", card: "diz-bacak", stem: "50 yaşında hasta tenis oynarken baldırına 'sopayla vurulmuş gibi' ani ağrı hissetti; baldır asimetrik şiş ve hassas, Thompson testi normal. Ayırıcı tanıda mutlaka düşünülmesi gerekenler hangileridir?",
+      opts: ["Siyatik ve lomber disk", "DVT, yırtılmış Baker kisti ve kompartman sendromu", "Selülit ve erizipel", "Aşil rüptürü ve kalkaneus kırığı", "Gut ve psödogut"], ans: 1,
+      exp: "Medial gastroknemius zorlanmasında Aşil sağlamdır, pasif dorsifleksiyonla ağrı olur. Ayırıcı tanıda DVT, rüptüre Baker kisti ve kompartman sendromu düşünülür.", ref: "Bacak yaralanmaları sunumu" },
+    { id: "dz20", card: "diz-bacak", stem: "Koşucu, koşu sırasında baldırda kramp ve sıkışma hissettiğini, durunca dakikalar içinde geçtiğini söylüyor. Bu tablo ile ilgili hangisi doğrudur?",
+      opts: ["Acil fasyotomi gerekir", "Egzersize bağlı kompartman sendromu; geri dönüşlüdür, ancak ağrı istirahatle geçmez ya da orantısızsa akut kompartman sendromu düşünülür", "Kesin stres kırığıdır", "Aşil rüptürüdür", "DVT'dir"], ans: 1,
+      exp: "Egzersizde kas geçici şişer ve basınç yükselir; egzersiz bitince geçer ve kalıcı iskemi gelişmez. Ağrı istirahatle geçmiyorsa ya da orantısızsa akut kompartman sendromuna dönüşüp dönüşmediği sorgulanır.", ref: "Bacak yaralanmaları sunumu" }
+  ]
+});
 })();
