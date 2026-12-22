@@ -2395,4 +2395,432 @@ T({
       exp: "Plörodezis süren kaçaklı ilk atak, ikinci spontan pnömotoraks, bilateral olgu, ilk sekonder pnömotoraks ve uçuş/dalış gibi riskli etkinliği olanlarda tekrarlamayı önlemeye yardımcı olur.", ref: "Pnömotoraks sunumu, tüp torakostomi" }
   ]
 });
+
+  // 21-psa.js
+T({
+  sources: {
+    PSA: { name: "Acil tıp ders sunumu: yetişkinlerde prosedürel sedasyon ve analjezi", file: "YETİŞKİNLERDE PROSEDÜREL SEDASYON VE ANALJEZİ.pptx", ref: "Klinik ders sunumu", year: 2024 }
+  },
+  cats: [{ id: "analjezi", name: "Sedasyon ve analjezi", hint: "Prosedürel sedasyon" }],
+  card: {
+    id: "psa",
+    title: "Prosedürel sedasyon ve analjezi",
+    cat: "analjezi",
+    src: "PSA",
+    checked: "22 Aralık 2026",
+    tags: "prosedürel sedasyon psa propofol ketamin ketofol etomidat midazolam fentanil alfentanil remifentanil deksmedetomidin nitröz oksit metoheksital asa kapnografi göğüs duvarı rijiditesi taburculuk",
+    lead: "Hasta için plan, hazır havayolu ekipmanı, monitör ve kapnografi. Propofol hızlı ve kısa ama hipotansiyon ve apne yapar; ketamin analjezi de sağlar; ikisi birlikte (ketofol) daha dengeli.",
+    sections: [
+      { h: "Hazırlık", items: [
+        "Sedasyon düzeyi işleme göre seçilir: minimal, orta, derin.",
+        "ASA I-II'de ciddi komplikasyon riski genellikle %5'in altında; ASA sınıfı yükseldikçe risk artar.",
+        "Oksijen, balon-maske, aspiratör, havayolu araçları, entübasyon seti, monitör ve defibrilatör hazır; hekim her an resüsitasyona hazır.",
+        "Sık hatalar: yanlış ilaç veya doz, hazırlıksızlık, kapnograf kullanmamak, yetersiz sıvı, agresif balon-maske."
+      ]},
+      { h: "Ajanlar", items: [
+        "<b>Propofol</b> 0,5-1 mg/kg IV, gerekirse 3 dakikada bir 0,5 mg/kg; etki 30-60 sn'de, 5-6 dk sürer. En ciddi yan etki solunum depresyonu ve apne; hipotansiyon (önce hipovolemiyi düzelt).",
+        "<b>Ketamin</b> dissosiyasyon; analjezik ve anksiyolitik. 0,1-0,3 mg/kg analjezi; dissosiyasyon eşiği 1-1,5 mg/kg IV veya 3-4 mg/kg IM. IV ~10 dk, IM ~40 dk sedasyon. Hızlı IV geçici apne; KB ve kas tonusu artar.",
+        "<b>Ketofol:</b> birlikte daha dengeli sedasyon, yan etkiler azalır, opioid ihtiyacı kalmaz, daha düşük doz yeter; başlangıç 0,5 mg/kg.",
+        "<b>Etomidat</b> 0,2-0,3 mg/kg, ek 0,05 mg/kg; <1 dk başlar, 4-15 dk; miyoklonus, kusma, adrenal baskılanma.",
+        "<b>Midazolam</b> 1-2,5 mg yavaş IV, 2-5 dk'da tekrar; analjezik değildir, fentanil veya ketaminle birleştirilir.",
+        "<b>Fentanil</b> 0,5-1,5 mcg/kg, 1-3 dk'da tekrar; sedatifle birlikte solunum ve dolaşım depresyonu artar.",
+        "<b>Göğüs duvarı rijiditesi:</b> yüksek ve hızlı opioid dozunda (fentanil 3-5 mcg/kg); ilaç durdurulur, propofol veya nalokson yardımcı olabilir.",
+        "Nitröz oksit (%50 oksijenle) hafif ağrılı işlemler için; ortopedik işlemlerde yetersiz. Deksmedetomidinin acilde rutin kullanımı için veri yetersiz. Metoheksital 0,75-1,5 mg/kg, hemodinamisi bozukta kaçınılır."
+      ]},
+      { h: "Taburculuk", items: [
+        "Vital bulgular en az 30 dakika stabil; uyanık, oryante, komutlara uyuyor; solunum sıkıntısı yok.",
+        "Bulantı-baş dönmesi minimal, ağızdan alabiliyor, yürüyebiliyor; refakatçi var.",
+        "24 saat araç ve dikkat gerektiren iş yok; çocuk 8 saat yakın izlenir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ps1", card: "psa", stem: "Omuz çıkığı redüksiyonu için propofol başlangıç dozu ve tekrar dozu hangisidir?",
+      opts: ["2,5 mg/kg tek doz", "0,5-1 mg/kg IV, gerekirse 3 dakikada bir 0,5 mg/kg", "0,1 mg/kg", "5 mg/kg IM", "1 mg/kg/saat infüzyon"], ans: 1,
+      exp: "Propofol PSA'da 0,5-1 mg/kg IV başlanır, gerekirse 3 dakikada bir 0,5 mg/kg eklenir; etki 30-60 saniyede başlar, 5-6 dakika sürer.", ref: "PSA sunumu, propofol" },
+    { id: "ps2", card: "psa", stem: "Propofol öncesi düzeltilmesi gereken durum hangisidir?",
+      opts: ["Hipertansiyon", "Hipovolemi", "Taşipne", "Hiperglisemi", "Ateş"], ans: 1,
+      exp: "Propofol negatif inotropi ve vazodilatasyonla hipotansiyon yapar; uygulamadan önce hipovolemi kontrol edilip düzeltilmelidir.", ref: "PSA sunumu, propofol" },
+    { id: "ps3", card: "psa", stem: "Ketaminde dissosiyasyonun ortaya çıktığı yaklaşık IV doz eşiği hangisidir?",
+      opts: ["0,1 mg/kg", "0,3 mg/kg", "1-1,5 mg/kg", "5 mg/kg", "10 mg/kg"], ans: 2,
+      exp: "Ketaminin dissosiyasyon eşiği yaklaşık 1-1,5 mg/kg IV veya 3-4 mg/kg IM'dir; eşik aşıldığında dissosiyatif durum aniden başlar. 0,1-0,3 mg/kg analjezi ve minimal sedasyon sağlar.", ref: "PSA sunumu, ketamin" },
+    { id: "ps4", card: "psa", stem: "Ketaminin PSA'daki diğer ajanlardan temel farkı hangisidir?",
+      opts: ["Analjezik özelliği olmaması", "Hem analjezik hem anksiyolitik olması", "Hipotansiyon yapması", "Yalnız IM verilebilmesi", "Solunumu belirgin baskılaması"], ans: 1,
+      exp: "Ketamin derin analjezi, sedasyon ve amnezi sağlayan dissosiyatif bir ajandır; diğer ajanların aksine hem analjezik hem anksiyolitik özelliktedir.", ref: "PSA sunumu, ketamin" },
+    { id: "ps5", card: "psa", stem: "Ketofolün tek başına propofole göre avantajı hangisidir?",
+      opts: ["Daha fazla hipotansiyon", "Daha dengeli sedasyon, opioid ihtiyacının ortadan kalkması ve daha düşük doz", "Daha kısa sedasyon", "Kusmayı artırması", "Kapnografi gerektirmemesi"], ans: 1,
+      exp: "Ketofol daha iyi ve daha az dalgalı sedasyon sağlar; ketaminin analjezisi opioid ihtiyacını kaldırır, propofol ketamin kusması ve uyanma reaksiyonlarını azaltır, daha düşük dozlar yeterli olur.", ref: "PSA sunumu, ketofol" },
+    { id: "ps6", card: "psa", stem: "Midazolam ile PSA'da hangisi doğrudur?",
+      opts: ["Güçlü analjeziktir", "Analjezik değildir; fentanil veya ketaminle birleştirilir", "Yalnız oral verilir", "Etkisi 20 dakikada başlar", "Solunum depresyonu yapmaz"], ans: 1,
+      exp: "Midazolam amnestik, anksiyolitik ve sedatiftir ama analjezik değildir; genellikle fentanil veya ketaminle birlikte kullanılır. 1-2,5 mg yavaş IV, 2-5 dakikada tekrarlanabilir.", ref: "PSA sunumu, midazolam" },
+    { id: "ps7", card: "psa", stem: "Hızlı IV fentanil sonrası ventilasyon güçleşiyor, göğüs duvarı katı. Yaklaşım hangisidir?",
+      opts: ["Fentanil dozunu artırmak", "İlacı durdurmak; propofol ve gerekirse nalokson", "Süksinilkolin rutin", "Fizostigmin", "Midazolam eklemek"], ans: 1,
+      exp: "Göğüs duvarı rijiditesi yüksek ve hızlı opioid dozlarında (fentanil 3-5 mcg/kg) görülür; ilaç durdurulur, eş zamanlı propofol kas rijiditesini azaltabilir, nalokson da kullanılmıştır.", ref: "PSA sunumu, sentetik opioidler" },
+    { id: "ps8", card: "psa", stem: "PSA'da fentanil başlangıç dozu hangisidir?",
+      opts: ["0,5-1,5 mcg/kg", "5 mcg/kg", "10 mcg/kg", "0,05 mcg/kg", "100 mcg sabit her hastaya"], ans: 0,
+      exp: "Fentanil 0,5-1,5 mcg/kg ile başlanır ve 1-3 dakikada bir tekrarlanabilir; etkisi 1-2 dakikada başlar, 30-60 dakika sürer.", ref: "PSA sunumu, fentanil" },
+    { id: "ps9", card: "psa", stem: "Etomidatın PSA'daki yan etkisi olmayan hangisidir?",
+      opts: ["Miyoklonus", "Bulantı-kusma", "Adrenokortikal baskılanma", "Belirgin hipotansiyon", "Hiçbiri"], ans: 3,
+      exp: "Etomidat hemodinamik açıdan nötrdür; miyoklonus, bulantı-kusma ve adrenokortikal baskılanma yapabilir. Doz 0,2-0,3 mg/kg, ek 0,05 mg/kg.", ref: "PSA sunumu, etomidat" },
+    { id: "ps10", card: "psa", stem: "PSA'da en sık yapılan hatalardan biri olmayan hangisidir?",
+      opts: ["Kapnograf kullanmamak", "Yanlış doz", "Hazırlık yapmamak", "Agresif balon-maske kullanımı", "Hasta için sedasyon planı yapmak"], ans: 4,
+      exp: "Sık hatalar yanlış ilaç ve doz, hazırlıksızlık, kapnograf kullanmamak, yetersiz sıvı ve agresif balon-maske kullanımıdır. Her hasta için plan yapmak doğru uygulamadır.", ref: "PSA sunumu, sık hatalar" },
+    { id: "ps11", card: "psa", stem: "ASA I-II hastalarda PSA'da ciddi komplikasyon riski yaklaşık ne kadardır?",
+      opts: ["%5'ten az", "%15", "%25", "%50", "Risk yoktur"], ans: 0,
+      exp: "ASA I ve II'de önemli komplikasyon riski genellikle %5'ten azdır; ASA sınıfı yükseldikçe advers olay riski artar.", ref: "PSA sunumu, sedasyon öncesi değerlendirme" },
+    { id: "ps12", card: "psa", stem: "PSA sonrası taburculuk ölçütü olmayan hangisidir?",
+      opts: ["Vitallerin en az 30 dakika stabil olması", "Uyanık ve oryante olması", "Ağızdan alabilmesi", "Refakatçi olması", "Aynı gün araç kullanabilecek olması"], ans: 4,
+      exp: "Sedasyon sonrası 24 saat araç ve dikkat gerektiren işlerden kaçınılır. Diğerleri taburculuk ölçütleridir; ayrıca solunum sıkıntısı olmamalı ve yürüyebilmelidir.", ref: "PSA sunumu, taburculuk" },
+    { id: "ps13", card: "psa", stem: "IM ketamin ile beklenen sedasyon süresi yaklaşık ne kadardır?",
+      opts: ["5 dakika", "10 dakika", "40 dakika", "3 saat", "6 saat"], ans: 2,
+      exp: "IV ketamin yaklaşık 10, IM ketamin yaklaşık 40 dakikalık sedasyon sağlar.", ref: "PSA sunumu, ketamin" },
+    { id: "ps14", card: "psa", stem: "Ketaminin psikoalgısal yan etkilerini azaltmak için hangisi yapılabilir?",
+      opts: ["Dozu iki katına çıkarmak", "Midazolam veya propofolle birlikte vermek", "Hızlı IV puşe", "Atropin", "Nalokson"], ans: 1,
+      exp: "Psikoalgısal bozuklukları en aza indirmek için ketamin midazolam veya propofolle birlikte verilebilir.", ref: "PSA sunumu, ketamin yan etkileri" },
+    { id: "ps15", card: "psa", stem: "Nitröz oksit için hangisi doğrudur?",
+      opts: ["Ortopedik redüksiyonlarda çok etkilidir", "Hafif ağrılı işlemlerde, %50 oksijenle maskeden; ortopedik işlemlerde yetersiz", "IV verilir", "Etkisi 10 dakikada başlar", "Derin sedasyon sağlar"], ans: 1,
+      exp: "Nitröz oksit etkisi hemen başlayan, hafif anestezi sağlayan bir gazdır; %50 oksijenle maskeden verilir, hafif ağrılı işlemler için uygundur, ortopedik işlemlerde pek işe yaramaz.", ref: "PSA sunumu, diğer ajanlar" },
+    { id: "ps16", card: "psa", stem: "Deksmedetomidinin acil serviste PSA'daki yeri hangisidir?",
+      opts: ["İlk tercih", "Solunum depresyonu yapmadan sedasyon sağlar ama rutin kullanım için veri yetersiz", "Kontrendike", "Yalnız çocukta", "Analjezik olarak ilk seçenek"], ans: 1,
+      exp: "Deksmedetomidin solunum depresyonu olmadan sedasyon sağlayabilir, ancak acilde PSA için rutin kullanımını destekleyecek yeterli veri yoktur.", ref: "PSA sunumu, diğer ajanlar" },
+    { id: "ps17", card: "psa", stem: "Sedasyon alan çocuk taburculuk sonrası ne kadar süre yakın izlenmelidir?",
+      opts: ["1 saat", "8 saat", "24 saat", "48 saat", "İzlem gerekmez"], ans: 1,
+      exp: "Çocuklar taburculuk sonrası anne veya babaları tarafından 8 saat yakın takip edilmelidir; erişkinler 24 saat araç kullanmamalıdır.", ref: "PSA sunumu, taburculuk" },
+    { id: "ps18", card: "psa", stem: "Hemodinamisi bozuk hastada PSA için kaçınılması gereken ajan hangisidir?",
+      opts: ["Ketamin", "Metoheksital", "Etomidat", "Düşük doz fentanil", "Nitröz oksit"], ans: 1,
+      exp: "Metoheksital kan basıncını düşürür ve miyokard depresyonu yapar; hemodinamik olarak stabil olmayan hastalarda kaçınılmalıdır.", ref: "PSA sunumu, barbitüratlar" },
+    { id: "ps19", card: "psa", stem: "Propofolün en ciddi yan etkisi hangisidir?",
+      opts: ["Hipertansiyon", "Solunum depresyonu ve apne", "Halüsinasyon", "Kusma", "Adrenal baskılanma"], ans: 1,
+      exp: "Propofolün en ciddi yan etkisi solunum depresyonu ve apnedir; hipotansiyon da sıktır. Antiemetik özelliği vardır.", ref: "PSA sunumu, propofol" },
+    { id: "ps20", card: "psa", stem: "Opioid ve sedatif birlikte kullanıldığında hangisi beklenir?",
+      opts: ["Yan etkiler azalır", "Solunum ve hemodinamik depresyon sıklığı artar", "Analjezi kaybolur", "Sedasyon süresi kısalır", "Kusma kaybolur"], ans: 1,
+      exp: "Fentanilin sedatiflerle kombinasyonu hemodinamik ve solunum depresyonu insidansını artırır; dozlar azaltılarak ve monitör altında titre edilir.", ref: "PSA sunumu, fentanil" }
+  ]
+});
+
+  // 22-elektrolit.js
+T({
+  sources: {
+    ELEK: { name: "Acil tıp ders sunumu: sıvı-elektrolit bozuklukları (potasyum, kalsiyum, magnezyum)", file: "elektrolit.pptx", ref: "Klinik ders sunumu", year: 2024 }
+  },
+  card: {
+    id: "elektrolit",
+    title: "Potasyum, kalsiyum ve magnezyum bozuklukları",
+    cat: "resus",
+    src: "ELEK",
+    checked: "22 Aralık 2026",
+    tags: "elektrolit hiperkalemi hipokalemi hiperkalsemi hipokalsemi hipomagnezemi hipermagnezemi kalsiyum glukonat kalsiyum klorür insülin salbutamol bikarbonat kcl magnezyum sülfat torsades",
+    lead: "Hiperkalemide üç adım peş peşe: membranı kalsiyumla koru, potasyumu hücreye sok (insülin-glukoz, salbutamol), vücuttan at. Hipokalemide magnezyumu unutma; KCl en çok 20 mEq/saat.",
+    sections: [
+      { h: "Hiperkalemi", items: [
+        "Hafif 5,5-6,0, orta 6,1-6,9, ağır >7,0 mEq/L. Önce psödohiperkalemi (hemoliz, turnike, lökositoz, trombositoz) dışlanır.",
+        "<b>Membran:</b> %10 kalsiyum klorür 5-10 mL veya %10 kalsiyum glukonat 10-20 mL IV; 1-3 dk başlar, 30-50 dk sürer.",
+        "<b>Hücreye geçiş:</b> 5-10 Ü regüler insülin + 25 g glukoz IV (30 dk'da başlar, 4-6 saat); salbutamol 10-20 mg nebül (15-30 dk, 2-4 saat); metabolik asidozda NaHCO3 50-150 mEq.",
+        "<b>Atılım:</b> furosemid 40-80 mg IV, sodyum polistiren sülfonat 25-50 g, hemodiyaliz (dakikalar içinde).",
+        "Potasyum içeren ve atılımı bozan ilaçlar (ACE inhibitörü, ARB, K tutucu diüretik, NSAİİ) kesilir; sürekli EKG.",
+        "Digoksin zehirlenmesine bağlı ağır hiperkalemide iletim bozukluğu varsa antidigoksin antikorla birlikte kalsiyum düşünülür.",
+        "Arrestte (AHA 2025) kalsiyum ve bikarbonatın etkinliği iyi tanımlanmamıştır; insülin dozu erişkinde 10 Ü + 50 g dekstroz. İnhale beta agonist arrestte önerilmez."
+      ]},
+      { h: "Hipokalemi", items: [
+        "<3,5 mEq/L. Nedenler: azalmış alım, hücre içine geçiş (alkaloz, insülin, beta agonist, periyodik paralizi), GİS veya böbrek kaybı.",
+        ">3,0 ve stabil hastada oral; <2,5 ya da 2,5-3 ve semptomatikse IV.",
+        "KCl kullanılır, glukozlu sıvıda verilmez (insülin potasyumu hücreye sokar).",
+        "Periferik hatta 500 mL salinde en çok 40 mEq, 4-6 saatte; santral hatta daha yoğun ama <b>hız asla 20 mEq/saati geçmez</b>. EKG izlemi.",
+        "Çoğu hipokalemik hasta hipomagnezemiktir; infüzyona magnezyum eklenir."
+      ]},
+      { h: "Magnezyum", items: [
+        "Normal 1,7-2,7 mg/dL. Hipomagnezemi: alkolizm, diüretik, PPI, ishal, yeniden beslenme, DKA tedavisi. Tetani, nöbet, aritmi; hipokalemi ve hipokalsemi eşlik eder.",
+        "Yaşamı tehdit eden durumda (torsades, eklampsi) 1-4 g MgSO4, en az 100 mL sıvıda, 10-60 dk'da; EKG, KB ve solunum izlenir.",
+        "Hipermagnezemi: böbrek yetmezliğinde Mg'li antasit/laksatif, eklampsi tedavisi. 4-8 mEq/L'de refleks kaybı, 8-12'de solunum depresyonu, 12-15'te hipotansiyon ve kalp bloğu.",
+        "Tedavi: magnezyumu kes, %10 kalsiyum klorür 10 mL 2-3 dk'da; sıvı + furosemid; böbrek yetmezliğinde diyaliz."
+      ]},
+      { h: "Kalsiyum", items: [
+        "Hipokalsemi: iyonize Ca <1,1 mmol/L. Nedenler: hipoparatiroidi, hipomagnezemi, pankreatit, sepsis, masif transfüzyon, rabdomiyoliz.",
+        "IV kalsiyum yalnız semptomatik ya da ağır (iyonize <0,95 mmol/L) olguda: 10 mL %10 CaCl2 veya 10-30 mL %10 Ca glukonat 10-20 dk'da. Digoksin alanlarda dikkat.",
+        "Hiperkalsemi: hafif 10,5-11,9, orta 12-13,9, ağır >15 mg/dL. Akut ağır hiperkalsemi genellikle malignite kaynaklıdır, hiperparatiroidi değil.",
+        "EKG: kısa QT ve ST, bradiaritmi, blok; çok ağırda MI taklidi ST yükselmesi.",
+        "Tedavi (semptomatik veya >14 mg/dL): %0,9 NaCl 500-1000 mL/saat 2-4 saat, ilk 24 saatte 3-4 L; hacim yerine konduktan sonra furosemid; steroide yanıtlı malignite ve Addison'da kortikosteroid."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "el1", card: "elektrolit", stem: "Diyaliz seansını kaçıran hastada K 7,4 mEq/L ve EKG'de geniş QRS. İlk ilaç hangisidir?",
+      opts: ["Sodyum polistiren sülfonat", "%10 kalsiyum glukonat 10-20 mL IV", "Furosemid", "Salbutamol nebül", "Bikarbonat 50 mEq tek başına"], ans: 1,
+      exp: "EKG değişikliği olan hiperkalemide ilk adım membran stabilizasyonudur: %10 kalsiyum glukonat 10-20 mL veya kalsiyum klorür 5-10 mL; 1-3 dakikada etki eder. Ardından hücreye geçiş ve atılım tedavileri sırayla eklenir.", ref: "Elektrolit sunumu, hiperkalemi tedavisi" },
+    { id: "el2", card: "elektrolit", stem: "Hiperkalemide kalsiyumun etki süresi yaklaşık ne kadardır?",
+      opts: ["5 dakika", "30-50 dakika", "4-6 saat", "24 saat", "Kalıcı"], ans: 1,
+      exp: "Kalsiyum 1-3 dakikada başlar ve 30-50 dakika sürer; potasyumu düşürmez, bu nedenle hücreye geçiş ve atılım tedavileri mutlaka eklenir, gerekirse kalsiyum tekrarlanır.", ref: "Elektrolit sunumu, tedavi tablosu" },
+    { id: "el3", card: "elektrolit", stem: "Hiperkalemide insülin ve glukoz dozu (sunuma göre) hangisidir?",
+      opts: ["1 Ü insülin + 5 g glukoz", "5-10 Ü regüler insülin + 25 g glukoz IV", "50 Ü insülin", "Yalnız glukoz", "0,1 Ü/kg/saat infüzyon"], ans: 1,
+      exp: "5-10 ünite regüler insülin ve 25 g glukoz IV verilir; etki 30 dakikada başlar ve 4-6 saat sürer. AHA 2025 arrest önerisi erişkinde 10 Ü + 50 g dekstrozdur.", ref: "Elektrolit sunumu, tedavi tablosu; AHA 2025 Part 10" },
+    { id: "el4", card: "elektrolit", stem: "Hiperkalemide nebül salbutamol dozu hangisidir?",
+      opts: ["2,5 mg", "10-20 mg", "0,5 mg", "100 mcg inhaler 2 puf", "Kullanılmaz"], ans: 1,
+      exp: "Hiperkalemide salbutamol astım dozunun çok üstünde, 10-20 mg nebül olarak 10 dakikada verilir; 15-30 dakikada başlar, 2-4 saat sürer.", ref: "Elektrolit sunumu, tedavi tablosu" },
+    { id: "el5", card: "elektrolit", stem: "Bikarbonatın hiperkalemide verilme koşulu hangisidir?",
+      opts: ["Her hastada", "Metabolik asidoz eşlik ediyorsa", "Yalnız alkalozda", "Hipernatremide", "Kalsiyumla aynı hattan"], ans: 1,
+      exp: "NaHCO3 50-150 mEq metabolik asidoz eşlik ediyorsa verilir; potasyumu hücreye geçirir.", ref: "Elektrolit sunumu, tedavi tablosu" },
+    { id: "el6", card: "elektrolit", stem: "Hemoliz gösteren örnekte K 6,8 mEq/L, hasta asemptomatik, EKG normal. Doğru adım hangisidir?",
+      opts: ["Hemen kalsiyum", "Psödohiperkalemi olasılığı; örneği tekrarla", "Diyaliz", "İnsülin-glukoz", "Furosemid"], ans: 1,
+      exp: "In vitro hemoliz, turnike kullanımı, lökositoz ve trombositoz psödohiperkalemi yapar; EKG normal ve asemptomatik hastada örnek tekrarlanır.", ref: "Elektrolit sunumu, hiperkalemi nedenleri" },
+    { id: "el7", card: "elektrolit", stem: "Santral hattan potasyum replasmanında hız sınırı hangisidir?",
+      opts: ["10 mEq/saat", "20 mEq/saat", "40 mEq/saat", "60 mEq/saat", "Sınır yok"], ans: 1,
+      exp: "Santral hattan daha yüksek konsantrasyon verilebilir ama infüzyon hızı asla 20 mEq/saati geçmemelidir; periferik hatta 500 mL salinde en çok 40 mEq, 4-6 saatte.", ref: "Elektrolit sunumu, hipokalemi" },
+    { id: "el8", card: "elektrolit", stem: "Hipokalemide potasyumun glukozlu sıvıda verilmemesinin nedeni hangisidir?",
+      opts: ["Geçimsizlik", "Glukozun uyardığı insülin potasyumu hücreye sokar", "Flebit", "Hiperglisemi", "Hiponatremi"], ans: 1,
+      exp: "Glukoz insülin salgısını uyararak potasyumun hücre içine geçişini artırır ve hipokalemiyi derinleştirir; KCl salin içinde verilir.", ref: "Elektrolit sunumu, hipokalemi" },
+    { id: "el9", card: "elektrolit", stem: "Dirençli hipokalemide akla gelmesi gereken eşlik eden bozukluk hangisidir?",
+      opts: ["Hipernatremi", "Hipomagnezemi", "Hiperkalsemi", "Hipofosfatemi", "Hiperklorem"], ans: 1,
+      exp: "Hipokalemik hastaların çoğu hipomagnezemiktir; magnezyum hem tübüler potasyum geri emilimini artırır hem proaritmik etkiyi azaltır, infüzyona eklenir.", ref: "Elektrolit sunumu, hipokalemi" },
+    { id: "el10", card: "elektrolit", stem: "K 2,4 mEq/L, kas güçsüzlüğü olan hastada yol hangisidir?",
+      opts: ["Yalnız oral", "IV replasman", "Gözlem", "İnsülin", "Kalsiyum"], ans: 1,
+      exp: "Ciddi (<2,5) hipokalemide ve semptomatik orta (2,5-3) hipokalemide IV replasman endikedir; >3,0 ve stabil hastada oral tercih edilir.", ref: "Elektrolit sunumu, hipokalemi tedavisi" },
+    { id: "el11", card: "elektrolit", stem: "Torsades de pointes'te magnezyum sülfat uygulaması hangisidir?",
+      opts: ["10 g IV bolus", "1-4 g MgSO4, en az 100 mL sıvıda 10-60 dakikada, monitör altında", "Oral magnezyum", "IM 20 g", "Magnezyum kontrendike"], ans: 1,
+      exp: "Yaşamı tehdit eden durumlarda 1-4 g MgSO4 en az 100 mL dekstroz veya salinde 10-60 dakikada verilir; EKG, KB ve solunum izlenir.", ref: "Elektrolit sunumu, hipomagnezemi tedavisi" },
+    { id: "el12", card: "elektrolit", stem: "Eklampsi tedavisinde magnezyum alan hastada derin tendon refleksleri kayboldu. Serum Mg düzeyi yaklaşık hangi aralıktadır?",
+      opts: ["2-3 mEq/L", "4-8 mEq/L", "12-15 mEq/L", "1-2 mEq/L", ">20 mEq/L"], ans: 1,
+      exp: "Hipermagnezemide 2-3 mEq/L bulantı, 3-4 uyku hali, 4-8 refleks kaybı, 8-12 solunum depresyonu, 12-15 hipotansiyon ve kalp bloğu yapar.", ref: "Elektrolit sunumu, hipermagnezemi" },
+    { id: "el13", card: "elektrolit", stem: "Ağır semptomatik hipermagnezemide ilk antagonist tedavi hangisidir?",
+      opts: ["Furosemid tek başına", "%10 kalsiyum klorür 10 mL IV, 2-3 dakikada", "Nalokson", "İnsülin", "Bikarbonat"], ans: 1,
+      exp: "Kalsiyum magnezyumun kardiyak etkilerini doğrudan antagonize eder; 10 mL %10 kalsiyum klorür 2-3 dakikada verilir. Magnezyum kesilir, böbrek yetmezliğinde diyaliz.", ref: "Elektrolit sunumu, hipermagnezemi tedavisi" },
+    { id: "el14", card: "elektrolit", stem: "Masif transfüzyon alan travma hastasında parestezi ve QT uzaması. Olası bozukluk hangisidir?",
+      opts: ["Hiperkalsemi", "Hipokalsemi (sitrata bağlı)", "Hipernatremi", "Hipermagnezemi", "Hipofosfatemi"], ans: 1,
+      exp: "Masif transfüzyon, kan ürünlerindeki sitratın kalsiyumu bağlaması nedeniyle hipokalsemi yapar; pankreatit, sepsis, rabdomiyoliz ve hipomagnezemi de nedenler arasındadır.", ref: "Elektrolit sunumu, hipokalsemi nedenleri" },
+    { id: "el15", card: "elektrolit", stem: "Ağır semptomatik hipokalsemide IV tedavi hangisidir?",
+      opts: ["500 mg oral kalsiyum", "10 mL %10 CaCl2 veya 10-30 mL %10 Ca glukonat, 10-20 dakikada", "Magnezyum kontrendike", "D vitamini IV", "Kalsitonin"], ans: 1,
+      exp: "Ağır akut hipokalsemide 10 mL %10 CaCl2 ya da 10-30 mL %10 Ca glukonat 10-20 dakikada verilir, gerekirse saatte bir tekrarlanır ya da infüzyonla sürdürülür.", ref: "Elektrolit sunumu, hipokalsemi tedavisi" },
+    { id: "el16", card: "elektrolit", stem: "Meme kanseri olan hastada Ca 15,2 mg/dL, konfüzyon ve dehidratasyon. İlk tedavi hangisidir?",
+      opts: ["Furosemid 80 mg hemen", "%0,9 NaCl 500-1000 mL/saat, 2-4 saat", "Kalsiyum kanal blokeri", "Tiyazid", "Sıvı kısıtlaması"], ans: 1,
+      exp: "Semptomatik veya Ca >14 mg/dL hastada önce serum fizyolojik 500-1000 mL/saat 2-4 saat, ilk 24 saatte 3-4 L verilir. Furosemid ancak hacim yerine konduktan sonra eklenir.", ref: "Elektrolit sunumu, hiperkalsemi tedavisi" },
+    { id: "el17", card: "elektrolit", stem: "Akut ve ağır hiperkalseminin en sık nedeni hangisidir?",
+      opts: ["Primer hiperparatiroidi", "Malignite", "Tiyazid", "Süt-alkali sendromu", "D vitamini eksikliği"], ans: 1,
+      exp: "Akut ağır hiperkalsemi genellikle hiperparatiroididen değil maligniteden (lenfoma, lösemi, kemik metastazı) kaynaklanır.", ref: "Elektrolit sunumu, hiperkalsemi" },
+    { id: "el18", card: "elektrolit", stem: "Hiperkalsemide beklenen EKG bulgusu hangisidir?",
+      opts: ["Uzun QT", "Kısa QT ve kısa ST segmenti", "Sivri T", "U dalgası", "Delta dalgası"], ans: 1,
+      exp: "Hiperkalsemi kısa ST segmenti ve QT aralığıyla ilişkilidir; bradiaritmiler ve bloklar görülebilir, çok ağırda MI'ı taklit eden ST yükselmesi olabilir.", ref: "Elektrolit sunumu, hiperkalsemi" },
+    { id: "el19", card: "elektrolit", stem: "Digoksin kullanan hastaya IV kalsiyum verirken neden dikkatli olunur?",
+      opts: ["Kalsiyum digoksin düzeyini düşürür", "Hiperkalsemi digoksin toksisitesini güçlendirebilir", "Kalsiyum etkisizdir", "Hipotansiyon yapar", "Allerji"], ans: 1,
+      exp: "Hiperkalsemi digoksin toksisitesini güçlendirebilir; dijital alan hastada IV kalsiyum dikkatle kullanılır. Digoksin toksisitesine bağlı ağır hiperkalemide antidigoksin antikorla birlikte düşünülür.", ref: "Elektrolit sunumu, hipokalsemi ve hiperkalemi ilkeleri" },
+    { id: "el20", card: "elektrolit", stem: "Hiperkalemik arrestte AHA 2025'in önermediği tedavi hangisidir?",
+      opts: ["IV kalsiyum (etkinliği belirsiz)", "İnsülin-glukoz (etkinliği belirsiz)", "İnhale beta-2 agonist", "Sodyum bikarbonat (etkinliği belirsiz)", "Standart KPR"], ans: 2,
+      exp: "AHA 2025'te hiperkalemik arrestte kalsiyum, bikarbonat ve insülin-glukozun etkinliği iyi tanımlanmamıştır (2b); inhale beta-2 agonistler önerilmez.", ref: "AHA 2025 Part 10, hiperkalemi" }
+  ]
+});
+
+  // 23-gebe.js
+T({
+  sources: {
+    GEBE: { name: "Acil tıp ders sunumu: gebe resüsitasyonu", file: "Gebe Resusitasyon.pptx", ref: "Klinik ders sunumu; AHA 2025 Part 10 gebelik ve peripartum arrest ile birlikte", year: 2025 }
+  },
+  card: {
+    id: "gebe-resus",
+    title: "Gebelikte resüsitasyon ve arrest",
+    cat: "resus",
+    src: "GEBE",
+    checked: "22 Aralık 2026",
+    tags: "gebe gebelik resüsitasyon arrest perimortem sezaryen resüsitatif doğum uterin deplasman aortokaval bası zor havayolu amniyotik sıvı embolisi magnezyum kalsiyum",
+    lead: "Annenin en iyi bakımı fetüsün en iyi bakımıdır. Arrestte kompresyonla birlikte manuel sol uterin deplasman, erken havayolu, diyafram üstü damar yolu; fundus göbek hizası ya da üstündeyse 5. dakikada doğum hedefi.",
+    sections: [
+      { h: "Fizyoloji", items: [
+        "Kalp debisi ve plazma hacmi %30-50 artar; periferik direnç azalır. Gebe hipotansiyon gelişmeden çok kan kaybedebilir.",
+        "Uterin kan akımının otoregülasyonu yoktur; anne KB'sine bağlıdır. 20. haftadan sonra sırtüstü pozisyonda aortokaval bası venöz dönüşü ve debiyi düşürür.",
+        "Tidal volüm ve dakika ventilasyonu artar, solunum sayısı değişmez: <b>taşipne normal kabul edilmez</b>.",
+        "Diyafram yaklaşık 4 cm yükselir; göğüs tüpü daha yukarıdan takılır. FRC azalır, oksijen tüketimi artar: hızlı desatürasyon. Anne SpO2 >%95 tutulur.",
+        "Alt özofagus tonusu azalır, mide boşalması gecikir: aspirasyon riski. Pıhtılaşma faktörleri artar: tromboemboli riski."
+      ]},
+      { h: "Gebe hastada resüsitasyon", items: [
+        "Diyafram üstünde iki geniş damar yolu; 20. haftadan sonra femoral ve alt ekstremite venleri kullanılmaz.",
+        "Vazopressörden önce yeterli volüm; gebe olmayana göre daha fazla hacim gerekebilir.",
+        "Sepsiste bulgular silik olabilir; en sık nedenler piyelonefrit (septik şokun en sık nedeni) ve koryoamniyonit; antibiyotik hızlı başlanır.",
+        "İnfluenzada morbidite ve mortalite yüksek; aşı ve antiviral gebelikte güvenli."
+      ]},
+      { h: "Havayolu", items: [
+        "Zor entübasyon sıklığı %1-6 (genel nüfusta %0,1-0,6): ödem, kırılgan mukoza, yağ dokusu.",
+        "En deneyimli kişi, videolaringoskop, ek ekipman; kör nazotrakeal entübasyondan kaçınılır.",
+        "Preoksijenasyonla SpO2 %95 ve işlem sırasında nazal kanülle 15 L/dk apneik oksijen. İlaç dozları ve ventilatör ayarları değişmez.",
+        "Ağır hipoksemide HFNC veya NIV pozitif basınç sağlar."
+      ]},
+      { h: "Gebelikte kardiyak arrest (AHA 2025)", items: [
+        "Gebe arrestine hazır ekip; arrest tanınır tanınmaz resüsitatif doğum için kaynak ayrılır.",
+        "Fundus göbek hizası ya da üstündeyse kompresyonla birlikte <b>manuel sol lateral uterin deplasman</b>. Eğik yatırmada kompresyon kalitesi düşer.",
+        "Havayolu yönetimi önceliklidir (aspirasyon ve zor entübasyon).",
+        "Damar yolu üst ekstremiteye. Defibrilasyon, ped yerleri ve ilaç dozları değişmez.",
+        "<b>Resüsitatif doğum:</b> fundus göbek hizası/üstünde ve ROSC yoksa endike; hazırlık arrestle başlar, hedef <b>5. dakikada doğumun tamamlanması</b>; hastane içinde ameliyathaneye taşımadan arrest yerinde.",
+        "Fetal monitörler çıkarılır, arrest sırasında fetal izlem yapılmaz.",
+        "Magnezyum infüzyonu sırasında arrestte kalsiyum makul. Dirençli olguda ECPR makul.",
+        "Amniyotik sıvı embolisi şüphesinde dengeli masif transfüzyon ve TXA; VA-ECMO ve inhale pulmoner vazodilatör makul; bradikardi yokken atropin önerilmez."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "gb1", card: "gebe-resus", stem: "34 haftalık gebede arrest; standart KPR'ye rağmen 4 dakikadır ROSC yok. Doğru yaklaşım hangisidir?",
+      opts: ["KPR'yi sürdürüp ameliyathaneye taşımak", "Arrest yerinde resüsitatif doğum; hedef 5. dakikada doğum", "Fetal kalp sesi izlenerek karar vermek", "Resüsitasyonu sonlandırmak", "Önce BT"], ans: 1,
+      exp: "Fundus göbek hizası ya da üstündeyse ve ROSC yoksa resüsitatif doğum endikedir; hazırlık arrest tanınır tanınmaz başlar, hedef 5. dakikada doğumun tamamlanmasıdır ve hastane içinde arrest yerinde yapılır.", ref: "AHA 2025 Part 10, gebelik ve peripartum arrest" },
+    { id: "gb2", card: "gebe-resus", stem: "Fundusu göbek üstünde olan gebede arrest sırasında aortokaval basıyı azaltmak için AHA 2025 önerisi hangisidir?",
+      opts: ["Hastayı 30° sola eğik yatırmak", "Kompresyonla birlikte manuel sol lateral uterin deplasman", "Trendelenburg", "Bacakları kaldırmak", "Yüzüstü KPR"], ans: 1,
+      exp: "Kompresyonlarla birlikte manuel sol lateral uterin deplasman yapılır; hasta sırtüstü kalır. Sola eğik yatırmada göğüs basısı sırtüstündeki kadar etkili değildir.", ref: "AHA 2025 Part 10; gebe resüsitasyonu sunumu" },
+    { id: "gb3", card: "gebe-resus", stem: "Gebelikte arrestte damar yolu için hangisi makuldür?",
+      opts: ["Femoral ven", "Safen ven", "Üst ekstremite (diyafram üstü)", "Tibial İO", "Fark etmez"], ans: 2,
+      exp: "Aortokaval bası nedeniyle diyafram altı venlerden verilen ilaç ve sıvı dolaşıma ulaşmayabilir; üst ekstremite damar yolu makuldür.", ref: "AHA 2025 Part 10; gebe resüsitasyonu sunumu" },
+    { id: "gb4", card: "gebe-resus", stem: "Gebe arrestinde defibrilasyon ve ilaç dozları için hangisi doğrudur?",
+      opts: ["Enerji yarıya indirilir", "Ped yerleri ve ilaç dozları değişmez", "Epinefrin kontrendike", "Amiodaron yasak", "Defibrilasyon yapılmaz"], ans: 1,
+      exp: "Defibrilasyon uygulamaları, ped yerleri ve standart ilaç dozları gebe olmayanlarla aynıdır.", ref: "Gebe resüsitasyonu sunumu, defibrilasyon" },
+    { id: "gb5", card: "gebe-resus", stem: "Gebe arrestinde fetal izlem için hangisi doğrudur?",
+      opts: ["Sürekli fetal monitör takılır", "Fetal monitörler çıkarılır, fetal izlem yapılmaz", "Doğum kararı fetal kalp hızına göre verilir", "USG ile fetal izlem şart", "Yalnız ROSC sonrası çıkarılır"], ans: 1,
+      exp: "Fetal monitörler çıkarılmalı, arrest sırasında fetal izlem yapılmamalıdır; dikkat dağıtır ve defibrilasyonu geciktirebilir.", ref: "AHA 2025 Part 10, gebelik" },
+    { id: "gb6", card: "gebe-resus", stem: "Preeklampsi için magnezyum infüzyonu alan gebede arrest. Makul ek tedavi hangisidir?",
+      opts: ["Ek magnezyum", "IV kalsiyum", "Nalokson", "Flumazenil", "Bikarbonat rutin"], ans: 1,
+      exp: "Magnezyum sülfat infüzyonu sırasında arrest gelişirse magnezyum toksisitesine karşı kalsiyum uygulaması makuldür.", ref: "AHA 2025 Part 10, gebelik" },
+    { id: "gb7", card: "gebe-resus", stem: "Doğum sırasında ani hipotansiyon, hipoksi ve DIC ile arrest gelişen hastada amniyotik sıvı embolisi düşünülüyor. Hangisi önerilmez?",
+      opts: ["Dengeli masif transfüzyon", "Traneksamik asit", "VA-ECMO", "İnhale pulmoner vazodilatör", "Bradikardi yokken atropin"], ans: 4,
+      exp: "AFE şüphesinde dengeli masif transfüzyon ve TXA verilir, VA-ECMO ve inhale pulmoner vazodilatör makuldür; bradikardi yokken atropin önerilmez.", ref: "AHA 2025 Part 10, amniyotik sıvı embolisi" },
+    { id: "gb8", card: "gebe-resus", stem: "Gebede solunum sayısı için hangisi doğrudur?",
+      opts: ["Belirgin artar, taşipne normaldir", "Değişmez; taşipne normal kabul edilmez", "Azalır", "Yalnız 3. trimesterde artar", "Tidal volüm azalır"], ans: 1,
+      exp: "Progesteron tidal volümü ve dakika ventilasyonunu artırır ama solunum sayısı değişmez; taşipne gebeliğin normal bir bileşeni sayılmamalıdır.", ref: "Gebe resüsitasyonu sunumu, solunum değişiklikleri" },
+    { id: "gb9", card: "gebe-resus", stem: "Gebede göğüs tüpü takılırken neden daha yukarıdan girilir?",
+      opts: ["Kaburgalar incelir", "Diyafram yaklaşık 4 cm yükselir", "Akciğer hacmi artar", "Kalp aşağı iner", "Uterus göğse girer"], ans: 1,
+      exp: "Gebelikte diyafram yükseldiği için torakostomi tüpü daha yukarıdan yerleştirilir; karın organlarının yaralanmasından kaçınılır.", ref: "Gebe resüsitasyonu sunumu, fizyoloji" },
+    { id: "gb10", card: "gebe-resus", stem: "Gebede zor entübasyon sıklığı genel nüfusla karşılaştırıldığında hangisidir?",
+      opts: ["Aynı", "Yaklaşık 10 kat (%1-6'ya %0,1-0,6)", "Daha az", "2 kat", "100 kat"], ans: 1,
+      exp: "Gebelerde zor entübasyon %1-6, genel nüfusta %0,1-0,6'dır; üst havayolu ödemi, mukoza kırılganlığı ve yağ birikimi sorumludur.", ref: "Gebe resüsitasyonu sunumu, havayolu" },
+    { id: "gb11", card: "gebe-resus", stem: "Gebe hastada entübasyonda kaçınılması gereken teknik hangisidir?",
+      opts: ["Videolaringoskopi", "Kör nazotrakeal entübasyon", "Preoksijenasyon", "Apneik oksijenasyon", "Kapnografi ile doğrulama"], ans: 1,
+      exp: "Mukozal ödem ve artmış kapiller kırılganlık nedeniyle kör nazotrakeal entübasyondan kaçınılır; en deneyimli kişi, videolaringoskop ve ek ekipman hazırdır.", ref: "Gebe resüsitasyonu sunumu, havayolu" },
+    { id: "gb12", card: "gebe-resus", stem: "Gebede entübasyonda ilaç dozları ve ventilatör ayarları için hangisi doğrudur?",
+      opts: ["İlaç dozları yarıya indirilir", "Dozlar ve ventilatör ayarları gebe olmayanla aynıdır", "Süksinilkolin yasak", "Tidal volüm 4 mL/kg", "PEEP kullanılmaz"], ans: 1,
+      exp: "Entübasyonda ilaç dozlarında değişiklik yoktur ve ventilatör ayarları gebe olmayanlarla aynıdır; supin pozisyonda uterus manuel olarak sola itilir.", ref: "Gebe resüsitasyonu sunumu, entübasyon" },
+    { id: "gb13", card: "gebe-resus", stem: "Gebelikte septik şokun en sık nedeni hangisidir?",
+      opts: ["Pnömoni", "Piyelonefrit", "Menenjit", "Selülit", "Endokardit"], ans: 1,
+      exp: "Progesteronun üreter peristaltizmini azaltması ve büyüyen uterus nedeniyle piyelonefrit gebelikte septik şokun en sık nedenidir; koryoamniyonit de sık sepsis kaynağıdır.", ref: "Gebe resüsitasyonu sunumu, sepsis" },
+    { id: "gb14", card: "gebe-resus", stem: "Gebelikte uterin kan akımını belirleyen faktör hangisidir?",
+      opts: ["Otoregülasyon", "Anne ortalama arter basıncı ve uterin damar direnci", "Fetal kalp hızı", "Anne solunum sayısı", "Plasental hormonlar"], ans: 1,
+      exp: "Uterin kan akımının otoregülasyonu yoktur; anne ortalama arter basıncıyla doğru, uterin damar direnciyle ters orantılıdır. Maternal hipotansiyon doğrudan fetüsü etkiler.", ref: "Gebe resüsitasyonu sunumu, uterin kan akımı" },
+    { id: "gb15", card: "gebe-resus", stem: "Gebe hastada vazopressör başlamadan önce hangisi sağlanmalıdır?",
+      opts: ["Fetal USG", "Yeterli volüm resüsitasyonu", "Steroid", "Tokoliz", "Sezaryen"], ans: 1,
+      exp: "Vazopressör öncesi mutlak yeterli volüm sağlanır; gebe olmayana göre daha fazla hacim gerekebilir. Seçilen vazopressör anne için etkili, fetüs için en az zararlı olmalıdır.", ref: "Gebe resüsitasyonu sunumu, resüsitasyon" },
+    { id: "gb16", card: "gebe-resus", stem: "Gebelikte arrestte havayolu yönetimi neden önceliklidir?",
+      opts: ["Gebe arrest nedeni hep havayoludur", "Oksijen rezervi sınırlı, aspirasyon ve zor entübasyon riski yüksek", "Kompresyon gereksizdir", "Defibrilasyon yapılamaz", "İlaçlar etkisizdir"], ans: 1,
+      exp: "FRC azalmış ve oksijen tüketimi artmıştır; aspirasyon ve zor entübasyon riski yüksektir. Bu nedenle gebe arrestinde havayolu yönetimi önceliklidir.", ref: "AHA 2025 Part 10, gebelik" },
+    { id: "gb17", card: "gebe-resus", stem: "Resüsitatif doğumun endike olduğu fundus yüksekliği hangisidir?",
+      opts: ["Simfiz hizası", "Göbek hizası ya da üstü", "Yalnız 37 hafta üstü", "Her gebelik haftası", "Ksifoid hizası"], ans: 1,
+      exp: "Fundus göbek hizasında ya da üzerindeyse ve standart resüsitasyonla ROSC sağlanamıyorsa resüsitatif doğum endikedir; aortokaval basıyı ortadan kaldırarak anneye de fayda sağlar.", ref: "AHA 2025 Part 10, gebelik" },
+    { id: "gb18", card: "gebe-resus", stem: "Gebe hastada oksijen satürasyon hedefi hangisidir?",
+      opts: ["%88-92", "%92", ">%95", "%85", "Hedef yok"], ans: 2,
+      exp: "Fetal oksijenlenme anneye bağlıdır; anne oksijen satürasyonu %95'in üzerinde tutulur.", ref: "Gebe resüsitasyonu sunumu, solunum değişiklikleri" },
+    { id: "gb19", card: "gebe-resus", stem: "Gebe arrestinde perimortem sezaryenin faydası hangisidir?",
+      opts: ["Yalnız fetüse", "Hem anne hem fetüs sağkalımını artırır", "Yalnız anneye", "Fayda yok", "Yalnız prematürede"], ans: 1,
+      exp: "Erken perimortem sezaryen aortokaval basıyı kaldırarak anne resüsitasyonunu kolaylaştırır; hem annenin hem fetüsün hayatta kalımını artırır.", ref: "Gebe resüsitasyonu sunumu, maternal kardiyak arrest" },
+    { id: "gb20", card: "gebe-resus", stem: "20 haftalık gebede sırtüstü yatınca baş dönmesi, solukluk ve hipotansiyon. Neden hangisidir?",
+      opts: ["Preeklampsi", "Aortokaval bası (supin hipotansiyon sendromu)", "PE", "Anemi", "Hipoglisemi"], ans: 1,
+      exp: "Büyüyen uterus vena kavaya bası yapar; sırtüstü pozisyonda venöz dönüş ve kalp debisi %10-30 azalabilir. Sol yana çevirmek veya uterusu sola itmek düzeltir.", ref: "Gebe resüsitasyonu sunumu, uterin kan akımı" }
+  ]
+});
+
+  // 24-fast.js
+T({
+  sources: {
+    FAST: { name: "FAST/eFAST: klasör dışı web kaynakları (Ahmet'in izniyle) — StatPearls FAST derlemesi, CJEM 2020 eFAST meta-analizi", file: "Klasör dışı web araştırması", ref: "StatPearls: FAST Exam (NCBI Bookshelf NBK470479); Netherton ve ark. CJEM 2019/2020 eFAST meta-analizi; ATLS 11 özeti", year: 2025 }
+  },
+  card: {
+    id: "fast",
+    title: "FAST ve eFAST (klasör dışı kaynak)",
+    cat: "travma",
+    src: "FAST",
+    checked: "22 Aralık 2026",
+    tags: "fast efast usg ultrason travma morison hepatorenal splenorenal pelvis perikard pnömotoraks hemotoraks serbest sıvı akciğer kayması",
+    lead: "eFAST tanıyı koymada güçlü, dışlamada zayıf: özgüllük yüksek, duyarlılık orta. Hipotansif travmada pozitif FAST kanamanın yerini gösterir; negatif FAST stabil hastada BT ihtiyacını ortadan kaldırmaz.",
+    sections: [
+      { h: "Pencereler", items: [
+        "<b>FAST:</b> perikard (subksifoid), sağ üst kadran (Morison/hepatorenal, sağ parakolik oluk, subfrenik), sol üst kadran (splenorenal, subfrenik), suprapubik (pelvis).",
+        "<b>eFAST:</b> buna iki taraflı ön göğüs (pnömotoraks) ve alt hemitoraks (hemotoraks) eklenir.",
+        "Deneyimli uygulayıcıda 5 dakikadan kısa sürer; tekrarlanabilir, radyasyonsuz.",
+        "Sağ üst kadranda en duyarlı bölge karaciğerin kaudal ucudur; tek başına hepatorenal aralığa bakmak sıvıyı kaçırabilir."
+      ]},
+      { h: "Tanısal değer", items: [
+        "<b>Karın içi serbest sıvı:</b> meta-analizde duyarlılık yaklaşık %74, özgüllük %98; hipotansif hastada duyarlılık %100'e yaklaşır.",
+        "Saptanması için yaklaşık 150-200 mL periton sıvısı gerekir; BT 100 mL'yi görebilir.",
+        "<b>Perikard efüzyonu:</b> duyarlılık yaklaşık %91, özgüllük %94 (çok iyi çalışmalarda %98'in üzerinde). 20 mL bile görülebilir; travmada 50-100 mL tamponad yapabilir.",
+        "<b>Pnömotoraks:</b> duyarlılık yaklaşık %69, özgüllük %99; akciğer kayması ve kuyruklu yıldız artefaktı kaybolur. Düz grafiden duyarlıdır.",
+        "<b>Hemotoraks:</b> duyarlılık ve özgüllük %92-100.",
+        "Sonuç: yüksek özgüllük nedeniyle tanıyı koymada (rule in) güçlü, dışlamada (rule out) yetersiz."
+      ]},
+      { h: "Sınırlılıklar", items: [
+        "Retroperiton kanamasını değerlendiremez; içi boş organ ve mezenter yaralanmasını kaçırabilir (ATLS 11: emniyet kemeri izinde dikkat).",
+        "Ağır pelvik travmada kan ile idrarı ayıramaz.",
+        "Obezite, barsak gazı, cilt altı amfizem ve uygulayıcı deneyimi doğruluğu düşürür.",
+        "<b>Yanlış negatif:</b> az sıvı, erken çekim, pıhtılaşmış (karışık ekojenite) kan.",
+        "<b>Yanlış pozitif:</b> asit, periton diyaliz sıvısı, rüptüre over kisti, rüptüre ektopik gebelik.",
+        "Seri FAST yanlış negatifliği azaltır."
+      ]},
+      { h: "Klinik kullanım", items: [
+        "Hemodinamisi bozuk travmada pozitif FAST + karın kaynağı şüphesi acil laparotomi endikasyonudur (ATLS 11).",
+        "Hemodinamisi stabil hastada negatif FAST'tan sonra kontrastlı BT tercih edilir.",
+        "Yanıtsız hastada FAST resüsitasyonu geciktirmez; mutlak kontrendikasyonu yoktur.",
+        "Açıklanamayan şokta (RUSH protokolünün parçası) da kullanılır."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "fs1", card: "fast", stem: "eFAST'ın pnömotoraks, perikard efüzyonu ve serbest sıvıdaki tanısal özelliği için hangisi doğrudur?",
+      opts: ["Yüksek duyarlılık, dışlamada güçlü", "Yüksek özgüllük, tanıyı koymada güçlü ama dışlamada yetersiz", "Düşük özgüllük", "Her ikisi de %100", "Yalnız pediatride geçerli"], ans: 1,
+      exp: "Meta-analizde eFAST'ın özgüllüğü %94-99 iken duyarlılığı pnömotoraksta yaklaşık %69, serbest sıvıda %74'tür. Pozitif sonuç tanıyı destekler; negatif sonuç dışlamaz.", ref: "CJEM eFAST meta-analizi (klasör dışı)" },
+    { id: "fs2", card: "fast", stem: "FAST'ta periton içi sıvının görülebilmesi için gereken yaklaşık en az hacim hangisidir?",
+      opts: ["10 mL", "50 mL", "150-200 mL", "1000 mL", "2 L"], ans: 2,
+      exp: "FAST'ın serbest sıvıyı göstermesi için yaklaşık 150-200 mL periton sıvısı gerekir; BT 100 mL kadar az sıvıyı saptayabilir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs3", card: "fast", stem: "Sağ üst kadran FAST görüntüsünde serbest sıvı için en duyarlı bölge hangisidir?",
+      opts: ["Diyafram üstü", "Karaciğerin kaudal ucu", "Böbreğin üst kutbu", "Safra kesesi yatağı", "İnferior vena kava"], ans: 1,
+      exp: "Karaciğerin kaudal ucu sağ üst kadranda serbest sıvı için en duyarlı bölgedir; yalnız hepatorenal aralığa bakmak sıvıyı kaçırabilir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs4", card: "fast", stem: "Hemodinamisi stabil künt karın travmalı hastada FAST negatif. Sonraki adım hangisidir?",
+      opts: ["Taburcu", "Kontrastlı karın BT", "Acil laparotomi", "DPL zorunlu", "Yalnız 24 saat sonra FAST"], ans: 1,
+      exp: "Negatif FAST retroperiton, içi boş organ ve az miktarda kanamayı dışlamaz; stabil hastada kontrastlı BT tercih edilir.", ref: "ATLS 11 özeti; StatPearls FAST (klasör dışı)" },
+    { id: "fs5", card: "fast", stem: "Hipotansif künt travma hastasında FAST'ta Morison poşunda sıvı var. En uygun karar hangisidir?",
+      opts: ["BT'ye götürmek", "Acil laparotomi", "Gözlem", "DPL", "Tekrar FAST 6 saat sonra"], ans: 1,
+      exp: "Hemodinamik bozukluk ve pozitif FAST ya da karın kaynağı şüphesi acil laparotomi endikasyonudur; hipotansif hastada FAST'ın duyarlılığı %100'e yaklaşır.", ref: "ATLS 11 özeti, laparotomi endikasyonları" },
+    { id: "fs6", card: "fast", stem: "FAST'ın değerlendiremediği kanama bölgesi hangisidir?",
+      opts: ["Hepatorenal aralık", "Pelvis", "Retroperiton", "Perikard", "Splenorenal aralık"], ans: 2,
+      exp: "FAST retroperitoneal kanamayı değerlendiremez; böbrek, pelvik ve büyük damar kaynaklı retroperiton kanamalar kaçabilir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs7", card: "fast", stem: "Hangisi FAST'ta yanlış pozitifliğe yol açabilir?",
+      opts: ["Pıhtılaşmış kan", "Asit veya periton diyaliz sıvısı", "Erken çekim", "Az miktarda kan", "Obezite"], ans: 1,
+      exp: "Asit, periton diyaliz sıvısı, rüptüre over kisti ve ektopik gebelik yanlış pozitiflik yapabilir. Az sıvı, erken çekim ve pıhtılaşmış kan ise yanlış negatiflik nedenidir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs8", card: "fast", stem: "Penetran göğüs yaralanmasında FAST'ın en yüksek doğrulukla gösterdiği bulgu hangisidir?",
+      opts: ["Retroperiton hematomu", "Perikard efüzyonu", "Mezenter yaralanması", "Pankreas yaralanması", "Diyafram yırtığı"], ans: 1,
+      exp: "Perikard efüzyonunda FAST'ın duyarlılık ve özgüllüğü çok yüksektir (iyi çalışmalarda %98'in üzerinde); subksifoid pencere tamponad tanısında değerlidir.", ref: "CJEM eFAST meta-analizi; StatPearls FAST (klasör dışı)" },
+    { id: "fs9", card: "fast", stem: "eFAST'ta pnömotoraksı düşündüren bulgu hangisidir?",
+      opts: ["B çizgileri", "Akciğer kaymasının ve kuyruklu yıldız artefaktının olmaması", "Plevral sıvı", "Kostofrenik açıda sıvı", "Seashore görüntüsü"], ans: 1,
+      exp: "Pnömotoraksta akciğer kayması ve kuyruklu yıldız artefaktı kaybolur; M-modda kumsal (seashore) görüntüsü yerine barkod görüntüsü çıkar.", ref: "Pnömotoraks sunumu; StatPearls FAST" },
+    { id: "fs10", card: "fast", stem: "Travmatik perikard efüzyonunda tamponad için yeterli olabilecek hacim hangisidir?",
+      opts: ["5 mL", "20 mL", "50-100 mL", "500 mL", "1 L"], ans: 2,
+      exp: "Akut travmatik birikimde perikard gerilemediği için 50-100 mL tamponad yapabilir; USG 20 mL kadar az sıvıyı gösterebilir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs11", card: "fast", stem: "Seri FAST uygulamasının amacı hangisidir?",
+      opts: ["Radyasyonu azaltmak", "Yanlış negatiflikleri azaltmak", "BT yerine geçmek", "Retroperitonu görmek", "Faydası yok"], ans: 1,
+      exp: "Kanama zamanla biriktiği için erken FAST negatif olabilir; tekrar FAST yanlış negatiflikleri azaltır.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs12", card: "fast", stem: "Ağır pelvis kırığında suprapubik pencerede sıvı görülüyor. Bu bulgunun sınırlılığı hangisidir?",
+      opts: ["Kanı idrardan ayıramaz", "Retroperitonu gösterir", "Her zaman mesane rüptürüdür", "Sıvı yoktur", "Sınırlılık yok"], ans: 0,
+      exp: "Ağır pelvik travmada FAST kan ile idrarı (mesane rüptürü) ayırt edemez.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs13", card: "fast", stem: "eFAST'ta pnömotoraksın meta-analizdeki duyarlılığı yaklaşık ne kadardır?",
+      opts: ["%30", "%69", "%95", "%100", "%50"], ans: 1,
+      exp: "eFAST meta-analizinde pnömotoraks için duyarlılık %69, özgüllük %99 bulunmuştur.", ref: "CJEM eFAST meta-analizi (klasör dışı)" },
+    { id: "fs14", card: "fast", stem: "eFAST'ı FAST'tan ayıran ek pencereler hangileridir?",
+      opts: ["Böbrek ve mesane", "İki taraflı ön göğüs ve alt hemitoraks", "Aort ve IVC", "Göz ve beyin", "Karaciğer ve dalak"], ans: 1,
+      exp: "eFAST standart dört pencereye pnömotoraks için iki taraflı ön göğüs ve hemotoraks için alt hemitoraks görüntülerini ekler.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs15", card: "fast", stem: "FAST doğruluğunu düşüren faktör olmayan hangisidir?",
+      opts: ["Obezite", "Barsak gazı", "Cilt altı amfizem", "Uygulayıcı deneyimsizliği", "Hipotansiyon"], ans: 4,
+      exp: "Obezite, barsak gazı, cilt altı amfizem ve deneyimsizlik görüntü kalitesini ve doğruluğu düşürür. Hipotansif hastada ise FAST'ın duyarlılığı artar.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs16", card: "fast", stem: "Emniyet kemeri izi olan stabil hastada FAST negatif. Hangi yaralanma özellikle kaçabilir?",
+      opts: ["Dalak laserasyonu ile masif kanama", "İçi boş organ ve mezenter yaralanması", "Perikard tamponadı", "Hemotoraks", "Pnömotoraks"], ans: 1,
+      exp: "Emniyet kemeri izi içi boş organ ve mezenter yaralanmasını düşündürür; FAST'ın bu yaralanmalarda duyarlılığı sınırlıdır.", ref: "ATLS 11 özeti, abdominal travma" },
+    { id: "fs17", card: "fast", stem: "FAST'ta pıhtılaşmış kan neden kaçabilir?",
+      opts: ["Anekoik olduğu için", "Karışık ekojenitede göründüğü için çevre dokuya benzer", "Radyasyonu yansıttığı için", "Hep retroperitonda olduğu için", "Kaçmaz"], ans: 1,
+      exp: "Taze kan anekoiktir; geç başvuruda pıhtılaşmış kan karışık ekojenitede görünür ve yanlış negatifliğe yol açabilir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs18", card: "fast", stem: "Yanıtsız, arrest yakın travma hastasında FAST için hangisi doğrudur?",
+      opts: ["Resüsitasyondan önce tamamlanmalı", "Resüsitasyonu geciktirmemeli", "Kontrendikedir", "Yalnız BT sonrası", "Yalnız cerrah yapabilir"], ans: 1,
+      exp: "FAST'ın mutlak kontrendikasyonu yoktur ama ağır hastada resüsitasyonu geciktirmemelidir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs19", card: "fast", stem: "Hemotoraks tanısında eFAST'ın performansı hangisidir?",
+      opts: ["Duyarlılık %20", "Duyarlılık ve özgüllük %92-100", "Grafiden düşük", "Yalnız masif hemotoraksı gösterir", "Kullanılmaz"], ans: 1,
+      exp: "Alt hemitoraks pencereleriyle hemotoraks tanısında duyarlılık ve özgüllük %92-100 bildirilmiştir.", ref: "StatPearls FAST (klasör dışı)" },
+    { id: "fs20", card: "fast", stem: "Karın ağrısı ve hipotansiyonla gelen, travması olmayan doğurganlık çağındaki kadında Morison poşunda sıvı. Ayırıcı tanıda ilk düşünülmesi gerekenlerden biri hangisidir?",
+      opts: ["Hepatit", "Rüptüre ektopik gebelik", "Pankreatit", "Kolesistit", "Böbrek taşı"], ans: 1,
+      exp: "Travma dışı FAST'ta serbest sıvının nedenleri arasında rüptüre ektopik gebelik ve over kisti rüptürü vardır; gebelik testi bakılır.", ref: "StatPearls FAST (klasör dışı)" }
+  ]
+});
 })();
