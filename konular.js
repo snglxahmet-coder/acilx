@@ -1130,4 +1130,351 @@ T({
       exp: "Büyük hacim salin hiperkloremik, anyon açığı normal asidoz yapabilir; keton düzelmişken HCO3 düşük kalabilir. Klinik önemi sınırlıdır, kendiliğinden düzelir.", ref: "2024 konsensüs, tedavi komplikasyonları" }
   ]
 });
+
+  // 10-travma.js
+T({
+  sources: {
+    ATLS11: { name: "ATLS 11. baskı (2025): değişiklikleri ve birincil bakıyı derleyen Türkçe klinik özet", file: "ATLS_11_Turkce_Ozet.docx", ref: "ATLS 11. baskı inceleme makaleleri (Injury 2026; J Acute Care Resusc 2026) üzerinden özet", year: 2025 }
+  },
+  cats: [{ id: "travma", name: "Travma", hint: "ATLS, hemorajik şok" }],
+  card: {
+    id: "travma",
+    title: "Çoklu travma: birincil bakı (ATLS 11)",
+    cat: "travma",
+    src: "ATLS11",
+    checked: "22 Aralık 2026",
+    tags: "travma atls xabcde turnike masif transfüzyon txa izin verilen hipotansiyon pelvik binder tansiyon pnömotoraks hemotoraks fast kompartman açık kırık gustilo pediatrik gebe yaşlı",
+    lead: "Önce ölümcül dış kanama (x), sonra ABCDE. Kristaloid yalnız köprü; erken masif transfüzyon 1:1:1 ve 3 saat içinde TXA. Sistolik düşüklük şokun geç bulgusudur.",
+    sections: [
+      { h: "xABCDE", items: [
+        "<b>x:</b> yalnız hayatı tehdit eden dış kanama varsa havayolundan önce ele alınır: doğrudan bası, hemostatik gazlı bezle paketleme, turnike. Turnike hastanede de ilk basamak seçenek.",
+        "<b>A:</b> havayolu servikal koruma ile birlikte. Kafa tabanı veya orta yüz kırığında nazofaringeal havayolu kullanılmaz.",
+        "<b>B:</b> nabız oksimetresi parsiyel basınç ölçmez; karbonmonoksitte yanlış normal gösterebilir.",
+        "<b>C:</b> PEA'da tamponad, tansiyon pnömotoraks, derin hipovolemi düşünülür. Kısa ve geniş kateter; olmazsa humerus veya tibiadan İO.",
+        "<b>E:</b> tamamen soyulur ama ısıtılır: hipotermi, koagülopati ve asidoz ölümcül üçlüdür.",
+        "İkincil bakı ancak birincil bakı bitip hasta stabil olduğunda ya da resüsitasyona yanıt verdiğinde başlar; her kötüleşmede birincil bakıya dönülür."
+      ]},
+      { h: "Hasar kontrol resüsitasyonu", items: [
+        "<b>İzin verilen hipotansiyon:</b> kanama kontrol edilene kadar KB normale zorlanmaz; büyük hacim sıvı pıhtıyı bozar ve dilüsyonel koagülopati yapar.",
+        "Kristaloid ilk resüsitasyon sıvısı değil, kana kadar köprüdür.",
+        "Masif transfüzyon erken başlatılır: eritrosit:plazma:trombosit 1:1:1 ya da düşük titreli O Rh negatif tam kan.",
+        "<b>TXA:</b> yaralanmadan sonra 3 saat içinde 1 g bolus + 1 g infüzyon; kafa travmasında 2 g bolus desteklenir.",
+        "Sistolik KB şokun geç bulgusudur; taşikardi, taşipne, kapiller dolum gecikmesi ve anksiyete daha erken uyarır.",
+        "Yeterli perfüzyon: idrar erişkinde ≥0,5 mL/kg/saat, çocukta 1-2 mL/kg/saat; laktat ve baz açığı izlenir."
+      ]},
+      { h: "Toraks ve abdomen", items: [
+        "Tansiyon pnömotoraks klinik tanıdır, görüntüleme beklenmez; iğne dekompresyonu <b>5. aralık ön aksiller hat</b>.",
+        "Masif hemotoraks: tüp takılınca ≥1500 mL ya da 2-4 saat boyunca ≥200 mL/saat drenaj cerrahi kontrol gerektirir.",
+        "Tamponadda Beck üçlüsü nadiren tamdır; subksifoid FAST tanıda değerli.",
+        "Negatif FAST karın içi yaralanmayı dışlamaz (retroperiton, içi boş organ); stabil hastada kontrastlı BT.",
+        "Emniyet kemeri izi içi boş organ ve mezenter yaralanmasını düşündürür.",
+        "Stabil dalak veya karaciğer yaralanmasında nonoperatif izlem ± anjiyoembolizasyon standarttır.",
+        "Meatusta kan, skrotal ekimoz veya yüksek prostat: kör sonda takılmaz, önce retrograd üretrogram."
+      ]},
+      { h: "Pelvis ve ekstremite", items: [
+        "Hemodinamik bozukluk + pelvik instabilite şüphesi: hemen pelvik bağlayıcı; pelvis tekrar tekrar sıkıştırılarak test edilmez.",
+        "Kompartman sendromunda en erken bulgu pasif germeyle orantısız ağrıdır; nabız kaybı geç bulgu. Basınç >30 mmHg ya da diyastolik-kompartman farkı <30 mmHg fasyotomiyi destekler.",
+        "Açık kırıkta antibiyotik ideal olarak 1 saat içinde. Tip I-II: sefazolin. Tip III: sefazolin veya seftriaksona gentamisin eklenir.",
+        "Toprak, dışkı, çiftlik kirlenmesinde ayrıca yüksek doz penisilin G veya metronidazol; tatlı suda florokinolon, tuzlu suda doksisiklin.",
+        "Ampute parça nemli steril gazlı beze sarılır, torbaya konur, torba buzlu suya; doğrudan buza değmez.",
+        "Uzun süreli sıkışmada mümkünse kurtarmadan önce sıvı başlanır: miyoglobinüri, hiperkalemi, aritmi."
+      ]},
+      { h: "Özel gruplar", items: [
+        "<b>Çocuk:</b> önlenebilir ölümün en sık nedeni oksijenasyon ve ventilasyon yetersizliği. KB düşmesi için kan hacminin yaklaşık %30'u kaybolmalı; hipotansiyon dekompanse şoktur.",
+        "Çocukta ilk sıvı 20 mL/kg kristaloid; yanıtsızlıkta ya da güçlü kanama şüphesinde 10 mL/kg eritrosit veya tam kan. Geçici yanıt verenler ve yanıtsızlar masif transfüzyon adayıdır.",
+        "Çocukta kafatası veya kaburga kırığı yüksek enerjiyi gösterir; normal servikal grafi omurilik yaralanmasını dışlamaz.",
+        "<b>Gebe:</b> hipotansiyon gelişmeden çok kan kaybedebilir; uterus sola itilir. Hafif mekanizma da fetüs için tehlikeli.",
+        "<b>Yaşlı:</b> 'normal' KB görece hipotansiyon olabilir; beta bloker taşikardiyi gizler; antikoagülan ve atrofiyle düşük enerjili düşme bile kafa içi kanama yapar."
+      ]},
+      { h: "Devir: S-xABCDE-BAR", items: [
+        "Durum, sonra kanama kontrolü (turnike, binder, masif transfüzyon), A-E bulguları, arka plan (antikoagülan), değerlendirme ve öneriler.",
+        "Merkezin kapasitesi aşılıyorsa nakil erken planlanır."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "tr1", card: "travma", stem: "Motosiklet kazası; uyluktan fışkıran arteriyel kanama var, hasta konuşuyor. ATLS 11'e göre ilk öncelik hangisidir?",
+      opts: ["Havayolu ve servikal koruma", "Turnike ile kanama kontrolü", "İki geniş damar yolu ve 1 L kristaloid", "FAST", "GKS değerlendirmesi"], ans: 1,
+      exp: "xABCDE'de hayatı tehdit eden dış kanama varsa havayolundan önce kontrol edilir; ekstremitede turnike hastane içinde de ilk basamak seçenektir. Hasta konuştuğu için havayolu o an açıktır.", ref: "ATLS 11, birincil bakı" },
+    { id: "tr2", card: "travma", stem: "Kapalı alanda yangından çıkarılan hastada SpO2 %99. Doğru yorum hangisidir?",
+      opts: ["Oksijenasyon yeterli, oksijen gereksiz", "Karbonmonoksitte oksimetre yanlış normal gösterebilir", "SpO2 PaO2'yi doğrudan verir", "Hiperventilasyon var", "Methemoglobinemi dışlanır"], ans: 1,
+      exp: "Nabız oksimetresi oksijen ya da karbondioksitin parsiyel basıncını ölçmez ve karbonmonoksit maruziyetinde yanıltıcı biçimde normal görünebilir.", ref: "ATLS 11, B basamağı" },
+    { id: "tr3", card: "travma", stem: "Penetran karın yaralanmalı, aktif kanaması süren hastada KB 82/50. Cerrahiye kadar resüsitasyon için hangisi doğrudur?",
+      opts: ["KB normale dönene kadar 3 L kristaloid", "İzin verilen hipotansiyon; kristaloid yalnız köprü, erken 1:1:1 kan ürünü", "Vazopressörle SKB 120 hedefi", "Önce albümin", "Yalnız TXA, sıvı yok"], ans: 1,
+      exp: "Hasar kontrol resüsitasyonunda kanama kontrol edilene kadar KB normale zorlanmaz; büyük hacim kristaloid pıhtıyı bozar ve dilüsyonel koagülopati yapar. Kan ürünleri erken ve dengeli oranda verilir.", ref: "ATLS 11, hasar kontrol resüsitasyonu" },
+    { id: "tr4", card: "travma", stem: "Majör kanamalı travma hastasına TXA için doğru uygulama hangisidir?",
+      opts: ["24 saate kadar her zaman", "Yaralanmadan 3 saat içinde 1 g bolus + 1 g infüzyon", "Yalnız kafa travmasında", "6 saat içinde 2 g bolus", "Kan ürünlerinden sonra 8 saatte"], ans: 1,
+      exp: "TXA yaralanmadan sonraki 3 saat içinde 1 g bolus ve 1 g infüzyon olarak verilir; kafa travmasında 2 g bolus desteklenmektedir.", ref: "ATLS 11, hasar kontrol resüsitasyonu" },
+    { id: "tr5", card: "travma", stem: "Künt toraks travması; hipotansiyon, solunum sesleri solda yok, trakea sağa deviye. Doğru ilk adım hangisidir?",
+      opts: ["Akciğer grafisi çekip doğrulamak", "Sol 5. aralık ön aksiller hattan iğne dekompresyonu", "Sol 2. aralık orta klavikula hattından tüp", "Perikardiyosentez", "Toraks BT"], ans: 1,
+      exp: "Tansiyon pnömotoraks klinik tanıdır, görüntüleme beklenmez. Dekompresyon yeri göğüs duvarının daha ince olduğu 5. aralık ön aksiller hattır.", ref: "ATLS 11, toraks travması" },
+    { id: "tr6", card: "travma", stem: "Göğüs tüpü takılan hastadan ilk anda 1700 mL kan geliyor. Hangisi doğrudur?",
+      opts: ["Tüp klemplenip izlenir", "Cerrahi kanama kontrolü (torakotomi) düşünülür", "Yalnız ikinci tüp", "Yalnız gözlem ve grafi tekrarı", "Drenaj 2000 mL'yi geçmeden işlem gerekmez"], ans: 1,
+      exp: "Başlangıçta ≥1500 mL veya 2-4 saat boyunca saatte ≥200 mL drenaj masif hemotoraks lehinedir ve cerrahi kanama kontrolü ihtiyacını düşündürür.", ref: "ATLS 11, toraks travması" },
+    { id: "tr7", card: "travma", stem: "Hemodinamisi bozuk, pelvik instabiliteden şüphelenilen hastada doğru yaklaşım hangisidir?",
+      opts: ["Pelvisi birkaç kez sıkıştırıp stabiliteyi doğrulamak", "Hemen pelvik bağlayıcı uygulamak", "Önce pelvis BT", "Foley sonda takıp idrar takibi", "Ortopedi gelene kadar beklemek"], ans: 1,
+      exp: "Pelvik bağlayıcı pelvik hacmi küçülterek tamponad sağlar ve hızla uygulanır. Pelvisi tekrar tekrar sıkıştırmak oluşmuş pıhtıyı bozup kanamayı artırabilir.", ref: "ATLS 11, pelvik kırıklar" },
+    { id: "tr8", card: "travma", stem: "Tibia kırığı sonrası alçıdaki hastada ağrı artıyor, ayak başparmağını pasif germek şiddetli ağrı yapıyor, distal nabızlar alınıyor. Yorum hangisidir?",
+      opts: ["Nabız var, kompartman sendromu dışlanır", "Kompartman sendromu düşünülür; nabız kaybı geç bulgudur", "Yalnız analjezi artırılır", "DVT öncelikli", "Kırık deplasmanı"], ans: 1,
+      exp: "Kompartman sendromunun en erken ve en güvenilir bulgusu pasif germeyle orantısız ağrı ve analjeziye yanıtsızlıktır; nabız kaybını beklemek tanıyı geciktirir.", ref: "ATLS 11, kas-iskelet travması" },
+    { id: "tr9", card: "travma", stem: "Kompartman basıncı 24 mmHg, diyastolik KB 48 mmHg ölçülüyor. Hangisi doğrudur?",
+      opts: ["Basınç 30'un altında, fasyotomi gerekmez", "Fark 24 mmHg (<30); fasyotomi endikasyonu güçlenir", "Ölçüm tekrar edilene kadar bekle", "Mannitol yeterli", "Elevasyon ve soğuk uygulama"], ans: 1,
+      exp: "Mutlak basınç >30 mmHg ya da diyastolik KB ile kompartman basıncı arasındaki fark <30 mmHg fasyotomiyi destekler. Burada fark 24 mmHg'dır; klinik şüphe yine önceliklidir.", ref: "ATLS 11, kompartman sendromu" },
+    { id: "tr10", card: "travma", stem: "Tarlada traktör kazası; geniş yumuşak doku hasarlı, toprakla kirlenmiş tip III açık tibia kırığı. En uygun antibiyotik rejimi hangisidir?",
+      opts: ["Yalnız sefazolin", "Sefazolin + metronidazol", "Sefazolin + gentamisin + yüksek doz penisilin G", "Yalnız doksisiklin", "Siprofloksasin tek başına"], ans: 2,
+      exp: "Tip III'te gram negatif kapsam için sefazoline gentamisin eklenir. Toprak, dışkı veya çiftlik kirlenmesinde buna ek olarak Clostridium için yüksek doz penisilin G (alternatif metronidazol) verilir; metronidazol gentamisinin yerine geçmez.", ref: "ATLS 11, açık kırıklar" },
+    { id: "tr11", card: "travma", stem: "Denizde tekne pervanesiyle oluşan açık kırıkta standart rejime eklenecek ajan hangisidir?",
+      opts: ["Florokinolon", "Doksisiklin", "Vankomisin", "Metronidazol", "Ek gerekmez"], ans: 1,
+      exp: "Tuzlu su maruziyetinde Vibrio kapsamı için doksisiklin, tatlı suda Aeromonas için florokinolon eklenir.", ref: "ATLS 11, açık kırık antibiyotik tablosu" },
+    { id: "tr12", card: "travma", stem: "Pelvik kırıklı hastada meatusta kan görülüyor. Doğru adım hangisidir?",
+      opts: ["Foley sonda takıp hematüriye bakmak", "Retrograd üretrogram, kör sonda yok", "Suprapubik sonda hemen", "BT sistografi önce, sonra sonda", "Sonda nazikçe denenir"], ans: 1,
+      exp: "Meatusta kan, skrotal veya perineal ekimoz ya da yüksek prostat üretra yaralanmasını düşündürür; kör sonda kısmi yırtığı tam kesiye çevirebilir. Önce retrograd üretrogram yapılır.", ref: "ATLS 11, genitoüriner travma" },
+    { id: "tr13", card: "travma", stem: "Araç kazası sonrası karında emniyet kemeri izi olan, hemodinamisi stabil hastada FAST negatif. Hangisi doğrudur?",
+      opts: ["Karın yaralanması dışlandı, taburcu", "İçi boş organ ve mezenter yaralanması dışlanmadı; kontrastlı BT", "DPL zorunlu", "Acil laparotomi", "12 saat sonra FAST tekrarı yeterli"], ans: 1,
+      exp: "FAST'ın retroperiton ve içi boş organ yaralanmasında duyarlılığı sınırlıdır; emniyet kemeri izi bu yaralanmaları düşündürür. Stabil hastada kontrastlı BT tercih edilir.", ref: "ATLS 11, abdominal travma" },
+    { id: "tr14", card: "travma", stem: "5 yaşında çocuk, araç dışı yaya kazası; kalp hızı 160, periferik nabız zayıf, SKB 96. Doğru yorum hangisidir?",
+      opts: ["KB normal, şok yok", "Kompanse şok; erken sıvı ve kanama araştırması", "Yalnız ağrıya bağlı taşikardi", "Dekompanse şok", "Nörojenik şok"], ans: 1,
+      exp: "Çocukta KB'nin düşmesi için kan hacminin yaklaşık %30'u kaybolmalıdır. Taşikardi ve zayıf perfüzyon hipoveleminin en erken bulgularıdır; hipotansiyon dekompanse şok anlamına gelir.", ref: "ATLS 11, pediatrik dolaşım" },
+    { id: "tr15", card: "travma", stem: "20 kg çocuk, travmatik şokta 20 mL/kg kristaloide yanıt vermedi. Sonraki adım hangisidir?",
+      opts: ["İkinci ve üçüncü 20 mL/kg kristaloid", "10 mL/kg eritrosit süspansiyonu veya tam kan", "Dopamin infüzyonu", "Albümin 5 mL/kg", "Yalnız gözlem"], ans: 1,
+      exp: "İlk 20 mL/kg kristaloide yanıtsızlıkta ek kristaloid yerine 10 mL/kg eritrosit ya da tam kan verilir; geçici yanıt verenler ve yanıtsızlar masif transfüzyon ve erken cerrahi değerlendirme adayıdır.", ref: "ATLS 11, pediatrik dolaşım" },
+    { id: "tr16", card: "travma", stem: "75 yaşında, beta bloker kullanan hasta düşme sonrası geliyor: kalp hızı 72, KB 118/70. Hangisi doğrudur?",
+      opts: ["Vital bulgular normal, şok dışlanır", "Beta bloker taşikardiyi gizler; bazal hipertansiyonda bu KB görece hipotansiyon olabilir", "Bradikardi beklenir, değerlendirme gerekmez", "Yaşlıda ikincil bakı atlanır", "Yalnız ortopedik değerlendirme"], ans: 1,
+      exp: "Yaşlıda beta bloker taşikardi yanıtını maskeler, bazal hipertansiyon nedeniyle 'normal' KB görece hipotansiyon olabilir. Antikoagülan ve atrofiyle düşük enerjili düşme bile ciddi kafa içi yaralanma yapabilir.", ref: "ATLS 11, yaşlıda travma" },
+    { id: "tr17", card: "travma", stem: "32 haftalık gebe, araç kazası; KB 92/60 ve sırtüstü yatıyor. Birincil bakıda yapılacak kritik manevra hangisidir?",
+      opts: ["Trendelenburg", "Uterusu sola itmek veya sol yana eğim", "Bacakları kaldırıp sıvı kısıtlamak", "Acil sezaryen", "Yalnız fetal monitör"], ans: 1,
+      exp: "İlerleyen gebelikte uterus vena kavaya bası yapıp venöz dönüşü azaltır; uterus sola itilir ya da sol yana eğim verilir. Gebe hipotansiyon gelişmeden daha çok kan kaybedebilir.", ref: "ATLS 11, gebede travma" },
+    { id: "tr18", card: "travma", stem: "Kafa travmalı, kulaktan BOS gelen ve periorbital ekimozu olan hastada havayolu için hangisinden kaçınılır?",
+      opts: ["Çene itme manevrası", "Nazofaringeal havayolu", "Orofaringeal havayolu", "Oksijen maskesi", "Aspirasyon"], ans: 1,
+      exp: "Kafa tabanı kırığı, yüz travması ya da orta yüz hasarı varsa nazofaringeal havayolu kullanılmaz.", ref: "ATLS 11, kafa travmasında havayolu" },
+    { id: "tr19", card: "travma", stem: "Kafa travmasında beyin hasarının şiddetini gösteren GKS hangi koşulda değerlendirilir?",
+      opts: ["Olay yerinde, sedasyon sonrası", "Resüsitasyondan sonra, sedasyon ve kas gevşetici olmadan", "Entübasyondan hemen sonra", "Herhangi bir anda, fark etmez", "Yalnız BT sonrası"], ans: 1,
+      exp: "Şiddet, resüsitasyon sonrası ve sedasyon ya da kas blokajı olmadan ölçülen toplam GKS ile tanımlanır. Hipoksi ve hipotansiyon ikincil beyin hasarını artırır.", ref: "ATLS 11, nörolojik değerlendirme" },
+    { id: "tr20", card: "travma", stem: "Parmağı travmatik amputasyona uğrayan hastada ampute parça nasıl taşınır?",
+      opts: ["Doğrudan buz üzerinde", "Nemli steril gazlı beze sarılı, torbada, torba buzlu suda", "Serum fizyolojik içinde yüzdürülerek", "Oda ısısında kuru", "Alkollü gazlı bezle"], ans: 1,
+      exp: "Parça nemli steril gazlı beze sarılıp sızdırmaz torbaya konur ve torba buzlu suya yerleştirilir; doğrudan buzla temas donma hasarı yapar.", ref: "ATLS 11, travmatik amputasyon" }
+  ]
+});
+
+  // 11-toks.js
+T({
+  cats: [{ id: "toks", name: "Toksikoloji", hint: "Antidotlar, kritik zehirlenmeler" }],
+  card: {
+    id: "toks",
+    title: "Kritik zehirlenmeler ve antidotlar",
+    cat: "toks",
+    src: "AHA25",
+    checked: "22 Aralık 2026",
+    tags: "zehirlenme toksikoloji antidot nalokson flumazenil beta bloker kalsiyum kanal blokeri yüksek doz insülin glukagon siyanür hidroksokobalamin digoksin fab lipid emülsiyonu methemoglobinemi metilen mavisi organofosfat atropin pralidoksim trisiklik bikarbonat kokain sempatomimetik ecmo",
+    lead: "Kritik zehirlenmede standart resüsitasyon önce gelir; antidot onu geciktirmez. Dirençli kardiyojenik şokta VA-ECMO iyi bir seçenektir.",
+    sections: [
+      { h: "Opioid ve benzodiazepin", items: [
+        "Nabızlı solunum arrestinde ventilasyon ve <b>nalokson</b>; nalokson çağrıyı ve resüsitasyonu geciktirmez.",
+        "Arrestte nalokson ancak standart resüsitasyonu aksatmıyorsa makul.",
+        "Yanıt veren hasta solunum depresyonu tekrarlama riski geçene kadar izlenir; gerekirse tekrar doz.",
+        "Opioid + benzodiazepin şüphesinde önce nalokson.",
+        "Flumazenil yalnız saf benzodiazepin zehirlenmesinde ve kontrendikasyon yoksa; arrestte yeri yok, nöbet veya aritmi riskinde <b>zararlı</b>."
+      ]},
+      { h: "Beta bloker ve kalsiyum kanal blokeri", items: [
+        "Vazopresöre dirençli hipotansiyonda <b>yüksek doz insülin</b> (öglisemiyle) ve vazopresör verilir.",
+        "Beta blokerde semptomatik bradikardi veya hipotansiyonda glukagon bolus + infüzyon makul; KKB'de glukagonun yararı belirsiz.",
+        "KKB'de kalsiyum makul; beta blokerde düşünülebilir.",
+        "Atenolol, nadolol, sotalolde hemodiyaliz düşünülebilir.",
+        "Lipid emülsiyonu ve metilen mavisi bu gruplarda belirsiz; dirençli kardiyojenik şokta ECLS makul."
+      ]},
+      { h: "Sodyum kanal blokeri (TSA)", items: [
+        "Kardiyotoksisitede <b>sodyum bikarbonat</b>; ventile hastada hiperventilasyonla birlikte makul.",
+        "Hedef pH yaklaşık 7,50 veya QRS daralması; Na 155 mEq/L'yi, pH 7,55'i geçmez.",
+        "Sınıf Ia/Ic kaynaklı toksisitede lidokain düşünülebilir; dirençlide lipid emülsiyonu."
+      ]},
+      { h: "Spesifik antidotlar", items: [
+        "<b>Siyanür:</b> hidroksokobalamin; yoksa sodyum nitrit + sodyum tiyosülfat. Yangında CO ile birlikteyse ve hidroksokobalamin yoksa yalnız tiyosülfat (nitrit methemoglobinle oksijen taşınmasını daha da bozar).",
+        "<b>Digoksin:</b> yaşamı tehdit eden toksisitede digoksin Fab; bufo kurbağası ve sarı zakkumda makul. Diyaliz, hemoperfüzyon, plazmaferez önerilmez.",
+        "<b>Lokal anestezik toksisitesi:</b> lipid emülsiyonu; nöbette benzodiazepin; geniş QRS'de bikarbonat.",
+        "<b>Methemoglobinemi:</b> metilen mavisi; yanıtsızsa exchange veya hiperbarik oksijen; metilen mavisi olmazsa askorbik asit. N-asetilsistein önerilmez."
+      ]},
+      { h: "Organofosfat ve karbamat", items: [
+        "<b>Atropin hemen;</b> bradikardi dozunun çok üstü gerekebilir, tam atropinizasyona kadar her 5 dakikada doz ikiye katlanır.",
+        "Erken entübasyon; nöbet ve ajitasyonda benzodiazepin; koruyucu ekipman ve cilt dekontaminasyonu.",
+        "Organofosfatta pralidoksim makul.",
+        "Süksinilkolin ve mivakuryum kullanılmaz: kolinesterazla yıkılırlar, etki saatlerce uzar."
+      ]},
+      { h: "Kokain ve sempatomimetikler", items: [
+        "Ciddi ajitasyonda sedasyon; sedasyonsuz uzun fiziksel tespit zararlı.",
+        ">40°C hipertermide buzlu su immersiyonu.",
+        "Kokainde geniş QRS'li taşikardi veya arrestte bikarbonat ya da lidokain makul.",
+        "Koroner vazospazm ve hipertansif acilde nitrat, fentolamin veya KKB; <b>beta bloker önerilmez</b>.",
+        "Uçucu hidrokarbon koklamaya bağlı dirençli ventriküler aritmide beta bloker düşünülebilir; epinefrin zararlı olabilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "tk1", card: "toks", stem: "Amlodipin ile intihar girişimi; vazopresör infüzyonuna rağmen KB 74/40, kalp hızı 52. Güçlü (sınıf 1) öneri hangisidir?",
+      opts: ["Glukagon bolus + infüzyon", "Yüksek doz insülin", "Lipid emülsiyonu", "Metilen mavisi", "Hemodiyaliz"], ans: 1,
+      exp: "KKB zehirlenmesinde hipotansiyonda yüksek doz insülin ve vazopresör güçlü öneridir. Glukagon, metilen mavisi ve lipid emülsiyonunun KKB'de yararı belirsizdir; amlodipin diyalizle uzaklaştırılamaz.", ref: "AHA 2025 Part 10, kalsiyum kanal blokerleri" },
+    { id: "tk2", card: "toks", stem: "Hangi beta bloker zehirlenmesinde hemodiyaliz düşünülebilir?",
+      opts: ["Propranolol", "Metoprolol", "Atenolol", "Karvedilol", "Labetalol"], ans: 2,
+      exp: "Atenolol, nadolol ve sotalol suda çözünen, proteine az bağlanan ajanlardır; bunlarda hemodiyaliz düşünülebilir. Propranolol yağda çözünür ve diyalizle uzaklaşmaz.", ref: "AHA 2025 Part 10, beta blokerler" },
+    { id: "tk3", card: "toks", stem: "Amitriptilin alan hastada QRS 150 ms, KB 80/50. Bikarbonat tedavisinde sınır değerler hangisidir?",
+      opts: ["pH 7,45 ve Na 145", "pH 7,55 ve Na 155'i aşmamak", "pH 7,65 ve Na 160", "pH 7,35, Na sınırsız", "Yalnız QRS 100 altına inene kadar sınırsız"], ans: 1,
+      exp: "Hedef pH yaklaşık 7,50 ya da QRS daralmasıdır; serum sodyumu 155 mEq/L'yi, pH 7,55'i geçmemelidir.", ref: "AHA 2025 Part 10, sodyum kanal blokerleri" },
+    { id: "tk4", card: "toks", stem: "Bilinen epilepsisi ve trisiklik kullanımı olan hasta benzodiazepinle birlikte bilinçsiz geliyor. Flumazenil hakkında hangisi doğrudur?",
+      opts: ["Tanı ve tedavi için verilir", "Nöbet ve aritmi riski nedeniyle zararlı", "Arrest gelişirse verilir", "Nalokson yerine geçer", "Yalnız çocukta kontrendike"], ans: 1,
+      exp: "Flumazenil nöbet eşiğini düşürür ve çekilme tetikleyebilir; nöbet veya aritmi riski yüksek hastada zararlıdır. Benzodiazepin ilişkili arrestte rolü yoktur.", ref: "AHA 2025 Part 10, benzodiazepinler" },
+    { id: "tk5", card: "toks", stem: "Kapalı alan yangınından çıkarılan, laktatı 12 mmol/L olan ve siyanür zehirlenmesi düşünülen hastada hidroksokobalamin yok. Hangisi makuldür?",
+      opts: ["Sodyum nitrit + tiyosülfat", "Yalnız sodyum tiyosülfat", "Yalnız sodyum nitrit", "Metilen mavisi", "Hiçbiri, yalnız oksijen"], ans: 1,
+      exp: "Eşzamanlı CO ve siyanür zehirlenmesinde hidroksokobalamin yoksa yalnız sodyum tiyosülfat makuldür. Nitritin oluşturduğu methemoglobin, CO'nun zaten bozduğu oksijen taşınmasını daha da kötüleştirir.", ref: "AHA 2025 Part 10, siyanür" },
+    { id: "tk6", card: "toks", stem: "Yaşamı tehdit eden digoksin toksisitesinde Fab beklenirken ventriküler aritmi için hangisi düşünülebilir?",
+      opts: ["Amiodaron", "Lidokain veya fenitoin", "Prokainamid", "Hemoperfüzyon", "Beta bloker"], ans: 1,
+      exp: "Digoksin Fab beklenirken ventriküler aritmilerde lidokain veya fenitoin düşünülebilir. Diyaliz, hemofiltrasyon, hemoperfüzyon ve plazmaferez önerilmez.", ref: "AHA 2025 Part 10, kardiyak glikozitler" },
+    { id: "tk7", card: "toks", stem: "Sinir bloğu sonrası nöbet ve ardından geniş QRS'li bradikardi gelişen hastada temel tedavi hangisidir?",
+      opts: ["Fenitoin", "IV lipid emülsiyonu", "Propofol infüzyonu", "Flumazenil", "Fizostigmin"], ans: 1,
+      exp: "Lokal anestezik sistemik toksisitesinde IV lipid emülsiyonu güçlü öneridir; nöbette benzodiazepin, geniş QRS'li taşikardide bikarbonat makuldür.", ref: "AHA 2025 Part 10, LAST" },
+    { id: "tk8", card: "toks", stem: "Dapson kullanan hastada çikolata rengi kan, SpO2 %85 ve oksijene yanıtsızlık var; methemoglobin %38. Hangisi önerilmez?",
+      opts: ["Metilen mavisi", "Yanıtsızlıkta exchange transfüzyon", "Metilen mavisi yoksa askorbik asit", "N-asetilsistein", "Yanıtsızlıkta hiperbarik oksijen"], ans: 3,
+      exp: "Yaşamı tehdit eden methemoglobinemide metilen mavisi verilir; yanıtsızlıkta exchange veya hiperbarik oksijen, metilen mavisi yoksa askorbik asit düşünülebilir. N-asetilsistein fayda göstermedi.", ref: "AHA 2025 Part 10, methemoglobinemi" },
+    { id: "tk9", card: "toks", stem: "Organofosfat zehirlenmesinde bronkore ve bradikardi var; 2 mg atropin sonrası sekresyon azalmadı. Sonraki adım hangisidir?",
+      opts: ["Aynı dozu 30 dakika sonra tekrarla", "5 dakika içinde dozu ikiye katla (4 mg), atropinizasyona kadar sürdür", "Atropini kes, pralidoksim yeterli", "Glikopirolat tek başına", "Fizostigmin"], ans: 1,
+      exp: "Organofosfatta atropin hemen verilir ve tipik bradikardi dozundan çok yüksek dozlar gerekebilir; tam atropinizasyona kadar her 5 dakikada doz ikiye katlanır.", ref: "AHA 2025 Part 10, organofosfat ve karbamatlar" },
+    { id: "tk10", card: "toks", stem: "Organofosfat zehirlenmesinde entübasyon için hangi kas gevşetici önerilmez?",
+      opts: ["Rokuronyum", "Vekuronyum", "Süksinilkolin", "Sisatrakuryum", "Hepsi kullanılabilir"], ans: 2,
+      exp: "Süksinilkolin ve mivakuryum kolinesterazla yıkılır; kolinesteraz inhibe olduğu için etkileri saatlerce uzayabilir. Bu yüzden önerilmezler.", ref: "AHA 2025 Part 10, organofosfat ve karbamatlar" },
+    { id: "tk11", card: "toks", stem: "Kokain alımı sonrası göğüs ağrısı, KB 210/120 ve koroner vazospazm düşünülüyor. Hangisi önerilmez?",
+      opts: ["Benzodiazepin", "Nitrat", "Fentolamin", "Beta bloker", "KKB"], ans: 3,
+      exp: "Kokaine bağlı koroner vazospazm ve hipertansif acilde nitrat, fentolamin ve KKB makuldür; beta bloker önerilmez. Ciddi ajitasyonda sedasyon güçlü öneridir.", ref: "AHA 2025 Part 10, kokain" },
+    { id: "tk12", card: "toks", stem: "Amfetamin alan ajite hastada ateş 41,2°C. En uygun soğutma yöntemi hangisidir?",
+      opts: ["Antipiretik", "Buzlu su immersiyonu", "Dantrolen", "Fiziksel tespitle izlem", "Oda ısısında sıvı"], ans: 1,
+      exp: "Sempatomimetiklerde >40°C yaşamı tehdit eden hipertermide buzlu su immersiyonuyla hızlı soğutma önerilir. Sedasyonsuz uzun fiziksel tespit zararlıdır; dantrolenin yeri belirsizdir.", ref: "AHA 2025 Part 10, sempatomimetikler" },
+    { id: "tk13", card: "toks", stem: "Opioid aşırı dozunda nabızlı solunum arresti olan hastada doğru sıra hangisidir?",
+      opts: ["Önce nalokson, ventilasyon sonra", "Ventilasyon ve nalokson; nalokson ventilasyonu ve çağrıyı geciktirmez", "Yalnız nalokson, ventilasyon gereksiz", "Göğüs kompresyonu", "Flumazenil"], ans: 1,
+      exp: "Nabızlı solunum arrestinde eğitimli kurtarıcı soluk veya balon-maske ventilasyon ve nalokson verir; nalokson standart resüsitasyonu ve acil çağrıyı geciktirmemelidir.", ref: "AHA 2025 Part 10, opioid aşırı dozu" },
+    { id: "tk14", card: "toks", stem: "Naloksona yanıt veren opioid aşırı dozlu hasta için hangisi doğrudur?",
+      opts: ["Hemen taburcu edilir", "Tekrarlayan solunum depresyonu riski geçene kadar izlenir", "Rutin naltrekson başlanır", "Flumazenil eklenir", "İzlem yalnız 15 dakika"], ans: 1,
+      exp: "Nalokson etkisi opioidden kısa sürebilir; hasta tekrarlayan solunum depresyonu riski geçene kadar sağlık ortamında izlenir, gerekirse tekrar doz verilir.", ref: "AHA 2025 Part 10, opioid aşırı dozu" },
+    { id: "tk15", card: "toks", stem: "Ergen, tüpten çakmak gazı koklarken bayılıyor; monitörde dirençli VT var. Hangisi doğrudur?",
+      opts: ["Yüksek doz epinefrin", "Beta bloker düşünülebilir; epinefrin zararlı olabilir", "Atropin", "İzoproterenol", "Digoksin"], ans: 1,
+      exp: "Uçucu hidrokarbonlar miyokardı katekolaminlere duyarlı hale getirir ('ani koklama ölümü'). Dirençli ventriküler aritmide beta bloker düşünülebilir; epinefrin zararlı olabilir.", ref: "AHA 2025 Part 10, uçucu hidrokarbonlar" },
+    { id: "tk16", card: "toks", stem: "Metoprolol zehirlenmesinde semptomatik bradikardi ve hipotansiyonda makul ajan hangisidir?",
+      opts: ["Glukagon bolus + infüzyon", "Flumazenil", "Fizostigmin", "Pralidoksim", "Hidroksokobalamin"], ans: 0,
+      exp: "Beta bloker zehirlenmesinde semptomatik bradikardi veya hipotansiyonda glukagon bolus ve infüzyon makuldür; dirençli hipotansiyonda yüksek doz insülin güçlü öneridir.", ref: "AHA 2025 Part 10, beta blokerler" },
+    { id: "tk17", card: "toks", stem: "Zehirlenmiş hastada VA-ECMO'nun etkinliği hangi durumda kanıtlanmamıştır?",
+      opts: ["İlaçlara dirençli kardiyojenik şok", "Dirençli aritmi", "Hücresel veya metabolik zehirlenmeye bağlı kollaps", "KKB'ye bağlı dirençli şok", "Beta blokere bağlı dirençli şok"], ans: 2,
+      exp: "VA-ECMO farmakolojik tedaviye dirençli kardiyojenik şok, arrest ve aritmide makuldür. Hücresel toksisite, hematolojik veya metabolik zehirlenmeye bağlı kollapsta etkinliği kanıtlanmamıştır.", ref: "AHA 2025 Part 10, VA-ECMO" },
+    { id: "tk18", card: "toks", stem: "Sarı zakkum yiyen hastada hiperkalemi ve AV blok var. Hangisi makuldür?",
+      opts: ["Digoksin Fab", "Hemodiyaliz", "Plazmaferez", "Kalsiyum glukonat ve beta bloker", "Lipid emülsiyonu"], ans: 0,
+      exp: "Bufo kurbağası ve sarı zakkum gibi digoksin benzeri glikozitlerde digoksin Fab makuldür; diyaliz ve plazmaferez önerilmez.", ref: "AHA 2025 Part 10, kardiyak glikozitler" },
+    { id: "tk19", card: "toks", stem: "Opioid ve benzodiazepin birlikte almış, solunum depresyonu olan erişkinde ilk antidot hangisidir?",
+      opts: ["Flumazenil", "Nalokson", "İkisi aynı anda", "Fizostigmin", "Antidot verilmez"], ans: 1,
+      exp: "Kombine opioid ve benzodiazepin şüphesinde solunum depresyonu veya arrestte önce nalokson verilmesi makuldür; flumazenil nöbet riski nedeniyle tehlikeli olabilir.", ref: "AHA 2025 Part 10, benzodiazepinler" },
+    { id: "tk20", card: "toks", stem: "Kokainli hastada geniş QRS'li taşikardi gelişti. Makul ajanlar hangileridir?",
+      opts: ["Prokainamid ve amiodaron", "Sodyum bikarbonat veya lidokain", "Adenozin", "Beta bloker", "Verapamil"], ans: 1,
+      exp: "Kokain sodyum kanallarını da bloke eder; geniş QRS'li taşikardi veya arrestte sodyum bikarbonat ve lidokain makuldür.", ref: "AHA 2025 Part 10, kokain" }
+  ]
+});
+
+  // 12-cevre.js
+T({
+  cats: [{ id: "cevre", name: "Çevresel", hint: "Hipotermi, sıcak çarpması, boğulma" }],
+  card: {
+    id: "cevre",
+    title: "Çevresel aciller: hipotermi, hipertermi, boğulma",
+    cat: "cevre",
+    src: "AHA25",
+    checked: "22 Aralık 2026",
+    tags: "hipotermi hipertermi sıcak çarpması buzlu su immersiyonu boğulma elektrik çarpması gaz embolisi ecls ısıtma defibrilasyon epinefrin dantrolen hiperbarik",
+    lead: "Hipotermik arrestte ısıtırken resüsitasyonu sürdür; tek şok, sonra ≥30°C'ye kadar ertele. Hipertermide en az 0,15°C/dk soğut, en iyisi buzlu su; 38,6°C'de dur.",
+    sections: [
+      { h: "Hipotermi", items: [
+        "Belirgin ölümcül yaralanma yoksa tam resüsitasyon hemen başlar ve ısıtmayla birlikte sürer; rijidite ve sabit dilate pupil burada güvenilir ölüm bulgusu değildir.",
+        "<b>ECLS ile ısıtma</b> konvansiyonel ısıtmaya göre sağkalım ve nörolojik sonuç avantajı sağlar; karar için HOPE veya ICE skoru makul.",
+        "Tek defibrilasyon denenir, başarısızsa çekirdek ısı <b>≥30°C</b> olana kadar sonrakiler ertelenebilir; epinefrin de ≥30°C'ye ertelenebilir.",
+        "ECLS ile ısıtma hızı 1,5-5°C/saat; 5°C/saatin altında nörolojik sonuç daha iyi.",
+        "6 saat içinde ulaşılabiliyorsa ECLS merkezine nakil düşünülür; arrestte olmayan ama <28°C hastada da ECLS düşünülebilir.",
+        "Kurtarma koşulları zorsa aralıklı KPR düşünülebilir. ETCO2 hipotermik arrestte prognoz için kullanılmaz."
+      ]},
+      { h: "Hipertermi", items: [
+        "Çekirdek ısı ≥40°C ve yaşamı tehdit ediyorsa soğutma resüsitasyonla <b>eş zamanlı</b> başlar.",
+        "<b>Buzlu su immersiyonu (1-5°C)</b> en hızlı yöntemdir; olmazsa 8-17°C su veya branda üzerinde buzlu su.",
+        "Hedef en az <b>0,15°C/dk</b>; daha yavaş soğutma mortaliteyi artırır.",
+        "Aktif soğutma <b>38,6°C</b>'de durdurulur; aşırı soğutma koagülopati riski taşır.",
+        "Dantrolen malign hipertermi dışında fayda sağlamaz; MDMA'da veri çelişkili."
+      ]},
+      { h: "Boğulma", items: [
+        "Mekanizma hipoksiktir: sudan çıkarınca <b>soluklarla birlikte KPR</b>; KPR AED'den önce başlar.",
+        "Eğitimli kurtarıcı varsa %100 oksijen; elde ilk hangi yöntem varsa onunla soluk verilir.",
+        "Eğitimli kurtarıcı için önce soluk sonra kompresyonla başlamak düşünülebilir; eğitimsiz kurtarıcıda erişkinde yalnız kompresyon makul.",
+        "Şoklanabilir ritim nadir (%2-12) ama sağkalımla ilişkili; AED makul.",
+        "Güvenliği tehlikeye atmayan eğitimli kurtarıcı için suda soluk verme düşünülebilir."
+      ]},
+      { h: "Elektrik ve gaz embolisi", items: [
+        "Elektrik çarpmasında standart resüsitasyon; uzun KPR sonrası (70 dakikaya kadar) iyi nörolojik sonuç bildirilmiştir.",
+        "Gaz embolisinde %100 oksijen; erişkin ve çocukta hiperbarik oksijen makul.",
+        "Hasta düz zeminde sırtüstü ya da derlenme pozisyonunda tutulur; <b>Trendelenburg artık önerilmez</b>.",
+        "Yeri biliniyor ve ulaşılabiliyorsa sağ ventrikülden gaz aspirasyonu düşünülebilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "cv1", card: "cevre", stem: "Karda bulunan, çekirdek ısısı 26°C olan arrest hastaya bir kez defibrilasyon yapıldı, VF sürüyor. Hangisi doğrudur?",
+      opts: ["Her 2 dakikada şok ve 3-5 dakikada epinefrin", "KPR ve ısıtma sürerken sonraki şoklar ≥30°C'ye kadar ertelenebilir", "Isı 26°C, resüsitasyon sonlandırılır", "Yalnız amiodaron", "Şok enerjisi iki katına çıkar"], ans: 1,
+      exp: "Hipotermik arrestte bir kez defibrilasyon denenip başarısızsa sonrakiler çekirdek ısı ≥30°C olana kadar ertelenebilir; hipotermik kalp ilaçlara az yanıt verdiği ve birikim riski olduğu için epinefrin de ertelenebilir.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv2", card: "cevre", stem: "Hipotermik arrestte resüsitasyonun sonlandırılması için hangisi güvenilir bir bulgu değildir?",
+      opts: ["Ölümcül yaralanma", "Sabit dilate pupil", "Dekapitasyon", "Göğsün donarak kompresyona izin vermemesi", "Hiçbiri"], ans: 1,
+      exp: "Belirgin ölümcül yaralanma yoksa tam resüsitasyon başlatılmalıdır; hipotermide rijidite ve sabit dilate pupil güvenilir ölüm bulgusu değildir.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv3", card: "cevre", stem: "Hipotermik arrestte ECLS ile ısıtma hızı için hangisi doğrudur?",
+      opts: ["Olabildiğince hızlı, >10°C/saat", "1,5-5°C/saat; 5°C/saatin altında nörolojik sonuç daha iyi", "0,5°C/saat", "Yalnız pasif ısıtma", "Hız önemsiz"], ans: 1,
+      exp: "ECLS ile 1,5-5°C/saat ısıtma düşünülebilir; saatte 5°C'nin altında ısıtmada nörolojik olarak sağlam sağkalım daha yüksek bulunmuştur.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv4", card: "cevre", stem: "Hipotermik arrestte prognoz tahmini için kullanılmaması gereken parametre hangisidir?",
+      opts: ["HOPE skoru", "ICE skoru", "ETCO2", "Potasyum düzeyi", "Mekanizma (çığ, suda boğulma)"], ans: 2,
+      exp: "ETCO2 hipotermik arrestte prognoz tahmini için kullanılmamalıdır. ECLS kararında HOPE ve ICE skorlarının kullanımı makuldür.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv5", card: "cevre", stem: "Maraton sonrası bilinci bulanık koşucunun rektal ısısı 41,5°C. En uygun soğutma ve hedef hangisidir?",
+      opts: ["Antipiretik ve fan", "Buzlu su immersiyonu, en az 0,15°C/dk, 38,6°C'de durdur", "Soğuk IV sıvı tek başına, 37°C hedef", "Dantrolen", "Koltuk altına buz, 36°C hedef"], ans: 1,
+      exp: "Yaşamı tehdit eden hipertermide buzlu su immersiyonu (1-5°C) tercih edilir; en az 0,15°C/dk soğutma hedeflenir ve aşırı soğutmaya bağlı koagülopatiyi önlemek için 38,6°C'de durulur.", ref: "AHA 2025 Part 10, hipertermi" },
+    { id: "cv6", card: "cevre", stem: "Buzlu su immersiyonu yapılamıyorsa tercih edilebilecek seçenek hangisidir?",
+      opts: ["Antipiretik", "8-17°C su immersiyonu veya branda üzerinde buzlu su", "Soğuk havlu ve fan bekleme", "Dantrolen", "Hemodiyaliz"], ans: 1,
+      exp: "Buzlu su mümkün değilse ılık su immersiyonu (8-17°C) veya branda destekli buzlu su soğutması tercih edilebilir.", ref: "AHA 2025 Part 10, hipertermi" },
+    { id: "cv7", card: "cevre", stem: "Dantrolenin fayda sağladığı hipertermi hangisidir?",
+      opts: ["Egzersiz sıcak çarpması", "Klasik sıcak çarpması", "Malign hipertermi", "Kokain", "Nöroleptik dışı her neden"], ans: 2,
+      exp: "Malign hipertermi dışındaki nedenlerde dantrolen yararlı değildir; MDMA ilişkili hipertermide veri çelişkilidir.", ref: "AHA 2025 Part 10, hipertermi" },
+    { id: "cv8", card: "cevre", stem: "Havuzdan çıkarılan, nefes almayan ve nabzı alınmayan çocukta ilk adım hangisidir?",
+      opts: ["AED bağlayıp ritim analizi", "Soluklarla birlikte KPR", "Yalnız kompresyon", "Heimlich ile su boşaltma", "Hipotermi düzeltilene kadar beklemek"], ans: 1,
+      exp: "Boğulmada mekanizma hipoksik olduğu için sudan çıkarıldıktan sonra soluklarla birlikte KPR yapılır ve KPR AED uygulamasından önce başlatılır.", ref: "AHA 2025 Part 10, boğulma" },
+    { id: "cv9", card: "cevre", stem: "Boğulmaya bağlı arrestte şoklanabilir ritim için hangisi doğrudur?",
+      opts: ["Sık görülür", "Nadir (%2-12) ama sağkalımla ilişkili; AED makul", "Hiç görülmez, AED gereksiz", "Önce AED, sonra soluk", "Yalnız erişkinde"], ans: 1,
+      exp: "Boğulmada şoklanabilir ritim nadirdir (%2-12) ama sağkalımla ilişkilidir; AED kullanımı makuldür, KPR ise AED'den önce başlar.", ref: "AHA 2025 Part 10, boğulma" },
+    { id: "cv10", card: "cevre", stem: "Santral kateter çekilirken ani dispne, hipotansiyon ve bilinç bulanıklığı gelişiyor; hava embolisi düşünülüyor. Hangisi önerilmez?",
+      opts: ["%100 oksijen", "Hiperbarik oksijen", "Trendelenburg pozisyonu", "Sırtüstü düz pozisyon", "Sağ ventrikülden aspirasyon (yer biliniyorsa)"], ans: 2,
+      exp: "Gaz embolisinde %100 oksijen verilir, hiperbarik oksijen makuldür. Hasta düz zeminde sırtüstü veya derlenme pozisyonunda tutulur; Trendelenburg artık önerilmez.", ref: "AHA 2025 Part 10, gaz embolisi" },
+    { id: "cv11", card: "cevre", stem: "Yüksek gerilim çarpmasıyla arrest olan hastada resüsitasyon için hangisi doğrudur?",
+      opts: ["Özel protokol, kompresyon yok", "Standart resüsitasyon; uzun KPR sonrası iyi sonuç bildirilmiş", "10 dakika sonra sonlandır", "Yalnız ventilasyon", "Önce fasyotomi"], ans: 1,
+      exp: "Elektriksel yaralanmaya bağlı arrestte standart resüsitasyon uygulanır; VF, VT veya PEA görülebilir ve 70 dakikaya kadar uzayan KPR sonrası iyi nörolojik sonuç bildirilmiştir.", ref: "AHA 2025 Part 10, elektrik çarpması" },
+    { id: "cv12", card: "cevre", stem: "Arrestte olmayan ama çekirdek ısısı 25°C olan hasta için hangisi düşünülebilir?",
+      opts: ["Yalnız pasif ısıtma", "ECLS ile ısıtma", "Sıcak duş", "Hemen epinefrin", "Profilaktik defibrilasyon"], ans: 1,
+      exp: "Arrestte olmayan ama 28°C altındaki hastada ECLS ile ısıtma düşünülebilir; bu ısıda kalp aritmiye çok yatkındır.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv13", card: "cevre", stem: "Çığ altından çıkarılan arrest hasta, ECLS merkezine 4 saatlik mesafede. Hangisi doğrudur?",
+      opts: ["Mesafe nedeniyle sonlandır", "6 saat içinde ulaşılabiliyorsa ECLS merkezine nakil düşünülebilir", "Yalnız sahada pasif ısıtma", "Nakil yalnız ROSC sonrası", "ETCO2 <10 ise sonlandır"], ans: 1,
+      exp: "6 saat içinde ulaşılabiliyorsa ECLS kapasiteli merkeze transport düşünülebilir; 6 saati aşan hipotermik arrestlerde bile başarılı resüsitasyon bildirilmiştir. ETCO2 prognoz için kullanılmaz.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv14", card: "cevre", stem: "Boğulma arrestinde eğitimsiz ve soluk vermek istemeyen erişkin tanık için hangisi makuldür?",
+      opts: ["Hiçbir şey yapmamak", "Yardım gelene kadar yalnız kompresyon", "Yalnız soluk", "Heimlich", "Hastayı baş aşağı tutmak"], ans: 1,
+      exp: "Kurtarıcı isteksiz veya eğitimsizse erişkinde yardım gelene kadar yalnız kompresyon makuldür; eğitimli kurtarıcılar için soluklarla KPR esastır.", ref: "AHA 2025 Part 10, boğulma" },
+    { id: "cv15", card: "cevre", stem: "Hipertermide soğutma hızı için kılavuzun önerdiği en düşük hedef hangisidir?",
+      opts: ["0,05°C/dk", "0,10°C/dk", "0,15°C/dk", "0,5°C/dk", "1°C/dk"], ans: 2,
+      exp: "En az 0,15°C/dk hızla soğutma makuldür; daha yavaş soğutma mortaliteyi artırır.", ref: "AHA 2025 Part 10, hipertermi" },
+    { id: "cv16", card: "cevre", stem: "Hipotermik arrest hastasına ECLS ile ısıtma kararı verilirken hangi araç makuldür?",
+      opts: ["GKS", "HOPE veya ICE skoru", "Laktat tek başına", "Pupil yanıtı", "Rijidite"], ans: 1,
+      exp: "ECLS ile ısıtma kararında HOPE ve ICE gibi prognostik skorların kullanımı makuldür; pupil ve rijidite hipotermide yanıltıcıdır.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv17", card: "cevre", stem: "Hipotermik arrestte konvansiyonel ısıtmaya göre ECLS ile ısıtmanın avantajı hangisidir?",
+      opts: ["Daha ucuz", "Sağkalım ve nörolojik sonuç avantajı", "Her merkezde var", "Defibrilasyon gerektirmez", "Daha az kanama"], ans: 1,
+      exp: "ECLS ile ısıtma konvansiyonel ısıtmaya göre sağkalım ve nörolojik sonuç avantajı göstermiştir; mevcutsa kullanılmalıdır.", ref: "AHA 2025 Part 10, hipotermi" },
+    { id: "cv18", card: "cevre", stem: "Boğulma arrestinde eğitimli kurtarıcı varsa oksijen için hangisi doğrudur?",
+      opts: ["Oksijen gereksiz", "%100 oksijen verilmeli", "SpO2 %92-96 hedefle düşük akım", "Yalnız ROSC sonrası", "Yalnız çocukta"], ans: 1,
+      exp: "Boğulma sonrası arrestte eğitimli kurtarıcılar mevcutsa %100 oksijen verilmelidir; ventilasyon geciktirilmeden ilk mevcut yöntemle başlanır.", ref: "AHA 2025 Part 10, boğulma" },
+    { id: "cv19", card: "cevre", stem: "Hipertermide aktif soğutmanın durdurulma nedeni olan risk hangisidir?",
+      opts: ["Hiperkalemi", "Aşırı soğutma ve koagülopati", "Rabdomiyoliz", "Hipoglisemi", "Hiponatremi"], ans: 1,
+      exp: "Aktif soğutma çekirdek ısı 38,6°C'ye ulaşınca durdurulur; aşırı soğutma koagülopati riski taşır.", ref: "AHA 2025 Part 10, hipertermi" },
+    { id: "cv20", card: "cevre", stem: "Hipotermik arrestte epinefrin için hangisi düşünülebilir?",
+      opts: ["Doz iki katına çıkarılır", "Çekirdek ısı ≥30°C olana kadar ertelenir", "Her dakika verilir", "Yalnız İO verilir", "Vazopressin ile değiştirilir"], ans: 1,
+      exp: "Hipotermik kalp ilaçlara daha az yanıt verir ve epinefrin birikebilir; çekirdek ısı ≥30°C olana kadar ertelenmesi düşünülebilir.", ref: "AHA 2025 Part 10, hipotermi" }
+  ]
+});
 })();

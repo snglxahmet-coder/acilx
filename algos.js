@@ -172,5 +172,5 @@ window.ACILX_VAKA = {
   pe: { title: "Sağ kalp", set: "Akut PE", cards: ["pe"], algos: ["pe"], calcs: ["pe-kategori", "spesi"] },
   koah: { title: "Nefesi tükenen", set: "KOAH alevlenmesi", cards: ["koah"], algos: [], calcs: [] },
   inme: { title: "Saat işliyor", set: "Akut iskemik inme", cards: ["inme"], algos: [], calcs: [] },
-  travma: { title: "Kırmızı alan", set: "Çoklu travma, hemorajik şok", cards: [], algos: [], calcs: [] }
+  travma: { title: "Kırmızı alan", set: "Çoklu travma, hemorajik şok", cards: ["travma"], algos: [], calcs: [] }
 };
