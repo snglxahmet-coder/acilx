@@ -1,6 +1,6 @@
 /* AcilX service worker: uygulama dosyalarını önbelleğe alır, internetsiz açılır.
    Dosyalar ya da içerik değişince VERSION'ı artır. */
-const VERSION = "acilx-0.12.2";
+const VERSION = "acilx-0.12.3";
 const FONTS = "acilx-fonts-1";
 const FILES = ["./", "index.html", "vaka.html", "akademi.html", "shell.css", "styles.css", "app.js", "data.js", "algos.js", "sorular.js", "konular.js", "yapi.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png"];

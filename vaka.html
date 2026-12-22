@@ -104,8 +104,8 @@ h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;line-height:1.08;margin:0}
 .hint{background:none;border:1px dashed var(--gd);color:var(--g);border-radius:12px;min-height:44px;margin-top:8px;width:100%;font-size:14px}
 /* sheet */
 .sheet{position:fixed;inset:auto 0 0 0;z-index:5;display:flex;justify-content:center;pointer-events:none}
-.sheet>div{pointer-events:auto;width:100%;max-width:520px;background:var(--pan);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px 18px;max-height:78vh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px #000a}
-.sheet.on>div{transform:none}
+.sheet>div{pointer-events:auto;width:100%;max-width:520px;background:var(--pan);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px 18px;max-height:78vh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet.on>div{transform:none;box-shadow:0 -12px 40px rgba(0,0,0,.18)}
 .sheet h3{font-size:21px;display:flex;gap:10px;align-items:center}
 .sheet .ok{color:var(--g)}.sheet .bad{color:var(--red)}.sheet .mid{color:var(--amb)}
 .fb{margin:8px 0 0;color:var(--ink2)}
