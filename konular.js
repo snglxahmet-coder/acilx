@@ -4721,4 +4721,495 @@ T({
       exp: "Uterus büyüdükçe diğer karın içi organların yaralanma sıklığı azalır, uterus yaralanması artar; annenin prognozu iyi, fetüsünki genellikle kötüdür.", ref: "Gebede travma sunumu" }
   ]
 });
+
+  // 44-pelvis.js
+T({
+  sources: {
+    PELVIS: { name: "Acil tıp ders sunumu: pelvis yaralanmaları (ATLS ve güncel derleme temelli)", file: "pelvis yaralanmaları.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "pelvis",
+    title: "Pelvis yaralanmaları",
+    cat: "travma",
+    src: "PELVIS",
+    checked: "22 Aralık 2026",
+    tags: "pelvis kırığı pelvik halka open book açık kitap lateral kompresyon vertikal yırtılma pelvik binder sargı anjiyoembolizasyon preperitoneal tampon reboa asetabulum judet üretra retrograd üretrografi destot l5 transvers çıkıntı",
+    lead: "Açıklanamayan hipotansiyon tek bulgu olabilir. Pelvisi bir kez ve nazikçe muayene et, şokta hiç zorlama. Büyük trokanter hizasından bağla, hemostatik resüsitasyon ve 3 saat içinde TXA. Arteriyel kanama azdır ama öldüren odur: anjiyoembolizasyon.",
+    sections: [
+      { h: "Mekanizma ve anatomi", items: [
+        "Yüksek enerji: araç içi ve motosiklet kazası, yaya çarpması, yüksekten düşme, ezilme. Yaşlıda osteopeni nedeniyle sandalyeden düşme bile izole pubik ramus kırığı yapar.",
+        "Halkada tek kırık çoğunlukla stabildir; iki noktadan kırık instabildir.",
+        "İliak arter ve venler sakroiliak eklemlere yakın seyreder; kanamanın çoğu venöz pleksus ve kırık kemik yüzeylerinden.",
+        "Şokla gelen pelvis kırığında mortalite yaklaşık %30."
+      ]},
+      { h: "Muayene", items: [
+        "Pelvik ağrı, yük verememe, açıklanamayan şok; skrotal veya perineal hematom (Destot), kırık ya da çıkık olmadan bacak boyu farkı veya rotasyon.",
+        "İliak kanatlara kompresyon yalnız bir kez ve hafifçe; şokta ya da gözle görülür kırıkta yapılmaz. Tekrarlayan manipülasyon kanamayı artırır.",
+        "Meatusta kan üretra yaralanmasını düşündürür; rektal tuşede sfinkter tonusu, ekstremitede nabız, motor ve duyu.",
+        "Karın, retroperiton, jinekolojik ve ürolojik yaralanma aksi kanıtlanana kadar düşünülür."
+      ]},
+      { h: "Görüntüleme", items: [
+        "AP pelvis grafisi ilk adım; normal grafiye rağmen şüphe sürüyorsa BT.",
+        "Grafide kırık görülürse eşlik eden kırık ve instabilite için BT. Kontrastlı BT ekstravazasyon, hematom ve bağ yaralanmasını gösterir.",
+        "Sakral hassasiyet posterior halka hasarını düşündürür: BT.",
+        "Asetabulum şüphesinde BT eşiği düşük; düz grafide AP ile iliak oblik ve obturator oblik (Judet) görünümleri.",
+        "L5 transvers çıkıntı kırığı iliolumbar bağın zayıfladığını gösterir ve instabil pelvis kırığı olasılığını belirgin artırır.",
+        "Pelvis kırığında FAST yanlış pozitif olabilir (hematom, mesane rüptüründen idrar): yanlış pozitiflik %30'a kadar."
+      ]},
+      { h: "Kırık tipleri", items: [
+        "Lateral kompresyon: en sık (%60-70), mortalite yaklaşık %8. En az bir ramus kırığı; ilerledikçe sakral ezilme, iliak kanat (hilal) kırığı ve karşı tarafta açık kitap.",
+        "Ön-arka kompresyon (açık kitap): simfizi açar, sakroiliak bağları yırtar; pelvik hacim artar, retroperiton kanama ağır olabilir.",
+        "Vertikal yırtılma: en nadir (yaklaşık %5); yüksekten düşme ve atlama.",
+        "Kanama kontrolü gerektirme olasılığı en yüksek olanlar: ağır ön-arka kompresyon ve vertikal yırtılma. Açık pelvis kırığı ve 64 yaş üstü de kanama girişimi gereksinimini öngörür.",
+        "Avülsiyon kırıkları 14-17 yaş sporcularda ani kas kasılmasıyla; halkayı bozmaz, genellikle cerrahi gerekmez.",
+        "Asetabulum kırığı: kuvvet kalçadan ya da femur boyunca geriye iletilir; siyatik sinir hasarı sık. Ortopedi ve yatış gerekir."
+      ]},
+      { h: "Tedavi ve kanama kontrolü", items: [
+        "Pelvik binder ya da sıkıca katlanmış çarşaf büyük trokanterler hizasından; ayak bilekleri birbirine bağlanabilir.",
+        "Hemostatik resüsitasyon: kristaloidi sınırla, kan ürünleri dengeli, ilk 3 saatte TXA.",
+        "Pelvis 4 litreden fazla kan alabilir; izole pelvis kırığı da şok yapabilir.",
+        "Transfüzyon ya da girişim ihtiyacını düşündürenler: başvuru hematokriti <%30, BT'de pelvik hematom, gelişte sistolik <90 mmHg. Biri varsa yoğun bakım.",
+        "Arteriyel kanama olguların %10-15'inde, çoğu süperior gluteal ve obturator arterden; şok ve ölümden sorumlu olan budur.",
+        "Diğer kanama odakları dışlanmış instabil hastada: eksternal fiksasyonla birlikte ya da değil, anjiyoembolizasyon. Eksternal fiksasyon venöz kanamada etkilidir.",
+        "Anjiyografi hemen yapılamıyorsa ya da önce laparotomi gerekiyorsa preperitoneal tamponlama; REBOA köprü seçenektir."
+      ]},
+      { h: "Komplikasyonlar", items: [
+        "Üretra yaralanması şüphesinde sonda takmadan önce retrograd üretrografi.",
+        "Ön halka kırıklarında vajinal laserasyon; rektal yaralanma iskium kırığı ve üriner yaralanmayla birlikte görülür, saptanınca gram negatiflere etkili antibiyotik.",
+        "Sinir kökü yaralanması olguların %10-15'inde; sakrumun en iç bölgesini tutan kırıklarda %50'ye kadar.",
+        "Uzun dönem: kronik ağrı, cinsel işlev bozukluğu, kalıcı fonksiyon kaybı."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "pv1", card: "pelvis", stem: "Araç dışı yaya çarpması sonrası gelen hastada TA 78/40, FAST negatif, akciğer grafisi normal, pelvis grafisinde simfiz ayrışması ve sağ sakroiliak açılma var. Acil serviste ilk yapılması gereken hangisidir?",
+      opts: ["Pelvik kompresyon testini tekrarlayıp instabiliteyi doğrulamak", "Büyük trokanter hizasından pelvik binder uygulamak ve kan ürünüyle resüsitasyona başlamak", "Hemen kontrastlı tüm vücut BT'ye götürmek", "Üretral sonda takıp idrar çıkışını izlemek", "2 litre kristaloid yükleyip yanıtı beklemek"], ans: 1,
+      exp: "Açık kitap tipi yaralanmada şok varsa önce pelvik hacmi küçültüp kırık uçlarını sabitlemek ve hemostatik resüsitasyon gerekir. Muayene tekrarlanmaz; instabil hasta BT'ye gönderilmez.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv2", card: "pelvis", stem: "Pelvik binder ya da çarşaf nereye yerleştirilmelidir?",
+      opts: ["İliak krestlerin üstüne", "Göbek hizasına", "Büyük trokanterlerin hizasına", "Uyluk ortasına", "Spina iliaka anterior superiorların üstüne"], ans: 2,
+      exp: "Sargı büyük trokanterler hizasında sıkıca uygulanır; ayak bileklerinin birbirine bağlanması pelvik hacmi daha da azaltabilir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv3", card: "pelvis", stem: "Pelvis kırığında hemodinamik bozulmadan en çok sorumlu tutulan ama olguların küçük bir kısmında bulunan kanama kaynağı hangisidir ve hangi tedaviye yanıt verir?",
+      opts: ["Venöz pleksus, anjiyoembolizasyon", "Arteriyel dallar, anjiyoembolizasyon", "Kırık kemik yüzeyi, embolizasyon", "Venöz pleksus, REBOA", "İnternal iliak ven, preperitoneal tampon"], ans: 1,
+      exp: "Kanamanın çoğu venöz ve kemik kaynaklıdır, ancak şok ve ölüm daha çok olguların %10-15'inde görülen arteriyel kanamaya bağlıdır; arteriyel kanama anjiyoembolizasyonla kontrol edilir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv4", card: "pelvis", stem: "Pelvis kırığına eşlik eden arteriyel kanamada en sık sorumlu damarlar hangileridir?",
+      opts: ["Eksternal iliak ve femoral arter", "Süperior gluteal ve obturator arter", "İnferior epigastrik ve sirkumfleks iliak arter", "Ortak iliak arter ve aort", "Pudendal ve uterin arter"], ans: 1,
+      exp: "İnternal iliak arterin dallarından en sık süperior gluteal ve obturator arter etkilenir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv5", card: "pelvis", stem: "En sık görülen pelvis kırığı tipi ve tipik bulgusu hangisidir?",
+      opts: ["Açık kitap; simfiz ayrışması", "Lateral kompresyon; en az bir pubik ramus kırığı", "Vertikal yırtılma; hemipelvisin yukarı yer değiştirmesi", "Avülsiyon; iskial tüberozite", "Asetabulum arka duvar kırığı"], ans: 1,
+      exp: "Lateral kompresyon pelvis kırıklarının %60-70'ini oluşturur; en az bir pubik ramus kırığı vardır, ilerledikçe sakral ezilme ve karşı tarafta rotasyon eklenir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv6", card: "pelvis", stem: "Kanama kontrolü girişimi gerektirme olasılığı en yüksek pelvis kırığı tipleri hangileridir?",
+      opts: ["Lateral kompresyon tip I ve avülsiyon", "Ağır ön-arka kompresyon ve vertikal yırtılma", "İzole ramus ve koksiks kırığı", "İliak kanat ve sakrum kompresyon kırığı", "Asetabulum ön duvar ve iskium gövde kırığı"], ans: 1,
+      exp: "Ağır ön-arka kompresyon (açık kitap) ve vertikal yırtılma tipleri kanama kontrolü girişimine en çok gereksinim duyulanlardır; açık kırık ve ileri yaş da öngörücüdür.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv7", card: "pelvis", stem: "Pelvis kırığı olan hastada aşağıdakilerden hangisi transfüzyon ya da kanama girişimi gereksinimini ve yoğun bakım ihtiyacını düşündüren ölçütlerden biri DEĞİLDİR?",
+      opts: ["Başvuru hematokriti <%30", "BT'de pelvik hematom", "Gelişte sistolik kan basıncı <90 mmHg", "Lateral kompresyon tip I kırık", "Bu üç bulgudan herhangi birinin varlığı"], ans: 3,
+      exp: "Hematokrit <%30, BT'de pelvik hematom ve sistolik <90 mmHg; herhangi biri varsa yoğun bakım gerekir. Kırık tipi tek başına bu listede değildir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv8", card: "pelvis", stem: "Pelvis kırığı ve şokla gelen hastada FAST'te pelviste serbest sıvı görüldü. Bu bulgunun yorumunda hangisi doğrudur?",
+      opts: ["Her zaman intraperitoneal kanamayı gösterir ve laparotomi gerekir", "Retroperiton hematom, idrar sızıntısı veya pelvik hematom sıvıyı taklit edebilir; yanlış pozitiflik %30'a kadar çıkar", "Pelvis kırığında FAST hiç yapılmamalıdır", "Sıvı varsa pelvik kaynak dışlanmış olur", "FAST negatifse pelvik kanama yoktur"], ans: 1,
+      exp: "Pelvik halka yaralanmasında FAST'in intraperitoneal kanama için yanlış pozitifliği %30'a kadar ulaşabilir; karar klinik tablo ve diğer bulgularla verilir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv9", card: "pelvis", stem: "Pelvis kırığı ve süregelen şoku olan hastada diğer kanama odakları dışlandı. Önerilen tedavi hangisidir?",
+      opts: ["Yalnız ek kristaloid ve izlem", "Eksternal fiksasyonla birlikte ya da değil, anjiyografi ve embolizasyon", "Elektif açık redüksiyon ve internal fiksasyon", "Yalnız TXA tekrarı", "Pelvik binderı çıkarıp yeniden muayene"], ans: 1,
+      exp: "Diğer odaklar BT ya da laparotomiyle dışlanmışsa seçenek anjiyoembolizasyondur; eksternal fiksasyon venöz kanamanın kontrolüne katkı sağlar.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv10", card: "pelvis", stem: "Pelvis kırığı ve şoku olan hastada anjiyografi hemen yapılamıyor. Hangisi uygun bir köprü ya da alternatif girişimdir?",
+      opts: ["Preperitoneal tamponlama", "Erken açık redüksiyon ve internal fiksasyon", "Suprapubik kateter", "Kolostomi", "İliak kanat grefti"], ans: 0,
+      exp: "Preperitoneal tamponlama hızla uygulanabilir; anjiyografi yapılamıyorsa ya da önce laparotomi gerekiyorsa düşünülür. REBOA da geçici köprüdür.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv11", card: "pelvis", stem: "Motosiklet kazası sonrası erkek hastada meatusta kan ve perineal ekimoz var. Sonraki adım hangisidir?",
+      opts: ["Foley sonda takıp hematüriyi değerlendirmek", "Sonda takmadan önce retrograd üretrografi", "Suprapubik ponksiyonla idrar örneği", "Sistoskopi", "Hemen ürolojiye sevk edip görüntüleme yapmamak"], ans: 1,
+      exp: "Üretra yaralanması şüphesinde sonda takmadan önce retrograd üretrografi yapılır; körlemesine sonda kısmi yırtığı tama çevirebilir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv12", card: "pelvis", stem: "Pelvis grafisi normal, ancak sakral palpasyonla belirgin ağrısı olan yüksek enerjili travma hastasında doğru yaklaşım hangisidir?",
+      opts: ["Grafi normal olduğu için taburcu", "Posterior halka hasarı düşünülerek BT", "Tekrarlayan pelvik kompresyon testi", "Yalnız lateral pelvis grafisi", "MR'ı elektif planlamak"], ans: 1,
+      exp: "Sakral hassasiyet posterior halka ayrılmasını düşündürür; BT halka instabilitesini göstermede grafiden üstündür ve negatif grafiye rağmen şüphede istenir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv13", card: "pelvis", stem: "BT'de L5 transvers çıkıntı kırığı saptanan travma hastasında bu bulgunun anlamı hangisidir?",
+      opts: ["Önemsiz, izole omurga yaralanmasıdır", "İliolumbar bağın zayıfladığını gösterir; instabil pelvis kırığı olasılığı belirgin artar", "Böbrek yaralanmasının kesin işaretidir", "Spinal kord yaralanmasını gösterir", "Yalnız yaşlılarda anlamlıdır"], ans: 1,
+      exp: "L5 transvers çıkıntısı iliolumbar bağlarla iliak kreste bağlanır; kırığı yüksek enerjili pelvis travmasını düşündürür ve bir seride instabil pelvis kırığı olasılığı yaklaşık dokuz kat yüksek bulunmuştur.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv14", card: "pelvis", stem: "Asetabulum kırığından şüphelenilen hastada düz grafide hangi görünümler birlikte değerlendirilir?",
+      opts: ["AP ve lateral kalça", "AP, 45 derece iliak oblik ve 45 derece obturator oblik", "Inlet ve outlet", "Frog-leg ve AP", "Yalnız AP pelvis"], ans: 1,
+      exp: "AP ile 45 derece iliak oblik ve obturator oblik görünümler Judet grafileridir. Arka asetabulum kırıkları düz grafide gözden kaçabilir; BT eşiği düşük tutulur.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv15", card: "pelvis", stem: "Asetabulum kırığının en sık nörolojik komplikasyonu hangisidir?",
+      opts: ["Femoral sinir hasarı", "Siyatik sinir hasarı", "Obturator sinir hasarı", "Pudendal sinir hasarı", "Lateral femoral kutanöz sinir hasarı"], ans: 1,
+      exp: "Asetabulum kırıklarında siyatik sinir hasarı sık görülen bir komplikasyondur; bu hastalar ortopedi konsültasyonu ve yatış gerektirir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv16", card: "pelvis", stem: "16 yaşında sprinter, depar sırasında kasık önünde ani ağrı tarifliyor; grafide spina iliaka anterior inferiorda küçük kemik parçası var. En olası tanı ve yaklaşım hangisidir?",
+      opts: ["Pelvik halka kırığı, acil cerrahi", "Avülsiyon kırığı; halkayı bozmaz, genellikle cerrahi gerekmez", "Asetabulum kırığı, Judet grafileri ve yatış", "Stres kırığı, BT anjiyografi", "Femur boyun kırığı, acil ortopedi"], ans: 1,
+      exp: "Avülsiyon kırıkları iskelet gelişimi tamamlanmamış 14-17 yaş sporcularda ani güçlü kas kasılmasıyla oluşur; pelvik halkayı bozmaz ve tipik olarak cerrahi gerektirmez.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv17", card: "pelvis", stem: "Pelvis kırığına eşlik eden rektal yaralanma saptandığında yapılması gereken hangisidir?",
+      opts: ["Antibiyotik gerekmez", "Gram negatiflere etkili antibiyotiği saptanır saptanmaz başlamak", "Yalnız tetanoz profilaksisi", "Antibiyotiği cerrahi sonrasına bırakmak", "Yalnız gram pozitif kapsayan antibiyotik"], ans: 1,
+      exp: "Rektal yaralanma nadirdir ve çoğunlukla üriner yaralanma ve iskium kırıklarıyla birliktedir; gram negatif organizmalara etkili antibiyotik hemen verilir.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv18", card: "pelvis", stem: "Pelvis kırıklarına eşlik eden sinir kökü yaralanmasıyla ilgili hangisi doğrudur?",
+      opts: ["Çok nadirdir (<%1)", "Olguların %10-15'inde görülür; sakrumun en iç (orta hatta uzanan) bölgesini tutan kırıklarda %50'ye kadar çıkar", "Yalnız asetabulum kırığında olur", "Yalnız gecikmiş kallusla oluşur", "Alt ekstremite muayenesi gerekmez"], ans: 1,
+      exp: "Sinir kökü ya da periferik sinir yaralanması traksiyon, kanama basısı, kallus veya kemik parçasıyla oluşur; %10-15 sıklıkta, en iç sakral bölge kırıklarında daha sıktır.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv19", card: "pelvis", stem: "Pelvis kırığı olan bir hastada hemostatik resüsitasyonun bileşenleri için hangisi doğrudur?",
+      opts: ["Bol kristaloid, kan ürünü yalnız Hb <7 ise", "Kristaloidi sınırlamak, dengeli kan ürünleri ve ilk 3 saat içinde TXA", "Erken vazopressör, kristaloid kısıtlaması", "Yalnız taze donmuş plazma", "TXA 6. saatten sonra başlanır"], ans: 1,
+      exp: "Kristaloid kullanımını sınırlayan, kan ve kan ürünlerini düşük oranlarla dengeli kullanan ve yaralanmadan sonraki 3 saat içinde TXA veren yaklaşım kan kaybını sınırlar.", ref: "Pelvis yaralanmaları sunumu" },
+    { id: "pv20", card: "pelvis", stem: "Yüksek enerjili travmada pelvis muayenesi için hangisi doğrudur?",
+      opts: ["İnstabiliteyi doğrulamak için birkaç kez kompresyon uygulanır", "Kompresyon yalnız bir kez ve hafifçe yapılır; şokta veya belirgin kırıkta yapılmaz", "Muayene yalnız grafi sonrası yapılır", "Kanamayı durdurmak için pelvis zorla kapatılır", "Bacak boyu farkı pelvis kırığını dışlar"], ans: 1,
+      exp: "Tekrarlayan manipülasyon kanamayı artırır. Şokta ya da gözle görülür kırıkta kompresif manevra yapılmaz; gerekirse hafif ön ve yan bası bir kez uygulanır.", ref: "Pelvis yaralanmaları sunumu" }
+  ]
+});
+
+  // 45-akut-agri.js
+T({
+  sources: {
+    AAGRI: { name: "Acil tıp ders sunumu: akut ağrı yönetimi", file: "AKUT AĞRI YÖNETİMİ.pptx", ref: "Klinik ders sunumu (asistan klasörü), 2024", year: 2024 }
+  },
+  card: {
+    id: "akut-agri",
+    title: "Akut ağrı yönetimi",
+    cat: "analjezi",
+    src: "AAGRI",
+    checked: "22 Aralık 2026",
+    tags: "akut ağrı analjezi opioid morfin fentanil kodein tramadol meperidin petidin parasetamol asetaminofen nsaid ketamin subdissosiyatif nitröz oksit topikal lidokain kapsaisin ağrı ölçeği titrasyon karın ağrısı nöropatik ağrı",
+    lead: "Ağrı en sık başvuru yakınmasıdır ve ölçütü hastanın kendi bildirimidir. Şiddete uygun ilacı ilk seferde seç ve titre et: hafif-orta ağrıda parasetamol ve NSAİİ, şiddetli ağrıda opioid. Karın ağrısında erken IV opioid tanıyı bozmaz.",
+    sections: [
+      { h: "Temel ilkeler", items: [
+        "Acil başvuruların %70-80'inde ağrı vardır; etnik gruplar, yaşlılar, çocuklar ve bilinci değişik hastalar yetersiz tedavi riski taşır.",
+        "Ağrı ve bağımlılık birbirini dışlamaz; gerektiğinde opioid kullanılır, altta yatan neden (AKS, travma) ayrıca tedavi edilir.",
+        "Korku ve kaygı ağrıyı artırır; ağrı şiddetinin altın standardı hastanın öznel bildirimidir. Ölçek seçimi dil, kültür, görme-işitme ve bilişe göre uyarlanır.",
+        "Yaşlıda, travmada ve intoksikasyonda sayısal ölçek yanıltıcı olabilir; davranış ve sıkıntı belirtileri de dikkate alınır."
+      ]},
+      { h: "Opioid reseptörleri", items: [
+        "Mu-1: supraspinal analjezi. Mu-2: öfori, miyozis, solunum depresyonu, barsak hareketlerinde azalma.",
+        "Delta: mu-1'den zayıf analjezi, antidepresan etki. Kappa: ADH baskılanmasıyla diürez, dissosiyasyon, deliryum, disfori.",
+        "Endojen ligandlar: endorfin, enkefalin, dinorfin, endomorfin; reseptörler beyin, omurilik ve sindirim kanalında."
+      ]},
+      { h: "Opioidler", items: [
+        "Şiddetli akut ağrının temel tedavisi; tek ajanla başla ve titre et. Fenilpiperidinler (fentanil, alfentanil, sufentanil) aynı sınıftadır.",
+        "Kodein bir ön ilaçtır, analjezi morfine dönüşümüyle olur. Dönüştüren enzim bazı toplumlarda belirgin oranda eksiktir; aşırı hızlı metabolize eden emziren annede yenidoğan ölümü bildirilmiştir. Standart oral dozu tek başına parasetamol ya da NSAİİ'den daha az analjezik.",
+        "Tramadol mu reseptörüne bağlanır, noradrenalin ve serotonin geri alımını zayıf baskılar; etkisi CYP450 aktivitesine göre değişir. Serotonin sendromu, ajitasyon ve nöbet yapabilir.",
+        "Meperidin (petidin): öfori ve bağımlılık, yaşlıda deliryum, serotonin sendromu; 2003'te temel ilaçlar listesinden çıkarılmıştır.",
+        "Yan etkiler: bulantı, kusma, kabızlık, kaşıntı, idrar retansiyonu, konfüzyon, solunum depresyonu. Hipotansiyon genellikle kısa sürelidir.",
+        "Transdermal fentanil ve buprenorfin malign ağrı içindir; akut ağrıda doz titrasyonuna uygun değildir."
+      ]},
+      { h: "Opioid dışı ajanlar", items: [
+        "Parasetamol: hafif-orta ağrı; trombosit işlevini etkilemez, antiinflamatuar değildir. Böbrek yetmezliğinde ve hafif karaciğer yetmezliğinde doz değişikliği gerekmez. Kombine reçetesiz ürünlerde toplam doz izlenir.",
+        "NSAİİ: antiinflamatuar ve analjezik; sedasyon, solunum depresyonu, barsak etkisi yok. Akut kas-iskelet ağrısında tercih.",
+        "NSAİİ yan etkileri: trombosit işlev bozukluğu, mide tahrişi ve kanama, nefropati. Tüm NSAİİ'ler iskemik kalp hastalığında kardiyak ölüm riskini artırır; böbrek hasarı yaşlıda, hipovolemide ve kıvrım diüretiği kullananda sık.",
+        "Birkaç gün süren akut ağrıda standart dozda parasetamol ve NSAİİ'nin 3-4 saatte bir dönüşümlü verilmesi toksisiteyi azaltır."
+      ]},
+      { h: "Ketamin, nitröz oksit, diğerleri", items: [
+        "Düşük doz (subdissosiyatif) ketamin şiddetli ağrıda opioide eklenince opioid gereksinimini azaltır; orak hücre krizinde de kullanılır. Disfori, halüsinasyon, dissosiyasyon yapabilir; solunumu az baskılar.",
+        "IV lidokainin diğer analjeziklere üstünlüğü gösterilmemiştir.",
+        "Nitröz oksit: kısa işlem ve hastane öncesi için hızlı başlayıp kısa süren inhalasyon ajanı; %50 ya da 70/30 karışım. Bilinç değişikliği, kafa travması, şüpheli pnömotoraks ve içi boş organ perforasyonunda kontrendike; bulantı-kusma yapar.",
+        "Nöropatik ağrı (postherpetik, trigeminal) kısa etkili opioidlere zor yanıt verir; trisiklik, SSRI ya da antikonvülzan."
+      ]},
+      { h: "Topikal ve ilaç dışı", items: [
+        "Topikal NSAİİ: burkulma, yumuşak doku travması, osteoartrit. Topikal lidokain: postherpetik nevralji, diyabetik nöropati. Kapsaisin: postherpetik nevralji.",
+        "Yüksek konsantrasyonda mentol ve metil salisilatlı ürünler lokal yanık yapabilir.",
+        "Soğuk uygulama, immobilizasyon, güven verme, açıklama, nefes egzersizi, müzik; TENS ve akupunktur yardımcıdır."
+      ]},
+      { h: "Özel durumlar", items: [
+        "Bilinç değişikliği, hemodinamik instabilite, solunum yetmezliği ve çoklu travmada doz azaltılır.",
+        "Yaşlıda birden fazla ağrı kaynağı, ilaç etkileşimi ve deliryum riski: yarım dozla başla.",
+        "Düzenli kullanımın 4-6. haftasından sonra opioid bağımlılığı gelişebilir; reçete öncesi madde ve alkol öyküsü sorulur.",
+        "Hafif böbrek yetmezliğinde birçok opioidin metabolitleri birikir; hidromorfon ve fentanil tercih edilir. Hafif karaciğer işlev bozukluğu opioid metabolizmasını az etkiler.",
+        "Karın ağrısında erken IV opioid güvenlidir, değerlendirme ve tanı doğruluğunu bozmaz. Ağrının azalması hastalığın düzeldiğini göstermez: değerlendirmesiz analjezi de, analjezisiz değerlendirme de yanlıştır."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "aa1", card: "akut-agri", stem: "Sağ alt kadran ağrısıyla gelen, cerrahi değerlendirmesi beklenen hastada şiddetli ağrı var. Analjezi için en uygun yaklaşım hangisidir?",
+      opts: ["Cerrah görene kadar analjezik verilmez", "Erken IV opioid titrasyonu; tanı doğruluğunu bozmaz", "Yalnız oral parasetamol", "Yalnız spazmolitik", "Kas içi meperidin"], ans: 1,
+      exp: "Akut karın ağrısında erken IV opioid güvenlidir ve değerlendirme, tanı ya da yönetimin doğruluğunu etkilemez. Ağrının azalması hastalığın düzeldiğini göstermez; izlem sürer.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa2", card: "akut-agri", stem: "Opioid reseptörü uyarılmasıyla oluşan etkilerin eşleşmesinde hangisi doğrudur?",
+      opts: ["Mu-1: solunum depresyonu", "Mu-2: supraspinal analjezi", "Kappa: ADH baskılanmasıyla diürez, disfori, dissosiyasyon", "Delta: miyozis ve kabızlık", "Kappa: öfori"], ans: 2,
+      exp: "Mu-1 supraspinal analjezi; mu-2 öfori, miyozis, solunum depresyonu ve barsak hareketlerinde azalma; kappa diürez, dissosiyasyon, deliryum ve disfori; delta zayıf analjezi ve antidepresan etki.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa3", card: "akut-agri", stem: "Emziren bir anneye doğum sonrası ağrı için kodein önerilmesiyle ilgili temel güvenlik kaygısı hangisidir?",
+      opts: ["Kodein anne sütüne geçmez", "Aşırı hızlı metabolize eden annede morfine fazla dönüşüm nedeniyle bebekte solunum depresyonu ve ölüm bildirilmiştir", "Kodein trombosit işlevini bozar", "Kodein serotonin sendromunun en sık nedenidir", "Kodein böbrek yetmezliği yapar"], ans: 1,
+      exp: "Kodein ön ilaçtır; analjezi morfine dönüşümüyle olur. Hipermetabolize eden emziren annenin bebeğinde ölüm bildirilmiştir. Ayrıca standart dozu tek başına parasetamol ya da NSAİİ'den daha zayıftır.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa4", card: "akut-agri", stem: "Kodeinin analjezik etkisinin bireyler arasında büyük farklılık göstermesinin nedeni hangisidir?",
+      opts: ["Doğrudan mu reseptör agonisti olması", "Analjezinin karaciğer enzimiyle morfine dönüşüme bağlı olması ve bu enzimin bazı toplumlarda belirgin oranda eksik olması", "Böbrekten değişmeden atılması", "Kan-beyin bariyerini geçmemesi", "Yalnız periferik etkili olması"], ans: 1,
+      exp: "Kodein, analjezik etkisi için morfine metabolik dönüşüme gerek duyan bir ön ilaçtır; dönüştüren enzim eksikliği toplumlar arasında farklı oranlarda görülür.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa5", card: "akut-agri", stem: "SSRI kullanan hastaya tramadol reçetesi düşünülüyor. Bu kombinasyonda en çok akılda tutulması gereken risk hangisidir?",
+      opts: ["Hipoglisemi", "Serotonin sendromu ve nöbet", "Trombositopeni", "Hiperkalemi", "Malign hipertermi"], ans: 1,
+      exp: "Tramadol mu reseptörüne bağlanmasının yanında serotonin ve noradrenalin geri alımını zayıf baskılar; serotonin sendromu, ajitasyon ve nöbet yapabilir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa6", card: "akut-agri", stem: "Tramadolün analjezik gücünün hastadan hastaya değişmesinin başlıca nedeni hangisidir?",
+      opts: ["Böbrek kan akımı", "Sitokrom P450 aktivitesindeki bireysel farklar", "Mide pH'sı", "Albümin düzeyi", "Kas kitlesi"], ans: 1,
+      exp: "Tramadolün opioid etkili metaboliti sitokrom P450 ile oluşur; bu nedenle analjezik güç hastanın enzim aktivitesine göre değişir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa7", card: "akut-agri", stem: "78 yaşında kalça kırığı olan hastada meperidin (petidin) kullanımından kaçınılmasının başlıca nedeni hangisidir?",
+      opts: ["Etkisinin çok uzun sürmesi", "Yaşlıda deliryum ve serotonin sendromu riski, öfori ve bağımlılık eğilimi", "Trombosit işlevini bozması", "Böbrek taşı yapması", "Hipertansiyon yapması"], ans: 1,
+      exp: "Meperidin öfori ve bağımlılık, yaşlıda deliryum ve serotonin sendromuyla ilişkilidir; 2003'te temel ilaçlar listesinden çıkarılmıştır.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa8", card: "akut-agri", stem: "Hafif böbrek yetmezliği olan hastada şiddetli ağrı için hangi opioidler tercih edilir?",
+      opts: ["Morfin ve kodein", "Hidromorfon ve fentanil", "Meperidin ve tramadol", "Kodein ve meperidin", "Böbrek yetmezliğinde opioid verilmez"], ans: 1,
+      exp: "Hafif böbrek yetmezliği bile birçok opioidin metabolitlerinin atılımını bozabilir; hidromorfon ve fentanil tercih edilir. Hafif karaciğer işlev bozukluğu opioid metabolizmasını az etkiler.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa9", card: "akut-agri", stem: "Parasetamol ile ilgili hangisi doğrudur?",
+      opts: ["Antiinflamatuar etkisi güçlüdür", "Trombosit agregasyonunu baskılar", "Böbrek yetmezliğinde ve hafif karaciğer yetmezliğinde doz değişikliği gerekmez", "Şiddetli ağrıda opioidin yerini tutar", "İskemik kalp hastalığında kardiyak ölümü artırır"], ans: 2,
+      exp: "Parasetamol hafif-orta ağrıda kullanılır, trombosit işlevini etkilemez ve antiinflamatuar değildir. Böbrek ve hafif karaciğer yetmezliğinde doz değişikliği gerekmez; kombine ürünlerde toplam doz izlenmelidir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa10", card: "akut-agri", stem: "Furosemid kullanan, ishal nedeniyle hipovolemik 82 yaşında hastaya bel ağrısı için NSAİİ düşünülüyor. En önemli risk hangisidir?",
+      opts: ["Solunum depresyonu", "Akut böbrek hasarı", "Serotonin sendromu", "Miyozis", "Sedasyon"], ans: 1,
+      exp: "NSAİİ ilişkili akut böbrek hasarı yaşlılarda, hipovolemide ve kıvrım diüretiği kullananlarda daha sıktır.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa11", card: "akut-agri", stem: "Koroner arter hastalığı olan hastada NSAİİ kullanımıyla ilgili hangisi doğrudur?",
+      opts: ["Selektif olanlar kardiyak açıdan tamamen güvenlidir", "Tüm NSAİİ'ler iskemik kalp hastalığında kardiyak ölüm riskini artırır", "NSAİİ'ler kardiyak riski azaltır", "Yalnız topikal formları risklidir", "Risk yalnız 6 ay üzeri kullanımda ortaya çıkar"], ans: 1,
+      exp: "Tüm NSAİİ'ler iskemik kalp hastalığı olan hastalarda kardiyak ölüm riskini artırır; bu hastalarda seçim dikkatle yapılır.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa12", card: "akut-agri", stem: "Ayak bileği burkulmasıyla taburcu edilecek hastada birkaç gün sürecek ağrı için, yan etkiyi azaltırken etkili analjezi sağlayan yaklaşım hangisidir?",
+      opts: ["Oral kodein", "Standart dozda parasetamol ve NSAİİ'nin 3-4 saatte bir dönüşümlü kullanımı", "Transdermal fentanil", "Meperidin tablet", "Yalnız istirahat"], ans: 1,
+      exp: "Birkaç gün süren akut ağrıda parasetamol ve NSAİİ'nin standart dozda dönüşümlü verilmesi toksik yan etkileri azaltır. Burkulmada topikal NSAİİ de etkilidir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa13", card: "akut-agri", stem: "Akut kırık ağrısı için transdermal fentanil bandı neden uygun değildir?",
+      opts: ["Etkisiz olduğu için", "Malign ağrı için tasarlanmıştır ve akut ağrıda doz titrasyonuna uygun değildir", "Yalnız çocuklarda kullanıldığı için", "Antiinflamatuar etkisi olmadığı için", "Ağızdan alındığı için"], ans: 1,
+      exp: "Transdermal fentanil ve buprenorfin özellikle malign ağrıda kullanılır; akut ağrıda titrasyon gerekir ve yan etki gelişirse bant çıkarılmalıdır.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa14", card: "akut-agri", stem: "Orak hücre vazo-oklüzif krizinde yüksek doz opioide rağmen ağrısı süren hastaya eklenebilecek ve opioid gereksinimini azaltan ajan hangisidir?",
+      opts: ["Meperidin", "Düşük doz (subdissosiyatif) IV ketamin", "Kodein", "IV lidokain bolus", "Diazepam"], ans: 1,
+      exp: "Düşük doz ketamin şiddetli ağrıda opioidlerle birlikte etkilidir ve opioid miktarını azaltır; orak hücre krizinde de kullanılır. Disfori ve dissosiyatif belirtiler görülebilir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa15", card: "akut-agri", stem: "Düşük doz ketaminle ilgili hangisi doğrudur?",
+      opts: ["Belirgin solunum depresyonu yapar", "Analjezik dozda disfori, halüsinasyon ve dissosiyatif belirtiler görülebilir", "Hiçbir zaman tek başına etkili değildir", "Fenilpiperidin türevidir", "Yalnız kas içi verilir"], ans: 1,
+      exp: "Ketamin fensiklidin türevidir; solunumu az baskılar. Düşük dozda bile disfori, halüsinasyon ve dissosiyasyon görülebilir; bazen akut şiddetli ağrıda tek başına etkilidir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa16", card: "akut-agri", stem: "Motosiklet kazası sonrası GKS 13, sol hemitoraksta hassasiyet olan hastada analjezi için nitröz oksit düşünülüyor. Doğru yaklaşım hangisidir?",
+      opts: ["%50 karışım güvenle uygulanır", "Bilinç değişikliği, kafa travması ve şüpheli pnömotoraks nedeniyle kontrendikedir", "70/30 karışım tercih edilir", "Yalnız maskeyle verilirse güvenlidir", "Önce akciğer grafisi normal ise verilir, kafa travması önemsizdir"], ans: 1,
+      exp: "Nitröz oksit bilinç değişikliği, kafa travması, şüpheli pnömotoraks ve içi boş organ perforasyonunda kontrendikedir. Kapalı gaz boşluklarını genişletir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa17", card: "akut-agri", stem: "Zona sonrası gelişen ve kısa etkili opioide yanıt vermeyen yanıcı ağrıda acil serviste başlanabilecek uygun seçenek hangisidir?",
+      opts: ["Meperidin", "Trisiklik antidepresan, SSRI ya da antikonvülzan; topikal lidokain veya kapsaisin", "Yalnız NSAİİ", "Nitröz oksit", "Transdermal fentanil"], ans: 1,
+      exp: "Postherpetik nevralji gibi nöropatik ağrılar kısa etkili opioidlerle zor kontrol edilir; şüphede trisiklik, SSRI ya da antikonvülzan, ayrıca topikal lidokain ve kapsaisin etkilidir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa18", card: "akut-agri", stem: "Yaşlı hastada akut ağrının opioidle tedavisinde hangisi doğrudur?",
+      opts: ["Erişkin tam dozla başlanır", "Birden fazla ağrı kaynağı, ilaç etkileşimi ve deliryum riski nedeniyle yarım dozla başlanıp titre edilir", "Opioid hiç verilmez", "Sayısal ağrı ölçeği her zaman güvenilirdir", "Meperidin tercih edilir"], ans: 1,
+      exp: "Yaşlıda birden çok ağrı kaynağı, ilaç etkileşimi ve deliryum riski vardır; yarım dozla başlanır. Görme, işitme ve bilişsel bozukluk ölçek kullanımını zorlaştırabilir.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa19", card: "akut-agri", stem: "Akut ağrı şiddetinin değerlendirilmesinde altın standart hangisidir?",
+      opts: ["Kalp hızı ve kan basıncı", "Hastanın kendi öznel bildirimi", "Hekimin gözlemi", "Yüz ifadesi", "Laboratuvar değerleri"], ans: 1,
+      exp: "Ağrı biliş, davranış ve sosyokültürel etkenlerden etkilenir; yönetimin temeli hastanın öznel bildirimidir. Ölçekler tedaviyi yönlendirmek ve izlemek için kullanılır.", ref: "Akut ağrı yönetimi sunumu" },
+    { id: "aa20", card: "akut-agri", stem: "Şiddetli travma ağrısında IV opioid verildikten sonra kan basıncı hafif düştü. Hangisi doğrudur?",
+      opts: ["Opioid ilişkili hipotansiyon genellikle kalıcıdır, opioid kesilir", "Opioid hipotansiyonu genellikle kısa sürelidir; çoklu travma ve instabilitede düşük dozla titre edilir", "Hemen nalokson verilir", "Opioid yerine meperidine geçilir", "Hipotansiyon hiçbir zaman opioid kaynaklı değildir"], ans: 1,
+      exp: "Opioid ilişkili hipotansiyon genellikle kısa süreli ve geçicidir. Bilinç değişikliği, hemodinamik instabilite, solunum yetmezliği ve çoklu travmada doz azaltılıp titre edilir; kanama ayrıca dışlanır.", ref: "Akut ağrı yönetimi sunumu" }
+  ]
+});
+
+  // 46-ekstremite.js
+T({
+  sources: {
+    EKSTR: { name: "Acil tıp ders sunumu: ekstremite travmaları (genel yaklaşım, el, el bileği, dirsek ve önkol)", file: "Ekstremite Travmaları.pptx", ref: "Klinik ders sunumu (asistan klasörü)", year: 2025 }
+  },
+  card: {
+    id: "ekstremite",
+    title: "Ekstremite travmaları: genel yaklaşım, el, el bileği, dirsek ve önkol",
+    cat: "travma",
+    src: "EKSTR",
+    checked: "22 Aralık 2026",
+    tags: "kırık çıkık açık kırık gustilo sefazolin salter harris skafoid enfiye çukuru perilunat lunat çay fincanı colles smith barton mallet jersey boutonniere zon 2 suprakondiller yağ yastıkçığı radius başı monteggia galeazzi terrible triad volkmann nöropraksi",
+    lead: "Önce nörovasküler muayene ve belgeleme, sonra manipülasyon. Kırık kemiğin bir üst ve bir alt eklemi de görüntülenir. Açık kırıkta erken parenteral antibiyotik ve bol irrigasyon-debridman; dolaşım bozukluğunda deformite hemen düzeltilir.",
+    sections: [
+      { h: "Genel yaklaşım", items: [
+        "Muayene: inspeksiyon, yaralanmaya yakın ve uzak eklemlerin hareket açıklığı, palpasyon (yalnız ağrıyan yer değil), nörovasküler durum. Defisit redüksiyondan önce belgelenir.",
+        "Ağrı başka yere yansıyabilir: sternoklaviküler çıkık ya da humerus şaft kırığı omuz ağrısıyla gelebilir. Omuz travması ve yutma güçlüğü: arka sternoklaviküler çıkık (BT ile gösterilir).",
+        "İlk gün görüntülemede saklanabilen kırıklar: skafoid, deplase olmayan radius başı, metatars stres kırığı; tanı 7-10. günde kemik rezorpsiyonuyla netleşir.",
+        "Çocukta büyüme plağını kırıktan ayırmak için karşı taraf grafisi gerekebilir. Salter-Harris 5 başlangıçta görünmeyebilir: plak hassasiyeti ve aksiyel yüklenme öyküsü uyarıcıdır.",
+        "Konsültana kırığı tarif et: açık/kapalı, yer, eklem içi uzanım, hat yönü, yer değiştirme, kısalma, açılanma."
+      ]},
+      { h: "Açık kırık ve acil durumlar", items: [
+        "Açık kırığın başlıca komplikasyonu osteomiyelittir; parenteral antibiyotik hemen başlanır, ancak tek başına yetmez: bol irrigasyon ve debridman şarttır.",
+        "Genel şema: tip 1'de birinci kuşak sefalosporin (sefazolin); tip 2'de birinci kuşak sefalosporin ve aminoglikozit. Toprak bulaşında penisilin ya da metronidazol, MRSA'da vankomisin eklenebilir.",
+        "Çıkık ne kadar uzun kalırsa ödem ve spazm nedeniyle redüksiyon o kadar zorlaşır; kalça çıkığı femur başı avasküler nekrozu yapabilir.",
+        "Dolaşım bozukluğu yoksa redüksiyondan önce grafi; redüksiyon öncesi ve sonrası nörovasküler muayene ve grafi.",
+        "Acil ortopedi: kompartman sendromu, redükte edilemeyen çıkık, dolaşım bozukluğu, açık kırık, cerrahi gerektiren yaralanma.",
+        "Nabız olsa da mekanizma damar yaralanmasını düşündürüyorsa (diz çıkığı gibi) arteriyografi. Damar hasarı redüksiyondan sonra bile geç ortaya çıkabilir."
+      ]},
+      { h: "El", items: [
+        "Yüzükler çıkarılır; karşı el ile karşılaştırılır. Anestezi öncesi motor ve duyu muayenesi; turnike 20 dakikayı geçmez.",
+        "Tendonun %90'ı kesik olsa bile hareket korunabilir: dirence karşı test, dirençte ağrı kısmi kesiyi düşündürür. PIP ve MCP ekstansiyondayken DIP fleksiyonu FDP'yi test eder.",
+        "Fleksör zon 1 yalnız FDP; jersey parmağı (aktif fleksiyonda zorla hiperekstansiyon) FDP avülsiyonudur, cerrahi sevk. Zon 2 kötü sonuçlu bölgedir.",
+        "Ekstansör zon 1 mallet parmak: izole tendon hasarında 6-8 hafta DIP ekstansiyonda atel; kronikte kuğu boynu. Zon 3 boutonniere. Zon 5 açık yara aksi kanıtlanana kadar insan ısırığı: geniş spektrumlu antibiyotik ve tetanoz.",
+        "PIP çıkığında radyal kollateral bağ daha sık koptuğu için parmak ulnara sapar."
+      ]},
+      { h: "El bileği", items: [
+        "Anatomik enfiye çukurunda hassasiyet skafoid kırığını düşündürür; skafoid en sık kırılan karpal kemiktir ve proksimal parçada avasküler nekroz gelişebilir.",
+        "Skafolunat bağ el bileğinin en sık yaralanan bağıdır.",
+        "Lateral grafide radius, lunatum ve kapitatum aynı eksende olmalıdır. Kapitatum lunatumun dorsaline kaymışsa perilunat çıkık; lunatum volare dönmüşse lunat çıkık (dökülmüş çay fincanı). İkisi de acil ortopedi/el cerrahisi.",
+        "Colles: dorsal açılanmalı distal radius, çatal sırtı deformitesi; en sık komplikasyon karpal tünel sendromu. Smith: volar açılanma, daha instabil. Barton: eklem içi kenar kırığı ve karpal subluksasyon, cerrahi. Radial stiloid kırığı lunat çıkıkla birlikte olabilir."
+      ]},
+      { h: "Dirsek ve önkol", items: [
+        "Belirgin ön ya da herhangi bir arka yağ yastıkçığı her zaman anormaldir (efüzyon). Radius şaft çizgisi kapitellumu ikiye bölmelidir.",
+        "Radius başı kırığı erişkinde en sık dirsek kırığıdır: pronasyon-supinasyonda lateral ağrı.",
+        "Dirsek çıkıklarının %90'ı posterolateraldir. Terrible triad: çıkık, radius başı ve koronoid kırığı.",
+        "Suprakondiller kırık 5-10 yaş çocukta en sık dirsek kırığı, çoğu ekstansiyon tipi. Ön interosseöz sinir (OK işareti), brakiyal arter (radyal nabız), median ve radyal sinir; en ağır komplikasyon önkol kompartman sendromu (Volkmann iskemik kontraktürü).",
+        "Olekranon kırığında ulnar sinir hasarı sık; koronoid kırığı arka çıkıkla ilişkilidir ve çoğunlukla BT gerekir. Tam triseps yırtığında dirsek ekstansiyona getirilemez.",
+        "Monteggia: ulna proksimal üçte bir kırığı ve radius başı çıkığı. Galeazzi: radius distal üçte bir kırığı ve distal radioulnar eklem çıkığı. Önkolda kırık nadiren deplase değildir; bilek de görüntülenir."
+      ]},
+      { h: "Sinir yaralanması ve geç komplikasyonlar", items: [
+        "Nöropraksi basit kontüzyon, aksonotmezis ağır ezilme, nörotmezis sinirin kopması (cerrahi onarım).",
+        "Geç: yağ embolisi (uzun kemik), kaynamama, yanlış kaynama, travmatik artrit, avasküler nekroz, osteomiyelit, eklem katılığı, immobilizasyona bağlı DVT ve PE."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "ex1", card: "ekstremite", stem: "Tibia açık kırığı olan hastada acil serviste enfeksiyonu önlemek için en doğru yaklaşım hangisidir?",
+      opts: ["Yalnız oral antibiyotik", "Hemen parenteral antibiyotik ve bol irrigasyon ile debridman", "Antibiyotiği ameliyat sonrasına bırakmak", "Yalnız steril pansuman", "Yalnız tetanoz aşısı"], ans: 1,
+      exp: "Açık kırıkta başlıca komplikasyon osteomiyelittir. Parenteral antibiyotik hemen başlanır; ancak tek başına yetersizdir, kontaminasyonu azaltmak için bol irrigasyon ve yeterli debridman gerekir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex2", card: "ekstremite", stem: "Tarlada traktör kazasıyla oluşan, toprak bulaşı olan açık kırıkta temel antibiyotiğe hangisinin eklenmesi düşünülür?",
+      opts: ["Klindamisin tek başına", "Penisilin ya da metronidazol", "Florokinolon", "Azitromisin", "Antifungal"], ans: 1,
+      exp: "Birinci kuşak sefalosporin temeldir; tip 2'de aminoglikozit eklenir. Toprakla kontamine yaralarda anaerop ve klostridyum için penisilin ya da metronidazol, MRSA şüphesinde vankomisin düşünülür.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex3", card: "ekstremite", stem: "Düşme sonrası bilek ağrısı olan hastada anatomik enfiye çukurunda hassasiyet var, grafiler normal. Doğru yaklaşım hangisidir?",
+      opts: ["Kırık yok, bandajla taburcu", "Skafoid kırığı varsayılarak immobilizasyon ve 7-10 gün sonra yeniden değerlendirme ya da ileri görüntüleme", "Hemen cerrahi", "Steroid enjeksiyonu", "Yalnız NSAİİ"], ans: 1,
+      exp: "Skafoid kırığı ilk gün hiçbir yöntemle görünmeyebilir; kemik rezorpsiyonu sonrası 7-10. günde belirginleşir. Proksimal parçada avasküler nekroz riski nedeniyle şüphede immobilize edilir; BT-MR erken tanı sağlayabilir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex4", card: "ekstremite", stem: "Lateral bilek grafisinde lunatum radiusla eklemleşiyor, kapitatum lunatumun dorsaline kaymış. Tanı hangisidir?",
+      opts: ["Lunat çıkık", "Perilunat çıkık", "Skafolunat ayrışma", "Smith kırığı", "Normal varyant"], ans: 1,
+      exp: "Normalde radius, lunatum ve kapitatum aynı eksendedir. Kapitatumun lunatumun dorsaline yer değiştirmesi perilunat çıkıktır; lunatumun volare itilip dönmesi (dökülmüş çay fincanı) lunat çıkıktır. İkisi de acil konsültasyon ister.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex5", card: "ekstremite", stem: "Lateral bilek grafisinde 'dökülmüş çay fincanı' görünümü neyi gösterir?",
+      opts: ["Colles kırığı", "Lunat çıkık", "Hamatum kancası kırığı", "Skafoid bel kırığı", "Distal radioulnar eklem çıkığı"], ans: 1,
+      exp: "Lunat çıkıkta lunatum radiustan avuç içine itilir ve dönerek çay fincanı görünümü verir; PA grafide lunatum üçgen şeklinde görünür.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex6", card: "ekstremite", stem: "Açık el üzerine düşen yaşlı kadında çatal sırtı deformitesi ve avuç içinde uyuşma var. Bu kırığın en sık komplikasyonu hangisidir?",
+      opts: ["Ulnar sinir felci", "Karpal tünel sendromu", "Avasküler nekroz", "Kompartman sendromu", "Yağ embolisi"], ans: 1,
+      exp: "Colles kırığı dorsal açılanmalı distal radius kırığıdır; median sinir basısıyla palmar parestezi olur ve en sık komplikasyon karpal tünel sendromudur.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex7", card: "ekstremite", stem: "Distal radiusun volar açılanmalı kırığının Colles kırığından yönetim farkı nedir?",
+      opts: ["Hiç tedavi gerekmez", "Daha yüksek instabilite nedeniyle acil ortopedi izlemi gerekir", "Her zaman açık kırıktır", "Median sinir hiç etkilenmez", "Çocuklarda görülmez"], ans: 1,
+      exp: "Smith (ters Colles) kırığında tedavi ve komplikasyonlar benzer, ancak instabilite sıklığı yüksek olduğu için acil ortopedik izlem gerekir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex8", card: "ekstremite", stem: "Futbol maçında rakibin formasını tutarken yüzük parmağı zorla ekstansiyona gelen oyuncu DIP'i bükemiyor. Tanı ve yaklaşım hangisidir?",
+      opts: ["Mallet parmak; 6-8 hafta atel", "Jersey parmağı (FDP avülsiyonu); cerrahi sevk", "Boutonniere; konservatif", "Kollateral bağ yırtığı; buddy bandaj", "PIP çıkığı; kapalı redüksiyon"], ans: 1,
+      exp: "Aktif fleksiyon sırasında DIP'in zorla hiperekstansiyonu FDP tendonunu koparır (jersey parmağı); DIP fleksiyonu kaybolur ve cerrahi sevk gerekir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex9", card: "ekstremite", stem: "Parmak ucu fleksiyondayken topun çarpmasıyla DIP aktif ekstansiyonu kaybolan hastada grafide kırık yok. Tedavi hangisidir?",
+      opts: ["Acil cerrahi", "DIP'i 6-8 hafta kesintisiz ekstansiyonda tutan atel", "PIP'i fleksiyonda atel", "Yalnız buz", "3 gün atel"], ans: 1,
+      exp: "Mallet parmak (ekstansör zon 1) izole tendon hasarındaysa DIP ekstansiyonda 6-8 hafta atelle tedavi edilir; tedavi edilmezse kuğu boynu deformitesi gelişebilir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex10", card: "ekstremite", stem: "Kavgadan sonra gelen hastada üçüncü MCP ekleminin dorsalinde küçük kesi var. Yaklaşım hangisidir?",
+      opts: ["Basit dikiş ve taburcu", "İnsan ısırığı kabul edilip geniş spektrumlu antibiyotik, tetanoz profilaksisi ve eklem-tendon değerlendirmesi", "Yalnız pansuman", "Primer kapatma ve antibiyotiksiz izlem", "Yalnız topikal antibiyotik"], ans: 1,
+      exp: "Ekstansör zon 5 (MCP üstü) açık yaralanmalar aksi kanıtlanana kadar insan ısırığıdır; geniş spektrumlu antibiyotik ve tetanoz gerekir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex11", card: "ekstremite", stem: "Elde cam kesisi olan hastada parmak hareketleri tam, ancak dirence karşı fleksiyonda ağrı var. Bu bulgunun yorumu hangisidir?",
+      opts: ["Tendon sağlam, taburcu", "Kısmi tendon kesisi olabilir; tendonun büyük kısmı kesikken bile hareket korunabilir", "Yalnız cilt yaralanması", "Sinir hasarı", "Yalnız kas kontüzyonu"], ans: 1,
+      exp: "Tendonun %90'ı kesik olduğunda bile dirençsiz hareket korunabilir; güç yeterli görünse de direnç testinde ağrı kısmi laserasyonu düşündürür.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex12", card: "ekstremite", stem: "7 yaşında çocuk gergin kol üzerine düştü; dirsekte belirgin şişlik ve olekranon çıkıntısı var, radyal nabız zayıf. En olası tanı ve en ağır komplikasyon hangisidir?",
+      opts: ["Radius başı kırığı; travmatik artrit", "Ekstansiyon tipi suprakondiller kırık; önkol kompartman sendromu (Volkmann kontraktürü)", "Monteggia; ulnar sinir felci", "Olekranon kırığı; kaynamama", "Pulled elbow; tekrarlama"], ans: 1,
+      exp: "Suprakondiller kırık 5-10 yaşta en sık dirsek kırığıdır ve çoğu ekstansiyon tipidir. Brakiyal arter ve ön interosseöz sinir risk altındadır; en ciddi komplikasyon önkol kompartman sendromudur.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex13", card: "ekstremite", stem: "Suprakondiller humerus kırığında 'OK' işareti yapamayan çocukta hangi sinir yaralanmıştır?",
+      opts: ["Ulnar sinir", "Ön interosseöz sinir", "Aksiller sinir", "Muskulokutanöz sinir", "Radyal sinirin yüzeyel dalı"], ans: 1,
+      exp: "Suprakondiller kırıklarda ön interosseöz sinir yaralanması çok sıktır; başparmak IP ve işaret parmağı DIP fleksiyonu bozulduğu için OK işareti yapılamaz.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex14", card: "ekstremite", stem: "Dirsek travması sonrası lateral grafide kırık hattı görülmüyor, ancak arka yağ yastıkçığı belirgin. Yorum hangisidir?",
+      opts: ["Normal bulgudur", "Eklem efüzyonunu gösterir; gizli kırık (erişkinde çoğunlukla radius başı) düşünülür", "Yalnız bursit", "Yumuşak doku ödemi, önemsiz", "Yalnız çocuklarda anlamlı"], ans: 1,
+      exp: "Geniş ön ya da herhangi bir arka yağ yastıkçığı her zaman anormaldir ve efüzyonu gösterir. Erişkinde en sık dirsek kırığı radius başı kırığıdır.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex15", card: "ekstremite", stem: "Önkol grafisinde ulna proksimal üçte bir kırığı görülen hastada mutlaka değerlendirilmesi gereken eşlik eden yaralanma hangisidir?",
+      opts: ["Distal radioulnar eklem çıkığı", "Radius başı çıkığı", "Skafoid kırığı", "Humerus şaft kırığı", "Lunat çıkık"], ans: 1,
+      exp: "Monteggia kırıklı çıkığı ulna proksimal üçte bir kırığı ile radius başı çıkığıdır. Radius distal üçte bir kırığı ile distal radioulnar çıkık ise Galeazzi'dir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex16", card: "ekstremite", stem: "Uzanmış el üzerine düşme sonrası dirsek çıkığı, radius başı kırığı ve koronoid kırığı birlikte saptanıyor. Bu tablonun adı ve önemi hangisidir?",
+      opts: ["Galeazzi; konservatif", "Terrible triad; çıkığın tedavisini belirgin zorlaştırır", "Monteggia; çocukta sık", "Nursemaid dirseği; basit redüksiyon", "Essex-Lopresti; önemsiz"], ans: 1,
+      exp: "Terrible triad dirsek çıkığına radius başı ve koronoid kırığının eşlik etmesidir; tedaviyi büyük ölçüde zorlaştırır. Dirsek çıkıklarının %90'ı posterolateraldir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex17", card: "ekstremite", stem: "Diz çıkığı redükte edilen hastada distal nabızlar palpe ediliyor. Sonraki doğru adım hangisidir?",
+      opts: ["Nabız var, damar değerlendirmesi gerekmez", "Mekanizma damar yaralanmasını düşündürdüğü için arteriyografi ya da damar görüntülemesi", "Yalnız elastik bandaj", "Hemen yük verdirmek", "Yalnız 1 hafta sonra kontrol"], ans: 1,
+      exp: "Nabızlar olsa da mekanizma damar yaralanmasını düşündürüyorsa (tibiofemoral çıkık gibi) arteriyografi yapılır; damar hasarı redüksiyondan sonra bile geç ortaya çıkabilir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex18", card: "ekstremite", stem: "Omuz travması sonrası yutma güçlüğü tarifleyen hastada akla gelmesi gereken ve en iyi hangi yöntemle gösterilen yaralanma hangisidir?",
+      opts: ["Akromiyoklaviküler ayrışma; direkt grafi", "Arka sternoklaviküler çıkık; BT", "Ön omuz çıkığı; ultrason", "Klavikula orta üçte bir kırığı; grafi", "Skapula kırığı; grafi"], ans: 1,
+      exp: "Arka sternoklaviküler çıkık mediasten yapılarına bası yapar; disfaji ile omuz travması birlikteliği uyarıcıdır ve yaralanma güvenilir şekilde BT ile gösterilir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex19", card: "ekstremite", stem: "Uzun kemik kırığı olan hastada aşağıdakilerden hangisi doğrudur?",
+      opts: ["Yalnız kırık bölgesi görüntülenir", "Kırık kemiğin proksimal ve distal eklemleri de görüntülemeye dahil edilir", "Nörovasküler muayene redüksiyondan sonra yapılır", "Çocukta karşı taraf grafisi hiçbir zaman gerekmez", "Açılanma tarif edilmez"], ans: 1,
+      exp: "Uzun kemik kırıklarına proksimal ve distal eklem yaralanmaları eşlik edebileceğinden her iki eklem de görüntülenir; nörolojik defisit manipülasyondan önce belgelenir.", ref: "Ekstremite travmaları sunumu" },
+    { id: "ex20", card: "ekstremite", stem: "Kesici aletle yaralanmada sinir sürekliliği tamamen kopmuşsa bu yaralanmanın sınıfı ve tedavisi hangisidir?",
+      opts: ["Nöropraksi; kendiliğinden düzelir", "Aksonotmezis; izlem", "Nörotmezis; cerrahi onarım", "Nöropraksi; steroid", "Aksonotmezis; atel"], ans: 2,
+      exp: "Nöropraksi basit kontüzyon, aksonotmezis ciddi ezilme hasarı, nörotmezis kopmuş sinirdir ve cerrahi onarım gerektirir. Parmak sinirlerinde duyu iki nokta ayrımıyla değerlendirilir.", ref: "Ekstremite travmaları sunumu" }
+  ]
+});
+
+  // 47-cocuk-resus.js
+T({
+  sources: {
+    CRESUS: { name: "Acil tıp ders sunumu: çocuk resüsitasyonu", file: "ÇOCUK RES.pptx", ref: "Klinik ders sunumu (asistan klasörü); AHA 2020 önerilerine dayanır", year: 2025 }
+  },
+  card: {
+    id: "cocuk-resus",
+    title: "Çocuk resüsitasyonu",
+    cat: "resus",
+    src: "CRESUS",
+    checked: "22 Aralık 2026",
+    tags: "pediatrik arrest çocuk kpr infant iki başparmak 15:2 yabancı cisim heimlich sırta vurma broselow ağırlık tahmini intraosseöz epinefrin amiodaron atropin bikarbonat kalsiyum defibrilasyon 2 j/kg 4 j/kg kardiyoversiyon 0.5 j/kg svt ped boyutu oed pacing",
+    lead: "Çocukta arrest çoğunlukla solunum yetmezliği ve şokun sonucudur: önce havayolu, oksijen ve ventilasyon. Kalp hızı 60'ın altında ve perfüzyon kötüyse kompresyon ve epinefrin. Defibrilasyon 2 J/kg, sonra 4 J/kg; kardiyoversiyon 0,5 J/kg senkronize.",
+    sections: [
+      { h: "Genel", items: [
+        "Yenidoğan doğum-1 ay, infant 1 ay-1 yaş, çocuk 1 yaş-ergenlik başlangıcı; ergenlik sonrası erişkin gibi.",
+        "Hipoksemi, hiperkapni ve asidoz bradikardi, hipotansiyon ve ikincil arreste yol açar. İnfantlarda, tanıksız arrestte ve başlangıç asistolide sağkalım kötü.",
+        "Asıl hedef yaklaşan solunum yetmezliğini ve şoku tanıyıp arresti önlemek. Ağırlık tahmini ve doz hesabında zaman kaybedilmez.",
+        "AHA C-A-B sırasını önerir; Avrupa kılavuzu A-B-C sırasını, nabız yoksa kompresyonla başlamayı önerir."
+      ]},
+      { h: "Yabancı cisim", items: [
+        "Öksürebilen ve ses çıkarabilen çocuk kendi öksürüğüyle temizlemeye bırakılır.",
+        "1 yaş altı: beşer sırta vurma ve göğse bası dönüşümlü; Heimlich önerilmez. Daha büyük çocukta Heimlich.",
+        "Bilinç kaybolursa hemen kompresyon; 30 basıdan sonra ağza bakılır, görünen cisim alınır, iki soluk verilir. Körlemesine parmakla temizleme yapılmaz.",
+        "Acil serviste laringoskopi ve Magill forsepsi denenebilir; ekipman hazırlanana kadar temel yaşam desteği sürer."
+      ]},
+      { h: "Solunum ve dolaşım", items: [
+        "Balon-valf-maske: infant ve çocukta en az 450 mL, büyük çocuk ve ergende en az 1000 mL. Göğsü kaldıran en küçük hacim, her soluk yaklaşık 1 saniyede; hiperventilasyondan kaçın (pnömotoraks basınçtan çok hacimle oluşur).",
+        "KPR'de %100 oksijen; dolaşım dönünce SpO2 en az %94 olacak şekilde azalt, normokapni hedefle. End-tidal CO2 kompresyon kalitesini ve aşırı ventilasyonu izler.",
+        "Nabız yoksa ya da kalp hızı 60 ve altında ve perfüzyon kötüyse kompresyon; sert zemin, sternumun alt yarısı.",
+        "İnfantta iki kurtarıcıyla iki başparmak tekniği. Kompresyon dakikada en az 100; tek kurtarıcı 30:2, iki kurtarıcı 15:2. İleri havayolunda senkronizasyon gerekmez."
+      ]},
+      { h: "Damar yolu, sıvı, ağırlık", items: [
+        "Havayolu ve ventilasyon damar yolundan önce gelir; çoğu çocuk havayolu yönetimine yanıt verir.",
+        "İntraosseöz yol hızlı ve güvenlidir; endotrakeal yola göre IV/IO tercih edilir. Endotrakeal dozlar IV dozun 2-3 katı önerilir.",
+        "Hipovolemik hipotansiyonda 20 mL/kg bolus 20 dakikadan kısa sürede; pediatrik mikro set ile toplam hacim izlenir.",
+        "Görsel tahmine güvenilmez, bir yöntem kullanılır. Boya dayalı bant bazı çocuklarda yanılır; ebeveyn tahmini obez çocukların yarısından fazlasında ağırlığı düşük tahmin edebilir."
+      ]},
+      { h: "İlaçlar", items: [
+        "Epinefrin: asistoli, NEA ve VF'de; ikinci doz da standart doz. Yüksek doz sağkalımı artırmaz; katekolamine dirençli durumlarda (anafilaksi, beta/alfa bloker zehirlenmesi, ağır sepsis) yararlı olabilir. Vazopressör gereksiniminde dopamin yerine epinefrin (arrestte noradrenalin depoları boşalmış olabilir).",
+        "Amiodaron: şoka dirençli VF/nabızsız VT; 5 mg/kg, günlük en fazla 15 mg/kg. Lidokain alternatif. Uzun QT olasılığında amiodarondan kaçın.",
+        "Atropin: vagal kaynaklı ya da birinci derece blokla ilişkili semptomatik bradikardi; 0,02 mg/kg, tek doz çocukta en fazla 0,5 mg, ergende 1 mg. Oksijen ve ventilasyondan sonra ilk seçenek epinefrindir. Entübasyon premedikasyonunda 0,1 mg alt sınır artık önerilmez.",
+        "Sodyum bikarbonat: rutin değil; sodyum kanal blokeri (TSA, prokainamid, flekainid) zehirlenmesinde temel. 1 mEq/kg, yeterli ventilasyon sağlandıktan sonra; yenidoğanda steril suyla 1:1 seyreltilir.",
+        "Kalsiyum: rutin değil; belgelenmiş hiperkalemi, hipokalsemi, hipermagnezemi, kalsiyum kanal blokeri zehirlenmesi. Glukonat 60-100 mg/kg ya da klorür 20 mg/kg; ekstravazasyonda glukonat daha az zararlı."
+      ]},
+      { h: "Ritimler ve elektrik", items: [
+        "Pediatrik arrestte en sık ritim bradikardidir; VF alışılmadık. Ritim bozuklukları çoğunlukla hipoksiye ikincildir.",
+        "Bebekte >220/dk, çocukta >180/dk büyük olasılıkla SVT; küçük bebekte 200-220/dk sinüs taşikardisi görülebilir.",
+        "Defibrilasyon 2 J/kg, sonra 4 J/kg; dirençli VF'de 10 J/kg ya da erişkin dozuna kadar. Şok sonrası ritme bakmadan 2 dakika KPR; şarj sırasında kompresyon durmaz.",
+        "Kardiyoversiyon senkronize 0,5 J/kg, başarısızsa iki katı.",
+        "Ped: <10 kg bebekte 4,5 cm, çocukta 8 cm; büyük ped bebekte ön-arka konumda kullanılabilir. Sternum sağı 2. aralık ve sol orta klavikula hattında ksifoid hizası.",
+        "OED 8 yaş üstü ve 25 kg üzerinde erişkin gibi; 8 yaş altında pediatrik doz azaltıcı ideal, yoksa standart OED.",
+        "Transkütan pacing doğuştan kalp hastalığı ya da intrinsik blokta; hipoksik ya da iskemik bradikardide endike değildir. Yakalayana kadar en yüksek çıkış, sonra en düşük etkili düzeye, hız yaşa göre normalin biraz üstünde."
+      ]},
+      { h: "Sonlandırma ve aile", items: [
+        "20 dakikayı aşan arrest kötü sonuçla ilişkilidir, ancak kesin bir sonlandırma süresi yoktur.",
+        "Hipotermide elektriksel aktivite varsa kor ısısı 30 °C'ye ulaşana kadar resüsitasyon sürer.",
+        "Resüsitasyonda ailenin bulunması AHA 2020'de sınıf 1 öneridir; bir sosyal hizmet uzmanı, din görevlisi ya da hemşire aileye eşlik edebilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "cr1", card: "cocuk-resus", stem: "8 aylık bebek ebeveyni tarafından yüzü morarmış, ses çıkaramıyor halde getiriliyor; bilinci açık. İlk müdahale hangisidir?",
+      opts: ["Heimlich manevrası", "Beşer kez sırta vurma ve göğse bası dönüşümlü", "Parmakla körlemesine ağız temizliği", "Hemen iki kurtarıcı soluk", "Öksürmesini beklemek"], ans: 1,
+      exp: "1 yaş altında Heimlich önerilmez; bebek baş aşağı yüzüstüyken interskapular bölgeye 5 vuruş, sonra sırtüstü 5 göğüs basısı dönüşümlü uygulanır. Körlemesine parmak süpürmesi cismi daha derine itebilir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr2", card: "cocuk-resus", stem: "Yabancı cisim aspirasyonu olan 4 yaşındaki çocuğun bilinci kayboldu. Sonraki adım hangisidir?",
+      opts: ["Heimlich'e devam", "Hemen göğüs kompresyonu; 30 basıdan sonra ağza bakıp görünen cismi almak ve iki soluk vermek", "Körlemesine parmak süpürmesi", "Yalnız sırta vurma", "Nabız gelene kadar yalnız ventilasyon"], ans: 1,
+      exp: "Bilinç kaybolursa hemen kompresyona başlanır; kompresyonlar tıkanıklığı da giderebilir. Her döngüden sonra solutmadan önce ağza bakılır, yalnız görünen cisim çıkarılır.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr3", card: "cocuk-resus", stem: "Solunum yetmezliği olan 6 aylık bebekte oksijen ve etkin ventilasyona rağmen kalp hızı 52/dk, perfüzyon kötü. Doğru yaklaşım hangisidir?",
+      opts: ["Atropin ve izlem", "Göğüs kompresyonu başlamak ve epinefrin vermek", "Hemen transkütan pacing", "Yalnız sıvı bolusu", "Adenozin"], ans: 1,
+      exp: "Kalp hızı 60'ın altında ve perfüzyon kötüyse kompresyon başlanır ve epinefrin verilir. Hipoksik bradikardide pacing endike değildir; atropin vagal nedenli bradikardi içindir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr4", card: "cocuk-resus", stem: "Hastanede iki sağlık çalışanının 5 aylık bebeğe KPR uygulamasında doğru teknik ve oran hangisidir?",
+      opts: ["İki parmak, 30:2", "İki başparmakla göğsü çevreleyerek, 15:2", "Tek el topuğu, 30:2", "İki el, 15:2", "Yalnız ventilasyon"], ans: 1,
+      exp: "İnfantta iki kurtarıcıyla iki başparmak tekniği ve 15:2 oranı kullanılır; sternum başparmaklarla bastırılır, göğüs elle sıkıştırılmaz. İleri havayolu varsa senkronizasyon gerekmez.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr5", card: "cocuk-resus", stem: "Pediatrik arrestte VF saptandı, ilk şok verildi. Sonraki doğru adım ve ikinci şok enerjisi hangisidir?",
+      opts: ["Hemen nabız kontrolü; ikinci şok 2 J/kg", "Ritme bakmadan 2 dakika KPR; ritim şoklanabilirse 4 J/kg", "Üç ardışık şok; 2-4-6 J/kg", "Amiodaron sonra 1 J/kg", "Senkronize 0,5 J/kg"], ans: 1,
+      exp: "İlk şok 2 J/kg; ardından ritme bakılmaksızın 2 dakika kesintisiz KPR. Şoklanabilir ritim sürerse 4 J/kg ve sonraki şoklarda bu düzey; dirençli VF'de 10 J/kg ya da erişkin dozuna kadar çıkılabilir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr6", card: "cocuk-resus", stem: "Taşikardisi 260/dk olan, letarjik ve soluk 3 aylık bebekte damar yolu yok. Yapılacak elektriksel tedavi ve başlangıç enerjisi hangisidir?",
+      opts: ["Asenkron defibrilasyon 2 J/kg", "Senkronize kardiyoversiyon 0,5 J/kg; başarısızsa iki katı", "Senkronize kardiyoversiyon 4 J/kg", "Transkütan pacing", "Asenkron 10 J/kg"], ans: 1,
+      exp: "Bebekte >220/dk büyük olasılıkla SVT'dir; kötü perfüzyonda senkronize kardiyoversiyon 0,5 J/kg ile başlanır, başarısızsa enerji iki katına çıkarılır. Senkronize mod yoksa senkronize olmayan mod kullanılır.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr7", card: "cocuk-resus", stem: "Sinüs taşikardisini SVT'den ayırmada hangi eşikler SVT lehinedir?",
+      opts: ["Bebekte >160, çocukta >140", "Bebekte >220, çocukta >180", "Bebekte >180, çocukta >150", "Her yaşta >200", "Bebekte >250, çocukta >220"], ans: 1,
+      exp: "Küçük bebeklerde 200-220/dk'ya varan kompanse sinüs taşikardisi görülebilir; bebekte >220/dk ya da çocukta >180/dk hız büyük olasılıkla SVT'dir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr8", card: "cocuk-resus", stem: "Pediatrik arrestte ikinci epinefrin dozu için hangisi doğrudur?",
+      opts: ["İkinci doz 10 kat (yüksek doz) verilir", "İlk doz etkisizse sonraki doz da standart dozdur; yüksek doz sağkalımı artırmaz", "İkinci doz verilmez, vazopressine geçilir", "Dopamin infüzyonuna geçilir", "Yalnız endotrakeal verilir"], ans: 1,
+      exp: "Yüksek doz epinefrin sağkalımı artırmaz; sonraki dozlar standart dozdadır. Yüksek doz yalnız katekolamine dirençli durumlarda yararlı olabilir; kafa içi basınç artışı ve miyokard hasarı gibi yan etkileri vardır.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr9", card: "cocuk-resus", stem: "Resüsitasyon sonrası vazopressör gereken çocukta neden dopamin yerine epinefrin tercih edilir?",
+      opts: ["Dopamin daha pahalıdır", "Dopamin etkisi için endojen noradrenalin salınımı gerekir ve arrest sonrası depolar boşalmış olabilir", "Epinefrin taşikardi yapmaz", "Dopamin IO verilemez", "Epinefrin böbrek dostudur"], ans: 1,
+      exp: "Dopamin endojen noradrenalin salınımına bağımlıdır; kardiyak arrest geçiren çocukta noradrenalin depoları düşük olabilir. Epinefrin yerine vazopressini destekleyen kanıt yoktur.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr10", card: "cocuk-resus", stem: "Şoka dirençli VF'de 20 kg çocuğa amiodaron dozu ve dikkat edilmesi gereken durum hangisidir?",
+      opts: ["1 mg/kg; hipotermi", "5 mg/kg; uzun QT olasılığında kaçınılır", "10 mg/kg; astım", "15 mg/kg tek doz; hipokalemi", "0,5 mg/kg; hiperkalemi"], ans: 1,
+      exp: "Amiodaron 5 mg/kg, günde en fazla 15 mg/kg. QT'yi uzattığı için uzun QT olasılığında (primer ritim bozukluğu, ilaç ya da doz aşımı) kaçınılır; lidokain alternatiftir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr11", card: "cocuk-resus", stem: "Semptomatik vagal bradikardisi olan 30 kg çocukta atropin dozu ve tek doz üst sınırı hangisidir?",
+      opts: ["0,01 mg/kg; 1 mg", "0,02 mg/kg; çocukta tek doz en fazla 0,5 mg", "0,1 mg/kg; 2 mg", "0,02 mg/kg; alt sınır 0,1 mg ve üst sınır yok", "0,05 mg/kg; 3 mg"], ans: 1,
+      exp: "Atropin 0,02 mg/kg; tek doz çocukta en fazla 0,5 mg, ergende 1 mg; bir kez tekrarlanabilir (toplam çocukta 1 mg, ergende 2 mg). 0,6 mg hesaplanan dozda 0,5 mg verilir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr12", card: "cocuk-resus", stem: "Pediatrik acil entübasyon premedikasyonunda atropin için hangisi doğrudur?",
+      opts: ["0,1 mg alt sınır zorunludur", "Entübasyon premedikasyonunda 0,1 mg alt sınır artık önerilmez", "Her çocuğa rutin verilir", "Yalnız endotrakeal verilir", "Yüksek doz tercih edilir"], ans: 1,
+      exp: "Acil entübasyon premedikasyonunda 0,1 mg minimum atropin dozu artık önerilmemektedir; semptomatik bradikardi tedavisinde atropin kullanımı sürer.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr13", card: "cocuk-resus", stem: "Trisiklik antidepresan alımına bağlı geniş QRS'li taşikardi ve hipotansiyonu olan çocukta hangi ilaç temel tedavidir ve ne zaman verilir?",
+      opts: ["Kalsiyum klorür, hemen", "Sodyum bikarbonat 1 mEq/kg, yeterli ventilasyon sağlandıktan sonra", "Amiodaron", "Adenozin", "Atropin"], ans: 1,
+      exp: "Sodyum bikarbonat sodyum kanal blokeri zehirlenmesinde temel tedavidir. Arrestte rutin kullanılmaz; ventilasyon yetersizken verilirse oluşan CO2 hücre içi asidozu kötüleştirir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr14", card: "cocuk-resus", stem: "Uzamış pediatrik resüsitasyonda sodyum bikarbonatın olumsuz etkilerinden biri DEĞİLDİR?",
+      opts: ["Sistemik vasküler direnci ve koroner perfüzyon basıncını düşürmesi", "Oksijen-hemoglobin eğrisini kaydırıp doku oksijen salınımını azaltması", "Hipernatremi ve hiperosmolalite", "Birlikte verilen katekolaminleri inaktive etmesi", "Hücre içi asidozu düzeltip miyokard kasılmasını kesin artırması"], ans: 4,
+      exp: "Bikarbonat hücre zarından hızla geçen CO2 üreterek hücre içi asidozu paradoksal olarak kötüleştirebilir. Diğer seçenekler bilinen olumsuz etkilerdir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr15", card: "cocuk-resus", stem: "Arrestteki çocukta kalsiyum verilmesi hangi durumda endikedir?",
+      opts: ["Her asistolide rutin", "Belgelenmiş hiperkalemi, hipokalsemi, hipermagnezemi ya da kalsiyum kanal blokeri doz aşımı", "VF'de ilk ilaç olarak", "Tüm bradikardilerde", "Bikarbonattan önce rutin"], ans: 1,
+      exp: "Kalsiyumun rutin kullanımı kanıt eksikliği ve olası zararlar nedeniyle önerilmez. Bu endikasyonlarda glukonat 60-100 mg/kg ya da klorür 20 mg/kg verilir; iyonize kalsiyum yol gösterir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr16", card: "cocuk-resus", stem: "Arrestteki çocukta damar yolu açılamadı. İlaç uygulaması için tercih sırası hangisidir?",
+      opts: ["Endotrakeal yol IO'dan önce gelir", "İntraosseöz yol tercih edilir; endotrakeal yol IV/IO'dan sonra gelir", "Santral ven kateteri ilk seçenek", "İntramüsküler epinefrin", "Damar yolu açılana kadar ilaç verilmez"], ans: 1,
+      exp: "IO yol hızlı ve güvenlidir; IV/IO endotrakeal yola tercih edilir. Endotrakeal verilecek ilaçlar için IV dozun 2-3 katı önerilir. Havayolu ve ventilasyon damar yolundan önce gelir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr17", card: "cocuk-resus", stem: "6 kg bebekte defibrilasyon pedi seçimi ve yerleşimi için hangisi doğrudur?",
+      opts: ["Erişkin pedi ön-yan konumda üst üste binerek", "4,5 cm ped; büyük ped kullanılacaksa ön-arka konum", "Alkollü pedler tercih edilir", "Tek ped yeterlidir", "Ped göğsün yarısına temas etse yeter"], ans: 1,
+      exp: "10 kg altı bebekte 4,5 cm, çocukta 8 cm ped; büyük pedler bebekte ön-arka konumda kullanılabilir. Ped tüm yüzeyiyle temas etmeli; alkollü pedler yanık yapabilir.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr18", card: "cocuk-resus", stem: "Okulda ani kollaps geçiren 6 yaşındaki çocuk için yalnız standart erişkin OED var. Doğru yaklaşım hangisidir?",
+      opts: ["OED kullanılmaz, yalnız KPR", "Pediatrik doz azaltıcı yoksa standart OED kullanılır", "OED yalnız 12 yaş üstünde", "Önce 10 dakika KPR sonra OED", "Pedler tek tarafa konur"], ans: 1,
+      exp: "8 yaş altında pediatrik doz azaltıcılı OED idealdir; yoksa standart OED kullanılır. 8 yaş ve 25 kg üzerinde OED erişkin gibi en kısa sürede uygulanır.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr19", card: "cocuk-resus", stem: "Boğulma sonrası hipoksik bradikardi ve kötü perfüzyonu olan çocukta transkütan pacing hakkında hangisi doğrudur?",
+      opts: ["İlk tedavi pacingdir", "Hipoksik veya iskemik bradikardide pacing endike değildir; oksijen, ventilasyon, kompresyon ve epinefrin önce gelir", "Pacing hızı yaşa göre normalin altında ayarlanır", "En düşük enerjiyle başlanır", "Atropin verilmeden pacing yapılamaz"], ans: 1,
+      exp: "Pacing intrinsik blok ya da doğuştan kalp hastalığına bağlı bradikardide yararlıdır; hipoksik, iskemik ya da solunum yetmezliğine bağlı bradikardide endike değildir. Pacingde yakalayana kadar en yüksek çıkış kullanılır, hız normalin biraz üstüne ayarlanır.", ref: "Çocuk resüsitasyonu sunumu" },
+    { id: "cr20", card: "cocuk-resus", stem: "Buzlu suya düşen ve kor ısısı 26 °C olan arrestteki çocukta monitörde elektriksel aktivite var. Resüsitasyon süresiyle ilgili hangisi doğrudur?",
+      opts: ["20 dakikada sonlandırılır", "Kor ısısı 30 °C'ye ulaşana kadar resüsitasyon sürdürülür", "Isıtma yapılmaz", "Aile odadan çıkarılmalıdır", "Hemen sonlandırılır"], ans: 1,
+      exp: "20 dakikayı aşan arrest genelde kötü sonuçlu olsa da kesin sonlandırma süresi yoktur. Hipotermi arrest nedeni olarak düşünülüyor ve elektriksel aktivite varsa 30 °C kor ısısına ulaşılana kadar devam edilir. Ailenin bulunması sınıf 1 öneridir.", ref: "Çocuk resüsitasyonu sunumu" }
+  ]
+});
 })();
