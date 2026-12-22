@@ -1477,4 +1477,354 @@ T({
       exp: "Hipotermik kalp ilaçlara daha az yanıt verir ve epinefrin birikebilir; çekirdek ısı ≥30°C olana kadar ertelenmesi düşünülebilir.", ref: "AHA 2025 Part 10, hipotermi" }
   ]
 });
+
+  // 13-dalblok.js
+T({
+  sources: {
+    DALB: { name: "RBBB ve LBBB EKG ölçütleri: acil servis hekimleri için özet", file: "rbbb_lbbb_ekg_kriterleri.docx", ref: "Dal blokları ve Sgarbossa/Smith ölçütleri eğitim özeti", year: 2026 }
+  },
+  card: {
+    id: "dalblok",
+    title: "Dal blokları ve dal bloğunda MI",
+    cat: "kardiyo",
+    src: "DALB",
+    checked: "22 Aralık 2026",
+    tags: "ekg dal bloğu rbbb lbbb sağ dal sol dal sgarbossa smith konkordan diskordan bifasiküler lafb lpfb geniş qrs tavşan kulağı marrow",
+    lead: "V1'e bak: M şekli sağ dal, derin S veya QS sol dal. Sağ dalda MI'ı normal ölçütlerle ararsın; sol dalda konkordan değişiklik ve Smith oranı gerekir.",
+    sections: [
+      { h: "Temel", items: [
+        "Tam blok QRS ≥120 ms, inkomplet 100-119 ms.",
+        "Bloklu dalın ventrikülü hücreden hücreye yavaş iletimle geç uyarılır; QRS genişler ve biçim değişir."
+      ]},
+      { h: "Sağ dal bloğu", items: [
+        "V1-V2'de rSR' (M şekli, 'tavşan kulağı'); I, aVL, V6'da geniş çentikli S (W şekli). Akılda tutmak için: MaRRoW.",
+        "V1-V3'te ST çökmesi ve T negatifliği beklenen ikincil değişikliktir.",
+        "MI'ı maskelemez: V1-V3 dışındaki ST değişiklikleri normal ölçütlerle değerlendirilir.",
+        "Yeni sağ dal + göğüs ağrısı: iskemi ve özellikle sağ kalp yükü ile PE düşünülür.",
+        "Sağ dal + sol aks (sol ön fasikül) ya da + sağ aks (sol arka fasikül) = <b>bifasiküler blok</b>: ileri AV blok riski, yakın izlem.",
+        "Geniş QRS'li taşikardide sağ dal görünümünde sol 'kulak' sağdakinden yüksekse VT lehine; klasik rSR' aberrasyon lehine.",
+        "Sağlıklı kişide de görülebilir."
+      ]},
+      { h: "Sol dal bloğu", items: [
+        "I, aVL, V5-V6'da geniş, çentikli tek tepeli R; V1-V2'de derin QS ya da rS.",
+        "I, V5, V6'da septal q kaybolur.",
+        "ST-T <b>diskordandır</b>: V1-V2'de ST yükselmesi, V5-V6/I/aVL'de ST çökmesi beklenir.",
+        "Genellikle yapısal kalp hastalığını gösterir (iskemik, kardiyomiyopati, hipertansif); sıklıkla sol aks eşlik eder.",
+        "Egzersiz stres testi güvenilmez; farmakolojik stres görüntüleme tercih edilir."
+      ]},
+      { h: "Sol dal bloğunda MI: Sgarbossa ve Smith", items: [
+        "<b>Konkordan ST yükselmesi ≥1 mm:</b> 5 puan.",
+        "<b>V1-V3'te konkordan ST çökmesi ≥1 mm:</b> 3 puan.",
+        "<b>Diskordan ST yükselmesi ≥5 mm:</b> 2 puan.",
+        "≥3 puan yüksek özgüllükle akut MI; duyarlılık düşük (yaklaşık %20-36).",
+        "<b>Smith değişikliği:</b> üçüncü ölçüt yerine ST yükselmesi / S derinliği oranı ≤ -0,25 kullanılır; orantısal olduğu için duyarlılık belirgin artar.",
+        "Göğüs ağrısıyla gelen yeni ya da yeniliği bilinmeyen sol dalda konkordan değişiklik varsa STEMI gibi yönetilir."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "db1", card: "dalblok", stem: "Göğüs ağrılı hastada QRS 140 ms; V1'de derin QS, V5-V6'da geniş çentikli R. V5'te 2 mm ST yükselmesi var. Sgarbossa puanı ve yorum hangisidir?",
+      opts: ["2 puan, MI değil", "5 puan, yüksek olasılıkla akut MI", "3 puan, belirsiz", "0 puan, beklenen değişiklik", "Sol dalda değerlendirme yapılamaz"], ans: 1,
+      exp: "V5'te R pozitifken ST'nin de yükselmesi konkordandır; konkordan ST yükselmesi ≥1 mm tek başına 5 puandır ve ≥3 puan yüksek özgüllükle akut MI gösterir.", ref: "Dal blokları özeti, Sgarbossa ölçütleri" },
+    { id: "db2", card: "dalblok", stem: "Sol dal bloğunda V2'de S dalgası 20 mm derin, ST yükselmesi 6 mm. Smith değişikliğine göre yorum hangisidir?",
+      opts: ["Oran -0,30; ≤-0,25 olduğu için orantısız diskordans, MI lehine", "6 mm <5 mm eşiği aşmadığı için normal", "Oran -0,15; normal", "Konkordan değişiklik", "Smith yalnız sağ dalda kullanılır"], ans: 0,
+      exp: "ST yükselmesi/S derinliği = 6/-20 = -0,30; ≤-0,25 olduğu için orantısız diskordan ST yükselmesi vardır. Sabit 5 mm eşiği yerine oran kullanmak duyarlılığı artırır.", ref: "Dal blokları özeti, Smith-modifiye Sgarbossa" },
+    { id: "db3", card: "dalblok", stem: "Sağ dal bloğu olan göğüs ağrılı hastada V1-V3'te ST çökmesi ve T negatifliği, II-III-aVF'de 2 mm ST yükselmesi var. Yorum hangisidir?",
+      opts: ["Tümü dal bloğuna bağlı ikincil değişiklik", "V1-V3 beklenen; inferior ST yükselmesi patolojik, MI olarak değerlendirilir", "Sağ dalda MI tanısı konamaz", "Sgarbossa uygulanmalı", "Yalnız troponin beklenir"], ans: 1,
+      exp: "Sağ dalda ikincil ST-T değişiklikleri V1-V3 ile sınırlıdır; diğer derivasyonlardaki ST yükselmesi patolojiktir ve normal MI ölçütleriyle değerlendirilir.", ref: "Dal blokları özeti, RBBB klinik noktalar" },
+    { id: "db4", card: "dalblok", stem: "EKG'de sağ dal bloğu ve sol aks sapması görülen senkoplu hasta için hangisi doğrudur?",
+      opts: ["İzole sağ dal, önemsiz", "Bifasiküler blok; ileri AV blok riski, yakın izlem", "Sol dal bloğu", "Brugada", "WPW"], ans: 1,
+      exp: "Sağ dal bloğu ile sol ön fasikül bloğu (sol aks) bifasiküler bloktur ve ileri derecede AV blok riski taşır; senkopla birlikte yakın izlem gerekir.", ref: "Dal blokları özeti, bifasiküler blok" },
+    { id: "db5", card: "dalblok", stem: "Sol dal bloğunda hangisi beklenen (normal) bir bulgudur?",
+      opts: ["V5-V6'da ST yükselmesi", "V1-V2'de ST çökmesi", "V1-V2'de diskordan ST yükselmesi", "I ve V6'da septal q dalgası", "V2'de konkordan ST çökmesi"], ans: 2,
+      exp: "Sol dalda ST-T diskordandır: QRS'in negatif olduğu V1-V2'de ST yükselmesi, pozitif olduğu V5-V6'da ST çökmesi beklenir. Septal q kaybolur; V1-V3'te konkordan ST çökmesi Sgarbossa ölçütüdür.", ref: "Dal blokları özeti, LBBB ölçütleri" },
+    { id: "db6", card: "dalblok", stem: "Orijinal Sgarbossa ölçütlerinin en önemli zayıflığı hangisidir?",
+      opts: ["Özgüllüğünün düşük olması", "Duyarlılığının düşük olması (%20-36)", "Sağ dalda kullanılması", "Troponin gerektirmesi", "Yalnız inferior MI'da geçerli olması"], ans: 1,
+      exp: "Toplam ≥3 puan yüksek özgüllük sağlar ama duyarlılık yaklaşık %20-36'dır; Smith değişikliği orantısal diskordans kullanarak duyarlılığı artırır.", ref: "Dal blokları özeti, Sgarbossa" },
+    { id: "db7", card: "dalblok", stem: "V1'de rSR' ve V6'da geniş S olan hastada QRS 110 ms. Tanı hangisidir?",
+      opts: ["Tam sağ dal bloğu", "İnkomplet sağ dal bloğu", "Sol dal bloğu", "Sol ön fasikül bloğu", "Normal varyant değil, VT"], ans: 1,
+      exp: "Sağ dal morfolojisi olup QRS 100-119 ms ise inkomplet, ≥120 ms ise tam blok olarak adlandırılır.", ref: "Dal blokları özeti, temel kavram" },
+    { id: "db8", card: "dalblok", stem: "Geniş QRS'li taşikardide sağ dal görünümü var; V1'de ilk (sol) tepe ikinci tepeden belirgin yüksek. Bu bulgu neyi destekler?",
+      opts: ["Aberran iletimli SVT", "VT", "Sinüs taşikardisi", "Atriyal flutter", "Hiperkalemi"], ans: 1,
+      exp: "Sağ dal morfolojisinde sol kulağın yüksek olması VT lehinedir; klasik rSR' (sağ tepe yüksek) aberran iletimi destekler.", ref: "Dal blokları özeti, geniş kompleks taşikardi" },
+    { id: "db9", card: "dalblok", stem: "Sol dal bloğu olan hastada V2'de 2 mm ST çökmesi görülüyor (QRS negatif). Puanı nedir?",
+      opts: ["0", "2", "3", "5", "Puanlanmaz"], ans: 2,
+      exp: "V1-V3'te ≥1 mm konkordan ST çökmesi 3 puandır ve tek başına ≥3 eşiğini karşılar; arka duvar MI'ını düşündürebilir.", ref: "Dal blokları özeti, Sgarbossa ölçütleri" },
+    { id: "db10", card: "dalblok", stem: "Sol dal bloğu olan hastada iskemi araştırması için hangisi tercih edilir?",
+      opts: ["Egzersiz EKG stres testi", "Farmakolojik stres görüntüleme", "Holter", "Tilt testi", "Yalnız istirahat EKG'si"], ans: 1,
+      exp: "Sol dalda bazal ST-T değişiklikleri olduğundan egzersiz EKG testi güvenilir değildir; farmakolojik stres görüntüleme tercih edilir.", ref: "Dal blokları özeti, LBBB klinik noktalar" },
+    { id: "db11", card: "dalblok", stem: "Hangi ifade sol dal bloğu için yanlıştır?",
+      opts: ["Genellikle yapısal kalp hastalığı düşündürür", "Sol aks sık eşlik eder", "Septal q korunur", "Disenkroni ve düşük EF yapabilir", "Klasik STEMI ölçütleri kullanılamaz"], ans: 2,
+      exp: "Sol dalda septal depolarizasyon ters yönde olduğu için I, V5, V6'daki septal q kaybolur. Sağ dalda ise genellikle korunur.", ref: "Dal blokları özeti, karşılaştırma tablosu" },
+    { id: "db12", card: "dalblok", stem: "Dispne ve göğüs ağrısıyla gelen hastada önceki EKG'de olmayan yeni sağ dal bloğu var. Öncelikli düşünülecek tanılardan biri hangisidir?",
+      opts: ["Pulmoner emboli", "Hipokalsemi", "Perikardit", "Hipotiroidi", "Anksiyete"], ans: 0,
+      exp: "Yeni gelişen sağ dal bloğu ve göğüs ağrısı kardiyak iskemi ve sağ kalp yükü yapan pulmoner emboli açısından şüphe uyandırmalıdır.", ref: "Dal blokları özeti, RBBB klinik noktalar" },
+    { id: "db13", card: "dalblok", stem: "Geniş QRS'de ilk adımda sağ ve sol dalı ayırmak için hangi derivasyona bakılır?",
+      opts: ["aVR", "V1", "III", "aVL", "V4"], ans: 1,
+      exp: "V1 morfolojisi ayırır: M şekli (rSR') sağ dal, derin S veya QS sol dal bloğudur.", ref: "Dal blokları özeti, acil serviste yaklaşım" },
+    { id: "db14", card: "dalblok", stem: "Sol dal bloğunda V4'te QRS negatif, ST 4 mm yükselmiş, S 25 mm. Orijinal Sgarbossa ve Smith değerlendirmesi hangisidir?",
+      opts: ["İkisi de pozitif", "Sgarbossa 0 puan; Smith oranı -0,16, negatif", "Sgarbossa 2 puan; Smith pozitif", "Konkordan, 5 puan", "Değerlendirilemez"], ans: 1,
+      exp: "4 mm diskordan yükselme 5 mm eşiğini aşmaz, Sgarbossa puanı 0'dır. Smith oranı 4/-25 = -0,16 olup -0,25'ten büyüktür; orantılı diskordans, ölçüt karşılanmaz.", ref: "Dal blokları özeti, Smith-modifiye Sgarbossa" },
+    { id: "db15", card: "dalblok", stem: "Sağ dal bloğu ve sağ aks sapması birlikteliği neyi düşündürür?",
+      opts: ["Sağ dal + sol arka fasikül bloğu (bifasiküler)", "Sol dal bloğu", "Normal varyant", "Sol ventrikül hipertrofisi", "Brugada tip 2"], ans: 0,
+      exp: "Sağ dal ile sağ aks sapması, sol arka fasikül bloğu eşlik ettiğini düşündürür ve bifasiküler bloktur; ileri AV blok riski taşır.", ref: "Dal blokları özeti, bifasiküler blok" },
+    { id: "db16", card: "dalblok", stem: "Sağ dal bloğunda V1-V3 için hangi bulgu beklenir?",
+      opts: ["ST yükselmesi", "ST çökmesi ve T negatifliği", "Q dalgası", "Delta dalgası", "Pozitif T ve ST yükselmesi"], ans: 1,
+      exp: "Sağ dalda V1-V3'te ST çökmesi ve T negatifliği ikincil repolarizasyon değişikliğidir, patolojik kabul edilmez.", ref: "Dal blokları özeti, RBBB ölçütleri" },
+    { id: "db17", card: "dalblok", stem: "Sol dal bloğunun izole bulgu olarak anlamı için hangisi doğrudur?",
+      opts: ["Sağlıklı gençte sık ve önemsiz", "Genellikle altta patolojik bir neden düşündürür", "Hiçbir zaman MI ile ilişkili değildir", "Her zaman geçicidir", "Yalnız hiperkalemide görülür"], ans: 1,
+      exp: "Sağ dal sağlıklı kişilerde de görülebilirken sol dal genellikle altta yatan yapısal kalp hastalığını düşündürür.", ref: "Dal blokları özeti, karşılaştırma tablosu" },
+    { id: "db18", card: "dalblok", stem: "Smith değişikliğinin orijinal Sgarbossa'dan farkı hangisidir?",
+      opts: ["Konkordan ölçütleri kaldırır", "Sabit 5 mm diskordan eşiği yerine ST/S oranı ≤-0,25 kullanır", "Yalnız sağ dalda geçerlidir", "Troponin ekler", "Puan eşiğini 5'e çıkarır"], ans: 1,
+      exp: "Smith değişikliği üçüncü ölçütü değiştirir: sabit 5 mm diskordan yükselme yerine ST yükselmesinin önceki S derinliğine oranı ≤-0,25 kullanılır.", ref: "Dal blokları özeti, Smith-modifiye Sgarbossa" },
+    { id: "db19", card: "dalblok", stem: "Bilinen sol dal bloğu olan hastada göğüs ağrısı var; diskordan değişiklikler orantılı, konkordan değişiklik yok. En uygun yaklaşım hangisidir?",
+      opts: ["Otomatik STEMI aktivasyonu", "STEMI ölçütü yok; seri EKG ve troponinle değerlendirme", "Taburcu", "Fibrinolitik", "Egzersiz testi"], ans: 1,
+      exp: "Sol dal bloğu tek başına STEMI eşdeğeri değildir; konkordan değişiklik ya da Smith ölçütü yoksa seri EKG ve biyobelirteçle değerlendirilir.", ref: "Dal blokları özeti, pratik mesaj" },
+    { id: "db20", card: "dalblok", stem: "Sağ dal bloğunda I ve V6'daki tipik bulgu hangisidir?",
+      opts: ["Derin Q", "Geniş, çentikli S dalgası", "Tek tepeli geniş R", "ST yükselmesi", "Negatif P"], ans: 1,
+      exp: "Sağ dalda I, aVL ve V6'da geniş, çentikli S dalgası (W şekli) görülür; tek tepeli geniş R sol dal bulgusudur.", ref: "Dal blokları özeti, RBBB ölçütleri" }
+  ]
+});
+
+  // 14-rsi.js
+T({
+  sources: {
+    RSI: { name: "Acil tıp ders sunumu: trakeal entübasyon ve hızlı ardışık entübasyon", file: "Trakeal Entübasyon.pptx", ref: "Klinik ders sunumu; SCCM 2023 RSI kılavuzu, PREOXI, DEVICE, PREVENT, RSI 2025 çalışmalarıyla", year: 2026 }
+  },
+  cats: [{ id: "havayolu", name: "Havayolu", hint: "RSI, zor havayolu" }],
+  card: {
+    id: "rsi",
+    title: "Hızlı ardışık entübasyon (RSI)",
+    cat: "havayolu",
+    src: "RSI",
+    checked: "22 Aralık 2026",
+    tags: "rsi entübasyon havayolu lemon roman rods smart preoksijenasyon apneik oksijenasyon niv videolaringoskop buji etomidat ketamin propofol roküronyum süksinilkolin sugammadeks kapnografi dope cico krikotirotomi",
+    lead: "Önce resüsite et, sonra entübe et. Kritik hastada preoksijenasyonda NIV, apnede nazik balon-maske, ilk denemede videolaringoskop. Şokta indüksiyonu azalt, paralitiği azaltma.",
+    sections: [
+      { h: "Endikasyon ve tanımlar", items: [
+        "Üç soru: havayolu açık ve korunuyor mu, oksijenasyon-ventilasyon yeterli mi, gidiş kötüleşecek mi?",
+        "Öğürme refleksi güvenilmez; GKS ≤8 tek başına mutlak kural değildir. Sekresyonunu yutabilmek daha değerli bir göstergedir.",
+        "<b>Başarısız havayolu:</b> deneyimli uygulayıcının 3 başarısız denemesi, denemeden sonra SpO2 ≥%90 korunamaması ya da zorunlu tek en iyi denemenin başarısızlığı.",
+        "<b>CICO</b> (entübe edemiyorum, oksijenlendiremiyorum): tek yanıt hemen cerrahi havayolu."
+      ]},
+      { h: "Zor havayolu", items: [
+        "<b>LEMON</b> zor laringoskopi; <b>ROMAN</b> zor balon-maske; <b>RODS</b> zor supraglottik; <b>SMART</b> zor krikotirotomi.",
+        "3-3-2: ağız açıklığı 3, hyoid-mentum 3, tiroid-ağız tabanı 2 parmak.",
+        "<b>Fizyolojik zor havayolu (HOp):</b> hipotansiyon (SKB <90-100 veya şok indeksi ≥0,9), preoksijenasyona rağmen SpO2 <%93, metabolik asidoz. Sağ ventrikül yetmezliği de riskli.",
+        "SMART pozitif olsa da erişkinde CICO'da cerrahi havayolunun mutlak kontrendikasyonu yoktur; küçük çocukta iğne krikotirotomi."
+      ]},
+      { h: "Preoksijenasyon ve optimizasyon", items: [
+        "Geri solumasız maske flush hızında (≥40 L/dk) 3 dakika ya da 8 derin nefes; baş 20-30° yukarı; hedef SpO2 ≥%93-95.",
+        "Hipoksemik veya obez hastada <b>NIV ilk tercih</b>: PREOXI'de hipoksemi %9,1'e %18,5, aspirasyon farkı yok.",
+        "Nazal kanül 15 L/dk ile apneik oksijenasyon laringoskopi boyunca açık kalır.",
+        "Apnede nazik balon-maske (PEEP valfi, düşük hacim, yavaş): PREVENT'te ciddi hipoksemi %10,9'a %22,8, aspirasyon artmadı.",
+        "Hipotansiyonda önce resüsitasyon: hipovolemide sıvı/kan, norepinefrin önceden, itme dozu vazopresör hazır. Rutin sıvı bolusu kollapsı azaltmadı (PREPARE II).",
+        "Rutin premedikasyon (lidokain, atropin) önerilmez; fentanil seçilmiş hastada (KİBAS, diseksiyon), şokta verilmez."
+      ]},
+      { h: "İlaçlar", items: [
+        "<b>Etomidat</b> 0,3 mg/kg: hemodinamik nötr. <b>Ketamin</b> 1-2 mg/kg: bronkodilatör, solunumu korur. <b>Propofol</b> 0,5-1,5 mg/kg: belirgin hipotansiyon.",
+        "Şokta indüksiyon dozu yaklaşık yarıya iner; paralitik dozu asla azaltılmaz.",
+        "RSI 2025: ketamin ve etomidatta 28 günlük mortalite farkı yok; kardiyovasküler kollaps ketaminde daha sık (%22,1'e %17,0).",
+        "<b>Süksinilkolin</b> 1,5 mg/kg (6-10 dk); kontrendike: hiperkalemi, >72 saatlik yanık/crush/denervasyon, nöromüsküler hastalık, malign hipertermi öyküsü.",
+        "<b>Roküronyum</b> 1-1,2 mg/kg (45-70 dk); 0,6 mg/kg RSI için yetersiz. Sugammadeks acil geri çevirmede 16 mg/kg.",
+        "Obezde süksinilkolin gerçek, roküronyum ideal vücut ağırlığıyla.",
+        "Sugammadeks CICO'yu çözmez; başarısız havayolunun yanıtı cerrahi havayoludur."
+      ]},
+      { h: "Laringoskopi ve doğrulama", items: [
+        "Paralitikten sonra 45-60 sn bekle; kulak-sternal çentik hizası.",
+        "Kritik hastada <b>videolaringoskop</b> ilk tercih: DEVICE'ta ilk deneme başarısı %85'e %71.",
+        "Kötü görüntüde bimanuel laringoskopi, BURP, buji, cihaz değişikliği; rutin krikoid bası önerilmez. İkinci deneme ilkinin kopyası olmaz.",
+        "Kan ve kusmukta SALAD: rijit aspiratör laringoskoptan önce girer, sol hipofarenkse park edilir.",
+        "SpO2 <%90-93'e düşüyorsa denemeyi bırak, oksijenlendir.",
+        "<b>Dalga formlu kapnografi</b> altın standart; iz yoksa tüp yanlış yerdedir. Oskültasyon ve buğulanma tek başına güvenilmez.",
+        "Derinlik: erkek 23, kadın 21 cm (diş hizası), çocuk tüp iç çapı × 3. Kaf 20-30 cmH2O."
+      ]},
+      { h: "Entübasyon sonrası", items: [
+        "Önce analjezi, sonra sedasyon; roküronyumla paralize hastada taşikardi + hipertansiyon farkındalık ya da ağrı demektir.",
+        "Entübasyon sonrası hipotansiyon yaklaşık %23. Ventilatörden kısa süre ayırınca KB düzeliyorsa oto-PEEP düşünülür.",
+        "<b>DOPE:</b> yer değiştirme, tıkanıklık, pnömotoraks, ekipman. İlk hamle ventilatörden ayırıp %100 oksijenle elle ventilasyon.",
+        "Ağır metabolik asidozda hastanın kendi dakika ventilasyonu eşlenir; obstrüktif hastalıkta düşük solunum sayısı, uzun ekspiryum."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "rs1", card: "rsi", stem: "Septik şokta, KB 78/45, laktat 6 olan hastada entübasyon gerekiyor. En uygun yaklaşım hangisidir?",
+      opts: ["Propofol 1,5 mg/kg ile hemen RSI", "Önce resüsitasyon (vazopresör, gerekirse sıvı), azaltılmış doz etomidat veya ketamin, tam doz paralitik", "Paralitik dozunu yarıya indirmek", "Midazolam 0,3 mg/kg", "Paralitiksiz yalnız sedasyon"], ans: 1,
+      exp: "Fizyolojik zor havayolunda önce resüsitasyon yapılır. Şokta indüksiyon dozu azaltılır, paralitik azaltılmaz: dolaşım yavaşladığı için paralitiğin etkisi zaten gecikir.", ref: "Trakeal entübasyon sunumu, fizyolojik zor havayolu ve ilaçlar" },
+    { id: "rs2", card: "rsi", stem: "Kritik erişkinde preoksijenasyon için NIV ile maskeyi karşılaştıran PREOXI çalışmasının sonucu hangisidir?",
+      opts: ["NIV aspirasyonu artırdı", "NIV hipoksemiyi yaklaşık yarıya indirdi, aspirasyon farkı yok", "Fark yok", "Maske üstün", "NIV yalnız obezde etkili"], ans: 1,
+      exp: "PREOXI'de hipoksemi (SpO2 <%85) NIV ile %9,1, maskeyle %18,5'ti; aspirasyon farkı yoktu. Kritik hastada NIV ilk tercih olarak düşünülür.", ref: "Trakeal entübasyon sunumu, PREOXI" },
+    { id: "rs3", card: "rsi", stem: "İndüksiyon ile laringoskopi arasındaki apneik dönemde balon-maske ventilasyonu için PREVENT çalışması ne gösterdi?",
+      opts: ["Aspirasyonu belirgin artırdı", "Ciddi hipoksemiyi yarı yarıya azalttı, aspirasyon artmadı", "Etkisizdi", "Yalnız çocukta faydalı", "Mortaliteyi artırdı"], ans: 1,
+      exp: "PREVENT'te nazik balon-maske ventilasyonu ciddi hipoksemiyi %22,8'den %10,9'a indirdi ve operatörün bildirdiği aspirasyonu artırmadı. Düşük basınç, yavaş hız ve PEEP valfi önerilir.", ref: "Trakeal entübasyon sunumu, PREVENT" },
+    { id: "rs4", card: "rsi", stem: "Kronik böbrek hastası, diyaliz gününü kaçırmış ve EKG'de sivri T olan hastaya RSI yapılacak. Paralitik seçimi hangisidir?",
+      opts: ["Süksinilkolin 1,5 mg/kg", "Roküronyum 1,2 mg/kg", "Süksinilkolin 0,5 mg/kg", "Veküronyum 0,01 mg/kg", "Paralitik verilmez"], ans: 1,
+      exp: "Süksinilkolin potasyumu yaklaşık 0,5 mEq/L yükseltir; bilinen ya da şüpheli hiperkalemide kontrendikedir. Roküronyumun kontrendikasyonu yoktur.", ref: "Trakeal entübasyon sunumu, süksinilkolin mi roküronyum mu" },
+    { id: "rs5", card: "rsi", stem: "RSI için roküronyum dozu hangisidir?",
+      opts: ["0,3 mg/kg", "0,6 mg/kg", "1-1,2 mg/kg", "2 mg/kg", "0,1 mg/kg"], ans: 2,
+      exp: "0,6 mg/kg RSI için yetersizdir; ≥1 mg/kg ile süksinilkoline benzer entübasyon koşulları sağlanır. Etki süresi doza bağlı olarak 45-70 dakikadır.", ref: "Trakeal entübasyon sunumu, paralitik ajanlar" },
+    { id: "rs6", card: "rsi", stem: "130 kg obez hastada (ideal kilo 70 kg) roküronyum ve süksinilkolin dozlaması için hangisi doğrudur?",
+      opts: ["İkisi de gerçek ağırlıkla", "Süksinilkolin gerçek, roküronyum ideal vücut ağırlığıyla", "İkisi de ideal ağırlıkla", "Süksinilkolin ideal, roküronyum gerçek", "Sabit doz"], ans: 1,
+      exp: "Süksinilkolin gerçek vücut ağırlığına, roküronyum ideal vücut ağırlığına göre dozlanır.", ref: "Trakeal entübasyon sunumu, paralitik ajanlar" },
+    { id: "rs7", card: "rsi", stem: "Videolaringoskop ile direkt laringoskopiyi karşılaştıran DEVICE çalışmasının bulgusu hangisidir?",
+      opts: ["Fark yok", "VL'de ilk deneme başarısı %85, DL'de %71", "DL daha başarılı", "VL'de komplikasyon fazla", "Yalnız deneyimli operatörde fark"], ans: 1,
+      exp: "DEVICE'ta VL ile ilk deneme başarısı %85,1, DL ile %70,8 oldu; ciddi komplikasyon benzerdi ve çalışma etkinlik nedeniyle erken durduruldu.", ref: "Trakeal entübasyon sunumu, DEVICE" },
+    { id: "rs8", card: "rsi", stem: "Tüp yerini doğrulamada altın standart hangisidir?",
+      opts: ["Oskültasyon", "Tüpte buğulanma", "Dalga formlu kapnografi", "SpO2 artışı", "Göğüs hareketi"], ans: 2,
+      exp: "Dalga formlu kapnografi 5-6 soluk boyunca kalıcı dalgayla altın standarttır. Oskültasyon, buğulanma, göğüs hareketi ve SpO2 tek başına güvenilmez; iz yoksa tüp yanlış yerdedir.", ref: "Trakeal entübasyon sunumu, doğrulama" },
+    { id: "rs9", card: "rsi", stem: "Entübe hastada SpO2 aniden düşüyor ve tepe basınç yükseliyor. İlk hamle hangisidir?",
+      opts: ["PEEP'i artırmak", "Ventilatörden ayırıp %100 oksijenle elle ventilasyon ve DOPE taraması", "Sedasyonu kesmek", "Akciğer grafisi beklemek", "FiO2'yi düşürmek"], ans: 1,
+      exp: "Ani desatürasyonda ilk hamle ventilatörden ayırıp elle %100 oksijenle ventile etmektir; böylece sorunun makinede mi hastada mı olduğu anlaşılır. Sonra yer değiştirme, tıkanıklık, pnömotoraks ve ekipman taranır.", ref: "Trakeal entübasyon sunumu, DOPE" },
+    { id: "rs10", card: "rsi", stem: "Astım alevlenmesiyle entübe edilen hastada entübasyon sonrası KB 70/40'a düşüyor. Ventilatörden ayırınca KB 100/60'a çıkıyor. Neden hangisidir?",
+      opts: ["Kardiyojenik şok", "Oto-PEEP (hava hapsi)", "Anafilaksi", "Hipovolemi tek başına", "Sepsis"], ans: 1,
+      exp: "Ventilatörden ayırıp göğsün boşalmasına izin verince KB düzeliyorsa oto-PEEP düşünülür; obstrüktif hastalıkta düşük solunum sayısı ve uzun ekspiryum ayarlanır.", ref: "Trakeal entübasyon sunumu, entübasyon sonrası hemodinami" },
+    { id: "rs11", card: "rsi", stem: "Başarısız havayolu tanımına uymayan hangisidir?",
+      opts: ["Deneyimli uygulayıcının 3 başarısız denemesi", "Başarısız deneme sonrası SpO2 ≥%90 korunamaması", "Zorunlu tek en iyi denemenin başarısızlığı", "Mallampati 3 olması", "CICO durumu"], ans: 3,
+      exp: "Mallampati sınıfı bir öngörüdür, zor havayolunu tahmin eder. Başarısız havayolu, gerçekleşmiş başarısızlığı tanımlar; tanı konduğunda öncelik oksijenasyona geçer.", ref: "Trakeal entübasyon sunumu, tanımlar" },
+    { id: "rs12", card: "rsi", stem: "Kan ve kusmuk dolu havayolunda entübasyon için önerilen teknik hangisidir?",
+      opts: ["Önce laringoskop, sonra aspiratör", "SALAD: rijit aspiratör laringoskoptan önce, hipofarenkse park edilir", "Krikoid bası", "Nazotrakeal entübasyon", "Yalnız VL kamerası yeterli"], ans: 1,
+      exp: "SALAD'da rijit geniş aspiratör laringoskoptan önce sokulur, sol hipofarenkse park edilir; kamera kirlenebileceği için direkt bakışa izin veren blade ve iki aspiratör hazır olmalıdır.", ref: "Trakeal entübasyon sunumu, kirli havayolu" },
+    { id: "rs13", card: "rsi", stem: "Krikoid bası için güncel yaklaşım hangisidir?",
+      opts: ["Her RSI'da zorunlu", "Rutin önerilmez; görüntüyü bozuyorsa bırakılır", "Aspirasyonu belirgin azalttığı kanıtlandı", "Yalnız VL ile yapılır", "Balon-maske sırasında zorunlu"], ans: 1,
+      exp: "IRIS çalışmasında krikoid basının sahte uygulamaya göre aspirasyonu azalttığı gösterilemedi; laringoskopik görüntüyü kötüleştirebilir.", ref: "Trakeal entübasyon sunumu, görüntü kötüyse" },
+    { id: "rs14", card: "rsi", stem: "Ketamin ve etomidatı karşılaştıran 2025 RSI çalışmasının sonucu hangisidir?",
+      opts: ["Ketaminde mortalite belirgin düşük", "Mortalite farkı yok; kardiyovasküler kollaps ketaminde daha sık", "Etomidatta adrenal yetmezlik mortaliteyi artırdı", "Ketamin kafa içi basıncı artırdı", "Etomidatta kollaps daha sık"], ans: 1,
+      exp: "28 günlük mortalite ketaminde %28,1, etomidatta %29,1 ile farksızdı; kardiyovasküler kollaps ketaminde %22,1, etomidatta %17,0 idi.", ref: "Trakeal entübasyon sunumu, RSI 2025" },
+    { id: "rs15", card: "rsi", stem: "Status astmatikusta entübasyon için en uygun indüksiyon ajanı hangisidir?",
+      opts: ["Etomidat", "Ketamin", "Midazolam 0,3 mg/kg", "Tiyopental", "Fentanil tek başına"], ans: 1,
+      exp: "Ketamin bronkodilatör etkisi nedeniyle astım ve bronkospazmda öne çıkar; propofol de uygun bir seçenektir.", ref: "Trakeal entübasyon sunumu, hangi hastaya hangi ajan" },
+    { id: "rs16", card: "rsi", stem: "Roküronyum 1,2 mg/kg sonrası 'entübe edemiyorum, oksijenlendiremiyorum' durumu gelişti. Doğru yanıt hangisidir?",
+      opts: ["Sugammadeks 16 mg/kg ve beklemek", "Hemen cerrahi havayolu", "Üçüncü laringoskopi denemesi", "Nalokson", "Süksinilkolin eklemek"], ans: 1,
+      exp: "Sugammadeks CICO'yu çözmez; hasta zamanında ve yeterli soluyamayabilir. CICO'nun tek yanıtı hemen cerrahi havayoludur.", ref: "Trakeal entübasyon sunumu, antidotlar" },
+    { id: "rs17", card: "rsi", stem: "Süksinilkolin için kontrendikasyon olmayan hangisidir?",
+      opts: ["4 gün önceki geniş yanık", "Malign hipertermi öyküsü", "Duchenne müsküler distrofi", "Akut 2 saatlik yanık", "Bilinen hiperkalemi"], ans: 3,
+      exp: "Yanık, crush ve denervasyonda risk 72 saatten sonra artar; akut dönemde süksinilkolin kullanılabilir. Malign hipertermi öyküsü, nöromüsküler hastalık ve hiperkalemi kontrendikasyondur.", ref: "Trakeal entübasyon sunumu, süksinilkolin kontrendikasyonları" },
+    { id: "rs18", card: "rsi", stem: "Ajite, hipoksik ve maskeyi tolere etmeyen hastada preoksijenasyon için uygun teknik hangisidir?",
+      opts: ["Crash entübasyon", "Geciktirilmiş ardışık entübasyon (DSI)", "Uyanık fiberoptik", "Hemen RSI", "Nazotrakeal kör entübasyon"], ans: 1,
+      exp: "DSI ajite, hipoksik ve preoksijenasyona uyum sağlayamayan hastada kullanılır: önce preoksijenasyon sağlanır, entübasyon ardışık basamakları bundan sonra gelir.", ref: "Trakeal entübasyon sunumu, teknikler" },
+    { id: "rs19", card: "rsi", stem: "Erkek erişkinde diş hizasında başlangıç tüp derinliği hangisidir?",
+      opts: ["19 cm", "21 cm", "23 cm", "26 cm", "Tüp iç çapı × 3"], ans: 2,
+      exp: "Başlangıç değeri erkekte 23, kadında 21 cm (diş hizası), çocukta tüp iç çapı × 3 cm'dir; kesin konum grafi veya USG ile doğrulanır.", ref: "Trakeal entübasyon sunumu, sabitleme" },
+    { id: "rs20", card: "rsi", stem: "Kafa içi basınç artışı olan hastada RSI öncesi fentanil için hangisi doğrudur?",
+      opts: ["Her hastaya rutin", "Sempatik yanıtı azaltmak için seçilmiş hastada makul, hipotansif hastada verilmez", "Kontrendike", "Lidokainle birlikte zorunlu", "Paralitikten sonra verilir"], ans: 1,
+      exp: "Rutin premedikasyon önerilmez; fentanil KİBAS, aort diseksiyonu gibi durumlarda sempatik yanıtı baskılamak için seçilmiş hastada makuldür, şok ve hipotansiyonda verilmez.", ref: "Trakeal entübasyon sunumu, premedikasyon" }
+  ]
+});
+
+  // 15-anafilaksi.js
+T({
+  sources: {
+    ANAF: { name: "Acil tıp ders sunumu: alerji ve anafilaksi (NIAID, WAO 2020, ERC 2021 temelli)", file: "Allerji ve Anafilaksi.pptx", ref: "Klinik ders sunumu; WAO 2020 ve ERC 2021 anafilaksi önerileri", year: 2024 }
+  },
+  card: {
+    id: "anafilaksi",
+    title: "Anafilaksi ve anjiyoödem",
+    cat: "resus",
+    src: "ANAF",
+    checked: "22 Aralık 2026",
+    tags: "anafilaksi adrenalin epinefrin im otoenjektör anjiyoödem ace inhibitörü herediter c1 esteraz icatibant skombroid ürtiker glukagon beta bloker bifazik gözlem refrakter",
+    lead: "Havayolu, solunum veya dolaşım sorunu varsa adrenalin IM, uyluk ön yan yüze, gecikmeden. Antihistaminik ve steroid adrenalinin yerine geçmez.",
+    sections: [
+      { h: "Tanı", items: [
+        "<b>WAO 2020:</b> akut cilt-mukoza tutulumu + solunum, düşük KB/organ disfonksiyonu veya ağır GİS bulgusundan biri; ya da bilinen/olası alerjen sonrası cilt olmasa da akut hipotansiyon, bronkospazm veya larinks tutulumu.",
+        "Cilt bulguları %10-20 olguda yoktur; tek başına yaygın ürtiker veya anjiyoödem ABC sorunu yoksa anafilaksi değildir.",
+        "Böcek sokmasında tek başına karın ağrısı ve kusma anafilaksi olabilir.",
+        "Olguların yaklaşık %30'unda tetikleyici bulunamaz; parenteral maruziyet oraldan daha ağır seyreder."
+      ]},
+      { h: "Adrenalin", items: [
+        "<b>IM 1:1000 (1 mg/mL), 0,01 mg/kg:</b> erişkin ve >12 yaş 0,5 mg; 6-12 yaş 0,3 mg; 6 ay-6 yaş 0,15 mg; <6 ay 0,1-0,15 mg.",
+        "Gerekirse 5 dakika sonra ikinci IM doz.",
+        "Tetikleyici uzaklaştırılır (arı iğnesi çıkarılır, kusturulmaz); ABCDE ve tam monitör.",
+        "Oksijen: hedef SpO2 %94-98 (tip 2 solunum yetmezliğinde %88-92).",
+        "Sıvı bolusu: erişkin 500 mL, çocuk 10 mL/kg kristaloid.",
+        "Üst havayolu ödeminde IM adrenalinden sonra 5 mL 1:1000 nebülize adrenalin eklenebilir; alternatif değildir."
+      ]},
+      { h: "Refrakter anafilaksi", items: [
+        "İki IM dozdan sonra solunum veya dolaşım sorunu sürüyorsa refrakterdir.",
+        "İnfüzyon hazırlanana kadar 5 dakikada bir IM sürdürülür; sonra <b>IV adrenalin infüzyonu</b>, monitörde ve 5 dakikada bir KB ile.",
+        "Hazırlık: 1 mg adrenalin 100 mL SF içinde; 0,5-1 mL/kg/saat ile başlanır (70 kg için 35-70 mcg/saat).",
+        "Beta bloker kullananda adrenaline yanıt azalır: IV adrenalin ve sıvıya yanıtsızlıkta glukagon 1-2 mg IV.",
+        "Arrestte IM emilim güvenilmez; standart arrest algoritması uygulanır. ROSC sonrası hastaların yaklaşık %70'inde adrenalin infüzyonu gerekir."
+      ]},
+      { h: "Diğer ilaçlar", items: [
+        "Antihistaminiklerin anafilaksi tedavisinde yeri yoktur; cilt bulgularını hafifletir. Taburculukta sedatize etmeyen H1 bloker (setirizin).",
+        "Steroid rutin önerilmez; astım atağına benzeyen tabloda ve refrakter olguda düşünülebilir. Bifazik reaksiyonu önlediğine dair kanıt yoktur.",
+        "Bronkodilatörler adrenalin alternatifi değildir."
+      ]},
+      { h: "Gözlem ve taburculuk", items: [
+        "<b>2 saat:</b> 30 dakika içinde verilen tek doza 5-10 dakikada tam yanıt, tam düzelme, evde otoenjektör ve yanında takip edecek biri.",
+        "<b>En az 6 saat:</b> iki doz adrenalin gerektiyse ya da önceki bifazik reaksiyon öyküsü varsa.",
+        "<b>En az 12 saat:</b> ikiden fazla doz, ağır astım veya solunum tutulumu, alerjen emilimi sürüyorsa, gece geç saatte izlem sağlanamayacaksa.",
+        "Taburculuk öncesi ağızdan alım ve ayağa kalkma görülür; herkes alerji-immünolojiye yönlendirilir, otoenjektör reçete edilir."
+      ]},
+      { h: "Anjiyoödem ve skombroid", items: [
+        "<b>ACE inhibitörü anjiyoödemi</b> bradikinin aracılıdır, IgE değil; klasik alerji ilaçları etkisiz. Seçenekler: icatibant, C1 esteraz inhibitörü 1000 U IV, TDP; ilaç değiştirilir.",
+        "<b>Herediter anjiyoödem:</b> C1 esteraz eksikliği/disfonksiyonu; C4 düşük. Tedavi C1 esteraz inhibitörü, icatibant, ekallantid; alerji ilaçları etkisiz.",
+        "<b>Skombroid:</b> bozulmuş ton, uskumru, sardalya, hamsi, palamut gibi balıkta histamin; 10-90 dakikada kızarıklık, baş ağrısı, taşikardi, ishal; aynı balığı yiyenlerde de görülür. Destek ve H1 bloker; adrenalin ve steroid genellikle gerekmez."
+      ]}
+    ]
+  },
+  sorular: [
+    { id: "an1", card: "anafilaksi", stem: "Penisilin IM sonrası 5 dakikada dudak şişliği, ses kısıklığı ve stridor gelişen 70 kg erişkinde ilk ilaç ve uygulama hangisidir?",
+      opts: ["Feniramin IV", "Adrenalin 0,5 mg IM (1:1000), uyluk ön yan yüz", "Metilprednizolon IV", "Adrenalin 1 mg IV bolus", "Salbutamol nebül"], ans: 1,
+      exp: "Havayolu tutulumu olan anafilakside ilk tedavi IM adrenalindir: erişkin ve 12 yaş üstünde 0,5 mg 1:1000. IV bolus arrest dışında önerilmez; antihistaminik ve steroid adrenalinin yerine geçmez.", ref: "Anafilaksi sunumu, tedavi" },
+    { id: "an2", card: "anafilaksi", stem: "8 yaşında çocukta anafilaksi için IM adrenalin dozu hangisidir?",
+      opts: ["0,15 mg", "0,3 mg", "0,5 mg", "0,05 mg", "1 mg"], ans: 1,
+      exp: "Yaşa göre IM dozlar: >12 yaş 0,5 mg, 6-12 yaş 0,3 mg, 6 ay-6 yaş 0,15 mg, 6 ay altı 0,1-0,15 mg (yaklaşık 0,01 mg/kg).", ref: "Anafilaksi sunumu, adrenalin dozları" },
+    { id: "an3", card: "anafilaksi", stem: "Yaygın ürtikeri ve dudakta hafif şişliği olan, solunum ve dolaşımı normal hasta için doğru yorum hangisidir?",
+      opts: ["Anafilaksi, adrenalin zorunlu", "ABC sorunu olmadığı için tek başına anafilaksi değil", "Hemen entübasyon", "IV adrenalin infüzyonu", "Glukagon"], ans: 1,
+      exp: "Tek başına yaygın ürtiker veya anjiyoödem, havayolu, solunum ya da dolaşım sorunu yoksa anafilaksi değildir; göze batan cilt bulgusuna gereksiz adrenalin uygulamak sık yapılan bir hatadır.", ref: "Anafilaksi sunumu, sıkıntılar" },
+    { id: "an4", card: "anafilaksi", stem: "Arı sokmasından sonra cilt bulgusu olmadan yalnız şiddetli kramp tarzı karın ağrısı ve tekrarlayan kusma gelişen hastada hangisi doğrudur?",
+      opts: ["Gastroenterit, antiemetik yeter", "Anafilaksi olabilir; ABC değerlendirilip adrenalin düşünülür", "Cilt bulgusu yoksa anafilaksi dışlanır", "Yalnız H2 bloker", "Skombroid"], ans: 1,
+      exp: "Böcek sokmalarında tek başına karın ağrısı ve kusma anafilaksi bulgusu olabilir; cilt bulguları olguların %10-20'sinde görülmez.", ref: "Anafilaksi sunumu, tanı" },
+    { id: "an5", card: "anafilaksi", stem: "Metoprolol kullanan hastada iki IM doz ve IV adrenaline, sıvıya rağmen hipotansiyon sürüyor. Eklenecek ilaç hangisidir?",
+      opts: ["Atropin", "Glukagon 1-2 mg IV", "Ek antihistaminik", "Metilen mavisi zorunlu", "Kalsiyum glukonat"], ans: 1,
+      exp: "Beta bloker kullananda adrenaline yanıt azalır; IV adrenalin ve sıvıya yanıtsızlıkta glukagon 1-2 mg IV verilir. AHA 2025 de dirençli olguda glukagonu düşünülebilir olarak önerir.", ref: "Anafilaksi sunumu, diğer ilaçlar" },
+    { id: "an6", card: "anafilaksi", stem: "Refrakter anafilaksinin tanımı hangisidir?",
+      opts: ["Tek dozdan sonra kaşıntının sürmesi", "İki IM doz adrenaline rağmen solunum veya dolaşım bulgusunun sürmesi", "Bifazik reaksiyon", "Antihistaminiğe yanıtsızlık", "6 saatten uzun ürtiker"], ans: 1,
+      exp: "İki IM doz adrenalinden sonra solunum ya da kardiyovasküler bulguların düzelmemesi refrakter anafilaksidir; IV adrenalin infüzyonuna geçilir, hazırlanana kadar 5 dakikada bir IM sürer.", ref: "Anafilaksi sunumu, refrakter anafilaksi" },
+    { id: "an7", card: "anafilaksi", stem: "70 kg hastada refrakter anafilakside IV adrenalin infüzyonu nasıl hazırlanır ve başlanır?",
+      opts: ["1 mg/10 mL bolus", "1 mg adrenalin 100 mL SF içinde, 0,5-1 mL/kg/saat (35-70 mcg/saat)", "1 mg/1 L, 10 mL/saat", "0,5 mg IM her saat", "10 mg/100 mL, 5 mL/saat"], ans: 1,
+      exp: "1 mg adrenalin 100 mL serum fizyolojiğe eklenir (10 mcg/mL); 0,5-1 mL/kg/saat ile başlanır, 70 kg için 35-70 mcg/saat. Kardiyak monitör ve 5 dakikada bir KB gerekir.", ref: "Anafilaksi sunumu, IV adrenalin" },
+    { id: "an8", card: "anafilaksi", stem: "Anafilakside steroid kullanımı için hangisi doğrudur?",
+      opts: ["Bifazik reaksiyonu önler, herkese verilir", "Rutin önerilmez; astımla karışan veya refrakter olguda düşünülebilir", "Adrenalinin yerine geçer", "Yalnız çocukta", "Kontrendike"], ans: 1,
+      exp: "Steroidin rutin kullanımı önerilmez ve bifazik reaksiyonu önlediğine dair kanıt yoktur; astım atağına benzeyen durumda ve refrakter anafilakside düşünülebilir.", ref: "Anafilaksi sunumu, diğer ilaçlar" },
+    { id: "an9", card: "anafilaksi", stem: "Tek doz IM adrenaline 5 dakikada tam yanıt veren, evde otoenjektörü ve yanında refakatçisi olan hasta ne kadar gözlenir?",
+      opts: ["Hemen taburcu", "2 saat", "6 saat", "12 saat", "24 saat"], ans: 1,
+      exp: "30 dakika içinde verilen tek doza 5-10 dakikada tam yanıt, tam düzelme, evde otoenjektör ve yanında takip edecek kişi varsa 2 saat sonra taburcu düşünülebilir.", ref: "Anafilaksi sunumu, taburculuk" },
+    { id: "an10", card: "anafilaksi", stem: "Anafilakside 3 doz IM adrenalin gereken ve solunum tutulumu ağır olan hasta en az ne kadar gözlenir?",
+      opts: ["2 saat", "4 saat", "6 saat", "12 saat", "Gözlem gerekmez"], ans: 3,
+      exp: "İkiden fazla doz adrenalin, ağır astım reaksiyonu veya solunum tutulumu, süren alerjen emilimi ya da izlem sağlanamayacak gece saatleri en az 12 saat gözlem gerektirir.", ref: "Anafilaksi sunumu, taburculuk" },
+    { id: "an11", card: "anafilaksi", stem: "Daha önce bifazik reaksiyon öyküsü olan hasta tek doza yanıt verdi. Gözlem süresi en az ne kadardır?",
+      opts: ["1 saat", "2 saat", "6 saat", "12 saat", "48 saat"], ans: 2,
+      exp: "İki doz adrenalin gerektiyse ya da önceki bifazik reaksiyon öyküsü varsa en az 6 saat gözlem önerilir.", ref: "Anafilaksi sunumu, taburculuk" },
+    { id: "an12", card: "anafilaksi", stem: "Ramipril kullanan hastada ürtikersiz dil ve dudak şişliği var. Hangisi doğrudur?",
+      opts: ["IgE aracılı, antihistaminik ve steroid etkili", "Bradikinin aracılı; klasik alerji ilaçları etkisiz, icatibant veya C1 esteraz inhibitörü düşünülür", "Herediter anjiyoödem, C4 normaldir", "Skombroid", "ACE inhibitörü sürdürülür"], ans: 1,
+      exp: "ACE inhibitörü anjiyoödemi IgE aracılı değil bradikinin aracılıdır; klasik alerji ilaçları faydasızdır. İcatibant, C1 esteraz inhibitörü veya TDP kullanılabilir; ilaç değiştirilir.", ref: "Anafilaksi sunumu, anjiyoödem" },
+    { id: "an13", card: "anafilaksi", stem: "Tekrarlayan ürtikersiz anjiyoödem atakları olan genç hastada herediter anjiyoödemi destekleyen laboratuvar bulgusu hangisidir?",
+      opts: ["Yüksek IgE", "Düşük C4", "Yüksek triptaz", "Eozinofili", "Yüksek CRP"], ans: 1,
+      exp: "Herediter anjiyoödem C1 esteraz inhibitörü eksikliği veya disfonksiyonudur; tanıda düşük C4 düzeyi kullanılır. Klasik alerji ilaçları etkisizdir.", ref: "Anafilaksi sunumu, herediter anjiyoödem" },
+    { id: "an14", card: "anafilaksi", stem: "Aynı sofrada palamut yiyen üç kişide 30 dakika içinde yüz kızarıklığı, baş ağrısı, çarpıntı ve ishal gelişiyor. Tanı ve tedavi hangisidir?",
+      opts: ["Anafilaksi, IM adrenalin", "Skombroid zehirlenmesi; destek ve H1 bloker", "Botulizm, antitoksin", "Siguatera", "Besin alerjisi, steroid"], ans: 1,
+      exp: "Skombroid, bozulmuş histidinden zengin balıklarda oluşan histamine bağlıdır; aynı balığı yiyenlerde de görülür. Tedavi destek ve H1 antagonistidir; adrenalin ve steroid genellikle endike değildir.", ref: "Anafilaksi sunumu, skombroid" },
+    { id: "an15", card: "anafilaksi", stem: "Anafilaktik arrestte adrenalin için hangisi doğrudur?",
+      opts: ["IM 0,5 mg ile devam", "IM emilim güvenilmez; standart arrest algoritması", "Yalnız nebül adrenalin", "Önce antihistaminik", "Adrenalin verilmez"], ans: 1,
+      exp: "Arrestte IM yolun emilimi güvenilir değildir; kardiyak arrest algoritması izlenir. AHA 2025 arrestte izotonik IV sıvıyı makul bulur.", ref: "Anafilaksi sunumu, kardiyak arrest; AHA 2025 Part 10" },
+    { id: "an16", card: "anafilaksi", stem: "Anafilakside üst havayolu ödemi için nebülize adrenalin hakkında hangisi doğrudur?",
+      opts: ["IM adrenalinin yerine geçer", "IM adrenalinden sonra 5 mL 1:1000 eklenebilir, alternatif değildir", "Yalnız çocukta", "1:10000'den 1 mL", "Kontrendike"], ans: 1,
+      exp: "IM adrenalin yapıldıktan sonra üst havayolu obstrüksiyonu için 1:1000 adrenalinden 5 mL nebülize verilebilir; IM adrenalinin alternatifi değildir.", ref: "Anafilaksi sunumu, nebülize adrenalin" },
+    { id: "an17", card: "anafilaksi", stem: "Anafilakside hipotansif erişkin için ilk sıvı bolusu hangisidir?",
+      opts: ["2 L kolloid", "500 mL kristaloid", "10 mL/kg albümin", "250 mL %3 NaCl", "Sıvı verilmez"], ans: 1,
+      exp: "Sıvı resüsitasyonunda erişkine 500 mL, çocuğa 10 mL/kg kristaloid (%0,9 NaCl veya dengeli) bolus verilir.", ref: "Anafilaksi sunumu, tedavi" },
+    { id: "an18", card: "anafilaksi", stem: "Antihistaminiklerin anafilaksideki yeri hangisidir?",
+      opts: ["İlk basamak ilaçtır", "Anafilaksi tedavisinde yeri yok; cilt bulgularını hafifletir", "Hipotansiyonu düzeltir", "Bronkospazmı çözer", "Bifazik reaksiyonu önler"], ans: 1,
+      exp: "Antihistaminiklerin anafilaksi tedavisinde yeri yoktur; yalnız cilt bulgularını hafifletebilir. H2 bloker önerilmez.", ref: "Anafilaksi sunumu, diğer ilaçlar" },
+    { id: "an19", card: "anafilaksi", stem: "İlk IM adrenalinden 5 dakika sonra hırıltı ve hipotansiyon sürüyor. Sonraki adım hangisidir?",
+      opts: ["30 dakika beklemek", "İkinci IM adrenalin dozu", "Steroid ve beklemek", "Antihistaminik", "Hemen glukagon"], ans: 1,
+      exp: "Gerekirse 5 dakika sonra ikinci IM doz verilir; iki doza rağmen sürerse refrakter kabul edilip IV infüzyona geçilir.", ref: "Anafilaksi sunumu, tedavi" },
+    { id: "an20", card: "anafilaksi", stem: "Anafilakside oksijen hedefi hangisidir?",
+      opts: ["Her hastada %100", "SpO2 %94-98; tip 2 solunum yetmezliğinde %88-92", "%85 yeterli", "Oksijen verilmez", "%99-100"], ans: 1,
+      exp: "Rezervuarlı maskeyle oksijen verilir; hedef SpO2 %94-98, tip 2 solunum yetmezliği olanlarda %88-92.", ref: "Anafilaksi sunumu, tedavi" }
+  ]
+});
 })();
