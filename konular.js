@@ -3897,4 +3897,197 @@ T({
       exp: "Pulse oksimetri üst sınırı göstermez; PaO2 için AKG gerekir. Hiperoksemi vazokonstriksiyon ve absorpsiyon atelektazisi yapar; hedefe ulaşınca FiO2 azaltılır.", ref: "Oksijen tedavisi sunumu" }
   ]
 });
+
+  // 35-aort-ek.js
+T({
+  extra: [
+    { card: "aort", sections: [
+      { h: "Arka plan ve kanıt", items: [
+        "Akut aort sendromu: diseksiyon, intramural hematom, penetran aort ülseri, rüptür; IMH ve PAU diseksiyona ilerleyebilir.",
+        "Tedavisiz çıkan aort diseksiyonunda mortalite saatte %1-2. Nadir: 100.000'de 2-4.",
+        "'Yırtılır' ağrının negatif olabilirlik oranı 0,41-1,26: yokluğu dışlamaz. Kanada verisinde kaçırma oranı %12,5.",
+        "Tanıda tercih BTA; yapılamıyorsa MR veya TEE. Akciğer grafisi yeterince duyarlı ve özgül değildir; POCUS grafiden özgüldür ama duyarlılığı yetersizdir.",
+        "Acilde çekilen aort BTA'larının yalnız %2-3'ü pozitiftir: aşırı tetkik riski.",
+        "ADD-RS'e göre prevalans: 0 puanda %2,7, 1 puanda %9, >1 puanda %39.",
+        "ADD-RS ≤1 + D-dimer <500: başarısızlık oranı %0,3, negatif olabilirlik oranı 0,02; düşük riskli 6 hastadan 1'i görüntülemeden kurtulur.",
+        "ADD-RS >1 iken D-dimer negatif olsa da başarısızlık %4,4: yüksek riskte D-dimer ile dışlama yapılmaz.",
+        "ADD-RS ≤1 + FoCUS negatif + D-dimer negatif stratejide duyarlılık %100. Doğrudan bulguyu görmede kardiyolog %70, diğer hekimler %41: eğitim önemlidir.",
+        "Rehber çocuk ve gebeleri kapsamaz; yaşa göre D-dimer eşiği henüz önerilmez."
+      ]}
+    ]}
+  ],
+  sorular: [
+    { id: "ao8", card: "aort", stem: "Tedavi edilmeyen akut tip A (çıkan aort) diseksiyonunda tahmini mortalite artışı hangisidir?",
+      opts: ["Günde %1", "Saatte %1-2", "Haftada %5", "Ayda %10", "Değişmez"], ans: 1,
+      exp: "Uygun tedavi verilmezse çıkan aort diseksiyonunda mortalite saatte %1-2 olarak tahmin edilir.", ref: "ACEP 2025 aort diseksiyonu politikası, giriş" },
+    { id: "ao9", card: "aort", stem: "'Yırtılır' tarzda ağrının olmaması aort diseksiyonu olasılığını nasıl etkiler?",
+      opts: ["Tanıyı dışlar", "Anlamlı biçimde dışlamaz; negatif olabilirlik oranı 0,41-1,26", "Olasılığı sıfıra indirir", "Tip B'yi dışlar", "D-dimer gereksizleşir"], ans: 1,
+      exp: "Yırtılır ağrı az görülür ve negatif olabilirlik oranı 0,41-1,26 arasındadır; yokluğu tanıyı dışlamaz.", ref: "ACEP 2025 aort diseksiyonu politikası" },
+    { id: "ao10", card: "aort", stem: "Aort diseksiyonu tanısında tercih edilen görüntüleme ve BTA yapılamıyorsa alternatifler hangisidir?",
+      opts: ["Akciğer grafisi; USG", "BT anjiyografi; MR veya TEE", "POCUS; akciğer grafisi", "Kontrastsız BT; EKG", "D-dimer; troponin"], ans: 1,
+      exp: "Tanıda tercih BTA'dır; yapılamıyorsa MR ve TEE doğru ve makul alternatiflerdir. Akciğer grafisi yeterince duyarlı ve özgül değildir.", ref: "ACEP 2025 aort diseksiyonu politikası" },
+    { id: "ao11", card: "aort", stem: "Aort diseksiyonunda yatak başı POCUS'un tanısal özelliği hangisidir?",
+      opts: ["Duyarlılığı yüksek, dışlama için yeterli", "Grafiden daha özgül ama duyarlılığı yetersiz", "Hem duyarlı hem özgül, BTA'nın yerini alır", "Hiç yararlı değil", "Yalnız tip B'yi gösterir"], ans: 1,
+      exp: "POCUS akciğer grafisinden daha özgüldür ama duyarlılığı diseksiyonu dışlamak için yetersizdir; doğrudan bulgu görülürse doğrudan ileri görüntülemeye gidilir.", ref: "ACEP 2025 aort diseksiyonu politikası" },
+    { id: "ao12", card: "aort", stem: "ADD-RS 2 olan hastada D-dimer 380 ng/mL FEU. Doğru karar hangisidir?",
+      opts: ["Diseksiyon dışlanır", "Yüksek riskte D-dimerle dışlama yapılmaz; BT anjiyografi", "6 saat sonra D-dimer tekrarı", "POCUS normalse taburcu", "Yalnız akciğer grafisi"], ans: 1,
+      exp: "ADD-RS >1 iken D-dimer negatif olsa bile strateji başarısızlık oranı %4,4'tür; yüksek riskli hastaya doğrudan BTA yapılır.", ref: "ACEP 2025 aort diseksiyonu politikası, kanıt özeti" },
+    { id: "ao13", card: "aort", stem: "ADD-RS ≤1 ve D-dimer <500 ng/mL FEU stratejisinin başarısızlık oranı ve negatif olabilirlik oranı hangisidir?",
+      opts: ["%5 ve 0,5", "%0,3 ve 0,02", "%10 ve 0,2", "%0 ve 0", "%2 ve 0,1"], ans: 1,
+      exp: "Sınıf II çok merkezli çalışmada ADD-RS ≤1 + negatif D-dimer stratejisinin başarısızlık oranı %0,3, negatif olabilirlik oranı 0,02 bulunmuştur.", ref: "ACEP 2025 aort diseksiyonu politikası, kanıt özeti" },
+    { id: "ao14", card: "aort", stem: "ADD-RS 1 olan hastalarda akut aort sendromu prevalansı çalışmada yaklaşık ne kadardır?",
+      opts: ["%0,1", "%2,7", "%9", "%39", "%60"], ans: 2,
+      exp: "Prevalans ADD-RS 0'da %2,7, 1'de %9, >1'de %39'dur.", ref: "ACEP 2025 aort diseksiyonu politikası, kanıt özeti" },
+    { id: "ao15", card: "aort", stem: "Acil serviste aort diseksiyonu için çekilen BT anjiyografilerin pozitiflik oranı yaklaşık ne kadardır ve bunun anlamı nedir?",
+      opts: ["%50; yeterli tetkik", "%2-3; aşırı tetkik kaygısı ve risk sınıflamasına ihtiyaç", "%25; ideal", "%80; az tetkik", "%0,1; gereksiz"], ans: 1,
+      exp: "Acil BTA'ların yalnız %2-3'ü pozitif çıkmaktadır; bu aşırı tetkik kaygısı doğurur ve ADD-RS + D-dimer gibi risk sınıflamasının gerekçesidir.", ref: "ACEP 2025 aort diseksiyonu politikası, giriş" },
+    { id: "ao16", card: "aort", stem: "ADD-RS ≤1 + D-dimer negatif stratejisi düşük riskli hastaların ne kadarını ileri görüntülemeden kurtarır?",
+      opts: ["Yarısını", "Yaklaşık 6'da 1'ini", "Hepsini", "100'de 1'ini", "Hiçbirini"], ans: 1,
+      exp: "Düşük riskli hastalarda dışlama etkinliği %15,9'dur; yaklaşık 6 hastadan 1'i kesin görüntülemeden kurtulur.", ref: "ACEP 2025 aort diseksiyonu politikası, kanıt özeti" },
+    { id: "ao17", card: "aort", stem: "Düşük riskli hastada FoCUS'ta doğrudan aort sendromu bulgusunu saptama duyarlılığı için hangisi doğrudur?",
+      opts: ["Uygulayıcıdan bağımsızdır", "Kardiyologlarda yaklaşık %70, diğer hekimlerde %41; eğitim önemlidir", "Herkeste %100", "Acil hekimlerinde daha yüksektir", "Yalnız TEE ile yapılabilir"], ans: 1,
+      exp: "Herhangi bir bulgu için duyarlılık benzerken doğrudan bulgularda kardiyologlarda %70, diğer hekimlerde %41,3 bulunmuştur; bu yüzden öneri eğitimli hekim için yapılmıştır.", ref: "ACEP 2025 aort diseksiyonu politikası, kanıt özeti" },
+    { id: "ao18", card: "aort", stem: "ACEP 2025 aort diseksiyonu politikasının kapsamadığı hasta grubu hangisidir?",
+      opts: ["65 yaş üstü", "Çocuklar ve gebeler", "Hipertansifler", "Marfan hastaları", "Kadınlar"], ans: 1,
+      exp: "Politika acile başvuran erişkin, travma dışı torasik diseksiyon şüphesi için yazılmıştır; çocuk ve gebeler dışlanmıştır.", ref: "ACEP 2025 aort diseksiyonu politikası, kapsam" },
+    { id: "ao19", card: "aort", stem: "Akut aort sendromu spektrumunda diseksiyona ilerleyebilen lezyonlar hangileridir?",
+      opts: ["Aort koarktasyonu ve anevrizma", "İntramural hematom ve penetran aort ülseri", "Aort stenozu ve yetmezliği", "Takayasu ve dev hücreli arterit", "Perikardit ve tamponad"], ans: 1,
+      exp: "Akut aort sendromu diseksiyon, IMH, PAU ve rüptürü kapsar; IMH ve PAU diseksiyona ilerleyebilir.", ref: "ACEP 2025 aort diseksiyonu politikası, giriş" },
+    { id: "ao20", card: "aort", stem: "ADD-RS ≤1 hastada FoCUS'ta hiçbir bulgu yok ve D-dimer negatif. Bu üçlü stratejinin çalışmadaki duyarlılığı hangisidir?",
+      opts: ["%60", "%80", "%93,8", "%100", "Hesaplanmadı"], ans: 3,
+      exp: "ADD-RS ≤1 + FoCUS negatif stratejisinin duyarlılığı %93,8 iken D-dimer eklenince %100'e ulaşmış, başarısızlık oranı 0 olmuştur.", ref: "ACEP 2025 aort diseksiyonu politikası, kanıt özeti" }
+  ]
+});
+
+  // 36-gogus-ek.js
+T({
+  sources: {
+    GADERS: { name: "Acil tıp ders sunumları: göğüs ağrılı hastaya yaklaşım ve düşük olasılıklı AKS", file: "Göğüs ağrısı sunumları.pptx", ref: "Klinik ders sunumları (asistan klasörü); 2021 AHA/ACC göğüs ağrısı ve 2023 ESC AKS kılavuzlarına dayanır", year: 2025 }
+  },
+  extra: [
+    { card: "gogus-agrisi", sections: [
+      { h: "Öykü ve klinik ipuçları (ders sunumları)", items: [
+        "AMI hastalarının %22'sinde ağrı keskin-batıcı, %6'sında plöritiktir; düşük riskli ağrı özellikleri olanlarda bile %3-6 kısa dönem advers olay bildirilmiştir.",
+        "Olabilirlik oranları (LR+): baskı hissi 1,3; önceki kardiyak ağrıya benzer 1,8; terleme 2,0; sol kola yayılım 2,3; eforla 2,4; iki kola yayılım 4,1; sağ kol-omuza yayılım 4,7.",
+        "Nitrogliserine yanıt iskemi olasılığını artırır ama tanı kriteri olarak kullanılmaz; antiasitle geçen epigastrik ağrı 50 yaş üstünde MI olabilir.",
+        "MI hastalarının yaklaşık üçte biri başvuruda ağrısızdır (kadınlarda daha sık) ve mortalitesi iki kat yüksektir. Atipik sunum: kadın, diyabetik, yaşlı (>75 yaşta dispne, senkop, deliryum, açıklanamayan düşme), böbrek yetmezliği, psikiyatrik hastalık.",
+        "Perikardit: oturup öne eğilmekle azalan, yatmakla artan ağrı; frotman en önemli bulgu; PR çökmesi özgül EKG bulgusu.",
+        "Özofagus rüptürü: güçlü kusma sonrası ani keskin ağrı, toksik görünüm, pnömomediasten, cilt altı hava."
+      ]},
+      { h: "EKG, troponin ve skorlar (ders sunumları)", items: [
+        "EKG ilk 10 dakikada; ilk EKG AMI'yi dışlamaz, ilk 2-3 saatteki seri EKG'ler duyarlılığı artırır. AMI'lerin yaklaşık yarısında ST yükselmesi, %20-30'unda ST çökmesi veya T negatifliği olur.",
+        "Olası AKS hastalarının yalnız %5-15'i gerçek AKS çıkar.",
+        "<b>HEART:</b> öykü, EKG, yaş (<45: 0, 45-64: 1, ≥65: 2), risk faktörü, troponin; 0-3 düşük (30 gün MACE %0,9-1,7), 4-6 orta (%12-16,6), 7-10 yüksek (%50-65).",
+        "<b>EDACS:</b> yaş puanı (18-45 yaş +2 ...), erkek +6, bilinen KAH veya ≥3 risk faktörü +4 (yalnız 18-50 yaş), terleme +3, yayılım +5, inspirasyonla artan ağrı -4, palpasyonla ağrı -6. EDACS <16 + iskemik olmayan EKG + 0. ve 2. saat troponin negatif = EDACS-ADP ile erken taburculuk.",
+        "Türkiye 2025 doğrulaması: EDACS tek başına NPV %95,8; EDACS-ADP NPV %99,0 ve hastaların yarısından fazlasını düşük riskli sınıflar.",
+        "ESC 2023: hs-cTn 0/1 (tercih) veya 0/2 saat algoritması; troponin ve EKG negatif, ağrısı tekrarlamayan seçilmiş hastada BT koroner anjiyografi veya stres görüntüleme düşünülebilir (IIa), rutin erken BT koroner anjiyografi önerilmez (III).",
+        "Orta risk grubunda hs-cTn 3-6 saatte tekrarlanır; anlamlı artış yoksa ve yakın tarihli normal BT koroner anjiyografi, negatif stres testi veya düşük modifiye HEART varsa taburculuk.",
+        "Düşük riskli hastaya acilden rutin ileri kardiyak test önerilmez. Takip: düşük risk 30 gün (mümkünse 14 gün) içinde, orta risk 7 gün içinde."
+      ]},
+      { h: "İleri testler (ders sunumları)", items: [
+        "Egzersiz EKG: ≥1 mm yatay veya aşağı eğimli ST çökmesi pozitif; sol dal bloğu, pace ritmi, bazal ST-T değişikliği ve digoksinde yorumlanamaz.",
+        "Egzersiz testinin kesin kontrendikasyonları: 2 gün içinde AMI, yüksek riskli kararsız angina, kontrolsüz aritmi, semptomatik ağır aort darlığı, kontrolsüz kalp yetmezliği, akut PE, miyokardit veya perikardit, aort diseksiyonu.",
+        "BT koroner anjiyografinin NPV'si yaklaşık %99; AF ve ağır kalsifikasyon görüntüyü bozar."
+      ]}
+    ]}
+  ],
+  sorular: [
+    { id: "ga8", card: "gogus-agrisi", stem: "Göğüs ağrısı özelliklerinden hangisi AKS için en yüksek pozitif olabilirlik oranına sahiptir?",
+      opts: ["Baskı tarzı ağrı", "Terleme", "Sol kola yayılım", "Sağ kol ve omuza yayılım", "Eforla tetiklenme"], ans: 3,
+      exp: "LR+ değerleri: baskı 1,3, terleme 2,0, sol kola yayılım 2,3, efor 2,4, iki kol 4,1, sağ kol-omuz 4,7.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga9", card: "gogus-agrisi", stem: "Keskin, batıcı ve inspirasyonla artan ağrısı olan 58 yaşında diyabetik hasta. Hangisi doğrudur?",
+      opts: ["Bu özellikler AKS'yi dışlar", "AMI'lerin %22'si keskin, %6'sı plöritik olabilir; tek başına dışlamaz", "Yalnız perikardittir", "Troponin gereksizdir", "Yalnız PE düşünülür"], ans: 1,
+      exp: "AMI hastalarının %22'sinde ağrı keskin-batıcı, %6'sında plöritiktir; düşük riskli özellikler olsa da %3-6 advers olay bildirilmiştir.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga10", card: "gogus-agrisi", stem: "Göğüs ağrısı dilaltı nitrogliserinle geçen hasta için doğru yorum hangisidir?",
+      opts: ["İskemi kesinleşir", "İskemi olasılığını artırır ama tanı kriteri olarak kullanılmaz", "Özofagus spazmı kesinleşir", "Troponin gereksizdir", "Perikardit dışlanır"], ans: 1,
+      exp: "Nitrogliserinle rahatlama iskemik olma ihtimalini artırır ancak zorunlu değildir ve tanısal kriter olarak kullanılmaz.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga11", card: "gogus-agrisi", stem: "MI hastalarının başvuruda ağrısız olma oranı ve bu grubun özelliği hangisidir?",
+      opts: ["%5; düşük mortalite", "Yaklaşık %33; kadınlarda daha sık ve mortalite iki kat", "%60; erkeklerde sık", "%1; önemsiz", "%15; gençlerde sık"], ans: 1,
+      exp: "Büyük bir seride MI hastalarının %33'ünde başvuruda ağrı yoktu; ağrısız başvuru kadınlarda daha sık ve mortalite iki kat yüksek.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga12", card: "gogus-agrisi", stem: "62 yaşında, ilk EKG'si normal, risk faktörü 2 olan, orta düzeyde şüpheli öyküsü ve normal troponini olan hastada HEART skoru ve risk sınıfı hangisidir?",
+      opts: ["2, düşük", "3, düşük", "4, orta", "6, orta", "7, yüksek"], ans: 1,
+      exp: "Öykü orta (1) + EKG normal (0) + yaş 45-64 (1) + 1-2 risk faktörü (1) + troponin normal (0) = 3; 0-3 düşük risk, 30 gün MACE yaklaşık %0,9-1,7.", ref: "Göğüs ağrısı ders sunumları, HEART" },
+    { id: "ga13", card: "gogus-agrisi", stem: "HEART skoru 5 olan hastanın 30 günlük MACE riski yaklaşık ne kadardır?",
+      opts: ["<%1", "%2-5", "%12-16,6", "%50-65", "%80"], ans: 2,
+      exp: "HEART 4-6 orta risktir; 30 günlük MACE yaklaşık %12-16,6.", ref: "Göğüs ağrısı ders sunumları, HEART" },
+    { id: "ga14", card: "gogus-agrisi", stem: "EDACS-ADP ile erken taburculuk için gereken koşullar hangisidir?",
+      opts: ["EDACS <20 ve tek troponin", "EDACS <16, iskemik olmayan EKG, 0. ve 2. saat troponin negatif", "EDACS <10 ve stres testi", "EDACS ≥16 ve normal EKG", "Yalnız normal EKG"], ans: 1,
+      exp: "EDACS <16 + iskemik olmayan EKG + 0. ve 2. saatte negatif seri troponin düşük risk sayılır ve erken taburculuğa uygundur.", ref: "Göğüs ağrısı ders sunumları, EDACS" },
+    { id: "ga15", card: "gogus-agrisi", stem: "EDACS hesaplamasında puanı düşüren bulgu hangisidir?",
+      opts: ["Terleme", "Kola yayılım", "Palpasyonla oluşan ağrı", "Erkek cinsiyet", "Bilinen KAH"], ans: 2,
+      exp: "Palpasyonla ağrı -6, inspirasyonla artan ağrı -4 puandır; terleme +3, yayılım +5, erkek +6, bilinen KAH veya ≥3 risk faktörü +4.", ref: "Göğüs ağrısı ders sunumları, EDACS" },
+    { id: "ga16", card: "gogus-agrisi", stem: "Türkiye 2025 çalışmasında EDACS-ADP'nin negatif öngörü değeri hangisidir?",
+      opts: ["%85", "%95,8", "%99,0", "%100", "%90"], ans: 2,
+      exp: "EDACS tek başına NPV %95,8, EDACS-ADP NPV %99,0 bulunmuş ve hastaların yarısından fazlası düşük riskli sınıflanmıştır.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga17", card: "gogus-agrisi", stem: "ESC 2023 AKS kılavuzuna göre troponini ve EKG'si negatif, ağrısı tekrarlamayan seçilmiş hastada BT koroner anjiyografi için öneri hangisidir?",
+      opts: ["Rutin ve erken yapılmalı (I)", "Başlangıç değerlendirmesinin parçası olarak düşünülebilir (IIa); rutin erken yapılması önerilmez (III)", "Kontrendike", "Yalnız yüksek riskte", "Yalnız kadınlarda"], ans: 1,
+      exp: "Seçilmiş hastada BT koroner anjiyografi veya stres görüntüleme IIa, rutin ve erken BT koroner anjiyografi III (önerilmez).", ref: "Göğüs ağrısı ders sunumları, ESC 2023" },
+    { id: "ga18", card: "gogus-agrisi", stem: "Hangisi egzersiz stres testinin kesin kontrendikasyonudur?",
+      opts: ["Hafif hipertansiyon", "Semptomatik ağır aort darlığı", "Sağ dal bloğu", "Diyabet", "Sigara"], ans: 1,
+      exp: "Kesin kontrendikasyonlar: 2 gün içinde AMI, yüksek riskli kararsız angina, kontrolsüz aritmi, semptomatik ağır aort darlığı, kontrolsüz KY, akut PE, miyokardit-perikardit, aort diseksiyonu.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga19", card: "gogus-agrisi", stem: "Egzersiz EKG testinin yorumlanamadığı durum hangisidir?",
+      opts: ["Sinüs ritmi", "Sol dal bloğu veya ventriküler pace ritmi", "Hafif obezite", "Beta bloker kullanmayan genç", "Normal bazal EKG"], ans: 1,
+      exp: "Sol dal bloğu, ventriküler pace ritmi ve bazal ST-T değişikliklerinde egzersiz EKG yorumlanamaz; digoksin yanlış pozitiflik yapar. Bu hastalarda stres eko veya nükleer görüntüleme seçilir.", ref: "Göğüs ağrısı ders sunumları" },
+    { id: "ga20", card: "gogus-agrisi", stem: "Acilden düşük riskli olarak taburcu edilen ve orta riskli göğüs ağrısı hastalarının takip süreleri hangisidir?",
+      opts: ["Her ikisi 24 saat", "Düşük risk 30 gün (mümkünse 14 gün), orta risk 7 gün içinde", "Düşük risk 7 gün, orta risk 30 gün", "Takip gerekmez", "Her ikisi 3 ay"], ans: 1,
+      exp: "Düşük riskli hastalar 30 gün, mümkünse 14 gün içinde; orta riskliler 7 gün içinde ayaktan değerlendirilmelidir. Taburculuk öncesi non-invaziv test yapıldıysa takip ertelenebilir.", ref: "Göğüs ağrısı ders sunumları" }
+  ]
+});
+
+  // 37-pk-sss-ek.js
+T({
+  sorular: [
+    { id: "pk12", card: "perikardit", stem: "Kesin perikardit tanılı hastada troponin yüksek, ekoda yeni sol ventrikül disfonksiyonu yok. Tanı ve tedavi yaklaşımı hangisidir?",
+      opts: ["Perimiyokardit; miyokardit gibi yönet", "Miyoperikardit; perikardit gibi tedavi et", "AKS; antikoagülan", "Tamponad; perikardiyosentez", "Konstriktif perikardit; cerrahi"], ans: 1,
+      exp: "Kesin perikardit + troponin yüksekliği + yeni LV disfonksiyonu yok = miyoperikardit, perikardit gibi tedavi edilir. Yeni LV disfonksiyonu varsa perimiyokardittir.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Tablo 3" },
+    { id: "pk13", card: "perikardit", stem: "Akut perikarditte 2025 ESC'ye göre majör kötü prognoz belirteci olmayan hangisidir?",
+      opts: ["Ateş >38 °C", "Subakut başlangıç", "Büyük efüzyon", "En az 1 hafta aspirin/NSAİİ'ye yanıtsızlık", "Oral antikoagülan kullanımı"], ans: 4,
+      exp: "Majör belirteçler: ateş >38 °C, subakut başlangıç, büyük efüzyon, tamponad, en az 1 hafta tedaviye yanıtsızlık. Oral antikoagülan, immünsüpresyon, travma ve miyokardit minör belirteçlerdir.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Tablo 16" },
+    { id: "pk14", card: "perikardit", stem: "Perikardit ağrısını AKS ağrısından ayırmaya yardım eden tipik özellik hangisidir?",
+      opts: ["Eforla artıp istirahatle geçmesi", "Oturup öne eğilince azalması, yatınca ve inspirasyonla artması, trapez sırtına yayılması", "Sol kola yayılması", "Nitrogliserinle geçmesi", "Terlemeyle birlikte olması"], ans: 1,
+      exp: "Perikardit ağrısı keskin, plöritiktir; oturup öne eğilince azalır, yatınca ve inspirasyonla artar, trapez sırtına yayılır.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Bölüm 3.3.2" },
+    { id: "pk15", card: "perikardit", stem: "Akut perikardit şüphesinde ilk atakta transtorasik ekonun normal olması için doğru ifade hangisidir?",
+      opts: ["Tanıyı dışlar", "İlk atak perikarditte %40-50 hastada eko normal olabilir", "KMR gereksizdir", "Steroid başlanır", "Tamponadı gösterir"], ans: 1,
+      exp: "TTE ilk yöntemdir ancak ilk atakta %40-50 normal görünebilir; yeni veya artan efüzyon tanı kriteridir.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Bölüm 5.5" },
+    { id: "pk16", card: "perikardit", stem: "Miyokardit şüphesinde KMR için önerilen zamanlama hangisidir?",
+      opts: ["Yalnız 6 ay sonra", "Tanı için önerilir, en iyi ilk 2 haftada", "Hiç önerilmez", "Yalnız EF <%30 ise", "Yalnız ölüm sonrası"], ans: 1,
+      exp: "Miyokardit şüphesinde tanı için KMR önerilir (I/B) ve en iyi ilk 2 haftada yapılır.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Bölüm 5.5" },
+    { id: "pk17", card: "perikardit", stem: "EKG'de düşük QRS voltajı ve elektriksel alternans saptanan perikardit hastasında öncelikle ne düşünülmelidir?",
+      opts: ["Miyokardit", "Büyük efüzyon ve tamponad", "Hiperkalemi", "Sağ dal bloğu", "Erken repolarizasyon"], ans: 1,
+      exp: "Düşük QRS voltajı ± elektriksel alternans büyük efüzyon ve tamponad şüphesi doğurur; tamponad yüksek risk bulgusudur ve yatış gerektirir.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Bölüm 5.1" },
+    { id: "pk18", card: "perikardit", stem: "Kolşisin eklenmeyen ilk atak perikarditte nüks oranı yaklaşık ne kadardır?",
+      opts: ["%1-2", "%5", "%20-30", "%60", "%90"], ans: 2,
+      exp: "Kolşisinsiz ilk atakta nüks %20-30'dur; bu yüzden ilk atakta en az 3 ay kolşisin önerilir (I/A).", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Bölüm 7.2" },
+    { id: "pk19", card: "perikardit", stem: "Miyokardit tanılı, EF korunmuş ve hemodinamisi stabil hastada rutin immünsüpresif tedavi için öneri hangisidir?",
+      opts: ["Yüksek doz steroid önerilir", "Rutin immünsüpresyon önerilmez", "IVIG zorunlu", "Kolşisin + steroid", "Siklosporin"], ans: 1,
+      exp: "Korunmuş LV fonksiyonlu miyokarditte rutin immünsüpresyon önerilmez (III/C); hemodinamik bozulmada erken şok ekibi devreye girer.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Öneri Tablosu 9, 11" },
+    { id: "pk20", card: "perikardit", stem: "Akut perikarditte hızla azaltılan yüksek doz steroid kullanmanın ve kolşisini atlamanın sonucu hangisidir?",
+      opts: ["Daha hızlı iyileşme", "Nüks riskinde artış", "Tamponad riskinde azalma", "Miyokardit önlenir", "Etkisi yok"], ans: 1,
+      exp: "Hızlı azaltılan yüksek doz steroid ve kolşisinin atlanması nüks riskidir; steroid ancak aspirin/NSAİİ kontrendike veya başarısızsa ya da özel endikasyonda düşük-orta dozda (0,2-0,5 mg/kg) ve yavaş azaltılarak kullanılır.", ref: "2025 ESC miyokardit ve perikardit kılavuzu, Tablo 13" },
+    { id: "ss13", card: "sss-enf", stem: "Bakteriyel menenjit şüphesinde ampirik tedaviye ampisilin eklenmesini gerektiren durum olmayan hangisidir?",
+      opts: ["65 yaş", "Gebelik", "Diyabet", "Siroz", "Sağlıklı 25 yaşında erkek"], ans: 4,
+      exp: "Listeria risk faktörleri: >60 yaş, gebelik, immünsüpresif tedavi, organ nakli, malignite, ileri HIV, diyabet, son dönem böbrek hastalığı, siroz, alkol kullanım bozukluğu. Sağlıklı gençte gerekmez.", ref: "WHO 2025 menenjit el kitabı" },
+    { id: "ss14", card: "sss-enf", stem: "Pnömokok menenjitinde WHO 2025'e göre tedavi süresi hangisidir?",
+      opts: ["5-7 gün", "7-10 gün", "10-14 gün", "21 gün", "6 hafta"], ans: 2,
+      exp: "S. pneumoniae için WHO 2025 10-14 gün, NICE 2024 10 gün önerir. Meningokok 5-7, H. influenzae 7-10, Listeria 21 gün.", ref: "WHO 2025 menenjit el kitabı, Tablo 10" },
+    { id: "ss15", card: "sss-enf", stem: "BOS'ta lenfosit hâkim pleositoz, normal glukoz oranı ve normal-hafif yüksek protein. En olası tanı hangisidir?",
+      opts: ["Bakteriyel menenjit", "Viral menenjit", "Tüberküloz menenjiti", "Kriptokok menenjiti", "Beyin apsesi"], ans: 1,
+      exp: "Viral menenjitte hücre artışı lenfosit hâkimdir, BOS/kan glukoz oranı normaldir, protein normal veya hafif yüksektir. TB'de glukoz düşer, protein belirgin artar.", ref: "WHO 2025 menenjit el kitabı, Şekil 5" },
+    { id: "ss16", card: "sss-enf", stem: "Meningokok menenjitli hastanın yakın teması için profilaksi ilacı ve dozu (erişkin, gebe değil) hangisidir?",
+      opts: ["Amoksisilin 1 g 7 gün", "Siprofloksasin 500 mg PO tek doz veya seftriakson 250 mg IM tek doz", "Vankomisin IV", "Doksisiklin 14 gün", "Profilaksi gerekmez"], ans: 1,
+      exp: "Siprofloksasin 500 mg PO tek doz ya da seftriakson 250 mg IM tek doz; ikisi kullanılamıyorsa rifampisin 600 mg 12 saatte bir 2 gün. Maruziyetten 14 gün sonra yararı azdır.", ref: "WHO 2025 menenjit el kitabı, Tablo 14" },
+    { id: "ss17", card: "sss-enf", stem: "Bakteriyel menenjitte deksametazon verilmemesi gereken durum hangisidir?",
+      opts: ["Pnömokok şüphesi", "Serebral sıtma dışlanmamış ya da ileri HIV'de kriptokok menenjiti olası", "Erişkin hasta", "Kuvvetli bakteriyel menenjit şüphesi", "Hib şüphesi"], ans: 1,
+      exp: "Serebral sıtma dışlanmadıysa ya da kriptokok menenjiti olasıysa (ileri HIV) steroid verilmez; meningokok hastalığında da rutin steroid yoktur.", ref: "WHO 2025 menenjit el kitabı, Şekil 12" },
+    { id: "ss18", card: "sss-enf", stem: "HSV ensefaliti kanıtlanmış immünsüprese hastada asiklovir süresi hangisidir?",
+      opts: ["7 gün", "10 gün", "En az 21 gün IV", "3 gün", "Oral 6 ay"], ans: 2,
+      exp: "Kanıtlanmış HSV ensefalitinde 14-21 gün IV tedavi, immünsüprese hastada en az 21 gün; sonunda LP ile PCR negatifliği gösterilir.", ref: "ABN/BIA 2012 viral ensefalit özeti" },
+    { id: "ss19", card: "sss-enf", stem: "Kontrastlı MR'da tek beyin apsesi saptanan, sepsisi ve herniasyon tehdidi olmayan hastada nöroşirürji 12 saat içinde aspirasyon yapabilecek. Antimikrobiyal için yaklaşım hangisidir?",
+      opts: ["Hemen başlanmalı, aspirasyon iptal", "Aspirasyona kadar bekletilebilir (koşullu öneri)", "Hiç başlanmaz", "Yalnız oral başlanır", "Steroid başlanır"], ans: 1,
+      exp: "Ağır hastalık yoksa ve cerrahi makul sürede, tercihen 24 saat içinde yapılabilecekse antimikrobiyal aspirasyon veya eksizyona kadar bekletilebilir; ağır hastada beklenmez.", ref: "ESCMID 2024 beyin apsesi kılavuzu" },
+    { id: "ss20", card: "sss-enf", stem: "Nöroşirürji sonrası eksternal ventriküler dreni olan hastada ventrikülit şüphesi. Ampirik tedavi hangisidir?",
+      opts: ["Seftriakson + ampisilin", "Vankomisin + antipsödomonal beta-laktam (sefepim, seftazidim veya meropenem)", "Metronidazol tek başına", "Asiklovir", "Amfoterisin B"], ans: 1,
+      exp: "Sağlık bakımı ilişkili ventrikülit ve menenjitte ampirik tedavi vankomisin + antipsödomonal beta-laktamdır; enfekte dren çıkarılır.", ref: "IDSA 2017 sağlık bakımı ilişkili ventrikülit ve menenjit kılavuzu" }
+  ]
+});
 })();
