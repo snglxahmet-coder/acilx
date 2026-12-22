@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#050605",
-  "theme_color": "#050605",
+  "background_color": "#E7E5DB",
+  "theme_color": "#3D4630",
   "categories": [
     "medical",
     "education"

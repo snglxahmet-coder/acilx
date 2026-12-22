@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.10.15";
+  const SHELL = "0.11.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -200,7 +200,7 @@
     o.querySelector('[data-act="gh"]').addEventListener("click", mark);
     return o;
   }
-  const flagBtn = () => `<button class="flag" type="button" id="flag">⚑ Hata bildir</button>`;
+  const flagBtn = () => `<button class="flag" type="button" id="flag">Hata bildir</button>`;
   const plain = c => norm([c.title, c.tags, c.lead, ...(c.sections || []).map(s => s.h + " " + (s.items || []).join(" ") + " " + (s.html || ""))].join(" "));
   const index = D.cards.map(c => ({ type: "kart", id: c.id, text: plain(c), c }))
     .concat(ALG.map(c => ({ type: "algo", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc + " algoritma akış"), c })))
@@ -221,18 +221,16 @@
     const favs = store.get("favs", []);
     const recent = store.get("recent", []);
     view.innerHTML = `
-      <h1>Ne arıyorsun?</h1>
-      ${SEGNAV(mode === "semptom" ? "ara" : mode)}
-      ${patientBar()}
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
+      ${SEGNAV(mode === "semptom" ? "ara" : mode)}
       ${mode === "tumu" ? SUBNAV("tumu") + `<div class="cats" role="group" aria-label="Kategoriler">
         <button type="button" data-cat="" aria-pressed="${!state.cat}">Tümü</button>
         ${D.cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${esc(c.name)}</button>`).join("")}
       </div>` : ""}
       <div id="res"></div>
-      ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.map(r => { const [t, c] = byKey(r); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
-      <footer>Kaynaklar yalnızca senin Drive kılavuz klasörün. Son kontrol: ${esc(D.checked)}. AcilX eğitim amaçlıdır; klinik kararın yerine geçmez.</footer>`;
+      ${recent.length ? `<h2>Son açılanlar</h2><div class="list">${recent.slice(0, 3).map(r => { const [t, c] = byKey(r); return c ? itemHTML(t, c) : ""; }).join("")}</div>` : ""}
+      <footer>AcilX eğitim amaçlıdır; klinik kararın yerine geçmez. Son içerik kontrolü ${esc(D.checked)}.</footer>`;
     const q = $("#q");
     q.value = state.q;
     const draw = () => {
@@ -253,7 +251,7 @@
       view.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
       draw();
     }));
-    draw(); bindPatient(() => home(mode));
+    draw();
   }
 
   // ---------- iki giriş: semptom ve sistem grupları ----------
@@ -263,9 +261,9 @@
   function groupsHTML(kind) {
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
     const pre = kind;
-    return `<p class="mut small">${kind === "sistem" ? "Organ sistemine ve konu alanına göre. Her konuda kart, algoritma, hesaplayıcı ve soru bankası birlikte." : "Hastanın başvuru yakınmasından başla. Her yakınmada ilgili algoritma, kart, hesaplayıcı ve sorular birlikte."}</p>
-      <div class="grid2">${list.map(g => { const it = groupItems(g), qn = SQ.filter(q => (g.cards || []).includes(q.card)).length, has = it.algos.length + it.cards.length + it.calcs.length;
-        return `<a class="tile${has ? "" : " soon"}" href="#${pre}-${g.id}">${g.ikon ? `<span class="ti">${esc(g.ikon)}</span>` : ""}<b>${esc(g.ad)}</b><span>${has ? [it.algos.length && it.algos.length + " algoritma", it.cards.length && it.cards.length + " kart", qn && qn + " soru"].filter(Boolean).join(" · ") : ((g.yakinda || []).length ? "Yakında" : "Henüz içerik yok")}</span></a>`; }).join("")}</div>`;
+    return `<nav class="index" aria-label="${kind === "sistem" ? "Sistemler" : "Semptomlar"}">${list.map((g, i) => { const it = groupItems(g), has = it.algos.length + it.cards.length + it.calcs.length;
+        return `${i ? '<i aria-hidden="true">·</i>' : ""}<a class="${has ? "" : "soon"}" href="#${pre}-${g.id}">${esc(g.ad)}${has ? `<sup>${it.cards.length + it.algos.length}</sup>` : ""}</a>`; }).join("")}</nav>
+      <p class="hint">${kind === "sistem" ? "Bir sisteme dokun; kartlar, algoritmalar ve sorular orada." : "Yakınmaya dokun; kartlar, algoritmalar ve sorular orada."}</p>`;
   }
   function showGroup(kind, id) {
     const list = kind === "sistem" ? Y.sistem : Y.semptom;
@@ -313,25 +311,37 @@
     });
   }
 
+  // Kartın baş cümlesini tek bakışlık maddelere böler; uyarı cümlesi kırmızı bloğa gider.
+  const CRIT = /(yapılmaz|verilmez|kontrendike|asla|ölümcül|zorlanmaz|zorlama|kaçın|dışlanmadan|beklenmez|geciktir)/i;
+  function glance(lead) {
+    const parts = String(lead || "").split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])|;\s+/).map(x => x.trim().replace(/[.;]$/, "")).map(x => x.charAt(0).toLocaleUpperCase("tr") + x.slice(1)).filter(Boolean);
+    let crit = "", items = [];
+    parts.forEach(p => { if (!crit && CRIT.test(p)) crit = p; else items.push(p); });
+    return { items: items.slice(0, 4), crit };
+  }
   function showCard(id) {
     const c = card(id);
     if (!c) return notFound();
     pushRecent("kart:" + id);
     const s = D.sources[c.src], s2 = c.src2 && D.sources[c.src2];
+    const g = glance(c.lead);
+    const algs = ALG.filter(a => a.card === id), calcsK = (c.calc || []).filter(k => calc(k)), vk = vakaFor("cards", id);
+    const primary = algs.length ? `<a class="primary" href="#algo-${algs[0].id}">Adım adım ilerle</a>` : calcsK.length ? `<a class="primary" href="#hesap-${calcsK[0]}">${esc(calc(calcsK[0]).title)}</a>` : "";
+    const links = [...algs.slice(1).map(a => `<a href="#algo-${a.id}">${esc(a.title)}</a>`), ...calcsK.slice(algs.length ? 0 : 1).map(k => `<a href="#hesap-${k}">${esc(calc(k).title)}</a>`), ...vk.map(([k, v]) => `<a href="vaka.html#vaka-${k}">Vaka: ${esc(v.title)}</a>`)];
     view.innerHTML = `
-      <div class="card-h"><div><p class="mut small" style="margin:6px 0 0">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div>
-      <div><span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>${s2 ? `<span class="src">${esc(s2.name)} · ${esc(s2.file)}</span>` : ""}</div>
-      ${freshBadge(c)}
-      ${groupsOf(id).length ? `<div class="gchips">${groupsOf(id).map(([k, g]) => `<a href="#${k}-${g.id}">${esc(g.ad)}</a>`).join("")}</div>` : ""}
-      <p class="lead">${c.lead}</p>
-      ${(c.calc || []).length || ALG.some(a => a.card === id) || vakaFor("cards", id).length ? `<div class="calls">${ALG.filter(a => a.card === id).map(a => `<a class="btn" href="#algo-${a.id}">⇢ ${esc(a.title)}</a>`).join("")}${(c.calc || []).map(k => `<a class="btn ghost" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>`).join("")}${vakaBtns("cards", id)}</div>` : ""}
-      <div class="jump">${c.sections.map((x, i) => `<a href="#kart-${id}" data-sec="${i}">${esc(x.h.replace(/\s*\[.*\]$/, ""))}</a>`).join("")}</div>
-      ${c.sections.map((x, i) => `<details id="s${i}" ${i < 2 ? "open" : ""}><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
-      <div class="flagrow">${flagBtn()}<span class="mut small">Yanlış ya da eski bir şey gördüysen bildir; her bildirim kartı düzeltmek için okunur.</span></div>
-      <footer>${esc(s.ref)}. Köşeli parantezler kılavuzdaki tablo, şekil veya bölümü gösterir; öneri düzeyi (Sınıf/Kanıt) parantez içinde.</footer>`;
-    view.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => {
-      e.preventDefault(); const d = $("#s" + a.dataset.sec); d.open = true; d.scrollIntoView({ block: "start" });
-    }));
+      <section class="band"><div class="card-h"><div><p class="eyebrow">${esc(catName(c.cat))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div></section>
+      <ol class="glance">${g.items.map(t => `<li>${t}</li>`).join("")}</ol>
+      ${g.crit ? `<div class="critbox" role="note">${g.crit}</div>` : ""}
+      ${primary}
+      ${links.length ? `<div class="links">${links.join("")}</div>` : ""}
+      <h2 class="detail-h">Ayrıntı</h2>
+      ${c.sections.map((x, i) => `<details id="s${i}"><summary>${esc(x.h)}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
+      <div class="meta">
+        ${freshBadge(c)}
+        <span>Kaynak: ${esc(s.name)}${s2 ? " · " + esc(s2.name) : ""}</span>
+        ${groupsOf(id).length ? `<span>Ayrıca: ${groupsOf(id).map(([k, gg]) => `<a href="#${k}-${gg.id}">${esc(gg.ad)}</a>`).join(", ")}</span>` : ""}
+        ${flagBtn()}
+      </div>`;
     bindStar(); labelTables(); bindFresh("kart", c);
     $("#flag").addEventListener("click", () => reportSheet("kart", c));
   }
@@ -737,7 +747,7 @@
     bindPro();
     $("#kilit").addEventListener("change", e => { store.set("kilitOnizle", e.target.checked); toast(e.target.checked ? "Kilitler görünüyor" : "Kilitler kapalı"); });
     $("#theme").addEventListener("click", () => {
-      const order = ["", "dark", "light"]; const cur = store.get("theme", "");
+      const order = ["", "light", "dark"]; const cur = store.get("theme", "");
       store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
     });
     view.querySelectorAll("[data-rsend]").forEach(b => b.addEventListener("click", () => { const r = store.get("reports", []).find(x => x.id === b.dataset.rsend); if (r) { const o = sendSheet(r); o.addEventListener("click", () => setTimeout(() => { if (!o.isConnected) ben("bildirimler"); }, 0)); } }));
@@ -745,7 +755,7 @@
     bindStar();
     if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: "start" }); }
   }
-  const themeLabel = () => ({ "": "Sistem", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
+  const themeLabel = () => ({ "": "Otomatik (telefona göre)", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
   function applyTheme() { const t = store.get("theme", ""); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
 
   function notFound() { view.innerHTML = `<div class="empty">Bu sayfa bulunamadı. <a href="#ara">Aramaya dön</a></div>`; }
