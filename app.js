@@ -16,7 +16,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.15.1";
+  const SHELL = "0.16.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -30,7 +30,10 @@
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const unesc = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const srcName = k => D.sources[k] ? D.sources[k].name : k;
+  const srcName = k => D.sources[k] ? D.sources[k].name : "";
+  // Kaynak satırı: kitap ve kılavuz adları (kaynaklar.js). Teyidi bekleyen konuda bunu açıkça yazar.
+  const BEKLIYOR = "Kaynak teyit ediliyor";
+  const kayText = (keys, teyit) => { const n = (keys || []).map(srcName).filter(Boolean); return n.length ? n.join(" · ") + (teyit ? " · bazı bölümlerin kaynağı teyit ediliyor" : "") : BEKLIYOR; };
   const card = id => D.cards.find(c => c.id === id);
   const calc = id => D.calcs.find(c => c.id === id);
   const algo = id => ALG.find(a => a.id === id);
@@ -53,23 +56,26 @@
     const age = y ? now.getFullYear() - y : null;
     const days = d ? Math.floor((now - d) / 864e5) : null;
     let lvl = "ok", why = [];
-    if (age == null) { lvl = "warn"; why.push("Kılavuz yılı bilinmiyor."); }
-    else if (age > 5) { lvl = "old"; why.push(`Kılavuz ${age} yaşında; yenisi yayımlanmış olabilir.`); }
-    else if (age >= 4) { lvl = "warn"; why.push(`Kılavuz ${age} yaşında; yenisi çıkmış mı bakılmalı.`); }
+    const ne = (D.sources[item.src] || {}).tur === "kitap" ? "Kitabın bu baskısı" : "Kılavuz";
+    if (!D.sources[item.src]) { lvl = "warn"; why.push("Bu konunun kitap ya da kılavuz karşılığı teyit ediliyor."); }
+    else if (age == null) { lvl = "warn"; why.push("Kaynağın yayın yılı belli değil."); }
+    else if (age > 5) { lvl = "old"; why.push(`${ne} ${age} yaşında; yenisi yayımlanmış olabilir.`); }
+    else if (age >= 4) { lvl = "warn"; why.push(`${ne} ${age} yaşında; yenisi çıkmış mı bakılmalı.`); }
     if (days == null) { if (lvl === "ok") lvl = "warn"; why.push("Son kontrol tarihi yok."); }
     else if (days > 365) { lvl = "old"; why.push(`Son kontrolün üzerinden ${days} gün geçti.`); }
     else if (days > 180) { if (lvl === "ok") lvl = "warn"; why.push(`Son kontrolün üzerinden ${days} gün geçti.`); }
     const label = { ok: "Güncel", warn: "Gözden geçir", old: "Eski olabilir" }[lvl];
-    return { lvl, label, year: y, age, date: d, days, why };
+    const kisa = y ? `${y} ${(D.sources[item.src] || {}).tur === "kitap" ? "baskısı" : "kılavuzu"}` : D.sources[item.src] ? "yılı belirsiz" : "kaynak teyit ediliyor";
+    return { lvl, label, kisa, year: y, age, date: d, days, why };
   }
-  const freshBadge = item => { const f = fresh(item); return `<button type="button" class="fresh ${f.lvl}" data-fresh="${esc(item.id)}"><i></i>${esc(f.label)} · ${f.year || "?"} kılavuzu · kontrol ${esc(shortDate(f.date))}</button>`; };
+  const freshBadge = item => { const f = fresh(item); return `<button type="button" class="fresh ${f.lvl}" data-fresh="${esc(item.id)}"><i></i>${esc(f.label)} · ${esc(f.kisa)} · kontrol ${esc(shortDate(f.date))}</button>`; };
   function freshSheet(item, type) {
     const f = fresh(item), s = D.sources[item.src] || {};
     const o = sheet(`<h2>Bu bilgi ne kadar güncel?</h2>
       <p><span class="fresh ${f.lvl} big"><i></i>${esc(f.label)}</span></p>
-      <ul class="facts"><li><b>Kılavuz:</b> ${esc(s.name || "bilinmiyor")}${f.year ? ` (${f.year})` : ""}</li><li><b>Son kontrol:</b> ${esc(shortDate(f.date))}${f.days != null ? `, ${f.days} gün önce` : ""}</li></ul>
-      ${f.why.length ? `<p>${esc(f.why.join(" "))}</p>` : `<p>Kılavuz son 3 yıl içinde yayımlandı ve içerik son 6 ayda kontrol edildi.</p>`}
-      <p class="mut small">Yeşil: kılavuz en fazla 3 yaşında ve son 6 ayda kontrol edildi. Sarı: kılavuz 4-5 yaşında ya da kontrol 6-12 ay önce. Kırmızı: kılavuz 5 yaşından eski ya da kontrol 1 yıldan eski.</p>
+      <ul class="facts"><li><b>Kaynak:</b> ${esc(s.name || BEKLIYOR)}${s.ref ? ` (${esc(s.ref)})` : ""}</li><li><b>Son kontrol:</b> ${esc(shortDate(f.date))}${f.days != null ? `, ${f.days} gün önce` : ""}</li></ul>
+      ${f.why.length ? `<p>${esc(f.why.join(" "))}</p>` : `<p>Kaynak son 3 yıl içinde yayımlandı ve içerik son 6 ayda kontrol edildi.</p>`}
+      <p class="mut small">Yeşil: kaynak en fazla 3 yaşında ve son 6 ayda kontrol edildi. Sarı: kaynak 4-5 yaşında ya da kontrol 6-12 ay önce. Kırmızı: kaynak 5 yaşından eski ya da kontrol 1 yıldan eski.</p>
       <div class="row"><button class="btn ghost" type="button" data-act="report">Yeni kılavuz çıktı, bildir</button><button class="btn" type="button" data-act="close">Tamam</button></div>`);
     o.querySelector('[data-act="report"]').addEventListener("click", () => { o.remove(); reportSheet(type, item, "Eski bilgi / yeni kılavuz"); });
   }
@@ -175,7 +181,7 @@
       const src = D.sources[item.src] || {};
       const r = { id: Date.now().toString(36), at: Date.now(), page: type + "-" + item.id, title: item.title,
         type: (o.querySelector('input[name="tur"]:checked') || {}).value || TURLER[0], section: o.querySelector("#rsec") ? o.querySelector("#rsec").value : "",
-        note: o.querySelector("#rnote").value.trim(), file: src.file || "", sent: false };
+        note: o.querySelector("#rnote").value.trim(), file: src.name || "", sent: false };
       const all = store.get("reports", []); all.unshift(r); store.set("reports", all.slice(0, 50));
       o.remove(); sendSheet(r);
     });
@@ -212,7 +218,7 @@
   function itemHTML(type, c, subOver) {
     const href = "#" + type + "-" + c.id;
     const ic = type === "kart" ? c.title.slice(0, 2) : type === "algo" ? "⇢" : "∑";
-    const sub = subOver != null ? subOver : type === "kart" ? konuName(c) + " · " + srcName(c.src) : (c.desc || "");
+    const sub = subOver != null ? subOver : type === "kart" ? konuName(c) + " · " + (srcName(c.src) || BEKLIYOR) : (c.desc || "");
     const f = fresh(c);
     const lock = type === "algo" && locksOn() && !store.get("pro", false) && !(PRO.free.algoAcik || []).includes(c.id);
     return `<a class="item${lock ? " locked" : ""}" href="${href}"><span class="ic">${esc(ic)}</span><span><b>${esc(c.title)}${lock ? ' <em class="probadge">Pro</em>' : ""}</b><span>${esc(sub)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i><span class="go">›</span></a>`;
@@ -324,7 +330,6 @@
     const c = card(id);
     if (!c) return notFound();
     pushRecent("kart:" + id);
-    const s = D.sources[c.src], s2 = c.src2 && D.sources[c.src2];
     const g = glance(c.lead);
     const algs = ALG.filter(a => a.card === id), calcsK = (c.calc || []).filter(k => calc(k)), vk = vakaFor("cards", id);
     const primary = algs.length ? `<a class="primary" href="#algo-${algs[0].id}">Adım adım ilerle</a>` : calcsK.length ? `<a class="primary" href="#hesap-${calcsK[0]}">${esc(calc(calcsK[0]).title)}</a>` : "";
@@ -339,7 +344,7 @@
       ${c.sections.map((x, i) => `<details id="s${i}"><summary>${esc(unesc(x.h))}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
       <div class="meta">
         ${freshBadge(c)}
-        <span>Kaynak: ${esc(s.name)}${s2 ? " · " + esc(s2.name) : ""}</span>
+        <span>${c.kay && c.kay.length ? "Kaynak: " : ""}${esc(kayText(c.kay, c.teyit))}</span>
         ${groupsOf(id).length ? `<span>Ayrıca: ${groupsOf(id).map(([k, gg]) => `<a href="#${k}-${gg.id}">${esc(gg.ad)}</a>`).join(", ")}</span>` : ""}
         ${flagBtn()}
       </div>`;
@@ -498,7 +503,7 @@
     const usesPt = /id="(lkg|kg|lyas|lkr|sp1)"/.test(C.form);
     view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Hesaplayıcı</p><h1>${esc(c.title)}</h1></div>${starBtn("hesap:" + id)}</div>
       ${usesPt ? patientBar() : ""}
-      <span class="src">Kaynak: ${esc(s.name)} · ${esc(s.file)}</span>
+      <span class="src">Kaynak: ${esc(s.name)}</span>
       ${freshBadge(c)}
       <p class="mut">${esc(c.desc)}</p>
       <form class="calc" id="cf">${C.form}</form>
@@ -581,15 +586,13 @@
       body = `<div class="result algo-res ${r.tone || "info"}" aria-live="polite"><p class="step">Sonuç</p><div class="big">${esc(r.title)}</div><p>${r.text}</p>
         ${r.steps && r.steps.length ? `<ul>${r.steps.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${r.html || ""}
         ${(r.calc || []).some(k => CALC[k] && /id="(lkg|kg|lyas|lkr|sp1)"/.test(CALC[k].form)) && patient() ? `<p class="ptnote small">Hesaplayıcı bu hastanın bilgileriyle açılır: ${esc(ptSummary(patient()))}.</p>` : ""}
-        ${(r.calc || []).length || (r.cards || []).length ? `<div class="calls">${(r.calc || []).map(k => calc(k) ? `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>` : "").join("")}${(r.cards || []).map(k => card(k) ? `<a class="btn ghost" href="#kart-${k}">${esc(card(k).title)} ›</a>` : "").join("")}</div>` : ""}
-        ${r.ref ? `<p class="small mut">Kaynak: ${esc(s.name || "")}, ${esc(r.ref)}</p>` : ""}</div>`;
+        ${(r.calc || []).length || (r.cards || []).length ? `<div class="calls">${(r.calc || []).map(k => calc(k) ? `<a class="btn" href="#hesap-${k}">∑ ${esc(calc(k).title)}</a>` : "").join("")}${(r.cards || []).map(k => card(k) ? `<a class="btn ghost" href="#kart-${k}">${esc(card(k).title)} ›</a>` : "").join("")}</div>` : ""}</div>`;
     } else {
       body = `<div class="qcard" id="qc"><p class="step">Adım ${w.trail.length + 1}</p><h2>${esc(n.q || "")}</h2>${n.hint ? `<p class="mut">${esc(n.hint)}</p>` : ""}
-        <div class="opts">${(n.opts || []).map((o, i) => `<button type="button" class="opt" data-opt="${i}"><b>${esc(o.l)}</b>${o.sub ? `<span>${esc(o.sub)}</span>` : ""}${o.card ? `<span class="to">Karta git ›</span>` : o.algo ? `<span class="to">Algoritmaya geç ›</span>` : ""}</button>`).join("")}</div>
-        ${n.ref ? `<p class="small mut">${esc(n.ref)}</p>` : ""}</div>`;
+        <div class="opts">${(n.opts || []).map((o, i) => `<button type="button" class="opt" data-opt="${i}"><b>${esc(o.l)}</b>${o.sub ? `<span>${esc(o.sub)}</span>` : ""}${o.card ? `<span class="to">Karta git ›</span>` : o.algo ? `<span class="to">Algoritmaya geç ›</span>` : ""}</button>`).join("")}</div></div>`;
     }
     view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma</p><h1>${esc(a.title)}</h1></div>${starBtn("algo:" + aid)}</div>
-      <span class="src">Kaynak: ${esc(s.name || a.src)} · ${esc(s.file || "")}</span>
+      <span class="src">Kaynak: ${esc(s.name || BEKLIYOR)}</span>
       ${freshBadge(a)}
       ${patientBar()}
       ${a.note ? `<div class="warnbox small">${esc(a.note)}</div>` : ""}
@@ -684,7 +687,7 @@
       <p class="xl">${q.hedef ? "Neden?" : "Açıklama"}</p><p>${esc(q.exp)}</p>
       ${others ? `<p class="xl">Diğer şıklar</p><ul class="xo">${others}</ul>` : ""}
       ${q.mesaj ? `<p class="xl">Akılda kalsın</p><p class="xm">${esc(q.mesaj)}</p>` : ""}
-      ${q.ref ? `<p class="small mut">Kaynak: ${esc(q.ref)}</p>` : ""}</div>`;
+      ${(() => { const c = card(q.card) || {}, k = q.kay || c.kay || []; return `<p class="small mut">${k.length ? "Kaynak: " : ""}${esc(kayText(k, !q.kay && c.teyit))}</p>`; })()}</div>`;
   }
   let qTimer = null;
   function quizStep() {
@@ -769,9 +772,9 @@
       <p class="mission">Doğru ve güncel bilgiyi, en çok gerektiği anda hekime ulaştırmak.</p>
       <ul class="pillars">${PILLARS.map(([b, t]) => `<li><span><b>${esc(b)}</b><span>${esc(t)}</span></span></li>`).join("")}</ul>
       <h2 id="kaynaklar">Kaynaklar</h2>
-      <p class="mut">Her bilgi aşağıdaki kılavuzlardan alınır; web'den bilgi eklenmez.</p>
-      <div class="list">${used.map(([k, s]) => { const f = fresh({ src: k }); return `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.file)} · ${esc(s.ref)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i></div>`; }).join("")}</div>
-      ${D.queue && D.queue.length ? `<h2>Sırada bekleyen kılavuzlar</h2><div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(String(q).replace(/\.pdf$/, "").replace(/_/g, " "))}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>` : ""}
+      <p class="mut">Konular aşağıdaki kitap ve kılavuzlara dayanır; cümleler bizimdir. ${D.cards.filter(c => c.teyit).length} konunun kaynağı kısmen ya da tümüyle teyit ediliyor, o konularda bu ayrıca yazar.</p>
+      <div class="list">${used.map(([k, s]) => { const f = fresh({ src: k }); return `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.ref)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i></div>`; }).join("")}</div>
+      ${D.queue && D.queue.length ? `<h2>Sırada bekleyen kılavuzlar</h2><div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(q)}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>` : ""}
       <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
     bindPro();

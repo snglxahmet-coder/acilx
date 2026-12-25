@@ -45,3 +45,8 @@ Dr. Ahmet Şengül
 ## v0.9.0: iki giriş
 - Başucu: "Semptoma göre" (göğüs ağrısı, nefes darlığı, şok, ateş-baş ağrısı, bilinç değişikliği, arrest, çarpıntı, nöbet, fokal defisit, karın-sırt ağrısı, travma) ve "Sistemlere göre" (organ sistemi ve konu alanı). Her grup sayfasında algoritma, kart, hesaplayıcı, o gruptan 10 soru ve vaka bağlantısı; henüz kartı olmayan konular "Yakında".
 - "Tümü" eski düz liste (kartlar, algoritmalar, hesaplayıcılar). Gruplar yapi.js'te.
+
+## v0.16.0: kaynak künyeleri ve sade başlıklar
+- Kaynaklar tek dosyada: kaynaklar.js (künyeler ve konu-kaynak eşleşmesi). Kaynak satırında kitap ve kılavuz adı yazar; ders sunumu kaynak sayılmaz. Karşılığı teyit edilmemiş konuda "Kaynak teyit ediliyor" görünür.
+- Başlıklardan ve maddelerden kılavuz bölüm, tablo ve şekil numaraları kaldırıldı. Soru, algoritma ve vaka ekranlarında da yalnız kaynağın adı yazar.
+- Çocuk resüsitasyonu 2025 AHA ile güncellendi: yabancı cisimde 5 sırt vurusu + 5 karın itişi (1 yaş altında göğüs itişi), iki parmak tekniği önerilmez, kompresyon 100-120/dk, kardiyoversiyon 0,5-1 J/kg.
