@@ -1714,13 +1714,14 @@ T({
   // 15-anafilaksi.js
 T({
   sources: {
-    ANAF: { name: "Acil tıp ders sunumu: alerji ve anafilaksi (NIAID, WAO 2020, ERC 2021 temelli)", file: "Allerji ve Anafilaksi.pptx", ref: "Klinik ders sunumu; WAO 2020 ve ERC 2021 anafilaksi önerileri", year: 2024 }
+    ANAF: { name: "Acil tıp ders sunumu: alerji ve anafilaksi (NIAID, WAO 2020, ERC 2021 temelli)", file: "Allerji ve Anafilaksi.pptx", ref: "Klinik ders sunumu; WAO 2020 ve ERC 2021 anafilaksi önerileri", year: 2024 },
+    ANAFINF: { name: "RCUK 2021 anafilaksi kılavuzu ve ERC 2025 özel durumlar kılavuzu (IV adrenalin infüzyonu)", file: "Klasör dışı web kaynağı", ref: "Resuscitation Council UK, Mayıs 2021, Ek 3; ERC Guidelines 2025, Special Circumstances", year: 2025 }
   },
   card: {
     id: "anafilaksi",
     title: "Anafilaksi ve anjiyoödem",
     cat: "resus",
-    src: "ANAF",
+    src: "ANAF", src2: "ANAFINF",
     checked: "22 Aralık 2026",
     tags: "anafilaksi adrenalin epinefrin im otoenjektör anjiyoödem ace inhibitörü herediter c1 esteraz icatibant skombroid ürtiker glukagon beta bloker bifazik gözlem refrakter",
     lead: "Havayolu, solunum veya dolaşım sorunu varsa adrenalin IM, uyluk ön yan yüze, gecikmeden. Antihistaminik ve steroid adrenalinin yerine geçmez.",
@@ -1742,7 +1743,7 @@ T({
       { h: "Refrakter anafilaksi", items: [
         "İki IM dozdan sonra solunum veya dolaşım sorunu sürüyorsa refrakterdir.",
         "İnfüzyon hazırlanana kadar 5 dakikada bir IM sürdürülür; sonra <b>IV adrenalin infüzyonu</b>, monitörde ve 5 dakikada bir KB ile.",
-        "Hazırlık: 1 mg adrenalin 100 mL SF içinde; 0,5-1 mL/kg/saat ile başlanır (70 kg için 35-70 mcg/saat).",
+        "Hazırlık: 1 mg adrenalin 100 mL SF içinde (10 mcg/mL). <b>0,5 mL/kg/saat</b> ile başlanır (yaklaşık 0,1 mcg/kg/dk); hipotansif ya da hipoksik hastada 1 mL/kg/saat. 70 kg için 35-70 mL/saat (350-700 mcg/saat). Yanıta göre titre edilir (RCUK 2021, ERC 2025).",
         "Beta bloker kullananda adrenaline yanıt azalır: IV adrenalin ve sıvıya yanıtsızlıkta glukagon 1-2 mg IV.",
         "Arrestte IM emilim güvenilmez; standart arrest algoritması uygulanır. ROSC sonrası hastaların yaklaşık %70'inde adrenalin infüzyonu gerekir."
       ]},
@@ -1784,8 +1785,8 @@ T({
       opts: ["Tek dozdan sonra kaşıntının sürmesi", "İki IM doz adrenaline rağmen solunum veya dolaşım bulgusunun sürmesi", "Bifazik reaksiyon", "Antihistaminiğe yanıtsızlık", "6 saatten uzun ürtiker"], ans: 1,
       exp: "İki IM doz adrenalinden sonra solunum ya da kardiyovasküler bulguların düzelmemesi refrakter anafilaksidir; IV adrenalin infüzyonuna geçilir, hazırlanana kadar 5 dakikada bir IM sürer.", ref: "Anafilaksi sunumu, refrakter anafilaksi" },
     { id: "an7", card: "anafilaksi", stem: "70 kg hastada refrakter anafilakside IV adrenalin infüzyonu nasıl hazırlanır ve başlanır?",
-      opts: ["1 mg/10 mL bolus", "1 mg adrenalin 100 mL SF içinde, 0,5-1 mL/kg/saat (35-70 mcg/saat)", "1 mg/1 L, 10 mL/saat", "0,5 mg IM her saat", "10 mg/100 mL, 5 mL/saat"], ans: 1,
-      exp: "1 mg adrenalin 100 mL serum fizyolojiğe eklenir (10 mcg/mL); 0,5-1 mL/kg/saat ile başlanır, 70 kg için 35-70 mcg/saat. Kardiyak monitör ve 5 dakikada bir KB gerekir.", ref: "Anafilaksi sunumu, IV adrenalin" },
+      opts: ["1 mg/10 mL bolus", "1 mg adrenalin 100 mL SF içinde, 0,5-1 mL/kg/saat (35-70 mL/saat)", "1 mg/1 L, 10 mL/saat", "0,5 mg IM her saat", "10 mg/100 mL, 5 mL/saat"], ans: 1,
+      exp: "1 mg adrenalin 100 mL serum fizyolojiğe eklenir (10 mcg/mL); 0,5-1 mL/kg/saat ile başlanır, 70 kg için 35-70 mL/saat (350-700 mcg/saat). Kardiyak monitör ve 5 dakikada bir KB gerekir.", ref: "Anafilaksi sunumu, IV adrenalin" },
     { id: "an8", card: "anafilaksi", stem: "Anafilakside steroid kullanımı için hangisi doğrudur?",
       opts: ["Bifazik reaksiyonu önler, herkese verilir", "Rutin önerilmez; astımla karışan veya refrakter olguda düşünülebilir", "Adrenalinin yerine geçer", "Yalnız çocukta", "Kontrendike"], ans: 1,
       exp: "Steroidin rutin kullanımı önerilmez ve bifazik reaksiyonu önlediğine dair kanıt yoktur; astım atağına benzeyen durumda ve refrakter anafilakside düşünülebilir.", ref: "Anafilaksi sunumu, diğer ilaçlar" },
@@ -6031,12 +6032,17 @@ T({
       "diz-bacak": [["diz-bacak", "Diz yaralanmaları", [0, 1, 2], ["diz", "patella", "menisk", "capraz bag", "kollateral", "popliteal"]], ["tibia", "Tibia ve fibula yaralanmaları", [3, 4], ["tibia", "fibula", "plato", "pilon", "maisonneuve", "stres kirigi", "asil"]]]
     };
     const RENAME = { arrest: "Kardiyak arrest", rsi: "Hızlı ardışık entübasyon", psa: "Prosedürel sedasyon", aks: "Akut koroner sendrom", pe: "Pulmoner emboli", dalblok: "Dal blokları", aort: "Aort diseksiyonu", pnomoni: "Pnömoni", "dispne-yaklasim": "Nefes darlığına yaklaşım", "gebe-resus": "Gebede resüsitasyon", yde: "Yumuşak doku enfeksiyonları", status: "Status epileptikus", deliryum: "Deliryum", hbot: "Hiperbarik oksijen", adrenal: "Adrenal yetmezlik ve kriz", hhs: "Hiperozmolar hiperglisemik durum", travma: "Çoklu travmada birincil bakı", fast: "FAST ve eFAST", txa: "Traneksamik asit", "yasli-travma": "Yaşlıda travma", kompartman: "Kompartman sendromu", "travmatik-sok": "Travmatik şok ve masif transfüzyon", "akut-karin": "Akut karın ağrısına yaklaşım", inme: "Akut iskemik inme" };
+    // Bölünen kartta otomatik özet yanlış birleşince elle yazılan özet kullanılır.
+    const LEAD = {
+      elektrolit: "Hiperkalemi: hafif 5,5-6,0, orta 6,1-6,9, ağır >7,0 mEq/L. Önce psödohiperkalemi (hemoliz, turnike, lökositoz, trombositoz) dışlanır. Membran: %10 kalsiyum klorür 5-10 mL veya %10 kalsiyum glukonat 10-20 mL IV (1-3 dk'da başlar, 30-50 dk sürer). Hipokalemi: 3,5 mEq/L altı.",
+      antikoag: "Dabigatran: CrCl 30 mL/dk altında kullanılmaz, antidotu idarusizumab. Rivaroksaban, apiksaban, edoksaban: CrCl 15 mL/dk altında kullanılmaz, antidotu andeksanet alfa. Varfarin: antidotu K vitamini, hızlı geri döndürmede PCC. Heparin: antidotu protamin."
+    };
     Object.entries(RENAME).forEach(([id, t]) => { const c = D.cards.find(x => x.id === id); if (c) c.title = t; });
     const score = (q, kws) => { const t = N(q.stem + " " + (q.opts || []).join(" ") + " " + (q.exp || "")); return kws.reduce((n, k) => n + (k.startsWith("\\b") ? (t.match(new RegExp(k, "g")) || []).length : t.split(k).length - 1), 0); };
     Object.entries(SPLIT).forEach(([pid, parts]) => {
       const i = D.cards.findIndex(c => c.id === pid); if (i < 0) return;
       const P = D.cards[i];
-      const made = parts.map(([id, title, idx]) => { const secs = idx.map(k => P.sections[k]).filter(Boolean); return Object.assign({}, P, { id, title, sections: secs.map(s => Object.assign({}, s)), lead: leadOf(secs), parent: pid, calc: id === pid ? P.calc : [] }); });
+      const made = parts.map(([id, title, idx]) => { const secs = idx.map(k => P.sections[k]).filter(Boolean); return Object.assign({}, P, { id, title, sections: secs.map(s => Object.assign({}, s)), lead: LEAD[id] || leadOf(secs), parent: pid, calc: id === pid ? P.calc : [] }); });
       D.cards.splice(i, 1, ...made);
       Q.filter(q => q.card === pid).forEach(q => { let best = 0, bs = -1; parts.forEach(([, , , kws], j) => { const s = score(q, kws); if (s > bs) { bs = s; best = j; } }); q.card = parts[best][0]; });
     });
