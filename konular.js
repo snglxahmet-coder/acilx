@@ -53,7 +53,7 @@ T({
         "<b>Epinefrin 1 mg, 3-5 dakikada bir.</b> Şoklanamaz ritimde mümkün olan en erken; şoklanabilir ritimde ilk şoklar başarısız olduktan sonra (ERC: 3. şoktan sonra).",
         "PARAMEDIC-2: epinefrin 30 günlük sağkalımı artırdı (%3,2'ye karşı %2,4), iyi nörolojik sağkalımı değiştirmedi; ağır nörolojik hasarla yaşayan oranı arttı.",
         "Yüksek doz epinefrin ve vazopressin önerilmez (3: Yarar yok).",
-        "<b>Dirençli VF/nabızsız VT:</b> amiodaron 300 mg, gerekirse 150 mg; ya da lidokain 100 mg, gerekirse 50 mg (AHA 2b, ikisi eşdeğer). ERC: amiodaron 3. şoktan sonra 300 mg, 5. şoktan sonra 150 mg.",
+        "<b>Dirençli VF/nabızsız VT:</b> amiodaron 300 mg, gerekirse 150 mg. AHA 2025: amiodaron ya da lidokain düşünülebilir (2b, ikisi eşdeğer). ERC 2025: amiodaron 3. şoktan sonra 300 mg, 5. şoktan sonra 150 mg; amiodaron yoksa ya da yerel karar lidokainse lidokain 100 mg, 5. şoktan sonra ek 50 mg.",
         "Antiaritmiklerin yararı en çok erken verildiğinde görülür; ALPS'ta IV yol IO'dan daha olumlu.",
         "Rutin <b>kalsiyum, bikarbonat ve magnezyum önerilmez</b> (3: Yarar yok). Kalsiyum hiperkalemi ya da kalsiyum kanal blokeri zehirlenmesinde; bikarbonat hiperkalemi ya da TCA gibi sodyum kanal blokeri zehirlenmesinde; magnezyum torsades de pointes'te.",
         "COCA çalışması: rutin kalsiyum klorür zarar sinyaliyle erken durduruldu; 1 yıllık iyi nörolojik sağkalım daha düşüktü.",
@@ -98,7 +98,7 @@ T({
       exp: "ERC 2025'te epinefrin 1 mg ve amiodaron 300 mg 3. şoktan sonra verilir; amiodaronun ikinci dozu (150 mg) 5. şoktan sonradır." },
     { id: "ar5", card: "arrest", stem: "Dirençli VF'de amiodaron yerine lidokain seçilecek. Doğru doz şeması hangisidir?",
       opts: ["1 mg/kg, gerekirse 0,5 mg/kg", "100 mg, gerekirse 50 mg", "50 mg, gerekirse 100 mg", "1,5 mg/kg infüzyon", "300 mg, gerekirse 150 mg"], ans: 1,
-      exp: "Derlemedeki şema lidokain 100 mg ve gerekirse 50 mg ek doz. AHA 2025 dirençli VF'de amiodaron ya da lidokaini eşdeğer görür (2b)." },
+      exp: "ERC 2025: lidokain 100 mg IV, 5. şoktan sonra ek 50 mg. AHA 2025 dirençli VF'de amiodaron ya da lidokaini eşdeğer görür (2b)." },
     { id: "ar6", card: "arrest", stem: "Farklılaşmamış hastane dışı arrestte aşağıdakilerden hangisinin rutin kullanımı AHA 2025'te önerilmez sınıfında DEĞİLDİR?",
       opts: ["Kalsiyum", "Sodyum bikarbonat", "Magnezyum", "Vazopressin", "Epinefrin"], ans: 4,
       exp: "Epinefrin 1. sınıf öneridir. Kalsiyum, bikarbonat, magnezyum ve vazopressinin rutin kullanımı 3: Yarar yok sınıfındadır." },
@@ -304,7 +304,7 @@ T({
         "1. adım <b>modifiye Valsalva (REVERT):</b> yarı oturur pozisyonda 40 mmHg ile 15 saniye ıkınma, ardından hemen sırtüstü ve bacaklar 45° kaldırılıp 15 saniye. Klasik Valsalvanın başarısı yaklaşık %5-20. Karotis masajı üfürüm yoksa tek taraflı 5-10 saniye.",
         "2. adım <b>adenozin 6 mg hızlı IV bolus + hemen 20 mL SF</b>, gerekirse 12 mg, sonra yine 12 mg. Proksimal büyük ven tercih edilir; yarı ömrü saniyeler.",
         "Adenozinin geçici yan etkileri (göğüste basınç, kızarma, kısa asistoli hissi) önceden anlatılır. Kalp nakillisinde doz azaltılır; dipiridamol etkisini artırır, teofilin ve kafein azaltır; dekompanse astım ve KOAH'ta dikkat.",
-        "3. adım verapamil 2,5-5 mg IV (toplam 20 mg'a kadar) ya da diltiazem 0,25 mg/kg, ya da IV beta bloker. Hipotansiyonda ve sistolik kalp yetmezliğinde kaçınılır.",
+        "3. adım verapamil 0,075-0,15 mg/kg IV, 2 dakikada (ortalama 5-10 mg; ERC 2025) ya da diltiazem 0,25 mg/kg, ya da IV beta bloker. Hipotansiyonda ve sistolik kalp yetmezliğinde kaçınılır.",
         "Ventrikül hızı tam 150 civarındaysa 2:1 iletimli flutter düşün. Adenozin flutter ve atriyal taşikardiyi sonlandırmaz, P ya da F dalgalarını açığa çıkarır."
       ]},
       { h: "WPW ve ön uyarımlı AF", items: [
@@ -317,7 +317,7 @@ T({
         "VT lehine: geçirilmiş MI ya da yapısal kalp hastalığı, AV disosiyasyon, füzyon ya da yakalama vuruları, QRS >160 ms, prekordiyal konkordans.",
         "Stabil monomorfik VT: <b>prokainamid</b> 20-50 mg/dk (aritmi durana, hipotansiyon gelişene, QRS %50'den fazla uzayana ya da 17 mg/kg'a kadar) ya da <b>amiodaron</b> 150 mg 10 dakikada, sonra 1 mg/dk 6 saat. Yanıt yoksa kardiyoversiyon.",
         "Prokainamid uzun QT ve kalp yetmezliğinde kullanılmaz; düşük EF'de amiodaron tercih edilir. Lidokain iskemik VT'de ikinci basamak. Sotalol AHA 2025 algoritmasından çıkarıldı.",
-        "<b>Torsades de pointes:</b> magnezyum sülfat 2 g IV 1-2 dakikada (serum Mg normal olsa da), QT uzatan ilaçları kes, K ve Mg'yi düzelt; durak bağımlı torsadesta pacing ya da izoproterenolle hızı 90-110'a çıkar.",
+        "<b>Torsades de pointes:</b> magnezyum 8 mmol IV 10 dakikada, gerekirse bir kez tekrarlanır (ERC 2025; yaklaşık 2 g magnezyum sülfat, gram karşılığı hesaplandı). Serum Mg normal olsa da verilir. QT uzatan ilaçları kes, K ve Mg'yi düzelt; durak bağımlı torsadesta pacing ya da izoproterenolle hızı 90-110'a çıkar.",
         "Geri döndürülebilir neden olmadan hemodinamik olarak anlamlı sürekli VT/VF geçirene ICD (Sınıf I)."
       ]},
       { h: "Atriyal fibrilasyon", items: [
@@ -353,8 +353,8 @@ T({
       opts: ["Aritminin baskılanması", "Hipotansiyon gelişmesi", "QRS'nin bazale göre %50'den fazla uzaması", "17 mg/kg toplam doza ulaşılması", "Nabzın 100'ün altına inmesi"], ans: 4,
       exp: "Prokainamid aritmi baskılanana, hipotansiyon gelişene, QRS %50'den fazla uzayana ya da 17 mg/kg'a ulaşana kadar 20-50 mg/dk verilir." },
     { id: "ta7", card: "tasiaritmi", stem: "Haloperidol ve hidroksizin alan hastada QTc 560 ms; monitörde kısa süreli torsades de pointes atakları var, nabızlı ve bilinci açık. Serum Mg 2,1 mg/dL. İlk tedavi hangisidir?",
-      opts: ["Amiodaron 300 mg", "Magnezyum sülfat 2 g IV 1-2 dakikada", "Prokainamid", "Sotalol", "Mg normal olduğu için yalnız izlem"], ans: 1,
-      exp: "Torsadesta ilk tedavi serum Mg normal olsa da IV magnezyum sülfattır. QT uzatan ilaçlar kesilir, K ve Mg düzeltilir. Amiodaron, prokainamid ve sotalol QT'yi uzatır." },
+      opts: ["Amiodaron 300 mg", "Magnezyum sülfat 8 mmol (yaklaşık 2 g) IV, 10 dakikada", "Prokainamid", "Sotalol", "Mg normal olduğu için yalnız izlem"], ans: 1,
+      exp: "Torsadesta ilk tedavi serum Mg normal olsa da IV magnezyumdur: ERC 2025'e göre 8 mmol 10 dakikada, gerekirse bir kez tekrar (yaklaşık 2 g; gram karşılığı hesaplandı). QT uzatan ilaçlar kesilir, K ve Mg düzeltilir. Amiodaron, prokainamid ve sotalol QT'yi uzatır." },
     { id: "ta8", card: "tasiaritmi", stem: "Nabızlı polimorfik VT'de hasta hipotansif ve konfüze. Elektriksel tedavi nasıl uygulanır?",
       opts: ["Senkronize 100 J", "Senkronize 50 J", "Senkronize olmayan yüksek enerjili şok (defibrilasyon)", "Transkütan pacing", "Önce amiodaron, şok yok"], ans: 2,
       exp: "Polimorfik VT'de QRS morfolojisi değiştiği için cihaz senkronize olamaz; senkronizasyon denemesi gecikmeye yol açar. VF gibi yüksek enerjili senkronize olmayan şok verilir." },
@@ -432,7 +432,7 @@ T({
       ]},
       { h: "Özel nedenler", items: [
         "<b>Beta bloker zehirlenmesi:</b> bradikardi + hipotansiyon + hipoglisemi. <b>KKB zehirlenmesi:</b> bradikardi + hipotansiyon + hiperglisemi.",
-        "İkisinde de: ilk 1 saatte aktif kömür, yüksek doz insülin (1 Ü/kg bolus, 1 Ü/kg/saat), kalsiyum tuzları, glukagon (beta blokerde 3-10 mg IV, sonra 3-5 mg/saat), norepinefrin ya da epinefrin; dirençli şokta %20 lipid 1,5 mL/kg, ECMO.",
+        "İkisinde de: ilk 1 saatte aktif kömür, yüksek doz insülin (1 Ü/kg bolus, sonra 1-10 Ü/kg/saat; AHA 2025), kalsiyum tuzları, glukagon (beta blokerde 3-10 mg IV, sonra 3-5 mg/saat), norepinefrin ya da epinefrin; dirençli şokta ECMO. Lipid emülsiyonunun bu şokta yararı belirsizdir (AHA 2025, 2b).",
         "<b>Hiperkalemi:</b> sivri T, PR uzaması, QRS genişlemesi, P kaybı. Atropin ve pacing çoğu kez işe yaramaz; kalsiyum, insülin-glukoz, diyaliz.",
         "<b>Hipotermi:</b> Osborn (J) dalgası, uzamış aralıklar. Atropin ve pacing çoğu kez etkisiz; kontrollü ısıtma.",
         "Kalıcı pil (Sınıf I): semptomatik sinüs düğümü disfonksiyonu, semptomatik tam blok, Mobitz II (semptomdan bağımsız), yüksek dereceli blok, alternan dal bloğu."
@@ -465,7 +465,7 @@ T({
       opts: ["Kalsiyum kanal blokeri", "Beta bloker", "Digoksin", "Organofosfat", "TCA"], ans: 1,
       exp: "Bradikardi + hipotansiyon + hipoglisemi beta bloker zehirlenmesini düşündürür. KKB zehirlenmesinde ise tipik olarak hiperglisemi görülür." },
     { id: "br9", card: "bradikardi", stem: "Verapamil zehirlenmesinde bradikardi, hipotansiyon ve kan şekeri 310 mg/dL var. Antidot tedavisinin temel taşlarından hangisi yanlış verilmiştir?",
-      opts: ["Kalsiyum tuzları", "Yüksek doz insülin 1 Ü/kg bolus, 1 Ü/kg/saat", "Norepinefrin", "Hiperglisemi olduğu için insülin kontrendike", "Dirençli şokta %20 lipid emülsiyonu"], ans: 3,
+      opts: ["Kalsiyum tuzları", "Yüksek doz insülin 1 Ü/kg bolus, sonra 1-10 Ü/kg/saat", "Norepinefrin", "Hiperglisemi olduğu için insülin kontrendike", "Dirençli şokta ECMO"], ans: 3,
       exp: "KKB zehirlenmesinde hiperglisemi tipiktir ve yüksek doz insülin tedavinin temelidir; hiperglisemi insülini engellemez (glukoz izlenerek verilir)." },
     { id: "br10", card: "bradikardi", stem: "Diyaliz hastasında nabız 36/dk, sivri T dalgaları ve geniş QRS var. En uygun ilk yaklaşım hangisidir?",
       opts: ["Atropin 1 mg ve transkütan pacing yeterlidir", "Kalsiyum, insülin-glukoz ve diyaliz planı; atropin ve pacing çoğu kez etkisizdir", "Amiodaron", "Adenozin", "Yalnız izlem"], ans: 1,
@@ -1702,7 +1702,7 @@ T({
         "İki IM dozdan sonra solunum veya dolaşım sorunu sürüyorsa refrakterdir.",
         "İnfüzyon hazırlanana kadar 5 dakikada bir IM sürdürülür; sonra <b>IV adrenalin infüzyonu</b>, monitörde ve 5 dakikada bir KB ile.",
         "Hazırlık: 1 mg adrenalin 100 mL SF içinde (10 mcg/mL). <b>0,5 mL/kg/saat</b> ile başlanır (yaklaşık 0,1 mcg/kg/dk); hipotansif ya da hipoksik hastada 1 mL/kg/saat. 70 kg için 35-70 mL/saat (350-700 mcg/saat). Yanıta göre titre edilir (RCUK 2021, ERC 2025).",
-        "Beta bloker kullananda adrenaline yanıt azalır: IV adrenalin ve sıvıya yanıtsızlıkta glukagon 1-2 mg IV.",
+        "Beta bloker kullananda adrenaline yanıt azalır: IV adrenalin ve sıvıya yanıtsızlıkta glukagon: erişkinde 1-5 mg IV; çocukta 20-30 mcg/kg IV puşe, en çok 1 mg (AHA 2025).",
         "Arrestte IM emilim güvenilmez; standart arrest algoritması uygulanır. ROSC sonrası hastaların yaklaşık %70'inde adrenalin infüzyonu gerekir."
       ]},
       { h: "Diğer ilaçlar", items: [
@@ -1737,8 +1737,8 @@ T({
       opts: ["Gastroenterit, antiemetik yeter", "Anafilaksi olabilir; ABC değerlendirilip adrenalin düşünülür", "Cilt bulgusu yoksa anafilaksi dışlanır", "Yalnız H2 bloker", "Skombroid"], ans: 1,
       exp: "Böcek sokmalarında tek başına karın ağrısı ve kusma anafilaksi bulgusu olabilir; cilt bulguları olguların %10-20'sinde görülmez." },
     { id: "an5", card: "anafilaksi", stem: "Metoprolol kullanan hastada iki IM doz ve IV adrenaline, sıvıya rağmen hipotansiyon sürüyor. Eklenecek ilaç hangisidir?",
-      opts: ["Atropin", "Glukagon 1-2 mg IV", "Ek antihistaminik", "Metilen mavisi zorunlu", "Kalsiyum glukonat"], ans: 1,
-      exp: "Beta bloker kullananda adrenaline yanıt azalır; IV adrenalin ve sıvıya yanıtsızlıkta glukagon 1-2 mg IV verilir. AHA 2025 de dirençli olguda glukagonu düşünülebilir olarak önerir." },
+      opts: ["Atropin", "Glukagon 1-5 mg IV", "Ek antihistaminik", "Metilen mavisi zorunlu", "Kalsiyum glukonat"], ans: 1,
+      exp: "Beta bloker kullananda adrenaline yanıt azalır; IV adrenalin ve sıvıya yanıtsızlıkta glukagon erişkinde 1-5 mg IV verilir (AHA 2025)." },
     { id: "an6", card: "anafilaksi", stem: "Refrakter anafilaksinin tanımı hangisidir?",
       opts: ["Tek dozdan sonra kaşıntının sürmesi", "İki IM doz adrenaline rağmen solunum veya dolaşım bulgusunun sürmesi", "Bifazik reaksiyon", "Antihistaminiğe yanıtsızlık", "6 saatten uzun ürtiker"], ans: 1,
       exp: "İki IM doz adrenalinden sonra solunum ya da kardiyovasküler bulguların düzelmemesi refrakter anafilaksidir; IV adrenalin infüzyonuna geçilir, hazırlanana kadar 5 dakikada bir IM sürer." },
@@ -2468,7 +2468,7 @@ T({
       ]},
       { h: "Magnezyum", items: [
         "Normal magnezyum 1,7-2,7 mg/dL. Hipomagnezemi: alkolizm, diüretik, PPI, ishal, yeniden beslenme, DKA tedavisi. Tetani, nöbet, aritmi; hipokalemi ve hipokalsemi eşlik eder.",
-        "Yaşamı tehdit eden durumda (torsades, eklampsi) 1-4 g MgSO4, en az 100 mL sıvıda, 10-60 dk'da; EKG, KB ve solunum izlenir.",
+        "Torsades: magnezyum 8 mmol IV 10 dakikada, gerekirse bir kez tekrarlanır (ERC 2025; yaklaşık 2 g magnezyum sülfat, gram karşılığı hesaplandı). Eklampsi: 1-4 g MgSO4, en az 100 mL sıvıda, 10-60 dk'da. EKG, KB ve solunum izlenir.",
         "Hipermagnezemi: böbrek yetmezliğinde Mg'li antasit/laksatif, eklampsi tedavisi. 4-8 mEq/L'de refleks kaybı, 8-12'de solunum depresyonu, 12-15'te hipotansiyon ve kalp bloğu.",
         "Tedavi: magnezyumu kes, %10 kalsiyum klorür 10 mL 2-3 dk'da; sıvı + furosemid; böbrek yetmezliğinde diyaliz."
       ]},
@@ -2513,8 +2513,8 @@ T({
       opts: ["Yalnız oral", "IV replasman", "Gözlem", "İnsülin", "Kalsiyum"], ans: 1,
       exp: "Ciddi (<2,5) hipokalemide ve semptomatik orta (2,5-3) hipokalemide IV replasman endikedir; >3,0 ve stabil hastada oral tercih edilir." },
     { id: "el11", card: "elektrolit", stem: "Torsades de pointes'te magnezyum sülfat uygulaması hangisidir?",
-      opts: ["10 g IV bolus", "1-4 g MgSO4, en az 100 mL sıvıda 10-60 dakikada, monitör altında", "Oral magnezyum", "IM 20 g", "Magnezyum kontrendike"], ans: 1,
-      exp: "Yaşamı tehdit eden durumlarda 1-4 g MgSO4 en az 100 mL dekstroz veya salinde 10-60 dakikada verilir; EKG, KB ve solunum izlenir." },
+      opts: ["10 g IV bolus", "8 mmol (yaklaşık 2 g) IV, 10 dakikada; gerekirse bir kez tekrar, monitör altında", "Oral magnezyum", "IM 20 g", "Magnezyum kontrendike"], ans: 1,
+      exp: "ERC 2025: torsadesta magnezyum 8 mmol IV 10 dakikada verilir, gerekirse bir kez tekrarlanır (yaklaşık 2 g magnezyum sülfat; gram karşılığı hesaplandı). EKG, KB ve solunum izlenir." },
     { id: "el12", card: "elektrolit", stem: "Eklampsi tedavisinde magnezyum alan hastada derin tendon refleksleri kayboldu. Serum Mg düzeyi yaklaşık hangi aralıktadır?",
       opts: ["2-3 mEq/L", "4-8 mEq/L", "12-15 mEq/L", "1-2 mEq/L", ">20 mEq/L"], ans: 1,
       exp: "Hipermagnezemide 2-3 mEq/L bulantı, 3-4 uyku hali, 4-8 refleks kaybı, 8-12 solunum depresyonu, 12-15 hipotansiyon ve kalp bloğu yapar." },
@@ -4999,7 +4999,7 @@ T({
         "Epinefrin: asistoli, NEA ve VF'de; ikinci doz da standart doz. Yüksek doz sağkalımı artırmaz; katekolamine dirençli durumlarda (anafilaksi, beta/alfa bloker zehirlenmesi, ağır sepsis) yararlı olabilir. Vazopressör gereksiniminde dopamin yerine epinefrin (arrestte noradrenalin depoları boşalmış olabilir).",
         "Amiodaron: şoka dirençli VF/nabızsız VT; 5 mg/kg, günlük en fazla 15 mg/kg. Lidokain alternatif. Uzun QT olasılığında amiodarondan kaçın.",
         "Atropin: vagal kaynaklı ya da birinci derece blokla ilişkili semptomatik bradikardi; 0,02 mg/kg, tek doz çocukta en fazla 0,5 mg, ergende 1 mg. Oksijen ve ventilasyondan sonra ilk seçenek epinefrindir. Entübasyon premedikasyonunda 0,1 mg alt sınır artık önerilmez.",
-        "Sodyum bikarbonat: rutin değil; sodyum kanal blokeri (TSA, prokainamid, flekainid) zehirlenmesinde temel. 1 mEq/kg, yeterli ventilasyon sağlandıktan sonra; yenidoğanda steril suyla 1:1 seyreltilir.",
+        "Sodyum bikarbonat: rutin değil; sodyum kanal blokeri (TSA, prokainamid, flekainid) zehirlenmesinde temel: 1-3 mEq/kg (AHA 2025). Öteki durumlarda 1 mEq/kg. Yeterli ventilasyon sağlandıktan sonra verilir; yenidoğanda steril suyla 1:1 seyreltilir.",
         "Kalsiyum: rutin değil; belgelenmiş hiperkalemi, hipokalsemi, hipermagnezemi, kalsiyum kanal blokeri zehirlenmesi. Glukonat 60-100 mg/kg ya da klorür 20 mg/kg; ekstravazasyonda glukonat daha az zararlı."
       ]},
       { h: "Ritimler ve elektrik", items: [
@@ -5056,7 +5056,7 @@ T({
       opts: ["0,1 mg alt sınır zorunludur", "Entübasyon premedikasyonunda 0,1 mg alt sınır artık önerilmez", "Her çocuğa rutin verilir", "Yalnız endotrakeal verilir", "Yüksek doz tercih edilir"], ans: 1,
       exp: "Acil entübasyon premedikasyonunda 0,1 mg minimum atropin dozu artık önerilmemektedir; semptomatik bradikardi tedavisinde atropin kullanımı sürer." },
     { id: "cr13", card: "cocuk-resus", stem: "Trisiklik antidepresan alımına bağlı geniş QRS'li taşikardi ve hipotansiyonu olan çocukta hangi ilaç temel tedavidir ve ne zaman verilir?",
-      opts: ["Kalsiyum klorür, hemen", "Sodyum bikarbonat 1 mEq/kg, yeterli ventilasyon sağlandıktan sonra", "Amiodaron", "Adenozin", "Atropin"], ans: 1,
+      opts: ["Kalsiyum klorür, hemen", "Sodyum bikarbonat 1-3 mEq/kg, yeterli ventilasyon sağlandıktan sonra", "Amiodaron", "Adenozin", "Atropin"], ans: 1,
       exp: "Sodyum bikarbonat sodyum kanal blokeri zehirlenmesinde temel tedavidir. Arrestte rutin kullanılmaz; ventilasyon yetersizken verilirse oluşan CO2 hücre içi asidozu kötüleştirir." },
     { id: "cr14", card: "cocuk-resus", stem: "Uzamış pediatrik resüsitasyonda sodyum bikarbonatın olumsuz etkilerinden biri DEĞİLDİR?",
       opts: ["Sistemik vasküler direnci ve koroner perfüzyon basıncını düşürmesi", "Oksijen-hemoglobin eğrisini kaydırıp doku oksijen salınımını azaltması", "Hipernatremi ve hiperosmolalite", "Birlikte verilen katekolaminleri inaktive etmesi", "Hücre içi asidozu düzeltip miyokard kasılmasını kesin artırması"], ans: 4,
@@ -5556,7 +5556,7 @@ T({
         "Böbrek nakli: ateş, idrar azalması, ödem, greft bölgesinde ağrı, hipertansiyon. Kreatininde %20 artış greft disfonksiyonudur. Piyüri rejeksiyonu düşündürebilir; ilaç düzeyi bakılır.",
         "Böbrek greftinde USG üriner obstrüksiyonda en iyisi; vasküler sorun, hematom, abse ve idrar kaçağını gösterir. Rezistif indeks normal 0,5-0,7; 0,9 ve üzeri artmış.",
         "Karaciğer nakli: en sık ateş ve karın ağrısı. Rejeksiyonda önce ALP ve bilirubin, sonra AST-ALT yükselir. Biliyer komplikasyon %4-25: erken dönemde kaçak, sonra darlık; ERCP ile tanı ve tedavi.",
-        "Kalp nakli: denerve kalp. Koroner vaskülopati çoğunlukla ağrısız; terleme, dispne, senkop MI belirtisi olabilir. Bradikardide atropin etkisiz, adrenalin ya da transkütan pacing. En sık disritmi VES; AF ya da flutter rejeksiyonla ilişkili olabilir. SVT'de vagal manevra etkisiz, adenozin yarım doz (3 mg). Kalsiyum kanal blokerinden kaçınılır.",
+        "Kalp nakli: denerve kalp. Koroner vaskülopati çoğunlukla ağrısız; terleme, dispne, senkop MI belirtisi olabilir. Bradikardide <b>atropin verilmez</b>: yüksek dereceli AV blok, hatta sinüs arresti yapabilir. Aminofilin 100-200 mg yavaş IV düşünülür (ERC 2025); ayrıca adrenalin ya da transkütan pacing. En sık disritmi VES; AF ya da flutter rejeksiyonla ilişkili olabilir. SVT'de vagal manevra etkisiz, adenozin yarım doz (3 mg). Kalsiyum kanal blokerinden kaçınılır.",
         "Akciğer nakli: ateş, öksürük, dispne; rejeksiyon en çok ilk yılda. Pulmoner ven trombozu erken, pulmoner arter darlığı her dönemde."
       ]}
     ]
@@ -5607,9 +5607,9 @@ T({
     { id: "tn15", card: "transplant", stem: "Karaciğer nakilli hastada sağ üst kadran ağrısı, ateş ve sarılık var. Biliyer komplikasyonun zamanlaması ve tedavisi için hangisi doğrudur?",
       opts: ["Erken dönemde darlık, geç dönemde kaçak; cerrahi", "Erken dönemde kaçak, sonra darlık; ERCP ile stent ve biloma drenajı, antibiyotik", "Biliyer komplikasyon görülmez", "Yalnız antibiyotik yeterli", "Yalnız ursodeoksikolik asit"], ans: 1,
       exp: "Biliyer komplikasyonlar %4-25 sıklıktadır: erken dönemde kaçak, sonra darlık. ERCP ile tanı ve stent tedavisi, biloma boşaltılması ve antibiyotik uygulanır." },
-    { id: "tn16", card: "transplant", stem: "Kalp nakilli hastada semptomatik bradikardi var. Hangi tedavi etkisizdir?",
+    { id: "tn16", card: "transplant", stem: "Kalp nakilli hastada semptomatik bradikardi var. Hangi ilaç verilmez?",
       opts: ["Adrenalin", "Atropin", "Transkütan pacing", "İzoproterenol infüzyonu", "Dopamin"], ans: 1,
-      exp: "Nakil sırasında otonom sinirler kesildiği için vagal tonus yoktur; atropin işe yaramaz. Adrenalin ile hızlandırılabilir, acil durumda transkütan pacing uygulanır." },
+      exp: "Nakil sırasında otonom sinirler kesildiği için vagal tonus yoktur; atropin işe yaramaz ve yüksek dereceli AV blok, hatta sinüs arresti yapabilir (ERC 2025: verilmez). Aminofilin 100-200 mg yavaş IV düşünülür; adrenalin ya da transkütan pacing de seçenektir." },
     { id: "tn17", card: "transplant", stem: "Kalp nakilli hastada dar QRS'li düzenli taşikardi (SVT) var. Doğru yaklaşım hangisidir?",
       opts: ["Vagal manevra ve 6 mg adenozin", "Vagal manevra etkisizdir; adenozin yarım dozda (3 mg)", "Verapamil", "12 mg adenozin", "Diltiazem infüzyonu"], ans: 1,
       exp: "Denerve kalpte vagal manevralar etkisizdir; adenozine duyarlılık arttığından doz yarıya (3 mg IV) indirilir. Kalsiyum kanal blokerlerinden kaçınılır." },
