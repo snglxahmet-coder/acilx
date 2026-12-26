@@ -51,6 +51,6 @@ Dr. Ahmet Şengül
 - Başlıklardan ve maddelerden kılavuz bölüm, tablo ve şekil numaraları kaldırıldı. Soru, algoritma ve vaka ekranlarında da yalnız kaynağın adı yazar.
 - Çocuk resüsitasyonu 2025 AHA ile güncellendi: yabancı cisimde 5 sırt vurusu + 5 karın itişi (1 yaş altında göğüs itişi), iki parmak tekniği önerilmez, kompresyon 100-120/dk, kardiyoversiyon 0,5-1 J/kg.
 
-## v0.16.4: vaka doğrulama
+## v0.16.4 ve v0.16.5: vaka doğrulama
 - Beş vaka kaynağıyla tek tek karşılaştırıldı. PE (2026 AHA/ACC ve ESC 2019) ve STEMI (2025 ACC/AHA) tam metinden; inme, KOAH alevlenmesi ve travma Türkçe özet ve çevirilerden.
 - Şık sırası her oyunda değişir. Çok doğrulu kararda süre dolarsa doğruların hepsi yazılır. Bir karar başka kılavuza dayanıyorsa düğümde `src` alanı o kaynağı gösterir.
