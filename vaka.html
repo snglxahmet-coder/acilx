@@ -175,7 +175,7 @@ const SRC={
 const CASES=[
 {id:'koah',title:'Nefesi tükenen',set:'KOAH alevlenmesi',diff:1,src:SRC.gold,
  brief:'68 yaşında erkek. Bilinen KOAH, LABA+LAMA kullanıyor. 3 gündür artan nefes darlığı, balgam miktarı ve pürülansı artmış. Ateş yok.',
- v:{hr:108,sbp:148,dbp:86,rr:28,spo2:84},chips:[['Ateş','37,4 °C'],['GKS','15']],
+ v:{hr:108,sbp:148,dbp:86,rr:28,spo2:84},chips:[['Ateş','37,4 °C'],['Triajda GKS','15']],
  nodes:[
  {ph:'Triaj',t:26,s:'Oda havasında SpO2 %84, konuşurken cümle bölüyor.',q:'İlk oksijen yaklaşımın?',
   win:{spo2:90,hr:104,rr:26},
@@ -224,14 +224,14 @@ const CASES=[
 
 {id:'inme',title:'Saat işliyor',set:'Akut iskemik inme',diff:2,src:SRC.inme,
  brief:'71 yaşında kadın. Son normal görülme 08:10, şimdi 09:25. Sağ hemipleji ve global afazi, NIHSS 17. 70 kg. Antikoagülan kullanmıyor, öncesinde bağımsız (mRS 0).',
- v:{hr:88,sbp:205,dbp:112,rr:18,spo2:96},chips:[['Glukoz','168'],['Son normal','75 dk önce']],
+ v:{hr:88,sbp:205,dbp:112,rr:18,spo2:96},chips:[['Glukoz','168'],['Son normal','08:10']],
  nodes:[
  {ph:'Görüntüleme',t:22,s:'İnme ekibi hazır, hasta sedyede.',q:'İlk görüntüleme planın?',
   o:[['Kontrastsız BT + BT anjiyo, kreatinin beklenmez',1,'Şüpheli LVO\'da vasküler görüntüleme kreatinin için geciktirilmez (COR 1, B-NR). CTA/CTP sonrası AKİ %3, diyaliz %0,07.'],
      ['Kontrastsız BT; CTA için kreatinin sonucunu bekle',0,'Kreatinin beklemek yalnız zaman kaybettirir (COR 1, B-NR).'],
      ['Önce MR ile mikrokanama taraması, sonra kontrastsız BT',0,'Bilinmeyen mikrokanama yükünde MR beklenmeden IVT verilir (COR 1, B-NR).'],
      ['BT perfüzyon şart, sonra trombolitik kararı',0,'Çok modaliteli görüntüleme IVT\'yi geciktirmemeli; 0-6 saatte NCCT + CTA yeterli.']]},
- {ph:'Kan basıncı',t:20,alarm:1,s:'Görüntüler geldi.',d:['BT: kanama yok, ASPECTS 8','CTA: sol M1 oklüzyonu'],q:'KB 205/112. Trombolitikten önce ne yaparsın?',
+ {ph:'Kan basıncı',t:20,alarm:1,enter:{sbp:205,dbp:112,rr:18,spo2:96},s:'Görüntüler geldi.',d:['BT: kanama yok, ASPECTS 8','CTA: sol M1 oklüzyonu'],q:'KB 205/112. Trombolitikten önce ne yaparsın?',
   win:{sbp:178,dbp:100},
   o:[['KB\'yi 185/110\'un altına indir, sonra IVT',1,'Tedaviye uygunluk eşiği 185/110 (COR 1, B-NR).'],
      ['SKB\'yi agresif şekilde 140\'ın altına çek',0,'IVT için inilmesi gereken sınır 185/110. IVT sonrası <140 hedefi de fonksiyonel sonucu iyileştirmedi (3: No Benefit).'],
@@ -255,12 +255,12 @@ const CASES=[
      ['Antihipertansif, hedef SKB 140\'ın altı',0,'<140 hedefi kanamayı azaltsa da fonksiyonel sonucu iyileştirmiyor (3: No Benefit).'],
      ['220/120\'ye kadar tolere et, ölçüme devam',0,'Bu eşik reperfüzyon tedavisi almamış hasta için.'],
      ['Sadece izle, ölçüm sıklığı aynı kalsın',0,'180/105 aşıldıysa ölçüm sıklığı artar ve tedavi edilir.']]},
- {ph:'İnfüzyon sonrası',t:20,cond:'calm',enter:{sbp:172,dbp:96},s:'KB 172/96, nörolojik tablo sabit.',sirali:1,q:'Trombolitik sonrası ilk 24 saatte KB izlem eşiği hangisi?',
+ {ph:'İnfüzyon sonrası',t:20,cond:'calm',enter:{sbp:172,dbp:96,rr:18,spo2:95},s:'KB 172/96, nörolojik tablo sabit.',sirali:1,q:'Trombolitik sonrası ilk 24 saatte KB izlem eşiği hangisi?',
   o:[['140/90',0,'Bu kadar agresif hedefin ek faydası yok.'],
      ['180/105',1,'İnfüzyon sırasında ve sonraki 24 saatte bu değer aşılırsa tedavi edilir.'],
      ['185/110',0,'Bu, IVT verilebilmesi için inilmesi gereken uygunluk eşiği.'],
      ['220/120',0,'Reperfüzyon almamış hasta için eşik.']]},
- {ph:'Trombektomi sonrası',t:20,s:'Trombektomi başarılı.',d:['mTICI 3 rekanalizasyon','Glukoz 262 mg/dL','SKB 168'],q:'Yoğun bakım order\'ında hangisi doğru?',
+ {ph:'Trombektomi sonrası',t:20,enter:{sbp:168,dbp:92,rr:18,spo2:95},chips:[['Glukoz','262'],['Son normal','08:10']],s:'Trombektomi başarılı.',d:['mTICI 3 rekanalizasyon','Glukoz 262 mg/dL','SKB 168'],q:'Yoğun bakım order\'ında hangisi doğru?',
   win:{sbp:160,dbp:88,hr:80},
   o:[['SKB <140, glukoz 140-180, ilk 72 saat',0,'Glukoz hedefi doğru ama ön dolaşımda başarılı trombektomiden sonraki ilk 72 saatte agresif SKB <140 zararlı (3: Harm).'],
      ['KB ≤180/105, glukoz 140-180',1,'IVT sonrası 24 saat izlem eşiği 180/105. Başarılı trombektomi sonrası agresif düşürme zararlı (3: Harm). Glukoz 140-180 makul (2a).'],
@@ -271,7 +271,7 @@ const CASES=[
 
 {id:'stemi',title:'İlçede gece',set:'STEMI, PKG\'siz hastane',diff:3,src:SRC.aks,
  brief:'58 yaşında erkek. 50 dakikadır baskı tarzı göğüs ağrısı ve terleme. PKG olmayan ilçe hastanesindesin; en yakın PKG merkezine tahmini ilk temastan cihaza süre 150 dakika. İnme, kanama ve yakın cerrahi öyküsü yok.',
- v:{hr:56,sbp:102,dbp:64,rr:20,spo2:96},chips:[['Ağrı','50 dk'],['PKG\'ye','150 dk']],
+ v:{hr:56,sbp:102,dbp:64,rr:20,spo2:96},chips:[['Başvuruda ağrı','50 dk'],['PKG\'ye','150 dk']],
  nodes:[
  {ph:'EKG',t:32,type:'ddx',s:'İlk EKG 6. dakikada çekildi.',d:['DII, DIII, aVF: ST yükselmesi','V1-V3: ST çökmesi, V2\'de belirgin R'],q:'Elenenlerin üstünü çiz, kalan tanıyı bırak.',
   o:[['İnferior STEMI, posterior uzanım',1,'V1-V3 çökmesi ve belirgin R, posterior duvarın ayna görüntüsü olabilir; V7-V9 çekilir.'],
@@ -279,7 +279,7 @@ const CASES=[
      ['Perikardit',0,'Bölgesel ST yükselmesi + karşı derivasyonlarda çökme perikardite uymaz.'],
      ['Wellens sendromu',0,'Wellens ağrısız dönemde V2-V3\'te bifazik ya da derin negatif T ile tanınır, ST değişikliği çok azdır. Burada ağrı sürüyor ve ST yükselmesi var.'],
      ['Erken repolarizasyon',0,'Aktif ağrı ve karşılıklı değişiklikler benign varyanta uymaz.']]},
- {ph:'İlk 10 dakika',t:30,type:'multi',s:'Akciğerler temiz, boyun venleri hafif dolgun.',q:'Şimdi ne yaparsın? Doğru olanların hepsini seç.',
+ {ph:'İlk 10 dakika',t:30,type:'multi',enter:{spo2:95},s:'Akciğerler temiz, boyun venleri hafif dolgun.',q:'Şimdi ne yaparsın? Doğru olanların hepsini seç.',
   win:{hr:60},
   o:[['Aspirin 162-325 mg yükleme, çiğnet',1,'COR 1, A.'],
      ['Rutin 4 L/dk nazal oksijen',0,'SpO2 ≥%90\'da rutin oksijen önerilmez (3: Fayda Yok, A).'],
@@ -303,12 +303,12 @@ const CASES=[
      ['İkinci doz fibrinolitik, 60 dakika sonra yeni EKG',0,'Kurtarma PKG\'si, tekrarlanan fibrinolitiğe göre ölüm, yeniden enfarktüs, inme ve ağır kalp yetmezliği bileşik sonucunu azalttı (REACT).'],
      ['Gerileme %50\'yi geçti; 2-24 saatte rutin anjiyo',0,'%50 eşiği anterior derivasyonlar için; inferiorda %70 aranır. Ağrı da sürüyor. 2-24 saat, başarılı reperfüzyonun yolu.'],
      ['Morfin titre et, izle',0,'Opiyatla iskemiyi maskelemek yerine revaskülarizasyon hedeflenir.']]},
- {ph:'Reperfüzyon',t:20,cond:'calm',enter:{hr:72,sbp:118},s:'Fibrinolitik verildi, sevk ambulansı yolda. 60. dakikada ağrı geçti.',d:['DIII\'te ST yükselmesi 4 mm\'den 1 mm\'ye indi (%75 gerileme)'],q:'Sonraki plan?',
+ {ph:'Reperfüzyon',t:20,cond:'calm',enter:{hr:72,sbp:118,dbp:72,rr:18,spo2:96},s:'Fibrinolitik verildi, sevk ambulansı yolda. 60. dakikada ağrı geçti.',d:['DIII\'te ST yükselmesi 4 mm\'den 1 mm\'ye indi (%75 gerileme)'],q:'Sonraki plan?',
   o:[['2-24 saat içinde erken rutin anjiyografi',1,'İnferior derivasyonlarda ≥%70 gerileme ve geçen ağrı reperfüzyonu düşündürür. PKG niyetiyle 2-24 saatte anjiyografi (COR 1, B-R).'],
      ['Anjiyografi gerekmez, medikal izle',0,'Başarılı reperfüzyonda da erken rutin anjiyografi önerilir.'],
      ['Hemen kurtarma PKG\'si',0,'Kurtarma PKG\'si başarısız reperfüzyon içindir; bu hastada ağrı geçti ve ST gerilemesi yeterli.'],
      ['Taburculuk öncesi iskemi testi, pozitifse anjiyografi',0,'Karar iskemi testine bırakılmaz; litik sonrası erken anjiyografi rutindir.']]},
- {ph:'Transfer',t:22,s:'Ambulans hazır, KB 104/66.',q:'Transfer öncesi notlardan hangisi YANLIŞ?',
+ {ph:'Transfer',t:22,enter:{sbp:104,dbp:66,rr:18,spo2:95},s:'Ambulans hazır, KB 104/66.',q:'Transfer öncesi notlardan hangisi YANLIŞ?',
   win:{hr:70,sbp:110},
   o:[['IV nitrogliserinde SKB <90 ya da bazalden >30 mmHg düşüşte kaçın',0,'Bu not doğru.'],
      ['Son 24 saatte sildenafil aldıysa nitrat verme',0,'Bu not doğru (tadalafilde 48 saat).'],
@@ -319,7 +319,7 @@ const CASES=[
 
 {id:'travma',title:'Kırmızı alan',set:'Çoklu travma, hemorajik şok',diff:4,src:SRC.atls,
  brief:'34 yaşında erkek, motosiklet kazası. Sağ uylukta açık yaradan pulsatil kanama, pelvis ağrısı. Kafa ve omurilik yaralanması bulgusu yok. Olay 25 dakika önce.',
- v:{hr:134,sbp:84,dbp:52,rr:28,spo2:94},chips:[['GKS','14'],['Olay','25 dk önce']],
+ v:{hr:134,sbp:84,dbp:52,rr:28,spo2:94},chips:[['GKS','14'],['Varış','olaydan 25 dk sonra']],
  nodes:[
  {ph:'Birincil bakı',t:15,alarm:1,s:'Sedye kapıdan giriyor, çarşaf kan içinde.',q:'İlk hamlen?',
   win:{hr:128,sbp:88},
@@ -341,7 +341,7 @@ const CASES=[
      ['Kan gelene kadar 2 L kristaloid',0,'Büyük hacim pıhtıyı yıkar, dilüsyonel koagülopati yapar. Kan yoksa 250-500 mL\'lik köprü bolusları.'],
      ['Isıtılmış ürün/sıvı ve battaniyeyle hipotermiyi önle',1,'Hipotermi + koagülopati + asidoz: ölümcül üçlü.'],
      ['SKB 120\'ye çıkana kadar sıvı ve vazopressör',0,'Kanama kontrolü olmadan normotansiyon hedeflenmez; kaynak durdurulur, kayıp kanla yerine konur.']]},
- {ph:'Şok nedeni',t:32,type:'ddx',alarm:1,enter:{sbp:82,hr:126},s:'Binder ve iki ünite sonrası hâlâ SKB 82.',d:['Trakea orta hatta, solunum sesleri bilateral eşit','FAST: perikard ve batın negatif','Sinüs taşikardisi, ekstremiteler soğuk'],q:'Elenenlerin üstünü çiz, kalan nedeni bırak.',
+ {ph:'Şok nedeni',t:32,type:'ddx',alarm:1,enter:{sbp:82,dbp:52,hr:126,rr:28,spo2:94},s:'Binder ve iki ünite sonrası hâlâ SKB 82.',d:['Trakea orta hatta, solunum sesleri bilateral eşit','FAST: perikard ve batın negatif','Sinüs taşikardisi, ekstremiteler soğuk'],q:'Elenenlerin üstünü çiz, kalan nedeni bırak.',
   win:{sbp:86},
   o:[['Pelvik / retroperitoneal kanama',1,'Negatif FAST retroperitoneal kanamayı dışlamaz.'],
      ['Tansiyon pnömotoraks',0,'Trakea orta hatta, solunum sesleri eşit.'],
@@ -385,13 +385,13 @@ const CASES=[
      ['BT sonucuna kadar yalnız oksijen ve izlem',0,'Düşük kanama riskinde beklemek gereksiz risk.'],
      ['RV dilate: sistemik tromboliz başla',0,'Kategori henüz belli değil; A1-C2\'de litik zararlı (3: Zarar).'],
      ['Yakın cerrahi nedeniyle IVC filtresi',0,'Antikoagüle edilebilen hastada rutin filtre zararlı (3: Zarar, A).']]},
- {ph:'Kategori',t:28,alarm:1,s:'BT anjiyo ve laboratuvar geldi.',d:['Her iki ana pulmoner arterde trombüs','RV/LV 1,3; troponin ve BNP yüksek','Acilde SKB 84\'e düştü, 250 mL sıvıyla 12 dakikada 96\'ya çıktı','Laktat 3,1 mmol/L'],sirali:1,q:'AHA/ACC akut PE kategorisi?',
+ {ph:'Kategori',t:28,alarm:1,enter:{sbp:96,dbp:62},s:'BT anjiyo ve laboratuvar geldi.',d:['Her iki ana pulmoner arterde trombüs','RV/LV 1,3; troponin ve BNP yüksek','Acilde SKB 84\'e düştü, 250 mL sıvıyla 12 dakikada 96\'ya çıktı','Laktat 3,1 mmol/L'],sirali:1,q:'AHA/ACC akut PE kategorisi?',
   win:{sbp:98},
   o:[['C3',0,'C3\'te hipotansiyon ve hipoperfüzyon yok.'],
      ['D1',0,'D1\'de geçici hipotansiyon var ama hipoperfüzyon yok; burada laktat >2.'],
      ['D2',1,'Geçici hipotansiyon (<15 dk ya da sıvıya yanıtlı) + hipoperfüzyon (laktat >2).'],
      ['E1',0,'E1\'de tekrarlayan ya da kalıcı hipotansiyon, kardiyojenik şok var.']]},
- {ph:'D2 planı',t:30,type:'multi',s:'Hasta şimdilik normotansif, antikoagülan sürüyor.',q:'Doğru olanların hepsini seç.',
+ {ph:'D2 planı',t:30,type:'multi',enter:{sbp:98,dbp:62},s:'Hasta şimdilik normotansif, antikoagülan sürüyor.',q:'Doğru olanların hepsini seç.',
   win:{hr:116},
   o:[['PE müdahale ekibini (PERT) aktive et',1,'Kategori C-E\'de COR 1, B-NR.'],
      ['Laktat yüksek: sistemik trombolizi standart tedavi olarak ver',0,'D1-2\'de sistemik litik 2b: düşünülebilir, standart değil.'],
@@ -404,7 +404,7 @@ const CASES=[
      ['RSI; hipotansiyon gelişirse vazopressör başla',0,'Sedasyon ve pozitif basınç ani kollapsa yol açabilir. Destek kollapstan sonra değil, sedasyondan önce hazır olur (COR 1).'],
      ['Nazal kanül akımını artır, 15 dakika izle',0,'Orta-ağır hipoksede HFNC standart kanüle göre daha iyi.'],
      ['IV furosemidle RV\'yi boşalt',0,'Hacim yüklenmesi bulgusu yok ve hasta az önce hipotansifti. Kılavuz diürezi yalnız hacim yüklenmesinde anıyor.']]},
- {ph:'Çöküş',t:24,type:'multi',alarm:1,enter:{sbp:70,dbp:40,hr:138,spo2:86},s:'SKB yeniden 70\'e düştü ve 20 dakikadır sürüyor. Norepinefrin yeni başlandı, laktat 5,8.',q:'Yeni kategoriye göre kabul edilebilir olanların hepsini seç.',
+ {ph:'Çöküş',t:24,type:'multi',alarm:1,enter:{sbp:70,dbp:40,hr:138,spo2:86},chips:[['Laktat','5,8'],['Kanama riski','düşük']],s:'SKB yeniden 70\'e düştü ve 20 dakikadır sürüyor. Norepinefrin yeni başlandı, laktat 5,8.',q:'Yeni kategoriye göre kabul edilebilir olanların hepsini seç.',
   win:{sbp:100,dbp:62,hr:108,spo2:93,rr:24},
   o:[['Vazopressör ve/veya inotropa devam',1,'Tekrarlayan ve kalıcı hipotansiyon: kategori E1. D2-E2 kardiyojenik şokta COR 1.'],
      ['Sistemik tromboliz: alteplaz 100 mg, 2 saatte',1,'E1-2\'de kabul edilebilir kanama riskinde 2a.'],
@@ -499,9 +499,9 @@ function render(){
   const pressed=R.sel.has(i);const dis=R.dis.has(i);
   const cls=ty==='ddx'?(pressed?'opt st':'opt'):'opt';
   return `<button class="${cls}" data-i="${i}" aria-pressed="${pressed}" ${dis?'disabled':''}><span class="k">${ty==='ddx'?(pressed?'✕':'○'):String.fromCharCode(65+i)}</span><span>${esc(o[0])}</span></button>`}).join('');
- app.innerHTML=`<div class="gbar"><button class="x" id="ex" aria-label="Vakadan çık">×</button><div><h2>${esc(c.title)}</h2><div class="ph">${esc(n.ph)} · ${R.ni+1}. karar</div></div><div class="tempo">tempo<b>${tempo}</b></div></div>
+ app.innerHTML=`<div class="gbar"><button class="x" id="ex" aria-label="Vakadan çık">×</button><div><h2>${esc(c.title)}</h2><div class="ph">${esc(n.ph)} · ${R.log.length+1}. karar</div></div><div class="tempo">tempo<b>${tempo}</b></div></div>
  <div class="mon" id="mon">${VKEYS.map(([k,l,u])=>`<div class="vt" id="vt-${k}"><small><span>${l}</span><span>${u}</span></small><div class="v" id="v-${k}">--</div><canvas id="c-${k}" width="120" height="30"></canvas></div>`).join('')}
- <div class="chips">${c.chips.map(x=>`<span class="chip">${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div></div>
+ <div class="chips">${(c.nodes.slice(0,R.ni+1).reverse().find(x=>x.chips)||c).chips.map(x=>`<span class="chip">${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div></div>
  <div class="scene"><p class="s">${esc(n.s)}</p>${n.d?`<ul class="data">${n.d.map((x,i)=>`<li style="animation-delay:${i*0.35}s">${esc(x)}</li>`).join('')}</ul>`:''}</div>
  <div class="timer ${R.total?'':'off'}" id="tm"><i id="tmi"></i></div>
  <div class="q">${esc(n.q)}</div>

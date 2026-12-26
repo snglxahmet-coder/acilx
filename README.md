@@ -53,4 +53,5 @@ Dr. Ahmet Şengül
 
 ## v0.16.4 ve v0.16.5: vaka doğrulama
 - Beş vaka kaynağıyla tek tek karşılaştırıldı. PE (2026 AHA/ACC ve ESC 2019) ve STEMI (2025 ACC/AHA) tam metinden; inme, KOAH alevlenmesi ve travma Türkçe özet ve çevirilerden.
+- v0.16.8: sahne metni bir değer söylüyorsa düğümün `enter` alanı monitörü o değere getirir; değişen etiketler düğümde `chips` ile yazılır. Karar sayısı oynanan kararlara göre artar.
 - Şık sırası her oyunda değişir. Çok doğrulu kararda süre dolarsa doğruların hepsi yazılır. Bir karar başka kılavuza dayanıyorsa düğümde `src` alanı o kaynağı gösterir.
