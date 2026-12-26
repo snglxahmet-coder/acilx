@@ -169,7 +169,8 @@ const SRC={
  inme:'2026 AHA/ASA Akut İskemik İnme Kılavuzu',
  aks:'2025 ACC/AHA Akut Koroner Sendrom Kılavuzu',
  atls:'ATLS, 11. baskı',
- pe:'2026 AHA/ACC Akut Pulmoner Emboli Kılavuzu'
+ pe:'2026 AHA/ACC Akut Pulmoner Emboli Kılavuzu',
+ esc:'ESC 2019 Akut Pulmoner Emboli Kılavuzu'
 };
 const CASES=[
 {id:'koah',title:'Nefesi tükenen',set:'KOAH alevlenmesi',diff:1,src:SRC.gold,
@@ -178,22 +179,22 @@ const CASES=[
  nodes:[
  {ph:'Triaj',t:26,s:'Oda havasında SpO2 %84, konuşurken cümle bölüyor.',q:'İlk oksijen yaklaşımın?',
   win:{spo2:90,hr:104,rr:26},
-  o:[['Rezervuarlı maske 15 L/dk, SpO2 %100 hedefle',0,'Kontrolsüz yüksek akım KOAH hastasında hiperkapniyi derinleştirebilir. GOLD hipoksemide kontrollü oksijen ve kan gazı öneriyor.'],
+  o:[['Rezervuarlı maske 15 L/dk; satürasyon düzelince kan gazı',0,'Kontrolsüz yüksek akım KOAH hastasında hiperkapniyi derinleştirebilir. GOLD hipoksemide kontrollü oksijen ve kan gazı öneriyor.'],
      ['Venturi maske ile kontrollü oksijen, kan gazı gönder',1,'Hipoksemide kontrollü oksijen başlanır, kan gazı NIV gerekip gerekmediğini gösterir. Solunum yetmezliği yoksa Venturi %24-35 ile hipoksemi düzelir.'],
-     ['Oksijeni bekle, önce akciğer grafisi',0,'Hipoksemik hastada oksijen beklemez. Pnömoni, PE, kalp yetmezliği ve pnömotoraks araştırması tedaviyle paralel yürür.'],
-     ['Nazal kanül 6 L/dk, kan gazına gerek yok',0,'Gaz değişimi bozulmuşsa ventilasyon ihtiyacı kan gazı olmadan değerlendirilemez; ciddi olguda altın standart arter kan gazı.']]},
+     ['Oda havasında kan gazı al, oksijeni sonuca göre başlat',0,'Hipoksemik hastada oksijen kan gazını beklemez; ikisi birlikte yürür. Pnömoni, PE, kalp yetmezliği ve pnömotoraks da aynı anda araştırılır.'],
+     ['Nazal kanül 6 L/dk; SpO2 düzelirse kan gazı gerekmez',0,'Gaz değişimi bozulmuşsa ventilasyon ihtiyacı kan gazı olmadan değerlendirilemez; ciddi olguda altın standart arter kan gazı.']]},
  {ph:'Tedavi',t:22,s:'Kontrollü oksijen başladı. Ralleri yok, yaygın ronküs ve ekspiryum uzaması var.',q:'Bronkodilatörü nasıl verirsin?',
   win:{hr:102,rr:25},
-  o:[['Salbutamol + ipratropium, oksijenle çalışan nebülizatörle 8 L/dk',0,'Oksijenle çalışan nebülizasyon PaCO2 artışı riski taşır. GOLD hava kaynaklı nebülizasyonu öneriyor.'],
-     ['SABA ± kısa etkili antikolinerjik, hava kaynaklı nebül, saatte bir doz × 2-3',1,'İlk basamak inhale SABA ± kısa etkili antikolinerjik; hava kaynaklı nebül, sonra yanıta göre 2-4 saatte bir.'],
-     ['IV aminofilin yükleme + idame',0,'Metilksantinler yan etki profili nedeniyle önerilmiyor.'],
-     ['Sürekli yüksek doz salbutamol nebülü',0,'Yüksek doz SABA\'dan kaçınılır; saatte bir doz × 2-3 yeterli.']]},
+  o:[['Salbutamol + ipratropium, oksijen kaynaklı nebül, saatte bir doz × 2-3',0,'Oksijenle çalışan nebülizasyon PaCO2 artışı riski taşır. GOLD hava kaynaklı nebülizasyonu öneriyor.'],
+     ['Salbutamol + ipratropium, hava kaynaklı nebül, saatte bir doz × 2-3',1,'İlk basamak inhale SABA ± kısa etkili antikolinerjik; hava kaynaklı nebül, sonra yanıta göre 2-4 saatte bir.'],
+     ['Salbutamol + ipratropium nebül, yanıtsızsa IV aminofilin yükleme + idame',0,'Metilksantinler yan etki profili nedeniyle önerilmiyor.'],
+     ['Yanıt alınana kadar sürekli, yüksek doz salbutamol nebülü',0,'Yüksek doz SABA\'dan kaçınılır; saatte bir doz × 2-3 yeterli.']]},
  {ph:'Kan gazı',t:20,alarm:1,enter:{rr:32,hr:118,spo2:87,sbp:156},s:'20. dakika. Hasta yorgun, aksesuar kaslar çalışıyor.',d:['pH 7,29','PaCO2 62 mmHg','PaO2 58 mmHg'],q:'Sıradaki adım?',
   win:{rr:26,hr:108,spo2:90},
   o:[['NIV başla',1,'Solunumsal asidoz (PaCO2 ≥45 ve pH <7,35) tek başına NIV endikasyonu. NIV ilk ventilasyon modu: başarı %80-85, mortalite ve entübasyonu azaltır.'],
      ['Hemen RSI ve invaziv ventilasyon',0,'İnvaziv ventilasyon artık ilk basamak değil; NIV başarısızlığında kurtarma tedavisi. Kurtarma entübasyonu alan hastada morbidite ve mortalite daha yüksek.'],
      ['Yalnız yüksek akımlı nazal oksijenle izle',0,'Hiperkapnik solunum yetmezliğinde ERS, kontrendikasyon yoksa NIV\'i HFNT\'ye tercih ediyor. HFNT, NIV tolere edilemezse seçenek.'],
-     ['Oksijeni kapat, CO2 düşsün',0,'PaO2 58 iken oksijeni kesmek ağır hipoksemiye yol açar.']]},
+     ['Kontrollü oksijene devam, 1 saat sonra kan gazını tekrarla',0,'Asidoz eşiği aşıldı ve solunum kasları yoruluyor; bu ölçütlerin her biri tek başına NIV için yeter. Beklemek için neden yok.']]},
  {ph:'Order',t:30,type:'multi',s:'NIV altında hasta biraz rahatladı.',q:'Order\'a ne yazarsın? Doğru olanların hepsini seç.',
   o:[['Prednizon eşdeğeri 40 mg/gün, 5 gün',1,'Önerilen kür; daha uzunu pnömoni ve mortalite riskini artırıyor.'],
      ['Antibiyotik başla',1,'Dispne + balgam hacmi + pürülans artışı ve NIV gereksinimi: üç ayrı gerekçe.'],
@@ -208,16 +209,16 @@ const CASES=[
      ['KOAH tanısı nedeniyle YBÜ\'ye almadan izle',0,'Kılavuz, haksız prognostik kötümserliği açıkça bir sorun olarak gösteriyor. Hastanın isteği ve tablonun geri dönüşlülüğü belirler.']]},
  {ph:'2. saat',t:20,cond:'calm',enter:{hr:96,rr:22,spo2:91},s:'Hasta rahat, konuşabiliyor.',d:['pH 7,34','PaCO2 52 mmHg'],q:'NIV ile toparlanıyor. NIV\'i ne zaman kesersin?',
   win:{hr:92,rr:20,spo2:92},
-  o:[['En az 4 saat desteksiz solunumu tolere edince doğrudan',1,'Weaning periyoduna gerek yok.'],
-     ['48 saat boyunca kademeli azaltarak',0,'Toleransı olan hastada kademeli weaning gerekmiyor.'],
-     ['pH normale döner dönmez, tolerans izlemeden',0,'Kesmeden önce en az 4 saat desteksiz tolerans görülmeli.'],
+  o:[['4 saat desteksiz solunumu tolere edince doğrudan',1,'En az 4 saat desteksiz tolerans yeter; ayrıca weaning periyoduna gerek yok.'],
+     ['Süreyi her gün azaltarak, 48 saatlik weaning ile',0,'Toleransı olan hastada kademeli weaning gerekmiyor.'],
+     ['pH 7,35\'in üstüne çıkar çıkmaz, denemeye gerek yok',0,'Kesmeden önce en az 4 saat desteksiz tolerans görülmeli.'],
      ['Taburculuğa kadar her gece sürsün',0,'Akut NIV, hasta desteksiz tolere edince kesilir.']]},
  {ph:'Taburculuk',t:22,s:'Üçüncü gün, servis taburculuğu planlıyor.',d:['Eozinofil 180 hücre/µL','LABA+LAMA kullanırken alevlendi'],q:'İdame tedavi ne olmalı?',
   win:{hr:86,rr:18,spo2:93},
-  o:[['Aynı tedaviye devam',0,'Bu bir tedavi boşluğu; yatan hastaların dörtte birinden fazlası yetersiz idameyle taburcu ediliyor.'],
+  o:[['LABA+LAMA\'ya devam, inhaler tekniğini düzelt',0,'Teknik gözden geçirilir ama yetmez: LABA+LAMA altında alevlenen ve eozinofili ≥100 olan hastada tedavi basamağı yükseltilir.'],
      ['LABA+LAMA+ICS\'ye çık, 1 ay içinde kontrol',1,'LABA+LAMA alırken alevlenen ve eozinofili ≥100 olan hastada ICS eklenir. Erken takip yeniden yatışı azaltıyor.'],
      ['LABA+ICS\'ye geç',0,'LAMA\'sız LABA+ICS artık teşvik edilmiyor; ICS endikasyonunda üçlü tercih ediliyor.'],
-     ['Teofilin ekle',0,'Metilksantinler önerilmiyor.']]}
+     ['LABA+LAMA\'ya roflumilast ekle',0,'Roflumilast, eozinofili <100 olan ya da üçlü tedaviye rağmen alevlenen, FEV1 <%50 ve kronik bronşitli hastada düşünülür.']]}
  ],
  haps:['Hipoksemide kontrollü oksijen ve kan gazı','Nebül hava kaynaklı, oksijenle değil','PaCO2 ≥45 ve pH <7,35 tek başına NIV endikasyonu','Prednizon 40 mg × 5 gün, uzatma','LABA+LAMA altında alevlenme + eozinofil ≥100: üçlü tedavi']},
 
@@ -226,14 +227,14 @@ const CASES=[
  v:{hr:88,sbp:205,dbp:112,rr:18,spo2:96},chips:[['Glukoz','168'],['Son normal','75 dk önce']],
  nodes:[
  {ph:'Görüntüleme',t:22,s:'İnme ekibi hazır, hasta sedyede.',q:'İlk görüntüleme planın?',
-  o:[['Kontrastsız BT + BT anjiyo birlikte, kreatinini beklemeden',1,'Şüpheli LVO\'da vasküler görüntüleme kreatinin için geciktirilmez (COR 1, B-NR). CTA/CTP sonrası AKİ %3, diyaliz %0,07.'],
+  o:[['Kontrastsız BT + BT anjiyo, kreatinin beklenmez',1,'Şüpheli LVO\'da vasküler görüntüleme kreatinin için geciktirilmez (COR 1, B-NR). CTA/CTP sonrası AKİ %3, diyaliz %0,07.'],
      ['Kontrastsız BT; CTA için kreatinin sonucunu bekle',0,'Kreatinin beklemek yalnız zaman kaybettirir (COR 1, B-NR).'],
-     ['Önce MR ile mikrokanama taraması',0,'Bilinmeyen mikrokanama yükünde MR beklenmeden IVT verilir (COR 1, B-NR).'],
+     ['Önce MR ile mikrokanama taraması, sonra kontrastsız BT',0,'Bilinmeyen mikrokanama yükünde MR beklenmeden IVT verilir (COR 1, B-NR).'],
      ['BT perfüzyon şart, sonra trombolitik kararı',0,'Çok modaliteli görüntüleme IVT\'yi geciktirmemeli; 0-6 saatte NCCT + CTA yeterli.']]},
  {ph:'Kan basıncı',t:20,alarm:1,s:'Görüntüler geldi.',d:['BT: kanama yok, ASPECTS 8','CTA: sol M1 oklüzyonu'],q:'KB 205/112. Trombolitikten önce ne yaparsın?',
   win:{sbp:178,dbp:100},
   o:[['KB\'yi 185/110\'un altına indir, sonra IVT',1,'Tedaviye uygunluk eşiği 185/110 (COR 1, B-NR).'],
-     ['SKB\'yi agresif şekilde 140\'ın altına çek',0,'Agresif düşürmenin ek faydası yok; uygunluk eşiği 185/110.'],
+     ['SKB\'yi agresif şekilde 140\'ın altına çek',0,'IVT için inilmesi gereken sınır 185/110. IVT sonrası <140 hedefi de fonksiyonel sonucu iyileştirmedi (3: No Benefit).'],
      ['KB yüksek, IVT kontrendike; yalnız trombektomi',0,'Yüksek KB düşürülebilir; eşiğin altına inince IVT verilir.'],
      ['KB\'ye dokunma, IVT\'yi hemen ver',0,'KB 185/110 altına inmeden IVT başlanamaz.']]},
  {ph:'Tromboliz',t:28,type:'multi',s:'KB 178/100. Hemşire ilacı hazırlamak için seni bekliyor.',q:'Hangileri kabul edilebilir? Hepsini seç.',
@@ -244,15 +245,15 @@ const CASES=[
      ['IV aspirini trombolitikle eşzamanlı ver',0,'IV aspirin IVT başlangıcından önceki 90 dakikada veya eşzamanlı verilmez.'],
      ['Pıhtılaşma testlerini beklemeden başla',1,'Anormallik şüphesi yoksa makul (2a, B-NR).']]},
  {ph:'Trombektomi',t:20,s:'Trombolitik verildi.',q:'Trombektomi kararı?',
-  o:[['Endike: M1, 6 saat içinde, NIHSS ≥6, mRS 0-1, ASPECTS 3-10',1,'COR 1, A. IVT trombektomiyi geciktirmez.'],
+  o:[['Şimdi trombektomi; IVT yanıtı beklenmez',1,'M1 oklüzyonu, 6 saat içinde, NIHSS ≥6, mRS 0-1, ASPECTS 3-10: COR 1, A.'],
      ['IVT yanıtını 1 saat izle, sonra karar ver',0,'LVO\'da EVT standart tedavi; IVT sonrasını beklemek zaman kaybı.'],
      ['Perfüzyon görüntüleme olmadan trombektomi yapılmaz',0,'0-6 saatte NCCT + CTA yeterli.'],
-     ['ASPECTS 8, trombektomiye gerek yok',0,'ASPECTS 3-10 aralığı zaten trombektomi lehine.']]},
+     ['71 yaşında yarar belirsiz; medikal izle',0,'0-6 saat ve ASPECTS 3-10 önerisinde yaş üst sınırı yok. 80 yaş sınırı, büyük çekirdekli hastaların bazı önerilerinde geçiyor.']]},
  {ph:'İnfüzyon sonrası',t:16,alarm:1,cond:'flow',enter:{sbp:194,dbp:108,hr:92},s:'Trombolitikten 30 dakika sonra, anjiyo ekibi yolda.',q:'KB 194/108. Ne yaparsın?',
   win:{sbp:172,dbp:96,hr:86},
-  o:[['Antihipertansifle 180/105 altında tut, ölçüm sıklığını artır',1,'IVT sırasında ve sonraki 24 saatte izlem eşiği 180/105.'],
-     ['140\'ın altına in, kanamayı azaltır',0,'Fonksiyonel sonucu iyileştirmiyor (3: No Benefit).'],
-     ['220/120\'ye kadar tolere et',0,'Bu eşik reperfüzyon tedavisi almamış hasta için.'],
+  o:[['Antihipertansif, hedef 180/105\'in altı',1,'IVT sırasında ve sonraki 24 saatte izlem eşiği 180/105; aşılınca ölçüm sıklığı da artırılır.'],
+     ['Antihipertansif, hedef SKB 140\'ın altı',0,'<140 hedefi kanamayı azaltsa da fonksiyonel sonucu iyileştirmiyor (3: No Benefit).'],
+     ['220/120\'ye kadar tolere et, ölçüme devam',0,'Bu eşik reperfüzyon tedavisi almamış hasta için.'],
      ['Sadece izle, ölçüm sıklığı aynı kalsın',0,'180/105 aşıldıysa ölçüm sıklığı artar ve tedavi edilir.']]},
  {ph:'İnfüzyon sonrası',t:20,cond:'calm',enter:{sbp:172,dbp:96},s:'KB 172/96, nörolojik tablo sabit.',q:'Trombolitik sonrası ilk 24 saatte KB izlem eşiği hangisi?',
   o:[['185/110',0,'Bu, IVT verilebilmesi için inilmesi gereken uygunluk eşiği.'],
@@ -261,10 +262,10 @@ const CASES=[
      ['220/120',0,'Reperfüzyon almamış hasta için eşik.']]},
  {ph:'Trombektomi sonrası',t:20,s:'Trombektomi başarılı.',d:['mTICI 3 rekanalizasyon','Glukoz 262 mg/dL','SKB 168'],q:'Yoğun bakım order\'ında hangisi doğru?',
   win:{sbp:160,dbp:88,hr:80},
-  o:[['SKB <140, glukoz 80-130 hedefle',0,'Başarılı trombektomi sonrası agresif SKB <140 zararlı (3: Harm); 80-130 glukoz hedefi önerilmiyor (SHINE).'],
-     ['SKB\'yi agresif düşürme; glukozu 140-180 aralığında tut',1,'Glukoz 140-180 (2a); başarılı reperfüzyon sonrası agresif KB düşürmeden kaçınılır.'],
+  o:[['SKB <140, glukoz 140-180, ilk 72 saat',0,'Glukoz hedefi doğru ama ön dolaşımda başarılı trombektomiden sonraki ilk 72 saatte agresif SKB <140 zararlı (3: Harm).'],
+     ['KB ≤180/105, glukoz 140-180',1,'IVT sonrası 24 saat izlem eşiği 180/105. Başarılı trombektomi sonrası agresif düşürme zararlı (3: Harm). Glukoz 140-180 makul (2a).'],
      ['SKB <120, glukoz 140-180',0,'<120 hedefi erken nörolojik kötüleşme ve dizabiliteyi artırdı.'],
-     ['Profilaktik hipotermi ve glukoz 80-130',0,'Normotermik hastada indüklenmiş hipotermi önerilmiyor; 80-130 hedefi de önerilmiyor.']]}
+     ['KB ≤180/105; IV insülinle glukoz 80-130',0,'KB hedefi doğru, glukoz hedefi değil: 80-130 fonksiyonel sonucu iyileştirmedi, ağır hipoglisemi yalnız bu grupta görüldü (SHINE; 3: No Benefit, A).']]}
  ],
  haps:['Şüpheli LVO\'da CTA için kreatinin beklenmez','IVT öncesi 185/110, sonrası 24 saat 180/105','Tenekteplaz 0,25 mg/kg (maks 25 mg); 0,4 yanlış','M1, 6 saat, NIHSS ≥6, ASPECTS 3-10: trombektomi','Başarılı trombektomi sonrası SKB <140 zararlı; glukoz 140-180']},
 
@@ -276,7 +277,7 @@ const CASES=[
   o:[['İnferior STEMI, posterior uzanım',1,'V1-V3 çökmesi ve belirgin R, posterior duvarın ayna görüntüsü olabilir; V7-V9 çekilir.'],
      ['Anterior iskemi, NSTE-AKS gibi yönet',0,'Posterior tutulumu NSTE sanmak reperfüzyonu geciktirir.'],
      ['Perikardit',0,'Bölgesel ST yükselmesi + karşı derivasyonlarda çökme perikardite uymaz.'],
-     ['Wellens sendromu',0,'Kılavuz Wellens\'i STEMI ekivalanı saymıyor; bu tabloda aktif ST yükselmesi var.'],
+     ['Wellens sendromu',0,'Wellens ağrısız dönemde V2-V3\'te bifazik ya da derin negatif T ile tanınır, ST değişikliği çok azdır. Burada ağrı sürüyor ve ST yükselmesi var.'],
      ['Erken repolarizasyon',0,'Aktif ağrı ve karşılıklı değişiklikler benign varyanta uymaz.']]},
  {ph:'İlk 10 dakika',t:30,type:'multi',s:'Akciğerler temiz, boyun venleri hafif dolgun.',q:'Şimdi ne yaparsın? Doğru olanların hepsini seç.',
   win:{hr:60},
@@ -287,59 +288,59 @@ const CASES=[
      ['Ağrıya rutin 4 mg morfin',0,'Opiyat yalnız dirençli ağrıda; oral P2Y12 etkisini geciktirebilir, iskemiyi maskeler.']]},
  {ph:'Reperfüzyon',t:20,alarm:1,s:'V7-V9\'da ST yükselmesi var.',q:'PKG\'ye tahmini 150 dk, ağrı 55. dakikada, kontrendikasyon yok. Kararın?',
   win:{hr:66,sbp:108},
-  o:[['Fibrinolitik ver, ardından PKG merkezine transfer',1,'Öngörülen süre >120 dk ve semptom <12 saat: fibrinolitik (COR 1, A), sonra farmakoinvaziv yol.'],
-     ['Fibrinolitik vermeden PKG merkezine transfer',0,'≤120 dk öngörülseydi doğruydu; 150 dk\'da fibrinolitik mortaliteyi azaltır.'],
+  o:[['Fibrinolitik ver, hemen PKG merkezine sevk et',1,'Öngörülen süre >120 dk ve semptom <12 saat: fibrinolitik (COR 1, A). Litik sonrası sevk, reperfüzyon sonucu beklenmeden yapılır (COR 1, A).'],
+     ['Fibrinolitik vermeden PKG merkezine transfer',0,'≤120 dk öngörülseydi doğruydu; bu gecikmede fibrinolitik majör kardiyak olayları azaltır (COR 1, A).'],
      ['Troponin sonucuna göre karar ver',0,'STEMI EKG ile konur. PPKG\'de her 30 dk gecikme 1 yıllık mortalite riskini %7,5 artırıyor.'],
-     ['Sabah elektif anjiyo planla',0,'STEMI\'de reperfüzyon beklemez.']]},
- {ph:'Antiplatelet',t:18,s:'Fibrinolitik hazırlanıyor.',q:'Fibrinolitikle birlikte hangi P2Y12 inhibitörü?',
-  o:[['Klopidogrel',1,'Fibrinolitikle yönetilen STEMI\'de eşzamanlı klopidogrel (COR 1, A).'],
-     ['Prasugrel',0,'Fibrinolitik stratejide önerilen ajan klopidogrel. Prasugrel ayrıca inme/TİA öyküsünde zararlı.'],
-     ['Tikagrelor',0,'Fibrinolitik stratejide kılavuzun önerdiği ajan klopidogrel.'],
-     ['P2Y12 gerekmez, aspirin yeter',0,'Tüm AKS\'de aspirine ek oral P2Y12 (COR 1, A).']]},
- {ph:'Kritik an',t:16,alarm:1,cond:'flow',enter:{hr:112,sbp:92,dbp:58},s:'Fibrinolitikten 75 dakika sonra ağrı sürüyor.',d:['ST yükselmesinde gerileme <%50'],q:'Ne yaparsın?',
+     ['Fibrinolitik ver; reperfüzyon başarısız olursa sevk et',0,'Fibrinolitik alan her STEMI hastası hemen PKG merkezine gönderilir (COR 1, A). Başarısızlığı beklemek kurtarma PKG\'sini geciktirir.']]},
+ {ph:'Antiplatelet',t:18,s:'Fibrinolitik hazırlanıyor.',q:'Fibrinolitikle birlikte hangi P2Y12 inhibitörü, hangi doz?',
+  o:[['Klopidogrel 300 mg yükleme',1,'Fibrinolitikle eşzamanlı klopidogrel (COR 1, A). 75 yaş ve altında 300 mg; 75 yaş üstünde yüklemesiz 75 mg.'],
+     ['Prasugrel 60 mg yükleme',0,'Bu doz fibrinolitik almamış, PKG yapılacak hasta için. Prasugrel ayrıca inme/TİA öyküsünde zararlı (3: Zarar).'],
+     ['Tikagrelor 180 mg yükleme',0,'Yükleme dozu fibrinolitik almamış hasta için tanımlı. Fibrinolitikle eşzamanlı önerilen ajan klopidogrel.'],
+     ['Klopidogrel 600 mg yükleme',0,'600 mg yalnız fibrinolitik almamış hastada seçenek. Fibrinolitikle yükleme 300 mg.']]},
+ {ph:'Kritik an',t:16,alarm:1,cond:'flow',enter:{hr:112,sbp:92,dbp:58},s:'Fibrinolitikten 75 dakika sonra ağrı sürüyor.',d:['DIII\'te ST yükselmesi 4 mm\'den 1,6 mm\'ye indi (%60 gerileme)'],q:'Ne yaparsın?',
   win:{hr:80,sbp:110},
-  o:[['Beklemeden kurtarma PKG\'si için sevk',1,'Başarısız reperfüzyonda acil anjiyografi + kurtarma PKG\'si (COR 1, A).'],
-     ['İkinci doz fibrinolitik',0,'Başarısız reperfüzyonda yol kurtarma PKG\'si.'],
-     ['2-24 saat içinde rutin anjiyo için bekle',0,'Bu, başarılı reperfüzyondaki yol.'],
+  o:[['Beklemeden kurtarma PKG\'si için sevk',1,'İnferior derivasyonlarda gerileme <%70 ve süren ağrı: reperfüzyon başarısız. Acil anjiyografi + kurtarma PKG\'si (COR 1, B-R).'],
+     ['İkinci doz fibrinolitik, 60 dakika sonra yeni EKG',0,'Kurtarma PKG\'si, tekrarlanan fibrinolitiğe göre ölüm, yeniden enfarktüs, inme ve ağır kalp yetmezliği bileşik sonucunu azalttı (REACT).'],
+     ['Gerileme %50\'yi geçti; 2-24 saatte rutin anjiyo',0,'%50 eşiği anterior derivasyonlar için; inferiorda %70 aranır. Ağrı da sürüyor. 2-24 saat, başarılı reperfüzyonun yolu.'],
      ['Morfin titre et, izle',0,'Opiyatla iskemiyi maskelemek yerine revaskülarizasyon hedeflenir.']]},
- {ph:'Reperfüzyon',t:20,cond:'calm',enter:{hr:72,sbp:118},s:'60. dakika: ağrı geçti.',d:['ST yükselmesi >%50 geriledi'],q:'Başarılı reperfüzyon. Sonraki plan?',
-  o:[['2-24 saat içinde erken rutin anjiyografi',1,'Farmakoinvaziv strateji konservatif izleme üstün (COR 1, A).'],
+ {ph:'Reperfüzyon',t:20,cond:'calm',enter:{hr:72,sbp:118},s:'60. dakika: ağrı geçti.',d:['DIII\'te ST yükselmesi 4 mm\'den 1 mm\'ye indi (%75 gerileme)'],q:'Sonraki plan?',
+  o:[['2-24 saat içinde erken rutin anjiyografi',1,'İnferior derivasyonlarda ≥%70 gerileme ve geçen ağrı reperfüzyonu düşündürür. PKG niyetiyle 2-24 saatte anjiyografi (COR 1, B-R).'],
      ['Anjiyografi gerekmez, medikal izle',0,'Başarılı reperfüzyonda da erken rutin anjiyografi önerilir.'],
-     ['Hemen ikinci fibrinolitik',0,'Reperfüzyon başarılı; ek litik gerekmez.'],
-     ['3 ay sonra efor testi',0,'Erken anjiyografi atlanmaz.']]},
+     ['Hemen kurtarma PKG\'si',0,'Kurtarma PKG\'si başarısız reperfüzyon içindir; bu hastada ağrı geçti ve ST gerilemesi yeterli.'],
+     ['Taburculuk öncesi iskemi testi, pozitifse anjiyografi',0,'Karar iskemi testine bırakılmaz; litik sonrası erken anjiyografi rutindir.']]},
  {ph:'Transfer',t:22,s:'Ambulans hazır, KB 104/66.',q:'Transfer öncesi notlardan hangisi YANLIŞ?',
   win:{hr:70,sbp:110},
   o:[['IV nitrogliserinde SKB <90 ya da bazalden >30 mmHg düşüşte kaçın',0,'Bu not doğru.'],
      ['Son 24 saatte sildenafil aldıysa nitrat verme',0,'Bu not doğru (tadalafilde 48 saat).'],
      ['İnme veya TİA öyküsü varsa prasugrel tercih et',1,'Yanlış not: inme/TİA öyküsünde prasugrel zararlı (3: Zarar, B-R).'],
-     ['Kardiyojenik şok gelişirse mekanik destek sunan merkeze yönlendir',0,'Bu not doğru.']]}
+     ['Kardiyojenik şok gelişirse mekanik destek sunan merkeze yönlendir',0,'Bu not doğru. Seçilmiş hastada mikroaksiyel pompa makul (2a, B-R); balon pompası ve VA-ECMO rutin önerilmez.']]}
  ],
- haps:['V1-V3 ST çökmesi: posterior STEMI olabilir, V7-V9 çek','SpO2 ≥%90\'da rutin oksijen yok','PKG\'ye >120 dk ve <12 saat: fibrinolitik','Fibrinolitikle P2Y12 olarak klopidogrel','Litik sonrası 60-90 dk\'da gerileme <%50: kurtarma PKG\'si']},
+ haps:['V1-V3 ST çökmesi: posterior STEMI olabilir, V7-V9 çek','SpO2 ≥%90\'da rutin oksijen yok','PKG\'ye >120 dk ve <12 saat: fibrinolitik','Fibrinolitikle P2Y12 olarak klopidogrel','Litik sonrası ST gerilemesi anteriorda <%50, inferiorda <%70 ya da süren ağrı: kurtarma PKG\'si']},
 
 {id:'travma',title:'Kırmızı alan',set:'Çoklu travma, hemorajik şok',diff:4,src:SRC.atls,
- brief:'34 yaşında erkek, motosiklet kazası. Sağ uylukta açık yaradan pulsatil kanama, pelvis ağrısı. Olay 25 dakika önce.',
+ brief:'34 yaşında erkek, motosiklet kazası. Sağ uylukta açık yaradan pulsatil kanama, pelvis ağrısı. Kafa ve omurilik yaralanması bulgusu yok. Olay 25 dakika önce.',
  v:{hr:134,sbp:84,dbp:52,rr:28,spo2:94},chips:[['GKS','14'],['Olay','25 dk önce']],
  nodes:[
  {ph:'Birincil bakı',t:15,alarm:1,s:'Sedye kapıdan giriyor, çarşaf kan içinde.',q:'İlk hamlen?',
   win:{hr:128,sbp:88},
-  o:[['Uyluğa direkt bası, gerekirse turnike',1,'xABCDE: hayatı tehdit eden dış kanama havayolundan önce. Turnike hastanede de ilk basamak seçenek.'],
+  o:[['Uyluğa direkt bası; durmazsa paketleme, turnike',1,'xABCDE: hayatı tehdit eden dış kanama havayolundan önce. Turnike hastanede de ilk basamak seçenek.'],
      ['RSI ile havayolunu güvenceye al',0,'Havayolu açık, GKS 14; masif dış kanama varken öncelik x.'],
-     ['Ayakta pelvis grafisi',0,'Önce kanama kontrolü.'],
-     ['2 L kristaloid bolus',0,'Kristaloid ilk basamak değil; kan gelene kadar yalnız köprü sıvısı.']]},
+     ['Önce pelvik binder, sonra uyluk yarası',0,'Binder sıradaki adım. Gözle görülen pulsatil kanama x basamağıdır ve ondan önce durdurulur.'],
+     ['İki geniş damar yolu, 1 L ısıtılmış kristaloid',0,'Damar yolu C basamağında açılır; dış kanama sürerken verilen hacim kaybedilir. Kristaloid, kan gelene kadar yalnız köprü.']]},
  {ph:'Pelvis',t:18,s:'Turnike sonrası uyluk kanaması durdu.',d:['Pelvik kompresyonda instabilite','Üretral meatusta kan'],q:'Sıradaki doğru adım?',
   win:{hr:124,sbp:90},
-  o:[['Hemen pelvik binder',1,'Hemodinamik instabilite + pelvik instabilite: binder pelvik hacmi azaltıp tamponad sağlar.'],
-     ['Pelvisi tekrar tekrar sıkıştırıp stabiliteyi doğrula',0,'Pıhtıyı bozup kanamayı artırır; tek nazik değerlendirme yeter.'],
+  o:[['Pelvik binder, büyük trokanterler hizasında',1,'Hemodinamik instabilite + pelvik instabilite: binder pelvik hacmi azaltıp tamponad sağlar.'],
+     ['Ortopedi stabiliteyi yeniden test etsin, sonra binder',0,'Tekrarlanan kompresyon pıhtıyı bozup kanamayı artırır; tek nazik değerlendirme yeter, binder beklemez.'],
      ['Foley sonda tak, idrar çıkışını izle',0,'Meatusta kan: kör Foley yasak, önce retrograd üretrogram.'],
-     ['BT\'ye götür',0,'Hemodinamik olarak instabil hasta BT\'ye gitmez.']]},
+     ['Pelvik binder, iliak kanatlar hizasında',0,'Yer yanlış: binder iliak kanatlara değil büyük trokanterler hizasına bağlanır.']]},
  {ph:'Hasar kontrolü',t:28,type:'multi',s:'Kan bankası arıyor.',q:'Resüsitasyon order\'ı: doğru olanların hepsini seç.',
   win:{hr:116,sbp:90},
-  o:[['Masif transfüzyon protokolü, 1:1:1',1,'Erken MTP; dengeli oran veya düşük titreli O Rh(-) tam kan.'],
-     ['TXA 1 g bolus + 1 g infüzyon',1,'Majör kanamada ilk 3 saat içinde; olay 25 dk önce.'],
-     ['İzin verilen hipotansiyon',1,'Kanama kontrol edilene kadar KB tam normale çıkarılmaz.'],
-     ['Kan gelene kadar 2 L kristaloid',0,'Büyük hacim pıhtıyı yıkar, dilüsyonel koagülopati yapar.'],
+  o:[['Masif transfüzyon protokolü, 1:1:1',1,'Erken MTP; dengeli oran ya da varsa düşük titreli O grubu tam kan.'],
+     ['TXA 1 g bolus, ardından 8 saatte 1 g',1,'Majör kanamada ilk 3 saat içinde başlanır; olay 25 dk önce.'],
+     ['Kanama kontrolüne kadar SKB hedefi yaklaşık 90',1,'İzin verilen hipotansiyon. Kafa ya da omurilik yaralanması olsaydı hedef yaklaşık 110 olurdu. Künt travmada kanıt sınırlı.'],
+     ['Kan gelene kadar 2 L kristaloid',0,'Büyük hacim pıhtıyı yıkar, dilüsyonel koagülopati yapar. Kan yoksa 250-500 mL\'lik köprü bolusları.'],
      ['Isıtılmış ürün/sıvı ve battaniyeyle hipotermiyi önle',1,'Hipotermi + koagülopati + asidoz: ölümcül üçlü.'],
-     ['KB\'yi hemen normale çıkar',0,'Kanama kontrolü olmadan normotansiyon hedeflenmez.']]},
+     ['SKB 120\'ye çıkana kadar sıvı ve vazopressör',0,'Kanama kontrolü olmadan normotansiyon hedeflenmez; kaynak durdurulur, kayıp kanla yerine konur.']]},
  {ph:'Şok nedeni',t:32,type:'ddx',alarm:1,enter:{sbp:82,hr:126},s:'Binder ve iki ünite sonrası hâlâ SKB 82.',d:['Trakea orta hatta, solunum sesleri bilateral eşit','FAST: perikard ve batın negatif','Sinüs taşikardisi, ekstremiteler soğuk'],q:'Elenenlerin üstünü çiz, kalan nedeni bırak.',
   win:{sbp:86},
   o:[['Pelvik / retroperitoneal kanama',1,'Negatif FAST retroperitoneal kanamayı dışlamaz.'],
@@ -349,73 +350,73 @@ const CASES=[
      ['Künt kardiyak yaralanma',0,'Sinüs taşikardisi dışında ritim ya da ST değişikliği yok.']]},
  {ph:'Kanama kontrolü',t:20,s:'Pelvik kaynaklı instabilite sürüyor.',q:'Hangisi?',
   win:{hr:108,sbp:96,dbp:60},
-  o:[['Merkezin olanağına göre anjiyoembolizasyon, preperitoneal paketleme, eksternal fiksasyon ya da REBOA',1,'Devam eden pelvik kanamada kontrol seçenekleri bunlar.'],
-     ['Tüm vücut BT ile haritala',0,'İnstabil hasta BT\'ye gitmez.'],
-     ['Acil laparotomi',0,'Laparotomi instabilite + pozitif FAST ya da batın kaynağı şüphesinde; burada kaynak pelvik.'],
+  o:[['Anjiyoembolizasyon ya da preperitoneal paketleme',1,'Merkezin olanağına göre seçilir. Eksternal fiksasyon da kullanılır; REBOA kesin kontrole kadar köprüdür.'],
+     ['Tüm vücut BT ile kanama odağını haritala, sonra karar ver',0,'İnstabil hasta BT\'ye gitmez.'],
+     ['Batın kaynağını dışlamak için acil laparotomi',0,'Laparotomi instabilite + pozitif FAST ya da batın kaynağı şüphesinde; burada kaynak pelvik.'],
      ['Kristaloide devam, yanıtı izle',0,'Kristaloid köprüdür; kanama kontrolünün yerini tutmaz.']]},
  {ph:'Ani kötüleşme',t:14,alarm:1,cond:'flow',enter:{spo2:80,sbp:64,dbp:40,hr:146,rr:36},s:'Anjiyoya çıkmadan önce satürasyon düştü.',d:['Sol hemitoraksta solunum sesi yok','Boyun venleri dolgun'],q:'Ne yaparsın?',
   win:{spo2:94,sbp:94,hr:112,rr:24},
-  o:[['Hemen iğne dekompresyonu, 5. aralık ön-orta aksiller hat',1,'Tansiyon pnömotoraks klinik tanı; görüntüleme beklenmez.'],
-     ['Önce akciğer grafisi',0,'Tansiyon pnömotoraksta grafi beklenmez.'],
-     ['Yalnız 2. aralık midklaviküler hat',0,'ATLS 10\'dan beri tercih 5. aralık ön aksiller; göğüs duvarı ince, başarısızlık düşük.'],
-     ['Önce entübe et, sonra bak',0,'Gecikmeden dekompresyon gerekir; pozitif basınç tabloyu ağırlaştırır.']]},
+  o:[['İğne, 5. aralık ön-orta aksiller hat',1,'Tansiyon pnömotoraks klinik tanı; görüntüleme beklenmez. Göğüs duvarı burada ince. Parmak torakostomi ve 2. aralık midklaviküler hat da kullanılır.'],
+     ['Yatak başı akciğer grafisi, sonra dekompresyon',0,'Tansiyon pnömotoraksta grafi beklenmez.'],
+     ['Göğüs tüpü setini iste, tüple boşalt',0,'Tüp gerekir ama ikinci adım; set hazırlanırken basınç sürer. Önce dekompresyon.'],
+     ['Önce entübe et, sonra solunum seslerini dinle',0,'Gecikmeden dekompresyon gerekir; pozitif basınç tabloyu ağırlaştırır.']]},
  {ph:'Devir',t:20,cond:'calm',s:'Anjiyografiye transfer ediliyor.',q:'S-xABCDE-BAR devrinde "x" basamağında ne söylenir?',
   win:{hr:110,sbp:96},
-  o:[['Turnike, pelvik binder, MTP durumu, devam eden kanama',1,'x basamağı ölümcül kanamayı ve yapılanları aktarır.'],
-     ['Havayolu açıklığı ve tüp boyutu',0,'Bu A basamağı.'],
+  o:[['Turnike, pelvik binder, MTP, süren kanama',1,'x basamağı ölümcül kanamayı ve yapılanları aktarır.'],
+     ['Kan basıncı, damar yolu, verilen kan ürünü ve TXA',0,'Bu C basamağı.'],
      ['GKS ve pupiller',0,'Bu D basamağı.'],
      ['Özgeçmiş ve antikoagülan kullanımı',0,'Bu B (Background) basamağı.']]}
  ],
- haps:['Ölümcül dış kanama havayolundan önce: x','Pelvik instabilite + şok: binder, tekrarlı kompresyon yok','Meatusta kan varsa kör Foley yok','MTP 1:1:1, TXA 3 saat içinde 1 g + 1 g, kristaloid köprü','Negatif FAST retroperitoneal kanamayı dışlamaz']},
+ haps:['Ölümcül dış kanama havayolundan önce: x','Pelvik instabilite + şok: binder, tekrarlı kompresyon yok','Meatusta kan varsa kör Foley yok','MTP 1:1:1, TXA ilk 3 saatte 1 g + 8 saatte 1 g, kristaloid köprü','Negatif FAST retroperitoneal kanamayı dışlamaz']},
 
 {id:'pe',title:'Sağ kalp',set:'Akut PE, son vaka',diff:5,src:SRC.pe,
- brief:'52 yaşında kadın. 3 hafta önce diz protezi. Evde ani nefes darlığı ve senkop. Göğüs ağrısı sırta yayılmıyor.',
+ brief:'52 yaşında kadın. 6 hafta önce diz protezi. Evde ani nefes darlığı, göğüs ağrısı ve senkop.',
  v:{hr:124,sbp:96,dbp:62,rr:30,spo2:88},chips:[['Laktat','3,1'],['Kanama riski','düşük']],
  nodes:[
- {ph:'Ayırıcı tanı',t:32,type:'ddx',s:'Yatak başı bilgiler geldi.',d:['POCUS: RV dilate, perikardiyal efüzyon yok','Nabızlar eşit, ağrı sırta yayılmıyor','Ateş yok','EKG: sinüs taşikardisi, ST yükselmesi yok'],q:'Elenenlerin üstünü çiz, kalan tanıyı bırak.',
-  o:[['Akut pulmoner emboli',1,'Ani başlangıç, senkop, hipoksi, RV dilatasyonu ve yakın ortopedik cerrahi.'],
+ {ph:'Ayırıcı tanı',t:32,type:'ddx',s:'Yatak başı bilgiler geldi.',src:SRC.pe+'; ekokardiyografi ve EKG bulguları: '+SRC.esc,d:['POCUS: RV dilate, serbest duvar hipokinetik, apeks korunmuş; efüzyon yok','Triküspit gradyenti 46 mmHg, pulmoner akselerasyon zamanı 52 ms','EKG: sinüs taşikardisi, V1-V4 T negatifliği; ST yükselmesi yok','Nabızlar eşit, ateş yok'],q:'Elenenlerin üstünü çiz, kalan tanıyı bırak.',
+  o:[['Akut pulmoner emboli',1,'McConnell bulgusu, 60/60 işareti ve V1-V4 T negatifliği RV basınç yükünü gösterir; ani başlangıç, senkop ve 6 hafta önceki diz protezi tabloyu tamamlar.'],
      ['Kardiyak tamponad',0,'Perikardiyal efüzyon yok.'],
-     ['Aort diseksiyonu',0,'Nabızlar eşit, sırta yayılan ağrı yok.'],
-     ['STEMI',0,'EKG\'de ST yükselmesi yok.'],
+     ['Aort diseksiyonu',0,'Nabızlar eşit; RV basınç yükünü açıklamaz.'],
+     ['Sağ ventrikül enfarktüsü',0,'McConnell görünümünü taklit edebilir. Burada RV basınç yükü bulguları var, ST yükselmesi yok.'],
      ['Septik şok',0,'Ateş yok; ani başlangıç ve RV dilatasyonu başka yönü gösteriyor.']]},
  {ph:'Görüntüleme gecikiyor',t:20,s:'BT anjiyo 40 dakika dolu.',q:'Kanama riski düşük. Şimdi ne yaparsın?',
   win:{hr:120},
-  o:[['Görüntülemeyi beklemeden terapötik antikoagülasyon (LMWH)',1,'Kategori C2 ve üstü şüphesinde görüntüleme gecikirse makul (2a, C-EO); parenteralde LMWH, UFH\'ye tercih (COR 1).'],
-     ['BT\'yi bekle, antikoagülan verme',0,'Düşük kanama riskinde beklemek gereksiz risk.'],
-     ['Hemen sistemik tromboliz',0,'Kategori henüz belli değil; A1-C2\'de litik zararlı (3: Zarar).'],
-     ['IVC filtresi planla',0,'Antikoagüle edilebilen hastada rutin filtre zararlı (3: Zarar, A).']]},
+  o:[['Şimdi terapötik dozda LMWH',1,'Kategori C2 ve üstü şüphesinde görüntüleme gecikirse makul (2a, C-EO); parenteralde LMWH, UFH\'ye tercih (COR 1).'],
+     ['BT sonucuna kadar yalnız oksijen ve izlem',0,'Düşük kanama riskinde beklemek gereksiz risk.'],
+     ['RV dilate: sistemik tromboliz başla',0,'Kategori henüz belli değil; A1-C2\'de litik zararlı (3: Zarar).'],
+     ['Yakın cerrahi nedeniyle IVC filtresi',0,'Antikoagüle edilebilen hastada rutin filtre zararlı (3: Zarar, A).']]},
  {ph:'Kategori',t:28,alarm:1,s:'BT anjiyo ve laboratuvar geldi.',d:['Her iki ana pulmoner arterde trombüs','RV/LV 1,3; troponin ve BNP yüksek','Acilde SKB 84\'e düştü, 250 mL sıvıyla 12 dakikada 96\'ya çıktı','Laktat 3,1 mmol/L'],q:'AHA/ACC akut PE kategorisi?',
   win:{sbp:98},
   o:[['C3',0,'C3\'te hipotansiyon ve hipoperfüzyon yok.'],
      ['D1',0,'D1\'de geçici hipotansiyon var ama hipoperfüzyon yok; burada laktat >2.'],
-     ['D2',1,'Geçici hipotansiyon (<15 dk, sıvıya yanıtlı) + hipoperfüzyon (laktat >2).'],
+     ['D2',1,'Geçici hipotansiyon (<15 dk ya da sıvıya yanıtlı) + hipoperfüzyon (laktat >2).'],
      ['E1',0,'E1\'de tekrarlayan ya da kalıcı hipotansiyon, kardiyojenik şok var.']]},
- {ph:'D2 planı',t:30,type:'multi',s:'Hasta şimdilik normotansif.',q:'Doğru olanların hepsini seç.',
+ {ph:'D2 planı',t:30,type:'multi',s:'Hasta şimdilik normotansif, antikoagülan sürüyor.',q:'Doğru olanların hepsini seç.',
   win:{hr:116},
-  o:[['PE müdahale ekibini (PERT) aktive et',1,'Kategori C-E\'de COR 1.'],
-     ['Sistemik tromboliz Sınıf 1 endikasyon, hemen ver',0,'D1-2\'de sistemik litik 2b: düşünülebilir, kesin endikasyon değil.'],
+  o:[['PE müdahale ekibini (PERT) aktive et',1,'Kategori C-E\'de COR 1, B-NR.'],
+     ['Laktat yüksek: sistemik trombolizi standart tedavi olarak ver',0,'D1-2\'de sistemik litik 2b: düşünülebilir, standart değil.'],
      ['Kanama riski kabul edilebilirse litik, kateterle tromboliz ya da trombektomi düşünülebilir',1,'D1-2\'de bu seçenekler 2b.'],
      ['Stabilken ileri tedavi için üst merkeze transfer düşünülebilir',1,'C3-D\'de 2b; kategori E\'de stabilize etmeden transfer zararlı.'],
      ['Oksijenasyon için derin sedasyon + entübasyon',0,'Endike değilse derin sedasyon ve mekanik ventilasyon zararlı (3: Zarar).']]},
  {ph:'Hipoksi',t:16,alarm:1,cond:'flow',enter:{spo2:83,rr:34,hr:130},s:'Nazal kanüle rağmen satürasyon düşüyor, hasta yoruluyor.',q:'Şimdi ne yaparsın?',
   win:{spo2:91,rr:28,hr:124},
-  o:[['Isıtılmış yüksek akımlı nazal kanül; entübasyon gerekirse vazopressör hazır',1,'HFNC oksijenasyonu iyileştirir (2a). Entübasyonda hemodinamik destek hazır olmalı (COR 1).'],
-     ['Hemen RSI, propofol bolus',0,'Pozitif basınç ve sedasyon RV ön yükünü düşürüp ani kollapsa yol açabilir.'],
-     ['Nazal kanülde kal, izle',0,'Orta-ağır hipoksede HFNC standart kanüle göre daha iyi.'],
-     ['Diüretik ver',0,'RV ön yüke bağımlı; diüretik yeri yok.']]},
- {ph:'Çöküş',t:24,type:'multi',alarm:1,enter:{sbp:70,dbp:40,hr:138,spo2:86},s:'Norepinefrine rağmen SKB 70. Tekrarlayan hipotansiyon: kategori E1.',q:'Kabul edilebilir olanların hepsini seç.',
+  o:[['Isıtılmış HFNC, vazopressör hazır',1,'HFNC orta-ağır hipoksemide standart kanülden iyi oksijenlendirir (2a). Entübasyon gerekirse hemodinamik destek önceden hazır olmalı (COR 1).'],
+     ['RSI; hipotansiyon gelişirse vazopressör başla',0,'Sedasyon ve pozitif basınç ani kollapsa yol açabilir. Destek kollapstan sonra değil, sedasyondan önce hazır olur (COR 1).'],
+     ['Nazal kanül akımını artır, 15 dakika izle',0,'Orta-ağır hipoksede HFNC standart kanüle göre daha iyi.'],
+     ['IV furosemidle RV\'yi boşalt',0,'Hacim yüklenmesi bulgusu yok ve hasta az önce hipotansifti. Kılavuz diürezi yalnız hacim yüklenmesinde anıyor.']]},
+ {ph:'Çöküş',t:24,type:'multi',alarm:1,enter:{sbp:70,dbp:40,hr:138,spo2:86},s:'SKB yeniden 70\'e düştü ve 20 dakikadır sürüyor. Norepinefrin yeni başlandı, laktat 5,8.',q:'Yeni kategoriye göre kabul edilebilir olanların hepsini seç.',
   win:{sbp:100,dbp:62,hr:108,spo2:93,rr:24},
-  o:[['Vazopressör ve/veya inotropa devam',1,'D2-E2 kardiyojenik şokta COR 1.'],
+  o:[['Vazopressör ve/veya inotropa devam',1,'Tekrarlayan ve kalıcı hipotansiyon: kategori E1. D2-E2 kardiyojenik şokta COR 1.'],
      ['Sistemik tromboliz: alteplaz 100 mg, 2 saatte',1,'E1-2\'de kabul edilebilir kanama riskinde 2a.'],
-     ['Merkezde varsa kateter yönlendirmeli tromboliz',1,'E1\'de 2a; kanama riskini azaltmak için tercih edilebilir.'],
+     ['Merkezde varsa kateterle tromboliz ya da mekanik trombektomi',1,'İkisi de E1\'de 2a. Kateterle verilen litik dozu sistemik dozdan düşüktür.'],
      ['Stabilize etmeden üst merkeze transfer',0,'Kategori E\'de zararlı (3: Zarar, C-EO).'],
-     ['Yalnız antikoagülasyonla izle',0,'E1\'de reperfüzyon tedavisi mantıklı (2a).']]},
- {ph:'Arrest',t:14,alarm:1,cond:'flow',enter:{sbp:0,dbp:0,hr:118,spo2:70},s:'Litik hazırlanırken monitörde ritim var, nabız yok.',q:'Nabızsız elektriksel aktivite. Trombolitik rejimi?',
+     ['Vazopressörü artırmadan önce 1 L kristaloid bolus',0,'Fazla hacim RV işlevini bozabilir. Sınırlı sıvı (≤500 mL), önyükü düşük görünen D1-2 hastasında düşünülür (2b).']]},
+ {ph:'Arrest',t:14,alarm:1,cond:'flow',enter:{sbp:0,dbp:0,hr:118,spo2:70},s:'Litik hazırlanırken monitörde ritim var, nabız yok.',src:SRC.esc,q:'Nabızsız elektriksel aktivite. Trombolitik rejimi?',
   win:{sbp:92,dbp:56,hr:112,spo2:92},
-  o:[['Hızlandırılmış alteplaz 0,6 mg/kg (maks 50 mg), 15 dakikada',1,'Arrest ve peri-arrestte tercih edilebilecek hızlı rejim. ROSC sağlandı.'],
-     ['Standart 100 mg, 2 saatte',0,'Arrestte hızlı rejim tercih edilebilir.'],
-     ['Düşük doz 50 mg, 2 saatte',0,'Kanama riskini azaltmak için düşünülür; arrestte hız öncelikli.'],
-     ['Arrestte litik kontrendike',0,'Kategori E\'de relatif kontrendikasyonlar mutlak kadar bağlayıcı sayılmayabilir; mutlak listede travmatik/uzamış KPR var, bu hasta öyle değil.']]}
+  o:[['Alteplaz 0,6 mg/kg (maks 50 mg), 15 dakikada',1,'ESC 2019\'un arrest gibi aşırı instabilite için verdiği hızlı rejim; resmi onayı yok, 2026 AHA/ACC metninde geçmiyor. ROSC sağlandı.'],
+     ['Alteplaz 100 mg, 2 saatte, KPR sürerken infüzyon',0,'Nabzı olan hastanın rejimi; arrestte iki saatlik infüzyon beklenmez.'],
+     ['Alteplaz 50 mg, 2 saatte (düşük doz rejimi)',0,'Kanama riskini azaltmak için denenmiş bir rejim; arrestte hız öncelikli.'],
+     ['KPR başladı, litik artık kontrendike',0,'Travmatik resüsitasyon ESC 2019\'da göreceli kontrendikasyon. PE\'ye bağlı arrestte litik düşünülür; verildikten sonra KPR en az 60-90 dk sürdürülür.']]}
  ],
  haps:['Görüntüleme gecikirse, kanama riski düşükse antikoagülasyon (LMWH)','Geçici hipotansiyon + laktat >2: D2','D\'de litik 2b, E\'de 2a; A1-C2\'de litik zararlı','PE\'de entübasyon öncesi vazopressör hazır, derin sedasyondan kaçın','Kategori E stabilize edilmeden transfer edilmez']}
 ];
@@ -485,6 +486,7 @@ function next(){
  const n=c.nodes[R.ni];
  if(n.enter)Object.assign(R.tg,n.enter);
  R.tries=0;R.sel=new Set();R.dis=new Set();R.hinted=false;
+ for(let i=n.o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n.o[i],n.o[j]]=[n.o[j],n.o[i]]} // şık sırası her oyunda değişir
  R.node=n;R.total=S.set.train?0:Math.round(n.t*(1-0.12*R.f));R.left=R.total;R.paused=false;R.nt0=Date.now();
  if(n.alarm){beep(990,.18);setTimeout(()=>beep(990,.18),260);buzz([120,80,120]);flash()}
  render();snap();
@@ -537,19 +539,19 @@ function answer(i,timeout){
   title=R.tries===0?'Doğru karar':'Düzeltildi';cls=R.tries===0?'ok':'mid';
   body=`<p class="fb">${esc(n.o[i][2])}</p>`;
   logIt(n,pts,n.o[i][0]);
-  sheet(`<h3 class="${cls}">${R.tries===0?'✓':'↺'} ${title}</h3>${body}<p class="src">Kaynak: ${esc(c.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{next()});
+  sheet(`<h3 class="${cls}">${R.tries===0?'✓':'↺'} ${title}</h3>${body}<p class="src">Kaynak: ${esc(n.src||c.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{next()});
   return;
  }
  R.f=Math.max(-2,R.f-1);R.streak=0;
  applyBad(timeout?1.2:1);
  if(timeout){
-  const ci=n.o.findIndex(o=>o[1]===1);
+  const dg=n.o.filter(o=>o[1]===1);
   logIt(n,0,'Süre doldu');
-  sheet(`<h3 class="bad">⏱ Süre doldu</h3><p class="fb">Hasta beklerken kötüleşti. Doğru karar: <b>${esc(n.o[ci][0])}</b>.</p><p class="fb">${esc(n.o[ci][2])}</p><p class="src">Kaynak: ${esc(c.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{applyGood(n);next()});
+  sheet(`<h3 class="bad">⏱ Süre doldu</h3><p class="fb">Hasta beklerken kötüleşti. ${dg.length>1?'Doğru kararlar':'Doğru karar'}: <b>${esc(dg[0][0])}</b>.</p><p class="fb">${esc(dg[0][2])}</p>${dg.slice(1).map(o=>`<p class="fb"><b>${esc(o[0])}</b>. ${esc(o[2])}</p>`).join('')}<p class="src">Kaynak: ${esc(n.src||c.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{applyGood(n);next()});
   return;
  }
  R.tries++;R.dis.add(i);
- sheet(`<h3 class="bad">✕ Bu hastayı kötüleştirdi</h3><p class="fb">${esc(n.o[i][2])}</p><p class="src">Kaynak: ${esc(c.src)}</p><div class="btns"><button class="go" id="sgo">Tekrar dene</button></div>`,()=>{
+ sheet(`<h3 class="bad">✕ Bu hastayı kötüleştirdi</h3><p class="fb">${esc(n.o[i][2])}</p><p class="src">Kaynak: ${esc(n.src||c.src)}</p><div class="btns"><button class="go" id="sgo">Tekrar dene</button></div>`,()=>{
   R.paused=false;
   if(R.total){R.total=Math.max(8,Math.round(R.total*0.6));R.left=R.total}
   render();
@@ -578,7 +580,7 @@ function submitMulti(){
  else if(pts>=50){R.streak=0;applyGood(n);applyBad(0.4)}
  else{R.f=Math.max(-2,R.f-1);R.streak=0;applyBad(1)}
  logIt(n,pts,perfect?'tam':pts+'%');
- sheet(`<h3 class="${perfect?'ok':pts>=50?'mid':'bad'}">${perfect?'✓ Tam isabet':pts>=50?'↺ Kısmen doğru':'✕ Eksik ve hatalı'}</h3><ul class="rows">${rows}</ul><p class="src">Kaynak: ${esc(c.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{if(!perfect&&pts<50)applyGood(n);next()});
+ sheet(`<h3 class="${perfect?'ok':pts>=50?'mid':'bad'}">${perfect?'✓ Tam isabet':pts>=50?'↺ Kısmen doğru':'✕ Eksik ve hatalı'}</h3><ul class="rows">${rows}</ul><p class="src">Kaynak: ${esc(n.src||c.src)}</p><div class="btns"><button class="go" id="sgo">Devam</button></div>`,()=>{if(!perfect&&pts<50)applyGood(n);next()});
 }
 function logIt(n,pts,what){R.log.push({ph:n.ph,q:n.q,pts,what,sec:Math.round(elapsed())});R.marks.push({x:R.ten.length,ok:pts>=100?2:pts>=50?1:0})}
 function sheet(html,cb){
