@@ -1125,7 +1125,7 @@ T({
       { h: "Hasar kontrol resüsitasyonu", items: [
         "<b>İzin verilen hipotansiyon:</b> kanama kontrol edilene kadar KB normale zorlanmaz; büyük hacim sıvı pıhtıyı bozar ve dilüsyonel koagülopati yapar.",
         "Kristaloid ilk resüsitasyon sıvısı değil, kana kadar köprüdür.",
-        "Masif transfüzyon erken başlatılır: eritrosit:plazma:trombosit 1:1:1 ya da düşük titreli O Rh negatif tam kan.",
+        "Masif transfüzyon erken başlatılır: eritrosit:plazma:trombosit 1:1:1 ya da düşük titreli O grubu tam kan. O grubu ürün çocuk doğurma potansiyeli olan hastada Rh negatif, diğerlerinde Rh pozitif seçilir.",
         "<b>TXA:</b> yaralanmadan sonra 3 saat içinde 1 g bolus + 1 g infüzyon; kafa travmasında 2 g bolus desteklenir.",
         "Sistolik KB şokun geç bulgusudur; taşikardi, taşipne, kapiller dolum gecikmesi ve anksiyete daha erken uyarır.",
         "Yeterli perfüzyon: idrar erişkinde ≥0,5 mL/kg/saat, çocukta 1-2 mL/kg/saat; laktat ve baz açığı izlenir."
@@ -4317,7 +4317,7 @@ T({
         "<b>Hipotansif-hemostatik resüsitasyon:</b> kan basıncını normale çekmeden hacmi sınırla; miyokard hastalığı, serebral iskemi ve travmatik beyin hasarında kullanılmaz.",
         "Kristaloid izotonik ama hipoonkotiktir; kaybedilen kanın yerine 3 katı gerekir. Dengeli kristaloid serum fizyolojikten daha iyi sonuç verir (SF hiperkloremik asidoz). Kolloid mortaliteyi azaltmaz.",
         "Devam eden kanama veya gecikecek cerrahide kristaloid kısıtlanır, kan ürünleri erken verilir. Başlangıç bolusu ısıtılmış 1 L (çocukta 20 mL/kg).",
-        "Kan: crossmatch yapılmış > tipe özgü > düşük titreli 0 negatif. Kanama kontrol edildiyse Hb >7 (kalp, beyin veya damar hastalığında >10) ise transfüzyon yapılmaz.",
+        "Kan: crossmatch yapılmış > tipe özgü > düşük titreli 0 grubu (çocuk doğurma potansiyeli olan hastada Rh negatif, diğerlerinde Rh pozitif). Kanama kontrol edildiyse Hb >7 (kalp, beyin veya damar hastalığında >10) ise transfüzyon yapılmaz.",
         "TDP tüm faktörleri içerir, ABO uyumu gerekir, Rh daha az önemli; acilde evrensel verici AB. Trombosit buzdolabına konmaz; 6 ünite havuz veya 1 aferez trombositi sayıyı yaklaşık 50.000 artırır."
       ]},
       { h: "Masif transfüzyon", items: [
@@ -4364,8 +4364,8 @@ T({
       opts: ["Liberal kristaloid", "Kristaloidi ciddi şekilde kısıtla, kan ürünlerini erken kullan", "Yalnız kolloid", "Yalnız eritrosit", "Sıvı verme"], ans: 1,
       exp: "Devam eden hemoraji bekleniyorsa veya onarım gecikecekse kristaloid kısıtlanır, kan ürünleri erken verilir." },
     { id: "ts12", card: "travmatik-sok", stem: "Crossmatch için zaman olmayan kanayan hastada verilecek kan sırası hangisidir?",
-      opts: ["Yalnız tam kan", "Tipe özgü kan, yoksa düşük titreli 0 negatif", "AB pozitif eritrosit", "Kan vermeden kristaloid", "Otolog kan"], ans: 1,
-      exp: "Tercih crossmatch yapılmış kandır; zaman yoksa tipe özgü kan, sonra düşük titreli 0 negatif kan verilir." },
+      opts: ["Yalnız tam kan", "Tipe özgü kan, yoksa düşük titreli 0 grubu", "AB pozitif eritrosit", "Kan vermeden kristaloid", "Otolog kan"], ans: 1,
+      exp: "Tercih crossmatch yapılmış kandır; zaman yoksa tipe özgü kan, sonra düşük titreli 0 grubu kan verilir. 0 grubu kan çocuk doğurma potansiyeli olan hastada Rh negatif, diğerlerinde Rh pozitif seçilir." },
     { id: "ts13", card: "travmatik-sok", stem: "Acil durumda kan grubu bilinmeyen hastaya verilecek evrensel verici TDP hangisidir?",
       opts: ["0 negatif", "AB", "A pozitif", "B negatif", "0 pozitif"], ans: 1,
       exp: "TDP'de ABO uyumu gerekir, eritrosit içermediğinden Rh daha az önemlidir; evrensel verici AB plazmadır." },
