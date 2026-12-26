@@ -2467,7 +2467,7 @@ T({
         "Çoğu hipokalemik hasta hipomagnezemiktir; infüzyona magnezyum eklenir."
       ]},
       { h: "Magnezyum", items: [
-        "Normal 1,7-2,7 mg/dL. Hipomagnezemi: alkolizm, diüretik, PPI, ishal, yeniden beslenme, DKA tedavisi. Tetani, nöbet, aritmi; hipokalemi ve hipokalsemi eşlik eder.",
+        "Normal magnezyum 1,7-2,7 mg/dL. Hipomagnezemi: alkolizm, diüretik, PPI, ishal, yeniden beslenme, DKA tedavisi. Tetani, nöbet, aritmi; hipokalemi ve hipokalsemi eşlik eder.",
         "Yaşamı tehdit eden durumda (torsades, eklampsi) 1-4 g MgSO4, en az 100 mL sıvıda, 10-60 dk'da; EKG, KB ve solunum izlenir.",
         "Hipermagnezemi: böbrek yetmezliğinde Mg'li antasit/laksatif, eklampsi tedavisi. 4-8 mEq/L'de refleks kaybı, 8-12'de solunum depresyonu, 12-15'te hipotansiyon ve kalp bloğu.",
         "Tedavi: magnezyumu kes, %10 kalsiyum klorür 10 mL 2-3 dk'da; sıvı + furosemid; böbrek yetmezliğinde diyaliz."
