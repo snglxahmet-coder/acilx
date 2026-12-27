@@ -309,8 +309,9 @@ window.ACILX_SORULAR = [
     exp: "İnspiryumda sistolik basınçta ≥10 mmHg düşüş pulsus paradoksustur. Hipotansiyon, taşikardi, juguler venöz dolgunluk ve derinden gelen kalp sesleriyle birlikte tamponadı düşündürür." }
 ];
 
-/* AcilX Pro: ücretsiz ve Pro ayrımı. Ödeme altyapısı yokken kilitler yalnız "Kilitleri önizle" açıksa görünür. */
+/* AcilX Pro: ücretsiz ve Pro ayrımı. Satış başlayana kadar satis: false kalır; Pro kutusu ve kilitler görünmez. */
 window.ACILX_PRO = {
+  satis: false,
   free: { sinavGunluk: 10, vakaAcik: 2, algoAcik: ["gogus"] },
   ozellikler: [
     "Sınırsız soru bankası, yanlışlarım ve konu istatistiği",

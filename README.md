@@ -55,3 +55,7 @@ Dr. Ahmet Şengül
 - Beş vaka kaynağıyla tek tek karşılaştırıldı. PE (2026 AHA/ACC ve ESC 2019) ve STEMI (2025 ACC/AHA) tam metinden; inme, KOAH alevlenmesi ve travma Türkçe özet ve çevirilerden.
 - v0.16.8: sahne metni bir değer söylüyorsa düğümün `enter` alanı monitörü o değere getirir; değişen etiketler düğümde `chips` ile yazılır. Karar sayısı oynanan kararlara göre artar.
 - Şık sırası her oyunda değişir. Çok doğrulu kararda süre dolarsa doğruların hepsi yazılır. Bir karar başka kılavuza dayanıyorsa düğümde `src` alanı o kaynağı gösterir.
+
+## v0.17.0: arama ve sadeleştirme
+- arama.js: ilaç, konu ve skoru bulur; eş adları (warfarin/varfarin, TNK/tenekteplaz, adrenalin/epinefrin), yazım farkını ve tek harf hatasını tanır. En ilgili konu üstte; sonuçta kartın dozlu satırı kısaltılmadan görünür ve dokununca o bölüm açık gelir. Eklenmemiş konuda (yapi.js `yakinda`) bunu yazar.
+- Akademi alt menüden Ben sayfasına taşındı. Pro kutusu ve kilitler satış başlayana kadar görünmez (sorular.js `ACILX_PRO.satis`). Vakalar sıra beklemeden açılır. "Çevrimiçi" rozeti yalnız internet yokken görünür. "Sırada bekleyen kılavuzlar" listesi Ben sayfasından kaldırıldı.

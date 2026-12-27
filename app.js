@@ -10,13 +10,14 @@
   const Y = window.ACILX_YAPI || { semptom: [], sistem: [] };
   const SEGNAV = cur => `<nav class="seg" aria-label="Başucu girişleri">${[["konular", "Konular"], ["ara", "Yakınmalar"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   const SUBNAV = cur => `<nav class="subnav" aria-label="Tüm içerik">${[["tumu", "Kartlar"], ["algoritmalar", "Algoritmalar"], ["hesapla", "Hesaplayıcılar"]].map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+  // Satış başlayana kadar Pro kutusu ve kilitler hiçbir yerde görünmez; satış açılınca true yapılır (vaka.html de bunu sorular.js'ten okur).
+  const SATIS = !!(window.ACILX_PRO && window.ACILX_PRO.satis);
   const PRO = window.ACILX_PRO || { free: { sinavGunluk: 10, vakaAcik: 2, algoAcik: [] }, ozellikler: [], ucretsiz: [] };
-  // Ödeme altyapısı yok: kilitler yalnız "Kilitleri önizle" açıkken görünür; açık değilse herkes Pro gibi kullanır.
-  const locksOn = () => !!store.get("kilitOnizle", false);
+  const locksOn = () => SATIS;
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.16.10";
+  const SHELL = "0.17.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -25,9 +26,7 @@
   };
 
   // ---------- yardımcılar ----------
-  const norm = s => (s || "").toLocaleLowerCase("tr").replace(/<[^>]+>/g, " ")
-    .replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ARA = window.ACILX_ARAMA;
   const unesc = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const srcName = k => D.sources[k] ? D.sources[k].name : "";
@@ -210,10 +209,28 @@
     return o;
   }
   const flagBtn = () => `<button class="flag" type="button" id="flag">Hata bildir</button>`;
-  const plain = c => norm([c.title, c.tags, c.lead, ...(c.sections || []).map(s => s.h + " " + (s.items || []).join(" ") + " " + (s.html || ""))].join(" "));
-  const index = D.cards.map(c => ({ type: "kart", id: c.id, text: plain(c), c }))
-    .concat(ALG.map(c => ({ type: "algo", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc + " algoritma akış"), c })))
-    .concat(D.calcs.map(c => ({ type: "hesap", id: c.id, text: norm(c.title + " " + c.tags + " " + c.desc), c })));
+  const index = D.cards.map(c => ({ type: "kart", id: c.id, c }))
+    .concat(ALG.map(c => ({ type: "algo", id: c.id, c })))
+    .concat(D.calcs.map(c => ({ type: "hesap", id: c.id, c })));
+  let ARAX = null; // arama dizini ilk aramada kurulur
+  const YAKINDA = [...new Set([...Y.sistem, ...Y.semptom].flatMap(g => g.yakinda || []))];
+  const SONUC = 8;
+  function hitHTML(h, qs) {
+    const c = h.c, tur = h.type === "algo" ? "Algoritma" : h.type === "hesap" ? "Hesaplayıcı" : konuName(c);
+    const row = h.row ? `<span class="hitrow"><em>${ARA.vurgula(h.row.h, qs, esc)}</em>${ARA.vurgula(h.row.t, qs, esc)}</span>` : h.type !== "kart" && c.desc ? `<span class="hitrow">${esc(c.desc)}</span>` : "";
+    return `<a class="item hit" href="#${h.type}-${c.id}"${h.row ? ` data-sec="${h.row.s}"` : ""} data-id="${esc(c.id)}"><span><b>${ARA.vurgula(c.title, qs, esc)}</b><span>${esc(tur)}</span>${row}</span><span class="go">›</span></a>`;
+  }
+  function searchHTML(raw, filt, all) {
+    ARAX = ARAX || ARA.kur(D, ALG);
+    const r = ARA.ara(ARAX, raw, filt), hits = r.hits;
+    const yk = r.qs.length ? YAKINDA.filter(y => ARA.eslesir(y, r.qs)) : [];
+    const not = yk.length ? `<p class="hitnote">${yk.map(y => `“${esc(y)}”`).join(", ")} konusu henüz eklenmedi, sırada.</p>` : "";
+    if (!hits.length) return not || `<div class="empty">Bu aramayla eşleşen konu yok. Konu henüz eklenmemiş olabilir; başka bir adla da deneyebilirsin.</div>`;
+    const duz = r.duzelt.map(d => `“${esc(d[1])}” için gösteriliyor.`).join(" ");
+    const eks = !r.tam ? "Kelimelerin hepsini içeren konu yok, en yakın sonuçlar bunlar." : "";
+    const show = all ? hits : hits.slice(0, SONUC);
+    return `${not}<h2>${hits.length} sonuç</h2>${duz || eks ? `<p class="hitnote">${[duz, eks].filter(Boolean).join(" ")}</p>` : ""}<div class="list">${show.map(h => hitHTML(h, r.qs)).join("")}</div>${hits.length > show.length ? `<button class="btn ghost" type="button" id="hepsi">Kalan ${hits.length - show.length} sonucu göster</button>` : ""}`;
+  }
 
   function itemHTML(type, c, subOver) {
     const href = "#" + type + "-" + c.id;
@@ -245,15 +262,23 @@
     q.value = state.q;
     const draw = () => {
       state.q = q.value; snap();
-      const t = norm(q.value).trim();
+      const t = ARA.norm(q.value);
       if (!t && mode !== "tumu") { $("#res").innerHTML = groupsHTML(mode); return; }
+      const filt = mode !== "tumu" || !state.cat ? null : state.cat === "skor" ? h => h.type === "hesap" : h => h.c.cat === state.cat;
+      if (t) {
+        const ciz = all => {
+          $("#res").innerHTML = searchHTML(q.value, filt, all);
+          const b = $("#hepsi"); if (b) b.addEventListener("click", () => ciz(true));
+          $("#res").querySelectorAll("a.hit[data-sec]").forEach(a => a.addEventListener("click", () => { state.jump = { id: a.dataset.id, s: +a.dataset.sec }; }));
+        };
+        ciz(false); return;
+      }
       let hits = index;
       if (mode === "tumu" && state.cat === "skor") hits = hits.filter(h => h.type === "hesap");
       else if (mode === "tumu" && state.cat) hits = hits.filter(h => h.c.cat === state.cat);
-      if (t) { const words = t.split(/\s+/); hits = hits.filter(h => words.every(w => h.text.includes(w))); }
       $("#res").innerHTML = hits.length
-        ? `<h2>${t ? hits.length + " sonuç" : "Kartlar, algoritmalar ve hesaplayıcılar"}</h2><div class="list">${hits.map(h => itemHTML(h.type, h.c)).join("")}</div>`
-        : `<div class="empty">Bu aramayla eşleşen kart yok. Konu henüz eklenmemiş olabilir; Kaynaklar sekmesinde sıradakileri görebilirsin.</div>`;
+        ? `<h2>Kartlar, algoritmalar ve hesaplayıcılar</h2><div class="list">${hits.map(h => itemHTML(h.type, h.c)).join("")}</div>`
+        : `<div class="empty">Bu kategoride henüz kart yok.</div>`;
     };
     q.addEventListener("input", draw);
     view.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
@@ -350,6 +375,10 @@
       </div>`;
     bindStar(); labelTables(); bindFresh("kart", c);
     $("#flag").addEventListener("click", () => reportSheet("kart", c));
+    // Aramadan gelindiyse eşleşen bölüm açık gelir.
+    const j = state.jump; state.jump = null;
+    const d = j && j.id === id ? document.getElementById("s" + j.s) : null;
+    if (d) { d.open = true; return () => d.scrollIntoView({ block: "start" }); }
   }
 
   // ---------- hesaplayıcılar ----------
@@ -762,9 +791,9 @@
       ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</div>`}
       <h2 id="bildirimler">Bildirimlerim</h2>
       ${reps.length ? `<div class="list">${reps.map(r => `<div class="item rep"><span class="ic">⚑</span><span><b>${esc(r.title)}</b><span>${esc(r.type)} · ${esc(new Date(r.at).toLocaleDateString("tr-TR"))} · ${r.sent ? "gönderildi" : "gönderilmedi"}</span>${r.note ? `<span>${esc(r.note.slice(0, 120))}</span>` : ""}</span><span class="acts"><button type="button" class="mini" data-rsend="${esc(r.id)}">Gönder</button><button type="button" class="mini" data-rdel="${esc(r.id)}" aria-label="Sil">Sil</button></span></div>`).join("")}</div>` : `<div class="empty">Henüz bildirim yok. Bir kartta ya da hesaplayıcıda ⚑ Hata bildir'e dokununca burada durur.</div>`}
-      <h2 id="pro">AcilX Pro</h2>
-      ${store.get("pro", false) ? `<p>Pro açık.</p>` : proBox("Sınava hazırlık ve tüm vakalar Pro'da.")}
-      <label class="opt"><input type="checkbox" id="kilit" ${locksOn() ? "checked" : ""}><span>Kilitleri önizle<small>Ücretsiz kullanıcının göreceği kilitleri gösterir. Ödeme açılana kadar kapalıyken her şey açık.</small></span></label>
+      <h2 id="akademi">Akademi</h2>
+      <div class="list"><a class="item" href="akademi.html"><span><b>Makale ve tez çalışmaları</b><span>Ekiple araştırma yürütme panosu</span></span><span class="go">›</span></a></div>
+      ${!SATIS ? "" : `<h2 id="pro">AcilX Pro</h2>${store.get("pro", false) ? `<p>Pro açık.</p>` : proBox("Sınava hazırlık ve tüm vakalar Pro'da.")}`}
       <h2 id="ayarlar">Ayarlar</h2>
       <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
       <p><button class="btn ghost" type="button" id="palette">Renk: ${store.get("palette", "") === "zeytin" ? "Zeytin" : "Sade (gri-beyaz)"}</button></p>
@@ -774,11 +803,9 @@
       <h2 id="kaynaklar">Kaynaklar</h2>
       <p class="mut">Konular aşağıdaki kitap ve kılavuzlara dayanır; cümleler bizimdir. ${D.cards.filter(c => c.teyit).length} konunun kaynağı kısmen ya da tümüyle teyit ediliyor, o konularda bu ayrıca yazar.</p>
       <div class="list">${used.map(([k, s]) => { const f = fresh({ src: k }); return `<div class="item"><span class="ic">✓</span><span><b>${esc(s.name)}</b><span>${esc(s.ref)}</span></span><i class="dot ${f.lvl}" title="${esc(f.label)}" aria-label="${esc(f.label)}"></i></div>`; }).join("")}</div>
-      ${D.queue && D.queue.length ? `<h2>Sırada bekleyen kılavuzlar</h2><div class="list">${D.queue.map(q => `<div class="item"><span class="ic">○</span><span><b>${esc(q)}</b><span>Henüz karta dönüşmedi</span></span></div>`).join("")}</div>` : ""}
       <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
     bindPro();
-    $("#kilit").addEventListener("change", e => { store.set("kilitOnizle", e.target.checked); toast(e.target.checked ? "Kilitler görünüyor" : "Kilitler kapalı"); });
     $("#palette").addEventListener("click", () => { store.set("palette", store.get("palette", "") === "zeytin" ? "sade" : "zeytin"); applyTheme(); ben("ayarlar"); });
     $("#theme").addEventListener("click", () => {
       const order = ["", "light", "dark"]; const cur = store.get("theme", "");
@@ -808,6 +835,7 @@
     document.querySelectorAll("nav.tabs a").forEach(a => a.removeAttribute("aria-current"));
     const tab = (h === "ben" || h.startsWith("kayit") || h.startsWith("kaynak") || h === "bildirimler" || h === "pro") ? "ben" : h === "sinav" ? "sinav" : "ara";
     const cur = document.querySelector(`nav.tabs a[data-tab="${tab}"]`); if (cur) cur.setAttribute("aria-current", "page");
+    let kaydir = null;
     if (h === "ara") home("semptom");
     else if (h === "sistem" || h === "konular") home("sistem");
     else if (h === "tumu") home("tumu");
@@ -822,16 +850,16 @@
     else if (h === "kayitli") ben("kayitli");
     else if (h === "kaynaklar") ben("kaynaklar");
     else if (h === "bildirimler") ben("bildirimler");
-    else if (h.startsWith("kart-")) showCard(h.slice(5));
+    else if (h.startsWith("kart-")) kaydir = showCard(h.slice(5));
     else if (h.startsWith("hesap-")) showCalc(h.slice(6));
     else notFound();
-    if (h !== "kayitli" && h !== "kaynaklar" && h !== "bildirimler" && h !== "pro") window.scrollTo(0, 0);
+    if (h !== "kayitli" && h !== "kaynaklar" && h !== "bildirimler" && h !== "pro") { window.scrollTo(0, 0); if (typeof kaydir === "function") kaydir(); }
   }
 
   // ---------- çevrimdışı durumu ----------
   function net() {
     const c = $("#net"); const on = navigator.onLine !== false;
-    c.classList.toggle("off", !on); c.lastChild.textContent = on ? " Çevrimiçi" : " Çevrimdışı";
+    c.hidden = on; c.classList.toggle("off", !on); // yalnız internet yokken görünür
   }
 
   // ---------- ilk açılış uyarısı ----------
