@@ -4996,7 +4996,7 @@ T({
         "Görsel tahmine güvenilmez, bir yöntem kullanılır. Boya dayalı bant bazı çocuklarda yanılır; ebeveyn tahmini obez çocukların yarısından fazlasında ağırlığı düşük tahmin edebilir."
       ]},
       { h: "İlaçlar", items: [
-        "Epinefrin: asistoli, NEA ve VF'de; ikinci doz da standart doz. Yüksek doz sağkalımı artırmaz; katekolamine dirençli durumlarda (anafilaksi, beta/alfa bloker zehirlenmesi, ağır sepsis) yararlı olabilir. Vazopressör gereksiniminde dopamin yerine epinefrin (arrestte noradrenalin depoları boşalmış olabilir).",
+        "<b>Epinefrin 0,01 mg/kg IV/IO</b> (en çok 1 mg), 3-5 dakikada bir (AHA 2025): asistoli, NEA ve VF'de; ikinci doz da standart doz. Yüksek doz sağkalımı artırmaz; katekolamine dirençli durumlarda (anafilaksi, beta/alfa bloker zehirlenmesi, ağır sepsis) yararlı olabilir. Vazopressör gereksiniminde dopamin yerine epinefrin (arrestte noradrenalin depoları boşalmış olabilir).",
         "Amiodaron: şoka dirençli VF/nabızsız VT; 5 mg/kg, günlük en fazla 15 mg/kg. Lidokain alternatif. Uzun QT olasılığında amiodarondan kaçın.",
         "Atropin: vagal kaynaklı ya da birinci derece blokla ilişkili semptomatik bradikardi; 0,02 mg/kg, tek doz çocukta en fazla 0,5 mg, ergende 1 mg. Oksijen ve ventilasyondan sonra ilk seçenek epinefrindir. Entübasyon premedikasyonunda 0,1 mg alt sınır artık önerilmez.",
         "Sodyum bikarbonat: rutin değil; sodyum kanal blokeri (TSA, prokainamid, flekainid) zehirlenmesinde temel: 1-3 mEq/kg (AHA 2025). Öteki durumlarda 1 mEq/kg. Yeterli ventilasyon sağlandıktan sonra verilir; yenidoğanda steril suyla 1:1 seyreltilir.",
