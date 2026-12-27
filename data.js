@@ -389,6 +389,7 @@ window.ACILX = {
         ]},
         { h: "Fibrinolitik", items: [
           "Fibrine özgü ajanlar tercih edilir. <b>Tenekteplaz</b> tek bolus, kiloya göre: &lt;60 kg 30 mg; 60–69 kg 35 mg; 70–79 kg 40 mg; 80–89 kg 45 mg; ≥90 kg 50 mg.",
+          "<b>75 yaş üstünde yarım doz tenekteplaz:</b> ESC 2023 düşünülmesini önerir (IIa, B). ACC/AHA 2025 yarım doz için öneri vermez.",
           "<b>Alteplaz</b> (90 dk): ≥67 kg 15 mg bolus + 30 dakikada 50 mg + 60 dakikada 35 mg. &lt;67 kg 15 mg bolus + 0,75 mg/kg (en çok 50 mg) 30 dakikada + 0,5 mg/kg (en çok 35 mg) 60 dakikada.",
           "<b>Reteplaz:</b> 30 dakika arayla iki 10 ünite IV bolus.",
           "<b>Mutlak kontrendikasyon:</b> herhangi bir İKK öyküsü; yapısal serebrovasküler lezyon; intrakraniyal malignite; 3 ayda iskemik inme (4,5 saat içindeki akut inme hariç); aort diseksiyonu şüphesi; aktif kanama veya kanama diyatezi (menstrüasyon hariç); 3 ayda ciddi kapalı kafa veya yüz travması; 2 ayda intrakraniyal veya intraspinal cerrahi; tedaviye yanıtsız ağır hipertansiyon (SKB &gt;180 veya DKB &gt;110).",

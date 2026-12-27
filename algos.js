@@ -66,7 +66,7 @@ window.ACILX_ALGOS = [
       rTransfer: { end: true, tone: "ok", title: "Primer PCI için transfer", text: "İlk temastan cihaza 120 dakika içinde ulaşılabildiği için transfer (1).", cards: ["aks"] },
       rTransferCI: { end: true, tone: "warn", title: "PCI için transfer", text: "Fibrinolitik kontrendike: gecikme olsa da primer PCI için transfer (1).", cards: ["aks"] },
       rLytic: { end: true, tone: "warn", title: "Fibrinolitik ver", text: "Semptom 12 saatten kısa, PCI gecikmesi 120 dakikayı aşıyor ve kontrendikasyon yok: fibrinolitik (1). Ardından rutin anjiyografi için PCI merkezine transfer.",
-        steps: ["Fibrine özgü ajan tercih edilir; tenekteplaz kiloya göre tek bolus.", "Klopidogrel: ≤75 yaş 300 mg yükleme; >75 yaş yüklemesiz 75 mg.", "Enoksaparin yaşa göre: <75 yaş 30 mg IV bolus + 1 mg/kg SC; ≥75 yaş bolussuz 0,75 mg/kg SC."],
+        steps: ["Fibrine özgü ajan tercih edilir; tenekteplaz kiloya göre tek bolus.", "75 yaş üstünde ESC 2023 yarım doz tenekteplazın düşünülmesini önerir (IIa, B); ACC/AHA 2025 yarım doz için öneri vermez.", "Klopidogrel: ≤75 yaş 300 mg yükleme; >75 yaş yüklemesiz 75 mg.", "Enoksaparin yaşa göre: <75 yaş 30 mg IV bolus + 1 mg/kg SC; ≥75 yaş bolussuz 0,75 mg/kg SC."],
         calc: ["stemi-litik"], cards: ["aks"] },
       r1224: { end: true, tone: "warn", title: "Primer PCI ya da PCI için transfer makul", text: "12–24 saat arası STEMI'de primer PCI veya PCI için transfer makul (2a).", cards: ["aks"] },
       r24: { end: true, tone: "warn", title: "PCI makul", text: "24 saati aşan STEMI'de süren iskemi ya da hayatı tehdit eden aritmi varsa PCI makul (2a).", cards: ["aks"] },

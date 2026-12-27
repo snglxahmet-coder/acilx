@@ -2256,7 +2256,7 @@ T({
       ]},
       { h: "Tedavi seçenekleri", items: [
         "Oksijen (>%28) plevral hava emilimini 3-4 kat artırır; oksijensiz %25'lik pnömotoraks yaklaşık 20 günde emilir. KOAH'ta hiperkapniye dikkat.",
-        "<b>Belirtisi az primer</b> (belirgin ağrı ya da dispne yok, fizyolojik bozulma yok): boyuta bakılmadan gözlem düşünülebilir (BTS 2023). Oksijenle ≥3-4 saat gözlem, kontrol grafi; ya da küçük kateterle aspirasyon. Değişmezse taburcu, 1-2 haftada kontrol.",
+        "<b>Belirtisi az primer</b> (belirgin ağrı ya da dispne yok, fizyolojik bozulma yok): boyuta bakılmadan gözlem düşünülebilir (BTS 2023). Oksijenle ≥3-4 saat gözlem, kontrol grafi; ya da küçük kateterle aspirasyon. Değişmezse taburcu, 2-4 haftada kontrol grafisi.",
         "<b>Küçük sekonder:</b> küçük kateter/göğüs tüpü (Heimlich valf veya su altı drenaj) ve yatış.",
         "<b>Belirtili büyük ya da bilateral:</b> orta çaplı tüp (16-22F) ve yatış; sıvı veya hemotoraks varsa geniş tüp.",
         "<b>Tansiyon:</b> hemen iğne dekompresyonu, ardından göğüs tüpü ve yatış.",
@@ -2281,7 +2281,7 @@ T({
       opts: ["Akciğer grafisi ile doğrulamak", "Hemen iğne dekompresyonu, ardından göğüs tüpü", "BT", "PEEP'i artırmak", "Sıvı bolusu ve gözlem"], ans: 1,
       exp: "Tansiyon pnömotoraks klinik tanıdır ve ideal olarak grafiden önce konur; hemen iğne dekompresyonu ve/veya tüp torakostomi yapılır." },
     { id: "px2", card: "pnomotoraks", stem: "22 yaşında sigara içen erkek, ilk primer spontan pnömotoraks; apeks-kubbe mesafesi 2 cm, vital bulgular normal, dispnesi yok. Uygun yaklaşım hangisidir?",
-      opts: ["Geniş göğüs tüpü ve yatış", "Oksijenle en az 3-4 saat gözlem, kontrol grafi; değişmezse taburcu ve 1-2 haftada kontrol", "Hemen VATS", "Oksijensiz taburcu", "İğne dekompresyonu"], ans: 1,
+      opts: ["Geniş göğüs tüpü ve yatış", "Oksijenle en az 3-4 saat gözlem, kontrol grafi; değişmezse taburcu ve 2-4 haftada kontrol grafisi", "Hemen VATS", "Oksijensiz taburcu", "İğne dekompresyonu"], ans: 1,
       exp: "Belirtisi az primer pnömotoraksta boyuta bakılmadan gözlem düşünülebilir (BTS 2023); oksijenle gözlem ve kontrol grafi uygundur, alternatif olarak küçük kateterle aspirasyon yapılabilir." },
     { id: "px3", card: "pnomotoraks", stem: "KOAH'lı hastada küçük pnömotoraks. Önerilen tedavi hangisidir?",
       opts: ["Oksijen ve taburcu", "Küçük kateter veya küçük göğüs tüpü ve yatış", "Yalnız gözlem 1 saat", "Tek seferlik aspirasyon ve taburcu", "Plörodezis hemen"], ans: 1,
