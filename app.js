@@ -17,7 +17,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.17.3";
+  const SHELL = "0.18.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -352,18 +352,26 @@
     parts.forEach(p => { if (!crit && CRIT.test(p)) crit = p; else items.push(p); });
     return { items: items.slice(0, 4), crit };
   }
+  // Acil kartların elle yazılmış üstü (ust.js): yapılacaklar, dozlar, uyarı.
+  const birlik = t => t.replace(/(\d) (?=(?:mg|mL|mcg|g|mEq|kg|FE|Ü)(?![a-zçğıöşü]))/g, "$1\u00a0").replace(/mg FE/g, "mg\u00a0FE").replace(/([a-zA-Z])\/(?=[a-zA-Z])/g, "$1\u2060/\u2060");
+  const ustHTML = u => `
+      <h2 class="ust-h">Şimdi yap</h2>
+      <ol class="ust-adim${u.zaman ? " zaman" : ""}">${u.adimlar.map((t, i) => `<li><i>${u.zaman ? u.zaman[i] : i + 1}</i><span>${t}</span></li>`).join("")}</ol>
+      <h2 class="ust-h">Dozlar</h2>
+      ${u.dozlar.map(([h, r]) => `<section class="ust-doz"><h3>${h}</h3>${r.map(([n, d, s]) => `<div><p><span>${n}</span><b>${birlik(d)}</b></p>${s ? `<small>${s}</small>` : ""}</div>`).join("")}</section>`).join("")}
+      <div class="critbox" role="note">${u.uyari}</div>`;
   function showCard(id) {
     const c = card(id);
     if (!c) return notFound();
     pushRecent("kart:" + id);
-    const g = glance(c.lead);
+    const g = glance(c.lead), ust = (window.ACILX_UST || {})[id];
     const algs = ALG.filter(a => a.card === id), calcsK = (c.calc || []).filter(k => calc(k)), vk = vakaFor("cards", id);
     const primary = algs.length ? `<a class="primary" href="#algo-${algs[0].id}">Adım adım ilerle</a>` : calcsK.length ? `<a class="primary" href="#hesap-${calcsK[0]}">${esc(calc(calcsK[0]).title)}</a>` : "";
     const links = [...algs.slice(1).map(a => `<a href="#algo-${a.id}">${esc(a.title)}</a>`), ...calcsK.slice(algs.length ? 0 : 1).map(k => `<a href="#hesap-${k}">${esc(calc(k).title)}</a>`), ...vk.map(([k, v]) => `<a href="vaka.html#vaka-${k}">Vaka: ${esc(v.title)}</a>`)];
     view.innerHTML = `
       <section class="band"><div class="card-h"><div><p class="eyebrow">${esc(konuName(c))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div></section>
-      <ol class="glance">${g.items.map(t => `<li>${t}</li>`).join("")}</ol>
-      ${g.crit ? `<div class="critbox" role="note">${g.crit}</div>` : ""}
+      ${ust ? ustHTML(ust) : `<ol class="glance">${g.items.map(t => `<li>${t}</li>`).join("")}</ol>
+      ${g.crit ? `<div class="critbox" role="note">${g.crit}</div>` : ""}`}
       ${primary}
       ${links.length ? `<div class="links">${links.join("")}</div>` : ""}
       <h2 class="detail-h">Ayrıntı</h2>

@@ -342,3 +342,19 @@ details.rv summary{cursor:pointer;line-height:1.45}
 .item .hitrow em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
 .hitnote{color:var(--mut);font-size:14px;margin:6px 0}
 #hepsi{width:100%;margin-top:12px}
+
+/* v0.18 acil kartların üstü (ust.js): yapılacaklar, dozlar, uyarı */
+.ust-h{letter-spacing:0;text-transform:none;font-size:14px;margin:18px 0 2px}
+.ust-adim{list-style:none;margin:0;padding:0}
+.ust-adim li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.42}
+.ust-adim li:last-child{border-bottom:0}
+.ust-adim i{font:400 24px/1 "DM Serif Display",Georgia,serif;color:var(--gold)}
+.ust-adim.zaman li{grid-template-columns:66px 1fr}
+.ust-adim.zaman i{font:600 14px/1.4 Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.ust-doz{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 14px 4px;margin:8px 0}
+.ust-doz h3{margin:0;font-size:14px;font-weight:600;color:var(--mut);line-height:1.35}
+.ust-doz div{padding:9px 0}
+.ust-doz div+div{border-top:1px solid var(--line)}
+.ust-doz p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.ust-doz b{flex:0 0 auto;max-width:62%;font-size:18.5px;font-weight:700;line-height:1.28;text-align:right;font-variant-numeric:tabular-nums}
+.ust-doz small{display:block;margin-top:2px;font-size:14px;line-height:1.42;color:var(--mut)}

@@ -62,3 +62,6 @@ Dr. Ahmet Şengül
 - v0.17.1: sayfalar dosyaları `?v=sürüm` ile çağırır, böylece telefonda eski ve yeni dosya karışmaz. Sürüm yükseltirken dört yer birlikte değişir: app.js `SHELL`, sw.js `VERSION`, index.html / vaka.html / akademi.html içindeki `?v=`. Tek komut: `sed -i 's/0\.17\.1/YENİ/g' app.js sw.js index.html vaka.html akademi.html`.
 - v0.17.2: soru ve hesaplayıcı denetiminden dokuz düzeltme. Kostik alımında erişkine önce kontrastlı BT (WSES 2019), pnömotoraksta boyut ve uçuş (BTS 2023), çocukta atropin alt sınırı (AHA 2025), ADD-RS puanı (ACEP 2025), BT koroner anjiyografi (ESC 2023); tenekteplaz, perikardit dozu ve PE kategorisi hesaplayıcıları.
 - v0.17.3: 75 yaş üstünde yarım doz tenekteplaz notu (ESC 2023) AKS kartına ve STEMI algoritmasına eklendi; gözlem ya da aspirasyon sonrası pnömotoraks kontrol grafisi 2-4 hafta (BTS 2023).
+
+## v0.18.0: acil kartların üstü
+- Arrest ve status kartında üstte "Şimdi yap", altında dozlar, sonra kırmızı uyarı var. Metin ust.js'te; ust.js'te kaydı olmayan kart eskisi gibi özet cümleleriyle açılır. Kartta bir doz değişirse ust.js de birlikte değişir. Anafilaksi, RSI ve hiperkalemi kılavuzları klasöre gelince eklenecek.
