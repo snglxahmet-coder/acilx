@@ -17,7 +17,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.17.0";
+  const SHELL = "0.17.1";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -26,7 +26,8 @@
   };
 
   // ---------- yardımcılar ----------
-  const ARA = window.ACILX_ARAMA;
+  // Eski sayfa yeni app.js ile açılırsa (önbellek geçişi) arama dosyası olmayabilir: ana ekran yine de açılsın.
+  const ARA = window.ACILX_ARAMA || { norm: () => "" };
   const unesc = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const srcName = k => D.sources[k] ? D.sources[k].name : "";

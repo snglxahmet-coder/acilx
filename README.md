@@ -59,3 +59,4 @@ Dr. Ahmet Şengül
 ## v0.17.0: arama ve sadeleştirme
 - arama.js: ilaç, konu ve skoru bulur; eş adları (warfarin/varfarin, TNK/tenekteplaz, adrenalin/epinefrin), yazım farkını ve tek harf hatasını tanır. En ilgili konu üstte; sonuçta kartın dozlu satırı kısaltılmadan görünür ve dokununca o bölüm açık gelir. Eklenmemiş konuda (yapi.js `yakinda`) bunu yazar.
 - Akademi alt menüden Ben sayfasına taşındı. Pro kutusu ve kilitler satış başlayana kadar görünmez (sorular.js `ACILX_PRO.satis`). Vakalar sıra beklemeden açılır. "Çevrimiçi" rozeti yalnız internet yokken görünür. "Sırada bekleyen kılavuzlar" listesi Ben sayfasından kaldırıldı.
+- v0.17.1: sayfalar dosyaları `?v=sürüm` ile çağırır, böylece telefonda eski ve yeni dosya karışmaz. Sürüm yükseltirken dört yer birlikte değişir: app.js `SHELL`, sw.js `VERSION`, index.html / vaka.html / akademi.html içindeki `?v=`. Tek komut: `sed -i 's/0\.17\.1/YENİ/g' app.js sw.js index.html vaka.html akademi.html`.
