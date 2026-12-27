@@ -17,7 +17,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.17.1";
+  const SHELL = "0.17.2";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -426,6 +426,7 @@
       if (v.hd === "e2") k = "E2";
       else if (v.hd === "e1") k = "E1";
       else if (v.hd === "d") k = v.hp ? "D2" : "D1";
+      else if (!v.hd && v.hp) return { big: "—", text: "Önce hemodinamiyi seç: hipoperfüzyon bulgusu tek başına kategori vermez." };
       else if (v.hp) { k = "D2"; note = "Kılavuz D2'yi geçici hipotansiyonla birlikte tanımlar, ama metindeki örnek hastada SKB normal, OAB düşük ve kreatinin yükseliyor. Hipoperfüzyon bulgusu olan normotansif hastayı D2 kabul et."; }
       else if (v.hd === "n") {
         if (v.rv && v.bm) k = "C3";
@@ -499,28 +500,31 @@
       else if (age < 75) enox = `30 mg IV bolus, 15 dk sonra ${r1(Math.min(kg, 100))} mg SC 12 saatte bir (ilk 2 doz en çok 100 mg)`;
       else enox = `Bolus yok, ${r1(Math.min(0.75 * kg, 75))} mg SC 12 saatte bir (ilk 2 doz en çok 75 mg)`;
       clop = !age ? "Yaşı gir" : age <= 75 ? "300 mg yükleme, sonra 75 mg/gün" : "Yüklemesiz 75 mg/gün";
+      const yas75 = age > 75 ? `<div class="warnbox small"><b>75 yaş üstü:</b> ESC 2023 yarım doz tenekteplazın düşünülmesini önerir (IIa, B); bu hastada ${String(tnk / 2).replace(".", ",")} mg (yukarıdaki dozun yarısı, hesaplandı). ACC/AHA 2025 yarım doz için öneri vermez.</div>` : "";
       return { big: `Tenekteplaz ${tnk} mg`, text: "Tek IV bolus.",
-        html: `<table class="stack"><thead><tr><th>İlaç</th><th>Doz</th></tr></thead><tbody>
+        html: `${yas75}<table class="stack"><thead><tr><th>İlaç</th><th>Doz</th></tr></thead><tbody>
           <tr><td>Alteplaz (alternatif)</td><td>${alt}</td></tr>
           <tr><td>Enoksaparin</td><td>${enox}</td></tr>
           <tr><td>Klopidogrel</td><td>${clop}</td></tr>
           <tr><td>Aspirin</td><td>162–325 mg çiğnetilerek</td></tr></tbody></table>
-          <p class="small mut">Kaynak: 2025 ACC/AHA AKS, Tablo 7, 10 ve 13.</p>`,
+          <p class="small mut">Kaynak: 2025 ACC/AHA AKS, Tablo 7, 10 ve 13${age > 75 ? "; yarım doz: ESC 2023 AKS" : ""}.</p>`,
         link: ["aks", "AKS kartını aç"] };
     }
   };
 
   CALC["perikardit-doz"] = {
     form: `<fieldset><legend>Hasta</legend><div class="num"><input id="kg" type="number" inputmode="decimal" min="20" max="250" step="1" placeholder="kg" aria-label="Kilo (kg)"><span class="mut">kg</span></div>
-      ${box("rf", "Ağır böbrek yetmezliği")}${box("asp", "Zaten aspirin alıyor ya da iskemik kalp hastası")}</fieldset>`,
+      ${box("rfo", "Orta böbrek yetmezliği")}${box("rf", "Ağır böbrek yetmezliği")}${box("asp", "Zaten aspirin alıyor ya da iskemik kalp hastası")}</fieldset>`,
     run(v) {
       const kg = parseFloat(v.kg);
       const low = (kg && kg < 70) || v.rf;
       const col = low ? "Kolşisin 0,5 mg günde 1 kez" : "Kolşisin 0,5 mg günde 2 kez";
-      const ns = v.asp ? "Aspirin 750–1000 mg günde 3 kez, 1–2 hafta" : "İbuprofen 600–800 mg günde 3 kez, 1–2 hafta";
+      const bob = v.rf || v.rfo;
+      const ns = bob ? `${v.asp ? "Aspirin" : "İbuprofen"}: tam doz verme. Doz ayarlanır (+ PPI) ya da steroid kullanılır; kılavuz ayarlanmış dozu yazmaz (ESC 2025)`
+        : (v.asp ? "Aspirin 750–1000 mg günde 3 kez, 1–2 hafta" : "İbuprofen 600–800 mg günde 3 kez, 1–2 hafta") + " + PPI";
       const pr = kg ? `Prednizon (yalnız seçilmiş hastada): ${Math.round(kg * 0.2)}–${Math.round(kg * 0.5)} mg/gün (0,2–0,5 mg/kg)` : "Prednizon (yalnız seçilmiş hastada): 0,2–0,5 mg/kg/gün";
       return { big: col, text: (kg || v.rf ? "" : "Kilo girilmedi; ≥70 kg ve böbrek normal varsayıldı. ") + "İlk atakta en az 3 ay (3–6 ay).",
-        html: `<ul class="small"><li>${ns} + PPI</li><li>${pr}, 2–4 hafta, aylar içinde yavaş azalt</li><li>Orta-ağır böbrek yetmezliğinde aspirin/NSAİİ dozu ayarlanır veya steroid kullanılır.</li></ul>`,
+        html: `<ul class="small"><li>${ns}</li><li>${pr}, 2–4 hafta, aylar içinde yavaş azalt</li>${bob ? "" : "<li>Orta-ağır böbrek yetmezliğinde aspirin/NSAİİ dozu ayarlanır veya steroid kullanılır.</li>"}</ul>`,
         link: ["perikardit", "Perikardit kartını aç"] };
     }
   };

@@ -2238,7 +2238,7 @@ T({
     src: "PNX",
     checked: "22 Aralık 2026",
     tags: "pnömotoraks spontan primer sekonder tansiyon iğne dekompresyonu aspirasyon göğüs tüpü pigtail derin sulkus usg akciğer kayması bül cilt kıvrımı reekspansiyon dalış uçuş",
-    lead: "Tansiyon pnömotoraks klinik tanıdır, grafiyi bekleme. Küçük, stabil primer pnömotoraksta oksijen ve gözlem ya da aspirasyon; sekonder ve büyükte tüp ve yatış.",
+    lead: "Tansiyon pnömotoraks klinik tanıdır, grafiyi bekleme. Belirtisi az primer pnömotoraksta boyuta bakılmadan gözlem düşünülebilir; sekonder ya da belirtili büyükte tüp ve yatış.",
     sections: [
       { h: "Tipler ve klinik", items: [
         "<b>Primer spontan:</b> belirgin akciğer hastalığı yok, apikal bül rüptürü; sigara, erkek cinsiyet, Marfan, mitral prolapsus risk.",
@@ -2252,13 +2252,13 @@ T({
         "Taklitçiler: cilt kıvrımı (çizgi göğüs dışına taşar, ötesinde akciğer işareti vardır, çizgi kalındır) ve büller (medial konkav, tek lobu izler). Büle tüp takmak bronkoplevral fistül yapar; şüphede BT.",
         "<b>USG:</b> travmada duyarlılık yaklaşık %98, özgüllük %99; akciğer kayması ve kuyruklu yıldız artefaktı kaybolur. Adezyon ve bül yanıltabilir.",
         "BT grafide görülmeyen pnömotoraksların %25-40'ını ek olarak yakalar.",
-        "<b>Boyut:</b> İngiliz Toraks Derneği'ne göre akciğer kenarı ile göğüs duvarı arası <2 cm küçük, ≥2 cm büyük; apeks-kubbe <3 cm küçük."
+        "<b>Boyut</b> tek başına girişim endikasyonu değildir; girişimin güvenle yapılıp yapılamayacağını belirler (BTS 2023)."
       ]},
       { h: "Tedavi seçenekleri", items: [
         "Oksijen (>%28) plevral hava emilimini 3-4 kat artırır; oksijensiz %25'lik pnömotoraks yaklaşık 20 günde emilir. KOAH'ta hiperkapniye dikkat.",
-        "<b>Küçük, asemptomatik primer</b> (<%20 veya <3 cm): oksijenle ≥3-4 saat gözlem, kontrol grafi; ya da küçük kateterle aspirasyon. Değişmezse taburcu, 1-2 haftada kontrol.",
+        "<b>Belirtisi az primer</b> (belirgin ağrı ya da dispne yok, fizyolojik bozulma yok): boyuta bakılmadan gözlem düşünülebilir (BTS 2023). Oksijenle ≥3-4 saat gözlem, kontrol grafi; ya da küçük kateterle aspirasyon. Değişmezse taburcu, 1-2 haftada kontrol.",
         "<b>Küçük sekonder:</b> küçük kateter/göğüs tüpü (Heimlich valf veya su altı drenaj) ve yatış.",
-        "<b>Büyük ya da bilateral:</b> orta çaplı tüp (16-22F) ve yatış; sıvı veya hemotoraks varsa geniş tüp.",
+        "<b>Belirtili büyük ya da bilateral:</b> orta çaplı tüp (16-22F) ve yatış; sıvı veya hemotoraks varsa geniş tüp.",
         "<b>Tansiyon:</b> hemen iğne dekompresyonu, ardından göğüs tüpü ve yatış.",
         "Aspirasyonda 4 L'den fazla hava gelmesi süren kaçağı ve başarısızlığı gösterir.",
         "Nontravmatik pnömotoraksta çoğu kılavuz 10-14F tüp önerir; mekanik ventilasyon veya büyük kaçakta daha geniş."
@@ -2272,7 +2272,7 @@ T({
         "Yer: ATLS 11'e göre 5. aralık ön aksiller hat (göğüs duvarı daha ince). Orta klavikula hattının medialine girilirse mediasten damarları yaralanabilir.",
         "Reekspansiyon ödemi: kollaps >72 saat, büyük pnömotoraks, hızlı açılma, >20 cmH2O negatif emme ile daha sık.",
         "İyatrojenik pnömotoraksta uzun dönem tekrarlama sorun değildir; çoğu gözlem veya aspirasyonla düzelir.",
-        "Pnömotoraks düzeldikten sonra 7-14 gün yüksek irtifa uçuşu önerilmez. Spontan pnömotoraks öyküsü, cerrahi plörektomi yapılmadıkça dalış için kontrendikasyondur."
+        "Grafide tam düzelme görüldükten 7 gün sonra uçabilir; o zamana kadar uçmaz (BTS 2023). Spontan pnömotoraks öyküsü, cerrahi plörektomi yapılmadıkça dalış için kontrendikasyondur."
       ]}
     ]
   },
@@ -2282,7 +2282,7 @@ T({
       exp: "Tansiyon pnömotoraks klinik tanıdır ve ideal olarak grafiden önce konur; hemen iğne dekompresyonu ve/veya tüp torakostomi yapılır." },
     { id: "px2", card: "pnomotoraks", stem: "22 yaşında sigara içen erkek, ilk primer spontan pnömotoraks; apeks-kubbe mesafesi 2 cm, vital bulgular normal, dispnesi yok. Uygun yaklaşım hangisidir?",
       opts: ["Geniş göğüs tüpü ve yatış", "Oksijenle en az 3-4 saat gözlem, kontrol grafi; değişmezse taburcu ve 1-2 haftada kontrol", "Hemen VATS", "Oksijensiz taburcu", "İğne dekompresyonu"], ans: 1,
-      exp: "Küçük (<3 cm apeks-kubbe veya <%20), asemptomatik primer pnömotoraksta oksijenle gözlem ve kontrol grafi uygundur; alternatif olarak küçük kateterle aspirasyon yapılabilir." },
+      exp: "Belirtisi az primer pnömotoraksta boyuta bakılmadan gözlem düşünülebilir (BTS 2023); oksijenle gözlem ve kontrol grafi uygundur, alternatif olarak küçük kateterle aspirasyon yapılabilir." },
     { id: "px3", card: "pnomotoraks", stem: "KOAH'lı hastada küçük pnömotoraks. Önerilen tedavi hangisidir?",
       opts: ["Oksijen ve taburcu", "Küçük kateter veya küçük göğüs tüpü ve yatış", "Yalnız gözlem 1 saat", "Tek seferlik aspirasyon ve taburcu", "Plörodezis hemen"], ans: 1,
       exp: "Küçük sekonder pnömotoraksta küçük kateter veya küçük göğüs tüpü (Heimlich valf veya su altı drenaj) takılır ve hasta yatırılır; altta hastalık tekrarlama ve kötüleşme riskini artırır." },
@@ -2311,14 +2311,14 @@ T({
       opts: ["Kollapsın 12 saatten kısa sürmesi", "Kollaps >72 saat, büyük pnömotoraks, hızlı açılma, >20 cmH2O negatif emme", "Küçük pnömotoraks", "Oksijen tedavisi", "İğne aspirasyonu"], ans: 1,
       exp: "Reekspansiyon hasarı nadirdir; kollaps 72 saatten uzun sürdüyse, pnömotoraks büyükse, akciğer hızla açılırsa ya da 20 cmH2O'dan fazla negatif emme uygulanırsa daha sık görülür." },
     { id: "px12", card: "pnomotoraks", stem: "Pnömotoraksı düzelen hastaya uçak yolculuğu için öneri hangisidir?",
-      opts: ["Hemen uçabilir", "Düzelmeden sonra 7-14 gün yüksek irtifa uçuşu önerilmez", "Ömür boyu uçamaz", "Yalnız oksijenle uçar", "24 saat sonra uçabilir"], ans: 1,
-      exp: "Boyle yasasına göre irtifada gaz hacmi artar ve tansiyon riski doğar; pnömotoraks düzeldikten sonra en az 7-14 gün yüksek irtifa uçuşu önerilmez." },
+      opts: ["Hemen uçabilir", "Grafide tam düzelme görüldükten 7 gün sonra uçabilir", "Ömür boyu uçamaz", "Yalnız oksijenle uçar", "24 saat sonra uçabilir"], ans: 1,
+      exp: "Boyle yasasına göre irtifada gaz hacmi artar ve tansiyon riski doğar; grafide tam düzelme görüldükten 7 gün sonra uçabilir (BTS 2023)." },
     { id: "px13", card: "pnomotoraks", stem: "Spontan pnömotoraks öyküsü olan hasta tüplü dalış yapmak istiyor. Öneri hangisidir?",
       opts: ["Sakıncası yok", "Cerrahi plörektomi yapılmadıkça ve akciğer fonksiyonu normal değilse kontrendike", "6 ay sonra serbest", "Yalnız sığ dalış", "Oksijenli tüple serbest"], ans: 1,
       exp: "Derinde gelişen pnömotoraks çıkışta tansiyona dönebilir; spontan pnömotoraks öyküsü, cerrahi plörektomi ve normal akciğer fonksiyonu yoksa dalış için kontrendikasyondur." },
-    { id: "px14", card: "pnomotoraks", stem: "İngiliz Toraks Derneği tanımına göre büyük pnömotoraks hangisidir?",
-      opts: ["Akciğer kenarı ile göğüs duvarı arası ≥2 cm", "≥1 cm", "Apeks-kubbe ≥1 cm", "≥%10", "Yalnız tansiyon olan"], ans: 0,
-      exp: "İngiliz Toraks Derneği akciğer kenarı ile göğüs duvarı arasında <2 cm olanı küçük, ≥2 cm olanı büyük kabul eder." },
+    { id: "px14", card: "pnomotoraks", stem: "BTS 2023'e göre pnömotoraksın boyutu tedavi kararında nasıl kullanılır?",
+      opts: ["Tek başına girişim endikasyonu değildir", "2 cm ve üstünde her hastaya tüp", "3 cm altında her hasta taburcu", "Yalnız BT ile", "Büyükte gözlem hiç yapılmaz"], ans: 0,
+      exp: "BTS 2023'te boyut girişim endikasyonu değildir, girişimin güvenliğini belirler; belirtisi az primer olguda boyuta bakılmadan gözlem düşünülebilir." },
     { id: "px15", card: "pnomotoraks", stem: "Erişkinde iğne dekompresyonu için hangisi doğrudur?",
       opts: ["20G, 2 cm iğne", "En az 5 cm uzunlukta 14G iğne; 51 mm ile başarı yaklaşık %65, daha uzunu gerekebilir", "Orta klavikula hattının medialinden", "Kaburganın alt kenarından", "Yalnız sırtüstü grafiden sonra"], ans: 1,
       exp: "Erişkinde en az 5 cm 14G iğne kullanılır; 51 mm iğneyle başarı yaklaşık %65'tir. Kaburganın üst kenarından girilir; orta klavikula hattının medialine girmek mediasten damarlarını yaralayabilir." },
@@ -3297,7 +3297,7 @@ T({
     src: "KOSTIK",
     checked: "22 Aralık 2026",
     tags: "kostik koroziv alkali asit çamaşır suyu sodyum hipoklorit likefaksiyon koagülasyon nekrozu endoskopi zargar özofagus darlığı perforasyon kloramin",
-    lead: "Önce havayolu. Ağızda yanık olmaması özofagus ve mide hasarını dışlamaz. Kusturma, aktif kömür, nötralizasyon ve seyreltme yok; istemli alımda belirti olmasa da erken endoskopi.",
+    lead: "Önce havayolu. Ağızda yanık olmaması özofagus ve mide hasarını dışlamaz. Kusturma, aktif kömür, nötralizasyon ve seyreltme yok; istemli alımda belirti olmasa da erişkinde kontrastlı BT, çocukta endoskopi.",
     sections: [
       { h: "Patofizyoloji", items: [
         "Hasarı belirleyen: pH, konsantrasyon, temas süresi, hacim. Asitler pH <3, alkaliler pH >11'de ciddi hasar yapar.",
@@ -3312,7 +3312,7 @@ T({
         "Şok: kanama, perforasyon, toksisite. Perforasyon belirtileri: mediastinit, peritonit, cilt altı amfizem.",
         "Laboratuvar: kan gazı, elektrolit, karaciğer, hemogram, laktat, kan grubu. Laktat artışı ve anyon açıklı asidoz ağır hasarı düşündürür.",
         "Göğüs grafisi serbest hava için; IV kontrastlı toraks-batın BT nekroz derinliğini gösterir. BT 3. derece (kontrastlanmayan duvar) transmural nekrozdur.",
-        "<b>Endoskopi altın standart</b>, ideal 12-24. saat; 5-14. günler arasında perforasyon riski nedeniyle kaçınılır. İstemli alımda belirtiden bağımsız; kazara alımda stridor, orofaringeal yanık + kusma, salya veya yemek reddi varsa."
+        "<b>Erişkinde ilk inceleme kontrastlı BT:</b> boyun, toraks ve batın, alımdan 3-6 saat sonra (WSES 2019). Acil endoskopi BT yoksa, kontrast verilemiyorsa, BT transmural nekrozu düşündürüp kesinleştiremiyorsa ya da hasta çocuksa yapılır. İnceleme istemli alımda belirtiden bağımsız; kazara alımda stridor, orofaringeal yanık + kusma, salya veya yemek reddi varsa. Endoskopiden 5-14. günler arasında perforasyon riski nedeniyle kaçınılır."
       ]},
       { h: "Tedavi", items: [
         "<b>Havayolu:</b> kesin havayolu entübasyondur, zor havayolu beklenir. Kör nazotrakeal entübasyon kontrendike; mümkünse laringeal maske, kombinasyon tüpleri, retrograd teknik ve bujiden kaçınılır. Entübasyon imkânsızsa krikotirotomi.",
@@ -3337,11 +3337,11 @@ T({
       opts: ["Özofagus likefaksiyonu", "Mide nekrozu, perforasyon ve emilime bağlı sistemik toksisite", "Ses teli felci", "Pankreatit", "Kolon nekrozu"], ans: 1,
       exp: "Asitler mideye ulaştığında nekroz, perforasyon ve kanama yapabilir; emilimle asidoz, hemoliz, koagülopati ve böbrek yetmezliği gibi sistemik toksisite gelişebilir." },
     { id: "kx3", card: "kostik", stem: "İntihar amaçlı lavabo açıcı içen, ağız içi normal görünen, yakınması az hasta. Doğru yaklaşım hangisidir?",
-      opts: ["Ağızda yanık yok, taburcu", "Belirtiden bağımsız erken endoskopi", "Süt içirip gözlem", "Aktif kömür", "Yalnız göğüs grafisi"], ans: 1,
-      exp: "Ağızda yanık olmaması özofagus veya midede ciddi hasar olmadığı anlamına gelmez; istemli alımda belirtiden bağımsız erken endoskopi yapılır." },
-    { id: "kx4", card: "kostik", stem: "Kostik alımda endoskopi için ideal zaman ve kaçınılması gereken dönem hangisidir?",
-      opts: ["İlk 1 saat; 24-48 saat", "12-24. saat; 5-14. günler", "3. gün; ilk hafta", "1. hafta; ilk 24 saat", "Zamanlama önemsiz"], ans: 1,
-      exp: "Endoskopi 12-24. saatlerde yapılır; 5-14. günler arasında doku kırılgandır ve perforasyon riski yüksektir." },
+      opts: ["Ağızda yanık yok, taburcu", "Belirtiden bağımsız kontrastlı BT", "Süt içirip gözlem", "Aktif kömür", "Yalnız göğüs grafisi"], ans: 1,
+      exp: "Ağızda yanık olmaması özofagus veya midede ciddi hasar olmadığı anlamına gelmez; istemli alımda belirtiden bağımsız inceleme yapılır; erişkinde ilk inceleme alımdan 3-6 saat sonra kontrastlı BT'dir (WSES 2019)." },
+    { id: "kx4", card: "kostik", stem: "Kostik madde içen erişkinde ilk inceleme ve zamanı hangisidir?",
+      opts: ["İlk 1 saatte endoskopi", "3-6. saatte kontrastlı BT", "Yalnız akciğer grafisi", "5-14. günler arasında endoskopi", "İnceleme gerekmez"], ans: 1,
+      exp: "Erişkinde ilk inceleme alımdan 3-6 saat sonra kontrastlı BT'dir (WSES 2019). Endoskopi BT yapılamıyorsa, kararsızsa ya da hasta çocuksa yapılır; 5-14. günler arasında kaçınılır." },
     { id: "kx5", card: "kostik", stem: "Kostik alımda hangisi önerilen bir uygulamadır?",
       opts: ["Aktif kömür", "İpeka şurubu", "Asit alımında alkali ile nötralizasyon", "Kontamine giysileri çıkarıp deriyi bol suyla yıkamak", "Bol süt içirmek"], ans: 3,
       exp: "Giysilerin çıkarılması ve bol suyla yıkama standart dekontaminasyondur. Aktif kömür, ipeka, nötralizasyon (ekzotermik) ve seyreltme önerilmez." },
@@ -3879,7 +3879,7 @@ T({
         "<b>HEART:</b> öykü, EKG, yaş (<45: 0, 45-64: 1, ≥65: 2), risk faktörü, troponin; 0-3 düşük (30 gün MACE %0,9-1,7), 4-6 orta (%12-16,6), 7-10 yüksek (%50-65).",
         "<b>EDACS:</b> yaş puanı (18-45 yaş +2 ...), erkek +6, bilinen KAH veya ≥3 risk faktörü +4 (yalnız 18-50 yaş), terleme +3, yayılım +5, inspirasyonla artan ağrı -4, palpasyonla ağrı -6. EDACS <16 + iskemik olmayan EKG + 0. ve 2. saat troponin negatif = EDACS-ADP ile erken taburculuk.",
         "Türkiye 2025 doğrulaması: EDACS tek başına NPV %95,8; EDACS-ADP NPV %99,0 ve hastaların yarısından fazlasını düşük riskli sınıflar.",
-        "ESC 2023: hs-cTn 0/1 (tercih) veya 0/2 saat algoritması; troponin ve EKG negatif, ağrısı tekrarlamayan seçilmiş hastada BT koroner anjiyografi veya stres görüntüleme düşünülebilir (IIa), rutin erken BT koroner anjiyografi önerilmez (III).",
+        "ESC 2023: hs-cTn 0/1 (tercih) veya 0/2 saat algoritması; troponin ve EKG negatif, ağrısı tekrarlamayan seçilmiş hastada BT koroner anjiyografi veya stres görüntüleme düşünülmelidir (IIa), rutin erken BT koroner anjiyografi önerilmez (III).",
         "Orta risk grubunda hs-cTn 3-6 saatte tekrarlanır; anlamlı artış yoksa ve yakın tarihli normal BT koroner anjiyografi, negatif stres testi veya düşük modifiye HEART varsa taburculuk.",
         "Düşük riskli hastaya acilden rutin ileri kardiyak test önerilmez. Takip: düşük risk 30 gün (mümkünse 14 gün) içinde, orta risk 7 gün içinde."
       ]},
@@ -3919,7 +3919,7 @@ T({
       opts: ["%85", "%95,8", "%99,0", "%100", "%90"], ans: 2,
       exp: "EDACS tek başına NPV %95,8, EDACS-ADP NPV %99,0 bulunmuş ve hastaların yarısından fazlası düşük riskli sınıflanmıştır." },
     { id: "ga17", card: "gogus-agrisi", stem: "ESC 2023 AKS kılavuzuna göre troponini ve EKG'si negatif, ağrısı tekrarlamayan seçilmiş hastada BT koroner anjiyografi için öneri hangisidir?",
-      opts: ["Rutin ve erken yapılmalı (I)", "Başlangıç değerlendirmesinin parçası olarak düşünülebilir (IIa); rutin erken yapılması önerilmez (III)", "Kontrendike", "Yalnız yüksek riskte", "Yalnız kadınlarda"], ans: 1,
+      opts: ["Rutin ve erken yapılmalı (I)", "Başlangıç değerlendirmesinin parçası olarak düşünülmelidir (IIa); rutin erken yapılması önerilmez (III)", "Kontrendike", "Yalnız yüksek riskte", "Yalnız kadınlarda"], ans: 1,
       exp: "Seçilmiş hastada BT koroner anjiyografi veya stres görüntüleme IIa, rutin ve erken BT koroner anjiyografi III (önerilmez)." },
     { id: "ga18", card: "gogus-agrisi", stem: "Hangisi egzersiz stres testinin kesin kontrendikasyonudur?",
       opts: ["Hafif hipertansiyon", "Semptomatik ağır aort darlığı", "Sağ dal bloğu", "Diyabet", "Sigara"], ans: 1,
