@@ -69,3 +69,7 @@ Dr. Ahmet Şengül
 ## v0.19.0: spontan intraserebral kanama
 - Yeni kart ve 20 soru: 2026 AHA/ASA Spontan İntraserebral Kanama Kılavuzu (Stroke, 17 Aralık 2026). ust.js'te "Şimdi yap" ve dozlar var.
 - Antikoagülan kartı: Xa inhibitörü kanamasında andeksanet yerine 4 faktörlü PCC; varfarinde PCC ve K vitamini dozları, idarusizumab dozu eklendi.
+
+## v0.19.1: intraserebral kanama acil hekimine göre sadeleşti
+- Kart yalnız acilde verilen kararları tutuyor; yatış, ameliyat tekniği ve uzun dönem izlem maddeleri çıktı.
+- 6 soru acil kararıyla değişti (isk-y7, y10, y12, y13, y15, y17); toplam 20.

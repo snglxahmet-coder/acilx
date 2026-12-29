@@ -866,16 +866,16 @@ T({
     cat: "noro",
     src: "ICH26",
     checked: "29 Aralık 2026",
-    tags: "intraserebral kanama intraparankimal parankim içi beyin kanaması hemorajik inme isk ich code ich kan basıncı skb pcc k vitamini idarusizumab andeksanet trombosit nöbet hidrosefali evd serebellar kanama lober bazal ganglion ivh spot sign abc/2",
+    tags: "intraserebral kanama intraparankimal parankim içi beyin kanaması hemorajik inme isk ich code ich kan basıncı skb pcc k vitamini idarusizumab andeksanet trombosit nöbet hidrosefali evd serebellar kanama lober bazal ganglion ivh abc/2",
     lead: "İlk 60 dakikada BT, tansiyon, antikoagülanın geri döndürülmesi ve nöroşirürji birlikte yürür. SKB 140-220 ise ilaç başladıktan sonra 30-60 dakikada 130-140'a indir; 130'un altına inme.",
     sections: [
       { h: "Tanı ve ilk değerlendirme", items: [
-        "Muayene ya da ölçek kanamayı iskemik inmeden ayırmaz. <b>Kontrastsız BT, kapıdan sonraki 25 dakika içinde</b>; gecikme yaratmayacaksa MR makul seçenek.",
-        "Öyküde ilk iki soru: <b>son normal görüldüğü saat</b> ve <b>antikoagülan/antiplatelet adı, son doz saati</b>. Hipertansiyon, bilişsel bozukluk, sempatomimetik madde ve anti-amiloid tedaviyi de sor.",
+        "Muayene ya da ölçek kanamayı iskemik inmeden ayırmaz. <b>Kontrastsız BT, kapıdan sonraki 25 dakika içinde</b>. BT görülmeden tansiyonu yoğun düşürme: türü belli olmayan inmede hastane öncesi yoğun düşürme yarar göstermedi.",
+        "Öyküde ilk iki soru: <b>son normal görüldüğü saat</b> ve <b>antikoagülan/antiplatelet adı, son doz saati</b>. Hipertansiyonu ve sempatomimetik maddeyi de sor.",
         "GKS ve NIHSS yaz. Hemogram, PT/INR, aPTT, kreatinin, karaciğer testleri, glukoz, troponin ve EKG; gerekene toksikoloji ve gebelik testi.",
         "Hematom hacmini ABC/2 ile hesapla: tansiyon, sevk ve cerrahi kararı bu sayıya bağlı.",
-        "Hematom en çok ilk saatlerde büyür, 24 saatten sonra büyümesi çok nadirdir. BT anjiyoda spot sign, BT'de heterojen yoğunluk ve düzensiz kenar büyüme riskini gösterir.",
-        "Muayenesi stabil, bilinci açık hastada başlangıçtan sonraki 6. ve 24. saat kontrol BT'si büyümeyi dışlamaya yeter görünüyor. GKS düşük ya da kötüleşiyorsa BT tekrarlanır: büyüme, hidrosefali, ödem, herniasyon."
+        "Hematom en çok ilk saatlerde büyür. <b>GKS düşerse BT'yi hemen tekrarla:</b> büyüme, hidrosefali, ödem, herniasyon. BT kötüleşmeyi açıklamıyorsa nöbeti düşün, EEG iste.",
+        "Damarsal neden için BT anjiyo iste: <b>lober kanama ve <70 yaş; derin ya da arka çukur kanaması ve <45 yaş; 45-70 yaşta hipertansiyonu olmayan derin ya da arka çukur kanaması</b>. Tansiyon ve antidot BT anjiyoyu beklemez."
       ] },
       { h: "İlk 60 dakika (Code ICH)", items: [
         "Görüntüleme: varıştan sonra <b>≤25 dakika</b>.",
@@ -902,42 +902,30 @@ T({
           "<tr><td>Fraksiyone olmayan heparin</td><td>Protamin IV, yavaş</td><td>10 dakikada en çok 50 mg; küçük dozları tekrarlamak yeğdir.</td></tr>" +
           "<tr><td>DMAH</td><td>Protamin IV</td><td>Etkiyi yalnız kısmen geri çevirir.</td></tr>" +
           "</tbody></table>" +
-          "<p><b>Andeksanet alfa artık önerilmiyor.</b> PCC ağırlıklı bakıma göre kanamayı daha iyi sınırladı ama iskemik inmeyi artırdı (%6,5'e karşı %1,5); Aralık 2025'te ABD pazarından çekildi.</p>" +
+          "<p><b>Andeksanet alfa artık önerilmiyor:</b> iskemik inmeyi artırdı (%6,5'e karşı %1,5) ve Aralık 2025'te ABD pazarından çekildi.</p>" +
           "<p><b>Aktif kömür:</b> son DOAK dozu 2 saat içindeyse ek seçenek; emilimi apiksabanda 6, rivaroksabanda 8 saate kadar azalttı. Havayolu güvende değilse verme.</p>" },
-      { h: "Antiplatelet ve diğer hemostatikler", items: [
-        "Aspirin kullanan ve ameliyat planlanmayan hastaya <b>trombosit verme</b>: işlevsel sonucu kötüleştirdi, hematom büyümesini azaltmadı.",
-        "Aspirin kullanan hasta acil kraniyotomiye gidiyorsa trombosit düşünülebilir.",
-        "Desmopressinin yararı gösterilmedi; meta-analizde nörolojik sonuç daha kötüydü.",
-        "TXA büyümeyi az azaltır, işlevsel sonucu düzeltmez. rFVIIa arteriyel tromboz yapar; seçilmemiş hastada rutin kullanılmaz."
+      { h: "Antiplatelet, TXA ve trombosit", items: [
+        "Aspirin kullanan ve ameliyat planlanmayan hastaya <b>trombosit verme</b>: işlevsel sonucu kötüleştirdi, hematom büyümesini azaltmadı. Acil kraniyotomiye gidiyorsa kararı nöroşirürjiyle ver.",
+        "TXA, desmopressin ve rFVIIa rutin verilmez: işlevsel yarar göstermediler, rFVIIa arteriyel tromboz yapar."
       ] },
-      { h: "Destek tedavisi ve komplikasyonlar", items: [
+      { h: "Destek tedavisi ve kötüleşen hasta", items: [
+        "<b>Havayolu:</b> GKS ≤8 ya da kötüleşen hastada entübasyonu düşün.",
+        "<b>Kafa içi basınç:</b> herniasyon bulgusunda mannitol ya da hipertonik salin bolusu basıncı geçici düşürür ve cerrahiye köprü olur; profilaktik verilmez. <b>Steroid verilmez.</b> Hidrosefali bilinci bozuyorsa ventrikül drenajı (EVD) için nöroşirürjiyi çağır.",
+        "<b>Nöbet:</b> nöbet varsa tedavi et. Nöbeti olmayana <b>profilaktik antiepileptik verme</b>.",
         "<b>Glukoz:</b> 40-60 mg/dL altını hemen düzelt; 180-200 mg/dL üstünü tedavi et. Sıkı kontrol hipoglisemi yapar.",
-        "<b>Ateş:</b> yükselince ilaçla düşürmek makul. Ateş çıkmadan soğutma cihazı kullanmak önerilmez.",
-        "<b>Nöbet:</b> klinik ya da EEG nöbeti varsa tedavi et. Nöbeti ve riskli EEG'si olmayana <b>profilaktik antiepileptik verme</b>. Bilinç, kanamanın açıkladığından kötüyse ya da dalgalanıyorsa sürekli EEG iste.",
-        "<b>Kafa içi basınç:</b> hidrosefali bilinci bozuyorsa ventrikül drenajı (EVD). Mannitol ya da hipertonik salin bolusu basıncı geçici düşürür, profilaktik verilmez. <b>Steroid verilmez.</b>",
-        "<b>Havayolu:</b> GKS ≤8 ya da kötüleşen hastada entübasyonu düşün. 48 saatten uzun ventilasyon bekleniyorsa entübasyondan sonraki 12 saatte tek doz seftriakson 2 g IV düşünülebilir.",
-        "<b>Hemoglobin:</b> aktif kanama yoksa ≥9 g/dL hedefi düşünülebilir.",
-        "Ağızdan bir şey vermeden önce yutma testi. Pnömatik kompresyon tanı günü başlar; düşük doz heparin/DMAH 24-48. saatte, tercihen BT'de hematom stabilken. Kompresyon çorabı tek başına işe yaramaz."
+        "<b>Ateş:</b> yükselince ilaçla düşürmek makul.",
+        "Ağızdan ilaç, su ya da yemek vermeden önce yutma testi."
       ] },
-      { h: "Cerrahi ve sevk", items: [
-        "<b>Lober kanama, 30-80 mL, GKS 5-14, 80 yaş altı, öncesinde bağımsız (mRS 0-1), orta-ağır defisit:</b> 24-48 saat içinde minimal invaziv boşaltma işlevsel sonucu iyileştirir (güçlü öneri, yeni). Stereotaktik kraniyotomi ilk 24 saatte aynı güçte önerilir.",
-        "<b>Derin kanama</b> (bazal ganglion, talamus): boşaltmanın işlevsel yararı belirsiz.",
-        "<b>Serebellar kanama:</b> nörolojik kötüleşme, beyin sapı basısı, hidrosefali ya da hacim ≥15 mL varsa acil cerrahi boşaltma, gerekirse EVD ile birlikte. Tek başına EVD yetmeyebilir, sisternalar basılıysa zarar verebilir.",
-        "Kötüleşen, 100 mL altı lober kanamada (GKS >7) 48 saat içinde kraniyotomi hayat kurtarıcı olarak düşünülebilir.",
-        "Nöroşirürjisi olan merkeze sevk: hidrosefali, ventrikül içi kanama, infratentoryal yerleşim ya da supratentoryal hacim ≥20 mL.",
-        "<b>Sevkten önce</b> havayolunu ve hemodinamiyi güvene al; tansiyon ve geri döndürme tedavisi sevki beklemez."
+      { h: "Nöroşirürji ve sevk", items: [
+        "<b>Sevk et ya da nöroşirürjiyi hemen çağır:</b> hidrosefali, ventrikül içi kanama, infratentoryal yerleşim ya da supratentoryal hacim ≥20 mL.",
+        "<b>Serebellar kanama:</b> nörolojik kötüleşme, beyin sapı basısı, hidrosefali ya da hacim ≥15 mL varsa acil cerrahi boşaltma. Tek başına EVD yetmeyebilir.",
+        "<b>Lober kanama, 30-80 mL, GKS 5-14, 80 yaş altı, öncesinde bağımsız:</b> 24-48 saat içinde minimal invaziv boşaltma işlevsel sonucu iyileştirir (güçlü öneri, yeni). Aramayı ertelersen bu süre kaçar.",
+        "<b>Derin kanama</b> (bazal ganglion, talamus): boşaltmanın işlevsel yararı belirsiz, ama hacim ≥20 mL ise sevk yine makul.",
+        "<b>Sevkten önce</b> havayolunu ve hemodinamiyi güvene al; tansiyon ve geri döndürme tedavisini başlat, alıcı merkeze bırakma."
       ] },
-      { h: "Neden arama", items: [
-        "Damarsal neden için BT anjiyo (gerekirse venografiyle): <b>lober kanama ve <70 yaş; derin ya da arka çukur kanaması ve <45 yaş; 45-70 yaşta hipertansiyonu olmayan derin ya da arka çukur kanaması</b>.",
-        "Yalnız ventrikül içi kanama ya da BTA/MRA'da damar lezyonu şüphesi: kateter anjiyografi.",
-        "İlk anjiyografi negatif ama şüphe sürüyorsa en az 3 hafta sonra tekrarlanır.",
-        "Alzheimer için anti-amiloid antikor alan hastada GRE/SWI içeren MR istenir."
-      ] },
-      { h: "Prognoz ve sonrası", items: [
+      { h: "Erken karar tuzağı", items: [
         "ICH skoru şiddeti anlatır; <b>tek başına tedaviyi sınırlama gerekçesi değildir</b>.",
-        "Önceden yazılı isteği yoksa yeni DNAR kararı ve destek çekme <b>en az 48 saat</b> ertelenir. DNAR yalnız arrest için geçerlidir, diğer tedavileri kısıtlamaz.",
-        "Uzun dönem tansiyon hedefi <130/80 mmHg. Uzun süreli NSAİİ kullanımı zararlı olabilir.",
-        "Mekanik kapak ya da LVAD'de antikoagülana 6-14. günde dönmek makul. AF'de DOAK iskemik olayı azaltır, büyük kanamayı artırır; net yararı belirsiz."
+        "Önceden yazılı isteği yoksa yeni DNAR kararı ve destek çekme <b>en az 48 saat</b> ertelenir. DNAR yalnız arrest için geçerlidir, diğer tedavileri kısıtlamaz."
       ] }
     ]
   }
