@@ -22,6 +22,30 @@ window.ACILX_UST = {
     ],
     uyari: "Rutin kalsiyum, bikarbonat ve magnezyum önerilmez."
   },
+  isk: {
+    adimlar: [
+      "Kapıdan sonra <b>25 dakikada kontrastsız BT</b>. Hacmi ABC/2 ile yaz.",
+      "Antikoagülanı kes, <b>60 dakika içinde geri döndür</b>. İlaç ve son doz belliyse test bekleme.",
+      "<b>SKB 140-220 ise 130-140'a indir</b>, ilaç başladıktan sonra 30-60 dakikada.",
+      "Nöroşirürjiyi <b>60 dakika içinde</b> ara: serebellar kanama, hidrosefali, ventrikül içi kanama ya da ≥20 mL.",
+      "GKS ≤8 ya da kötüleşiyorsa havayolunu güvene al. Glukozu ve ateşi düzelt."
+    ],
+    dozlar: [
+      ["Varfarin", [
+        ["4 faktörlü PCC, INR ≥2","25-50 IU/kg IV","Doz INR ve kiloya göre."],
+        ["PCC, INR 1,3-1,9","10-20 IU/kg IV"],
+        ["K vitamini","5-10 mg IV","PCC ile birlikte, her INR'de."]
+      ]],
+      ["DOAK", [
+        ["Dabigatran: idarusizumab","5 g IV","2 × 2,5 g. Yoksa aPCC ya da PCC, ek olarak hemodiyaliz."],
+        ["Xa inhibitörü: 4 faktörlü PCC","Kurum protokolü","Kılavuz metninde hastaya özel tek doz yok. Andeksanet önerilmiyor."]
+      ]],
+      ["Heparin", [
+        ["Protamin","Yavaş IV","10 dakikada en çok 50 mg. DMAH'ı kısmen geri çevirir."]
+      ]]
+    ],
+    uyari: "SKB'yi 130'un altına indirme. SKB &gt;220 ise yavaş indir: ilk düşüş %30'dan az. Steroid ve profilaktik antiepileptik verme."
+  },
   status: {
     zaman: ["0-5 dk","5-20 dk","20-40 dk","40-60 dk"],
     adimlar: [

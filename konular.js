@@ -858,6 +858,91 @@ T({
   ]
 });
 
+  // 07b-isk.js
+T({
+  card: {
+    id: "isk",
+    title: "Spontan intraserebral kanama",
+    cat: "noro",
+    src: "ICH26",
+    checked: "29 Aralık 2026",
+    tags: "intraserebral kanama intraparankimal parankim içi beyin kanaması hemorajik inme isk ich code ich kan basıncı skb pcc k vitamini idarusizumab andeksanet trombosit nöbet hidrosefali evd serebellar kanama lober bazal ganglion ivh spot sign abc/2",
+    lead: "İlk 60 dakikada BT, tansiyon, antikoagülanın geri döndürülmesi ve nöroşirürji birlikte yürür. SKB 140-220 ise ilaç başladıktan sonra 30-60 dakikada 130-140'a indir; 130'un altına inme.",
+    sections: [
+      { h: "Tanı ve ilk değerlendirme", items: [
+        "Muayene ya da ölçek kanamayı iskemik inmeden ayırmaz. <b>Kontrastsız BT, kapıdan sonraki 25 dakika içinde</b>; gecikme yaratmayacaksa MR makul seçenek.",
+        "Öyküde ilk iki soru: <b>son normal görüldüğü saat</b> ve <b>antikoagülan/antiplatelet adı, son doz saati</b>. Hipertansiyon, bilişsel bozukluk, sempatomimetik madde ve anti-amiloid tedaviyi de sor.",
+        "GKS ve NIHSS yaz. Hemogram, PT/INR, aPTT, kreatinin, karaciğer testleri, glukoz, troponin ve EKG; gerekene toksikoloji ve gebelik testi.",
+        "Hematom hacmini ABC/2 ile hesapla: tansiyon, sevk ve cerrahi kararı bu sayıya bağlı.",
+        "Hematom en çok ilk saatlerde büyür, 24 saatten sonra büyümesi çok nadirdir. BT anjiyoda spot sign, BT'de heterojen yoğunluk ve düzensiz kenar büyüme riskini gösterir.",
+        "Muayenesi stabil, bilinci açık hastada başlangıçtan sonraki 6. ve 24. saat kontrol BT'si büyümeyi dışlamaya yeter görünüyor. GKS düşük ya da kötüleşiyorsa BT tekrarlanır: büyüme, hidrosefali, ödem, herniasyon."
+      ] },
+      { h: "İlk 60 dakika (Code ICH)", items: [
+        "Görüntüleme: varıştan sonra <b>≤25 dakika</b>.",
+        "İlk antihipertansif: varıştan sonra <b>≤60 dakika</b>; hedef tansiyona ulaşma: ilaç başladıktan sonra <b>≤30 dakika</b>. Bu, ekibin süre hedefidir; tansiyon önerisinin kendisi 30-60 dakikaya izin verir.",
+        "Antikoagülanı geri döndürmeye başlama: <b>≤60 dakika</b>.",
+        "Nöroşirürji görüşü: <b>≤60 dakika</b>.",
+        "Yoğun bakım gerekiyorsa acilden çıkış: <b>≤3 saat</b>.",
+        "İlk 6 saatte gelende tansiyon, glukoz, ateş ve varfarinin geri döndürülmesi <b>tek paket</b> olarak uygulanır; paket işlevsel sonucu iyileştirir (güçlü öneri)."
+      ] },
+      { h: "Kan basıncı", items: [
+        "<b>SKB 140-220:</b> ilaç başladıktan sonra 30-60 dakikada <b>130-140 mmHg</b> (güçlü öneri). Code ICH süre hedefi bunun hızlı ucudur: 30 dakika. En çok yarar NIHSS <20 ve hacim <30 mL olanda, ilk 6 saatte; büyümeyi önleme etkisi ilk 3 saatte belirgin.",
+        "<b>130 mmHg alt sınırdır:</b> altına inerse antihipertansifi kes.",
+        "<b>SKB >220:</b> daha yavaş indir. İlk düşüş başlangıç değerinin %30'undan az olsun (ara hedef 160-180), sonra 130-140. Hızlı düşüş böbreğe zarar verir.",
+        "<b>Hacim ≥30 mL, NIHSS ≥20 ya da cerrahi gereken hasta:</b> SKB 140-220 ise 130-140 hedefi makul ama kanıt daha zayıf; dikkatli indir.",
+        "Tansiyonu dalgalandırma. Hızlı başlayan, kısa etkili ve titre edilebilen ilaç seç; kılavuz tek bir ilacı öne çıkarmıyor. Venöz vazodilatörler zararlı olabilir."
+      ] },
+      { h: "Antikoagülanı geri döndürme", html:
+          "<p>İlacı hemen kes. İlaç ve son doz saati belliyse <b>INR ya da anti-Xa sonucunu bekleme</b>.</p>" +
+          "<table class='stack'><thead><tr><th>İlaç</th><th>Tedavi</th><th>Not</th></tr></thead><tbody>" +
+          "<tr><td>Varfarin, INR ≥2</td><td>4 faktörlü PCC 25-50 IU/kg IV + K vitamini 5-10 mg IV</td><td>PCC dozu INR ve kiloya göre. Hedef INR &lt;1,5. TDP'den hızlı ve üstün.</td></tr>" +
+          "<tr><td>Varfarin, INR 1,3-1,9</td><td>PCC 10-20 IU/kg IV + K vitamini 5-10 mg IV</td><td>Yüksek PCC dozu tromboz riskini artırır.</td></tr>" +
+          "<tr><td>Dabigatran</td><td>İdarusizumab 5 g IV (2 × 2,5 g)</td><td>Yoksa aPCC (serilerde 50 Ü/kg) ya da PCC; hemodiyaliz düzeyi düşürür, kesilince geri yükselebilir.</td></tr>" +
+          "<tr><td>Rivaroksaban, apiksaban, edoksaban</td><td>4 faktörlü PCC (ya da aPCC)</td><td>Kılavuz metni hastaya özel tek bir doz vermiyor; sağlıklı gönüllülerde 37,5-50 IU/kg testleri düzeltti. Kurum protokolüne uy.</td></tr>" +
+          "<tr><td>Fraksiyone olmayan heparin</td><td>Protamin IV, yavaş</td><td>10 dakikada en çok 50 mg; küçük dozları tekrarlamak yeğdir.</td></tr>" +
+          "<tr><td>DMAH</td><td>Protamin IV</td><td>Etkiyi yalnız kısmen geri çevirir.</td></tr>" +
+          "</tbody></table>" +
+          "<p><b>Andeksanet alfa artık önerilmiyor.</b> PCC ağırlıklı bakıma göre kanamayı daha iyi sınırladı ama iskemik inmeyi artırdı (%6,5'e karşı %1,5); Aralık 2025'te ABD pazarından çekildi.</p>" +
+          "<p><b>Aktif kömür:</b> son DOAK dozu 2 saat içindeyse ek seçenek; emilimi apiksabanda 6, rivaroksabanda 8 saate kadar azalttı. Havayolu güvende değilse verme.</p>" },
+      { h: "Antiplatelet ve diğer hemostatikler", items: [
+        "Aspirin kullanan ve ameliyat planlanmayan hastaya <b>trombosit verme</b>: işlevsel sonucu kötüleştirdi, hematom büyümesini azaltmadı.",
+        "Aspirin kullanan hasta acil kraniyotomiye gidiyorsa trombosit düşünülebilir.",
+        "Desmopressinin yararı gösterilmedi; meta-analizde nörolojik sonuç daha kötüydü.",
+        "TXA büyümeyi az azaltır, işlevsel sonucu düzeltmez. rFVIIa arteriyel tromboz yapar; seçilmemiş hastada rutin kullanılmaz."
+      ] },
+      { h: "Destek tedavisi ve komplikasyonlar", items: [
+        "<b>Glukoz:</b> 40-60 mg/dL altını hemen düzelt; 180-200 mg/dL üstünü tedavi et. Sıkı kontrol hipoglisemi yapar.",
+        "<b>Ateş:</b> yükselince ilaçla düşürmek makul. Ateş çıkmadan soğutma cihazı kullanmak önerilmez.",
+        "<b>Nöbet:</b> klinik ya da EEG nöbeti varsa tedavi et. Nöbeti ve riskli EEG'si olmayana <b>profilaktik antiepileptik verme</b>. Bilinç, kanamanın açıkladığından kötüyse ya da dalgalanıyorsa sürekli EEG iste.",
+        "<b>Kafa içi basınç:</b> hidrosefali bilinci bozuyorsa ventrikül drenajı (EVD). Mannitol ya da hipertonik salin bolusu basıncı geçici düşürür, profilaktik verilmez. <b>Steroid verilmez.</b>",
+        "<b>Havayolu:</b> GKS ≤8 ya da kötüleşen hastada entübasyonu düşün. 48 saatten uzun ventilasyon bekleniyorsa entübasyondan sonraki 12 saatte tek doz seftriakson 2 g IV düşünülebilir.",
+        "<b>Hemoglobin:</b> aktif kanama yoksa ≥9 g/dL hedefi düşünülebilir.",
+        "Ağızdan bir şey vermeden önce yutma testi. Pnömatik kompresyon tanı günü başlar; düşük doz heparin/DMAH 24-48. saatte, tercihen BT'de hematom stabilken. Kompresyon çorabı tek başına işe yaramaz."
+      ] },
+      { h: "Cerrahi ve sevk", items: [
+        "<b>Lober kanama, 30-80 mL, GKS 5-14, 80 yaş altı, öncesinde bağımsız (mRS 0-1), orta-ağır defisit:</b> 24-48 saat içinde minimal invaziv boşaltma işlevsel sonucu iyileştirir (güçlü öneri, yeni). Stereotaktik kraniyotomi ilk 24 saatte aynı güçte önerilir.",
+        "<b>Derin kanama</b> (bazal ganglion, talamus): boşaltmanın işlevsel yararı belirsiz.",
+        "<b>Serebellar kanama:</b> nörolojik kötüleşme, beyin sapı basısı, hidrosefali ya da hacim ≥15 mL varsa acil cerrahi boşaltma, gerekirse EVD ile birlikte. Tek başına EVD yetmeyebilir, sisternalar basılıysa zarar verebilir.",
+        "Kötüleşen, 100 mL altı lober kanamada (GKS >7) 48 saat içinde kraniyotomi hayat kurtarıcı olarak düşünülebilir.",
+        "Nöroşirürjisi olan merkeze sevk: hidrosefali, ventrikül içi kanama, infratentoryal yerleşim ya da supratentoryal hacim ≥20 mL.",
+        "<b>Sevkten önce</b> havayolunu ve hemodinamiyi güvene al; tansiyon ve geri döndürme tedavisi sevki beklemez."
+      ] },
+      { h: "Neden arama", items: [
+        "Damarsal neden için BT anjiyo (gerekirse venografiyle): <b>lober kanama ve <70 yaş; derin ya da arka çukur kanaması ve <45 yaş; 45-70 yaşta hipertansiyonu olmayan derin ya da arka çukur kanaması</b>.",
+        "Yalnız ventrikül içi kanama ya da BTA/MRA'da damar lezyonu şüphesi: kateter anjiyografi.",
+        "İlk anjiyografi negatif ama şüphe sürüyorsa en az 3 hafta sonra tekrarlanır.",
+        "Alzheimer için anti-amiloid antikor alan hastada GRE/SWI içeren MR istenir."
+      ] },
+      { h: "Prognoz ve sonrası", items: [
+        "ICH skoru şiddeti anlatır; <b>tek başına tedaviyi sınırlama gerekçesi değildir</b>.",
+        "Önceden yazılı isteği yoksa yeni DNAR kararı ve destek çekme <b>en az 48 saat</b> ertelenir. DNAR yalnız arrest için geçerlidir, diğer tedavileri kısıtlamaz.",
+        "Uzun dönem tansiyon hedefi <130/80 mmHg. Uzun süreli NSAİİ kullanımı zararlı olabilir.",
+        "Mekanik kapak ya da LVAD'de antikoagülana 6-14. günde dönmek makul. AF'de DOAK iskemik olayı azaltır, büyük kanamayı artırır; net yararı belirsiz."
+      ] }
+    ]
+  }
+});
+
   // 08-status.js
 T({
   cats: [{ id: "noro", name: "Nöroloji", hint: "İnme, status epileptikus" }],
@@ -4100,13 +4185,13 @@ T({
     title: "Antikoagülanlar: kanama, antidot ve HİT",
     cat: "resus",
     src: "ANTIKOAG",
-    checked: "22 Aralık 2026",
+    checked: "29 Aralık 2026",
     tags: "antikoagülan yoak doak dabigatran rivaroksaban apiksaban edoksaban varfarin inr pcc k vitamini heparin dmah protamin hit idarusizumab andeksanet",
-    lead: "Kanayan antikoagüle hastada önce ilacı ve son dozu öğren. Varfarinde K vitamini ve PCC, heparinde protamin, dabigatranda idarusizumab, Xa inhibitörlerinde andeksanet. Heparin altında yeni tromboz veya trombositte %50 düşüş HİT'tir.",
+    lead: "Kanayan antikoagüle hastada önce ilacı ve son dozu öğren. Varfarinde K vitamini ve PCC, heparinde protamin, dabigatranda idarusizumab, Xa inhibitörlerinde 4 faktörlü PCC. Heparin altında yeni tromboz veya trombositte %50 düşüş HİT'tir.",
     sections: [
       { h: "YOAK (DOAK)", items: [
-        "<b>Dabigatran:</b> oral direkt trombin inhibitörü (öncül ilaç); %80 böbrekle atılır, yarı ömür 12-17 saat. CrCl <30 mL/dk'da kontrendike. Antidot <b>idarusizumab</b>.",
-        "<b>Rivaroksaban, apiksaban, edoksaban:</b> direkt Xa inhibitörleri. Rivaroksabanın %51'i karaciğerde metabolize, %36'sı böbrekle atılır; CrCl <15'te kontrendike, 15-50'de doz ayarı. Antidot <b>andeksanet alfa</b>.",
+        "<b>Dabigatran:</b> oral direkt trombin inhibitörü (öncül ilaç); %80 böbrekle atılır, yarı ömür 12-17 saat. CrCl <30 mL/dk'da kontrendike. Antidot <b>idarusizumab</b>, 5 g IV (2 × 2,5 g); yoksa aPCC ya da PCC, ek olarak hemodiyaliz.",
+        "<b>Rivaroksaban, apiksaban, edoksaban:</b> direkt Xa inhibitörleri. Rivaroksabanın %51'i karaciğerde metabolize, %36'sı böbrekle atılır; CrCl <15'te kontrendike, 15-50'de doz ayarı. Hayatı tehdit eden kanamada <b>4 faktörlü PCC</b>. Andeksanet alfa iskemik inmeyi artırdığı için Aralık 2025'te ABD pazarından çekildi; 2026 AHA/ASA intraserebral kanama önerilerinde yok.",
         "Endikasyon: nonvalvüler AF'de inme ve emboli önleme, DVT-PE tedavisi, kalça-diz protez cerrahisinde profilaksi.",
         "Aspirin, NSAİİ ve alkol kanama riskini artırır; gebelik ve emzirmede önerilmez. Rivaroksaban karbamazepin, fenitoin, rifampisin, klaritromisin, siprofloksasin, diltiazem, verapamil ile etkileşir. Dabigatran ketokonazol, itrakonazol, siklosporin, takrolimusla birlikte kullanılmaz."
       ]},
@@ -4114,7 +4199,7 @@ T({
         "K vitamini antagonisti: II, VII, IX, X, protein C ve S yapımını engeller. Etki en az 48 saatte başlar, yaklaşık 5. günde hedefe ulaşır; başlangıçta heparinle köprülenir.",
         "PT uzar, INR ile izlenir. DVT-PE ve inmede hedef INR 2-3.",
         "INR'yi yükselten ilaçlar: florokinolon, amoksisilin, sülfonamid, metronidazol, amiodaron, NSAİİ.",
-        "Antidot K vitamini; hızlı geri döndürmede <b>PCC</b> (II, VII, IX, X): volüm yükü yok, kan grubu uyumu gerekmez, 10-15 dakikada etki; INR 30 dakika sonra kontrol."
+        "Antidot K vitamini; hızlı geri döndürmede <b>PCC</b> (II, VII, IX, X): volüm yükü yok, kan grubu uyumu gerekmez, 10-15 dakikada etki; INR 30 dakika sonra kontrol. <b>İntraserebral kanamada:</b> INR ≥2 ise 25-50 IU/kg, INR 1,3-1,9 ise 10-20 IU/kg; ikisinde de K vitamini 5-10 mg IV."
       ]},
       { h: "Heparin ve DMAH", items: [
         "UFH antitrombin III'e bağlanarak trombin ve Xa'yı yaklaşık eşit inhibe eder; etkisi 3 saate kadar sürer. aPTT kontrolün 1,5-2,5 katı veya anti-Xa 0,3-0,7 U/mL hedeflenir. Plasentayı geçmez.",
@@ -4134,7 +4219,7 @@ T({
   sorular: [
     { id: "ak21", card: "antikoag", stem: "Dabigatran kullanan hastada kafa içi kanama. Spesifik antidot hangisidir?",
       opts: ["Protamin", "İdarusizumab", "Andeksanet alfa", "K vitamini", "Taze donmuş plazma tek başına"], ans: 1,
-      exp: "Dabigatran direkt trombin inhibitörüdür; antidotu idarusizumabdır. Xa inhibitörlerinin antidotu andeksanet alfa, UFH'nin protamin, varfarinin K vitaminidir." },
+      exp: "Dabigatran direkt trombin inhibitörüdür; antidotu idarusizumabdır. Xa inhibitöründe 4 faktörlü PCC verilir; UFH'nin antidotu protamin, varfarinin K vitaminidir." },
     { id: "ak22", card: "antikoag", stem: "Dabigatranın kontrendike olduğu böbrek fonksiyonu eşiği hangisidir?",
       opts: ["CrCl <60", "CrCl <30 mL/dk", "CrCl <15", "CrCl <90", "Böbrek fonksiyonu önemsiz"], ans: 1,
       exp: "Dabigatranın %80'i böbrekle atılır; ağır böbrek yetmezliğinde (CrCl <30 mL/dk) kontrendikedir. Rivaroksabanda eşik CrCl <15'tir." },
@@ -5879,7 +5964,7 @@ T({
     // Bölünen kartta otomatik özet yanlış birleşince elle yazılan özet kullanılır.
     const LEAD = {
       elektrolit: "Hiperkalemi: hafif 5,5-6,0, orta 6,1-6,9, ağır >7,0 mEq/L. Önce psödohiperkalemi (hemoliz, turnike, lökositoz, trombositoz) dışlanır. Membran: %10 kalsiyum klorür 5-10 mL veya %10 kalsiyum glukonat 10-20 mL IV (1-3 dk'da başlar, 30-50 dk sürer). Hipokalemi: 3,5 mEq/L altı.",
-      antikoag: "Dabigatran: CrCl 30 mL/dk altında kullanılmaz, antidotu idarusizumab. Rivaroksaban, apiksaban, edoksaban: CrCl 15 mL/dk altında kullanılmaz, antidotu andeksanet alfa. Varfarin: antidotu K vitamini, hızlı geri döndürmede PCC. Heparin: antidotu protamin."
+      antikoag: "Dabigatran: CrCl 30 mL/dk altında kullanılmaz, antidotu idarusizumab. Rivaroksaban, apiksaban, edoksaban: CrCl 15 mL/dk altında kullanılmaz, hayatı tehdit eden kanamada 4 faktörlü PCC. Varfarin: antidotu K vitamini, hızlı geri döndürmede PCC. Heparin: antidotu protamin."
     };
     Object.entries(RENAME).forEach(([id, t]) => { const c = D.cards.find(x => x.id === id); if (c) c.title = t; });
     const score = (q, kws) => { const t = N(q.stem + " " + (q.opts || []).join(" ") + " " + (q.exp || "")); return kws.reduce((n, k) => n + (k.startsWith("\\b") ? (t.match(new RegExp(k, "g")) || []).length : t.split(k).length - 1), 0); };

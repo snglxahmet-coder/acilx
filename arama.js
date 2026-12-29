@@ -14,10 +14,10 @@ window.ACILX_ARAMA = (function () {
     ["fibrinolitik", "trombolitik"], ["enoksaparin", "enoxaparin", "clexane"], ["dmah", "lmwh"], ["heparin", "ufh"], ["aspirin", "asa"],
     ["salbutamol", "albuterol", "ventolin"], ["parasetamol", "asetaminofen", "paracetamol"], ["midazolam", "dormicum"], ["traneksamik", "txa", "transamin"],
     ["suksinilkolin", "suksametonyum"], ["asetilsistein", "nac"], ["yoak", "doak", "noac"], ["bikarbonat", "nahco3"], ["mgso4", "magnezyum"],
-    ["kpr", "cpr"], ["koah", "kopd"], ["inme", "svo", "stroke"], ["af", "afib"], ["pe", "pte"], ["entubasyon", "rsi"], ["sepsis", "septik"]
+    ["kpr", "cpr"], ["koah", "kopd"], ["inme", "svo", "stroke"], ["intraserebral", "intraparankimal", "ich"], ["af", "afib"], ["pe", "pte"], ["entubasyon", "rsi"], ["sepsis", "septik"]
   ];
   // Kısaltmanın ana kartı
-  const ANA = { mi: "aks", stemi: "aks", nstemi: "aks", dka: "dka", hhs: "hhs", hhd: "hhs", svt: "tasiaritmi", wpw: "af", vt: "vt", cpr: "arrest", kpr: "arrest", rsi: "rsi", txa: "txa" };
+  const ANA = { mi: "aks", stemi: "aks", nstemi: "aks", dka: "dka", hhs: "hhs", hhd: "hhs", svt: "tasiaritmi", wpw: "af", vt: "vt", cpr: "arrest", kpr: "arrest", rsi: "rsi", txa: "txa", ich: "isk", isk: "isk" };
   const BOS = new Set(["doz", "dozu", "dozlari", "dozaj", "kac", "nedir", "ne", "nasil", "kadar", "icin", "ve", "ile", "mg", "tedavisi", "tedavi"]);
   const DOZ = /\d\s*(mg|mcg|µg|μg|g|gr|gram|ml|mEq|mmol|Ü|ünite|U|IU|J|puf)(?![a-zçğıöşü])/i;
 

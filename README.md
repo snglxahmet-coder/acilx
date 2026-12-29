@@ -65,3 +65,7 @@ Dr. Ahmet Şengül
 
 ## v0.18.0: acil kartların üstü
 - Arrest ve status kartında üstte "Şimdi yap", altında dozlar, sonra kırmızı uyarı var. Metin ust.js'te; ust.js'te kaydı olmayan kart eskisi gibi özet cümleleriyle açılır. Kartta bir doz değişirse ust.js de birlikte değişir. Anafilaksi, RSI ve hiperkalemi kılavuzları klasöre gelince eklenecek.
+
+## v0.19.0: spontan intraserebral kanama
+- Yeni kart ve 20 soru: 2026 AHA/ASA Spontan İntraserebral Kanama Kılavuzu (Stroke, 17 Aralık 2026). ust.js'te "Şimdi yap" ve dozlar var.
+- Antikoagülan kartı: Xa inhibitörü kanamasında andeksanet yerine 4 faktörlü PCC; varfarinde PCC ve K vitamini dozları, idarusizumab dozu eklendi.
