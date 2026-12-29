@@ -73,7 +73,7 @@
 [data-palette=yamac] .search{margin:0}
 [data-palette=yamac] .search input{background:rgba(14,21,14,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--uc);border-radius:16px;color:var(--ui);font-size:17px;min-height:54px;padding:12px 16px 12px 48px}
 [data-palette=yamac] .search input::placeholder{color:var(--um);opacity:1}
-[data-palette=yamac] .search svg{stroke:var(--um)}
+[data-palette=yamac] .search svg{stroke:var(--um);z-index:1}
 /* listeler */
 [data-palette=yamac] .seg{margin:0 0 14px;border-bottom:1px solid var(--line)}
 [data-palette=yamac] .seg a{font-size:16px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -199,7 +199,7 @@
 [data-palette=yamac] .wm small,[data-palette=yamac] .sub{color:var(--mut);font-size:15px}
 [data-palette=yamac] .wm small{color:var(--ink)}
 [data-palette=yamac] .hero{position:relative;background:none;border:0;border-radius:0;padding:0;margin:0 0 20px;padding:0 0 22px;overflow:visible;color:var(--ui)}
-[data-palette=yamac] .hero>.sub{color:var(--um);font-weight:500;display:block;padding-top:112px}
+[data-palette=yamac] .hero>.sub{color:var(--um);text-shadow:0 0 10px #040605,0 1px 3px #040605;font-weight:500;display:block;padding-top:112px}
 [data-palette=yamac] .hero h1{font-size:42px;line-height:1.04;max-width:none;margin:4px 0 14px;color:var(--ui)}
 [data-palette=yamac] .hero p{color:var(--um);font-size:16.5px;max-width:52ch}
 [data-palette=yamac] .hero .mini{border:0;padding:0;min-height:0;border-radius:0}

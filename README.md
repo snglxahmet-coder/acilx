@@ -74,7 +74,7 @@ Dr. Ahmet Şengül
 - Kart yalnız acilde verilen kararları tutuyor; yatış, ameliyat tekniği ve uzun dönem izlem maddeleri çıktı.
 - 6 soru acil kararıyla değişti (isk-y7, y10, y12, y13, y15, y17); toplam 20.
 
-## v0.21.0: Yamaç görünümü
+## v0.21.1: Yamaç görünümü
 - Varsayılan görünüm Yamaç: renkler seçilen bir yamaç fotoğrafının paletinden (siyah, yosun yeşili, filiz yeşili). Başlıktaki `yamac.webp` kodla çizildi, fotoğraf değil. Seçilmemişse telefonun ayarına uyar; üst çubuktaki güneş/ay düğmesi ya da Ben > Ayarlar > Tema ile değişir.
 - `yamac.css` yalnız `data-palette=yamac` iken çalışır. `yamac.js` metne dokunmaz. Sade ve Zeytin duruyor.
 - Telefonda sayfalar uygulama gibi kayar: içeri girince sağdan gelir, geri dönünce sağa gider, parmakla da geri çekilir. Büyük başlık kaydırınca üst çubuğa küçülür. Sekmeler kaldığı yeri hatırlar.
