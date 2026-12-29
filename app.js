@@ -17,7 +17,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.19.1";
+  const SHELL = "0.21.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -248,8 +248,8 @@
     const favs = store.get("favs", []);
     const recent = store.get("recent", []);
     view.innerHTML = `
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div>
+      <div class="film ana"><h1 class="ana-h">${{ semptom: "Yakınmalar", sistem: "Konular" }[mode] || "Tüm kartlar"}</h1><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Konu, ilaç ya da skor (ör. kolşisin, sPESI)" aria-label="Ara"></div></div>
       ${SEGNAV(mode === "semptom" ? "ara" : mode === "sistem" ? "konular" : mode)}
       ${mode === "tumu" ? SUBNAV("tumu") + `<div class="cats" role="group" aria-label="Kategoriler">
         <button type="button" data-cat="" aria-pressed="${!state.cat}">Tümü</button>
@@ -309,7 +309,7 @@
     const vk = Object.entries(window.ACILX_VAKA || {}).filter(([, v]) => (v.cards || []).some(c => (g.cards || []).includes(c)));
     const tools = c => [ALG.some(a => a.card === c.id) ? "Algoritma" : "", (c.calc || []).filter(k => calc(k)).length ? "Hesaplayıcı" : "", vakaFor("cards", c.id).length ? "Vaka" : ""].filter(Boolean).join(" · ");
     const meta = [it.cards.length + " konu", it.algos.length ? it.algos.length + " algoritma" : "", it.calcs.length ? it.calcs.length + " hesaplayıcı" : "", qs.length ? qs.length + " soru" : ""].filter(Boolean).join(" · ");
-    view.innerHTML = `<p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "konular" : "ara"}">‹ ${kind === "sistem" ? "Konular" : "Yakınmalar"}</a></p><h1>${esc(g.ad)}</h1><p class="gmeta">${esc(meta)}</p>
+    view.innerHTML = `<div class="film"><p class="mut small" style="margin:6px 0 0"><a href="#${kind === "sistem" ? "konular" : "ara"}">‹ ${kind === "sistem" ? "Konular" : "Yakınmalar"}</a></p><h1>${esc(g.ad)}</h1><p class="gmeta">${esc(meta)}</p></div>
       ${it.cards.length ? `<div class="list">${it.cards.map(c => itemHTML("kart", c, tools(c))).join("")}</div>` : `<div class="empty">Bu bölüm için henüz içerik yok.</div>`}
       ${qs.length ? `<button class="primary" type="button" id="gq">Bu bölümden soru çöz</button>` : ""}
       ${(g.yakinda || []).length ? `<p class="mut small soonline">Yakında: ${g.yakinda.map(esc).join(", ")}</p>` : ""}`;
@@ -355,11 +355,11 @@
   // Acil kartların elle yazılmış üstü (ust.js): yapılacaklar, dozlar, uyarı.
   const birlik = t => t.replace(/(\d) (?=(?:mg|mL|mcg|g|mEq|kg|FE|Ü)(?![a-zçğıöşü]))/g, "$1\u00a0").replace(/mg FE/g, "mg\u00a0FE").replace(/([a-zA-Z])\/(?=[a-zA-Z])/g, "$1\u2060/\u2060");
   const ustHTML = u => `
-      <h2 class="ust-h">Şimdi yap</h2>
-      <ol class="ust-adim${u.zaman ? " zaman" : ""}">${u.adimlar.map((t, i) => `<li><i>${u.zaman ? u.zaman[i] : i + 1}</i><span>${t}</span></li>`).join("")}</ol>
-      <h2 class="ust-h">Dozlar</h2>
-      ${u.dozlar.map(([h, r]) => `<section class="ust-doz"><h3>${h}</h3>${r.map(([n, d, s]) => `<div><p><span>${n}</span><b>${birlik(d)}</b></p>${s ? `<small>${s}</small>` : ""}</div>`).join("")}</section>`).join("")}
-      <div class="critbox" role="note">${u.uyari}</div>`;
+      <div class="sol"><h2 class="ust-h">Şimdi yap</h2>
+      <ol class="ust-adim${u.zaman ? " zaman" : ""}">${u.adimlar.map((t, i) => `<li><i>${u.zaman ? u.zaman[i] : i + 1}</i><span>${t}</span></li>`).join("")}</ol></div>
+      <div class="yan"><h2 class="ust-h">Dozlar</h2>
+      ${u.dozlar.map(([h, r]) => `<section class="ust-doz"><h3>${h}</h3>${r.map(([n, d, s]) => `<div><p><span>${n}</span><b${d.length > 11 ? ` class="uz"` : ""}>${birlik(d)}</b></p>${s ? `<small>${s}</small>` : ""}</div>`).join("")}</section>`).join("")}</div>
+      <div class="alt"><div class="critbox" role="note">${u.uyari}</div>`;
   function showCard(id) {
     const c = card(id);
     if (!c) return notFound();
@@ -369,11 +369,11 @@
     const primary = algs.length ? `<a class="primary" href="#algo-${algs[0].id}">Adım adım ilerle</a>` : calcsK.length ? `<a class="primary" href="#hesap-${calcsK[0]}">${esc(calc(calcsK[0]).title)}</a>` : "";
     const links = [...algs.slice(1).map(a => `<a href="#algo-${a.id}">${esc(a.title)}</a>`), ...calcsK.slice(algs.length ? 0 : 1).map(k => `<a href="#hesap-${k}">${esc(calc(k).title)}</a>`), ...vk.map(([k, v]) => `<a href="vaka.html#vaka-${k}">Vaka: ${esc(v.title)}</a>`)];
     view.innerHTML = `
-      <section class="band"><div class="card-h"><div><p class="eyebrow">${esc(konuName(c))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div></section>
-      ${ust ? ustHTML(ust) : `<ol class="glance">${g.items.map(t => `<li>${t}</li>`).join("")}</ol>
+      <section class="band film"><div class="card-h"><div><p class="eyebrow">${esc(konuName(c))}</p><h1>${esc(c.title)}</h1></div>${starBtn("kart:" + id)}</div></section>
+      <div class="ikili${ust ? "" : " gl"}">${ust ? ustHTML(ust) : `<div class="sol"><ol class="glance">${g.items.map(t => `<li>${t}</li>`).join("")}</ol></div><div class="alt">
       ${g.crit ? `<div class="critbox" role="note">${g.crit}</div>` : ""}`}
       ${primary}
-      ${links.length ? `<div class="links">${links.join("")}</div>` : ""}
+      ${links.length ? `<div class="links">${links.join("")}</div>` : ""}</div></div>
       <h2 class="detail-h">Ayrıntı</h2>
       ${c.sections.map((x, i) => `<details id="s${i}"><summary>${esc(unesc(x.h))}</summary><div class="body">${x.items ? "<ul>" + x.items.map(li => "<li>" + li + "</li>").join("") + "</ul>" : ""}${x.html || ""}</div></details>`).join("")}
       <div class="meta">
@@ -543,7 +543,7 @@
     pushRecent("hesap:" + id);
     const s = D.sources[c.src];
     const usesPt = /id="(lkg|kg|lyas|lkr|sp1)"/.test(C.form);
-    view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Hesaplayıcı</p><h1>${esc(c.title)}</h1></div>${starBtn("hesap:" + id)}</div>
+    view.innerHTML = `<div class="film"><div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Hesaplayıcı</p><h1>${esc(c.title)}</h1></div>${starBtn("hesap:" + id)}</div></div>
       ${usesPt ? patientBar() : ""}
       <span class="src">Kaynak: ${esc(s.name)}</span>
       ${freshBadge(c)}
@@ -590,7 +590,7 @@
 
   // ---------- etkileşimli algoritmalar ----------
   function algos() {
-    view.innerHTML = `<h1>Algoritmalar</h1>${SEGNAV("tumu")}${SUBNAV("algoritmalar")}<p class="mut">Soru soru ilerle; her adım kartlardaki kılavuz önerilerine dayanır.</p><div class="list">${ALG.map(a => itemHTML("algo", a)).join("")}</div>`;
+    view.innerHTML = `<div class="film"><h1>Algoritmalar</h1></div>${SEGNAV("tumu")}${SUBNAV("algoritmalar")}<p class="mut">Soru soru ilerle; her adım kartlardaki kılavuz önerilerine dayanır.</p><div class="list">${ALG.map(a => itemHTML("algo", a)).join("")}</div>`;
   }
   function walk(a, path) {
     const v = {}, trail = [];
@@ -614,7 +614,7 @@
     if (!a) return notFound();
     pushRecent("algo:" + aid);
     if (!isPro() && !(PRO.free.algoAcik || []).includes(aid)) {
-      view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma · Pro</p><h1>${esc(a.title)}</h1></div></div><p class="mut">${esc(a.desc)}</p>${proBox("Bu algoritma AcilX Pro'da.")}`;
+      view.innerHTML = `<div class="film"><div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma · Pro</p><h1>${esc(a.title)}</h1></div></div></div><p class="mut">${esc(a.desc)}</p>${proBox("Bu algoritma AcilX Pro'da.")}`;
       bindPro(); return;
     }
     let path = state.algo[aid] || [];
@@ -633,7 +633,7 @@
       body = `<div class="qcard" id="qc"><p class="step">Adım ${w.trail.length + 1}</p><h2>${esc(n.q || "")}</h2>${n.hint ? `<p class="mut">${esc(n.hint)}</p>` : ""}
         <div class="opts">${(n.opts || []).map((o, i) => `<button type="button" class="opt" data-opt="${i}"><b>${esc(o.l)}</b>${o.sub ? `<span>${esc(o.sub)}</span>` : ""}${o.card ? `<span class="to">Karta git ›</span>` : o.algo ? `<span class="to">Algoritmaya geç ›</span>` : ""}</button>`).join("")}</div></div>`;
     }
-    view.innerHTML = `<div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma</p><h1>${esc(a.title)}</h1></div>${starBtn("algo:" + aid)}</div>
+    view.innerHTML = `<div class="film"><div class="card-h"><div><p class="mut small" style="margin:6px 0 0">Algoritma</p><h1>${esc(a.title)}</h1></div>${starBtn("algo:" + aid)}</div></div>
       <span class="src">Kaynak: ${esc(s.name || BEKLIYOR)}</span>
       ${freshBadge(a)}
       ${patientBar()}
@@ -690,7 +690,7 @@
     const weak = Object.entries(acc).filter(([id, a]) => a.n >= 3 && card(id)).map(([id, a]) => [id, Math.round(100 * a.ok / a.n)]).sort((x, y) => x[1] - y[1]).slice(0, 3);
     const chip = (key, val, label) => `<button type="button" class="chip" data-k="${key}" data-v="${val}" aria-pressed="${cfg[key] === val}">${label}</button>`;
     const left = dailyLeft(), N = Math.min(cfg.n, pool.length);
-    view.innerHTML = `<h1>Soru bankası</h1>
+    view.innerHTML = `<div class="film"><h1>Soru bankası</h1></div>
       ${res && res.ids && res.i < res.ids.length ? `<a class="resume" href="#sinav" id="qres"><span><small>Kaldığın yer</small>${esc((card(sq(res.ids[res.i]) && sq(res.ids[res.i]).card) || {}).title || "Test")} · ${res.i}/${res.ids.length}</span><b>Devam et ›</b></a>` : ""}
       <div class="tiles"><button type="button" data-q="yanlis"><b>${allW.length}</b><span>yanlışlarım</span></button><button type="button" data-q="isaretli"><b>${allM.length}</b><span>işaretli</span></button><button type="button" data-q="yeni"><b>${allN.length}</b><span>çözülmemiş</span></button></div>
       <h2>Test kur</h2>
@@ -715,7 +715,7 @@
   }
   function startQuiz(ids, mode) {
     if (!ids.length) return;
-    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Soru bankası</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><a href="#sinav">Geri dön</a></p>`; bindPro(); return; }
+    if (dailyLeft() <= 0) { view.innerHTML = `<div class="film"><h1>Soru bankası</h1></div>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><a href="#sinav">Geri dön</a></p>`; bindPro(); return; }
     state.quiz = { ids, i: 0, ans: [], mode: mode || "calisma" };
     store.set("qresume", state.quiz);
     quizStep();
@@ -736,7 +736,7 @@
     clearInterval(qTimer);
     const Z = state.quiz; if (!Z) return sinav();
     if (Z.i >= Z.ids.length) return quizEnd();
-    if (dailyLeft() <= 0) { view.innerHTML = `<h1>Soru bankası</h1>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><button class="btn ghost" type="button" id="qend">Şimdiye kadarki sonucu gör</button></p>`; bindPro(); $("#qend").addEventListener("click", quizEnd); return; }
+    if (dailyLeft() <= 0) { view.innerHTML = `<div class="film"><h1>Soru bankası</h1></div>${proBox("Bugünkü 10 ücretsiz soruyu çözdün.")}<p><button class="btn ghost" type="button" id="qend">Şimdiye kadarki sonucu gör</button></p>`; bindPro(); $("#qend").addEventListener("click", quizEnd); return; }
     const q = sq(Z.ids[Z.i]); if (!q) { Z.i++; return quizStep(); }
     const exam = Z.mode === "sinav";
     // Şıklar her gösterimde karışır; doğru cevabın yeri ezberlenmesin.
@@ -775,7 +775,7 @@
     const n = Z.ans.length, k = Z.ans.filter(a => a.ok).length;
     const wrongA = Z.ans.filter(a => !a.ok);
     const byCard = {}; Z.ans.forEach(a => { const q = sq(a.id); const c = byCard[q.card] = byCard[q.card] || { n: 0, ok: 0 }; c.n++; if (a.ok) c.ok++; });
-    view.innerHTML = `<h1>Sonuç</h1><div class="score"><b>${k}/${n}</b><span>%${Math.round(100 * k / n)} doğru</span></div>
+    view.innerHTML = `<div class="film"><h1>Sonuç</h1></div><div class="score"><b>${k}/${n}</b><span>%${Math.round(100 * k / n)} doğru</span></div>
       ${Object.keys(byCard).length > 1 ? `<div class="list">${Object.entries(byCard).map(([id, c]) => `<a class="item" href="#kart-${id}"><span><b>${esc(card(id) ? card(id).title : id)}</b><span>${c.ok}/${c.n} doğru</span></span></a>`).join("")}</div>` : ""}
       ${wrongA.length ? `<h2>Yanlışların</h2>${wrongA.map(a => { const q = sq(a.id); return `<details class="rv"><summary>${esc(q.stem.slice(0, 110))}${q.stem.length > 110 ? "…" : ""}</summary>${explainHTML(q, a.perm, a.shownAns, a.a)}<p><a href="#kart-${q.card}">Kartta oku ›</a></p></details>`; }).join("")}` : ""}
       ${wrongA.length ? `<button class="primary" type="button" id="rw">Yanlışları tekrar çöz</button>` : ""}<p><a href="#sinav">Soru bankasına dön</a></p>`;
@@ -783,7 +783,7 @@
   }
 
   function calcs() {
-    view.innerHTML = `<h1>Hesaplayıcılar</h1>${patientBar()}${SEGNAV("tumu")}${SUBNAV("hesapla")}<p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
+    view.innerHTML = `<div class="film"><h1>Hesaplayıcılar</h1></div>${patientBar()}${SEGNAV("tumu")}${SUBNAV("hesapla")}<p class="mut">Skorlar ve dozlar, kaynak kılavuzuyla birlikte.</p><div class="list">${D.calcs.map(c => itemHTML("hesap", c)).join("")}</div>`;
     bindPatient(calcs);
   }
 
@@ -799,7 +799,7 @@
     const rows = f.map(k => { const [t, c] = byKey(k); return c ? itemHTML(t, c) : ""; }).join("");
     const used = Object.entries(D.sources);
     const reps = store.get("reports", []);
-    view.innerHTML = `<h1>Ben</h1>
+    view.innerHTML = `<div class="film"><h1>Ben</h1></div>
       <h2 id="kayitli">Kaydettiklerim</h2>
       ${rows ? `<div class="list">${rows}</div>` : `<div class="empty">Bir kartta ya da hesaplayıcıda ☆ işaretine dokununca burada durur. Kayıtlar yalnız bu cihazda tutulur.</div>`}
       <h2 id="bildirimler">Bildirimlerim</h2>
@@ -808,8 +808,8 @@
       <div class="list"><a class="item" href="akademi.html"><span><b>Makale ve tez çalışmaları</b><span>Ekiple araştırma yürütme panosu</span></span><span class="go">›</span></a></div>
       ${!SATIS ? "" : `<h2 id="pro">AcilX Pro</h2>${store.get("pro", false) ? `<p>Pro açık.</p>` : proBox("Sınava hazırlık ve tüm vakalar Pro'da.")}`}
       <h2 id="ayarlar">Ayarlar</h2>
+            <p><button class="btn ghost" type="button" id="palette">Görünüm: ${{ yamac: "Yamaç", sade: "Sade (gri-beyaz)", zeytin: "Zeytin" }[palet()]}</button></p>
       <p><button class="btn ghost" type="button" id="theme">Tema: ${esc(themeLabel())}</button></p>
-      <p><button class="btn ghost" type="button" id="palette">Renk: ${store.get("palette", "") === "zeytin" ? "Zeytin" : "Sade (gri-beyaz)"}</button></p>
       <h2 id="hakkinda">AcilX</h2>
       <p class="mission">Doğru ve güncel bilgiyi, en çok gerektiği anda hekime ulaştırmak.</p>
       <ul class="pillars">${PILLARS.map(([b, t]) => `<li><span><b>${esc(b)}</b><span>${esc(t)}</span></span></li>`).join("")}</ul>
@@ -819,8 +819,8 @@
       <div class="warnbox">AcilX eğitim ve hatırlatma amaçlıdır; klinik kararın, kurum protokolünün ve hekim değerlendirmesinin yerine geçmez. Dozları uygulamadan önce hastaya özgü kontrendikasyonları ve güncel ürün bilgisini kontrol et.</div>
       <footer>AcilX ${esc(D.version)} · kabuk ${SHELL} · Dr. Ahmet Şengül · son içerik kontrolü ${esc(D.checked)}</footer>`;
     bindPro();
-    $("#palette").addEventListener("click", () => { store.set("palette", store.get("palette", "") === "zeytin" ? "sade" : "zeytin"); applyTheme(); ben("ayarlar"); });
-    $("#theme").addEventListener("click", () => {
+    $("#palette").addEventListener("click", () => { const pl = ["yamac", "sade", "zeytin"]; store.set("palette", pl[(pl.indexOf(palet()) + 1) % 3]); applyTheme(); ben("ayarlar"); });
+    if ($("#theme")) $("#theme").addEventListener("click", () => {
       const order = ["", "light", "dark"]; const cur = store.get("theme", "");
       store.set("theme", order[(order.indexOf(cur) + 1) % 3]); applyTheme(); ben("ayarlar");
     });
@@ -830,7 +830,14 @@
     if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: "start" }); }
   }
   const themeLabel = () => ({ "": "Otomatik (telefona göre)", dark: "Koyu", light: "Açık" })[store.get("theme", "")];
-  function applyTheme() { const t = store.get("theme", ""), r = document.documentElement; if (t) r.dataset.theme = t; else delete r.dataset.theme; if (store.get("palette", "") !== "zeytin") r.dataset.palette = "sade"; else delete r.dataset.palette; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", r.dataset.palette ? "#F4F4F2" : "#3D4630"); }
+// Açık ya da koyu seçilmemişse telefonun ayarına uyar.
+  const palet = () => { const p = store.get("palette", ""); return p === "zeytin" || p === "sade" ? p : "yamac"; };
+  function applyTheme() {
+    const r = document.documentElement, p = palet(), t = store.get("theme", "");
+    if (t) r.dataset.theme = t; else delete r.dataset.theme;
+    if (p === "zeytin") delete r.dataset.palette; else r.dataset.palette = p;
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", p === "yamac" ? (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches) ? "#33471F" : "#33471F") : p === "sade" ? "#F4F4F2" : "#3D4630");
+  }
 
   function notFound() { view.innerHTML = `<div class="empty">Bu sayfa bulunamadı. <a href="#konular">Konulara dön</a></div>`; }
 

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AcilX Vaka</title>
-<meta name="claude:search" content="Acil hekimleri için telefonda tek elle oynanan vaka simülasyon oyunu. Canlı değişen vital bulgular, karar sayacı, sürpriz kötüleşmeler ve kılavuz kaynaklı geri bildirimle beş acil vakayı yönetirsin. Sade gri-beyaz ya da zeytin renkli, telefona göre açık ya da koyu sakin bir ekran; oyuncunun temposuna göre zorluk ayarlanır. Vaka simülasyonu, klinik karar oyunu, acil tıp eğitimi.">
-<meta name="theme-color" content="#F4F4F2">
-<script>try{const r=document.documentElement,t=JSON.parse(localStorage.getItem("acilx:theme")||'""');if(t)r.dataset.theme=t;if(JSON.parse(localStorage.getItem("acilx:palette")||'""')!=="zeytin")r.dataset.palette="sade"}catch(e){document.documentElement.dataset.palette="sade"}</script>
+<meta name="claude:search" content="Acil hekimleri için telefonda tek elle oynanan vaka simülasyon oyunu. Canlı değişen vital bulgular, karar sayacı, sürpriz kötüleşmeler ve kılavuz kaynaklı geri bildirimle beş acil vakayı yönetirsin. Yosun yeşili üst yüzey, açık ya da koyu sakin ekran, monitör ve karar kartları; oyuncunun temposuna göre zorluk ayarlanır. Vaka simülasyonu, klinik karar oyunu, acil tıp eğitimi.">
+<meta name="theme-color" content="#33471F">
+<script>try{const r=document.documentElement,g=k=>JSON.parse(localStorage.getItem("acilx:"+k)||'""'),p=g("palette"),t=g("theme");if(t)r.dataset.theme=t;if(p!=="zeytin")r.dataset.palette=p==="sade"?"sade":"yamac"}catch(e){document.documentElement.dataset.palette="yamac"}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,8 +15,8 @@
 <link rel="icon" href="icons/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="shell.css?v=0.19.1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;400&display=swap">
+<link rel="stylesheet" href="shell.css?v=0.21.0">
 <style>
 :root{color-scheme:light;--r:14px;--bg:#E7E5DB;--pan:#EFEDE4;--pan2:#DEDCD0;--mon:#F4F2EA;--line:#C9C6B6;--g:#3D4630;--gd:#9C8447;--ink:#23261C;--ink2:#34372B;--mut:#5E604F;--red:#8A2A1E;--amb:#8A5A00;--tint:#DAD7C9;--gsoft:#DAD7C9;--on-g:#F2EFE5;--redsoft:#F1D9D3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161A12;--pan:#1E2318;--pan2:#262C1D;--mon:#11140D;--line:#333A28;--g:#D2B56A;--gd:#9C8447;--ink:#E9E6DA;--ink2:#D9D6C8;--mut:#A9AA98;--red:#E07A6A;--amb:#E3B04B;--tint:#262C1D;--gsoft:#2E3523;--on-g:#161A12;--redsoft:#3A1712}}
@@ -150,16 +150,19 @@ body:not(.run){height:auto;padding-bottom:calc(76px + env(safe-area-inset-bottom
 .wm small{font:600 14px Inter,sans-serif;color:var(--mut)}
 
 h1,h2,h3{font-weight:400;letter-spacing:0}
+.sl,.sg{display:contents}
 </style>
+<link rel="stylesheet" href="yamac.css?v=0.21.0">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="app" id="app"><div class="top"><div class="wm"><span class="lg">Acil<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 44 L14 44 L38 0 L26 0 Z"/><path d="M2 0 L14 0 L38 44 L26 44 Z"/></svg></span><small>Vaka</small></div></div><p class="sub">Yükleniyor…</p></div>
 <div class="sheet" id="sheet"><div id="sheetIn"></div></div>
-<script src="data.js?v=0.19.1"></script>
-<script src="algos.js?v=0.19.1"></script>
-<script src="sorular.js?v=0.19.1"></script>
-<script src="konular.js?v=0.19.1"></script>
+<script src="data.js?v=0.21.0"></script>
+<script src="algos.js?v=0.21.0"></script>
+<script src="sorular.js?v=0.21.0"></script>
+<script src="konular.js?v=0.21.0"></script>
+<script src="yamac.js?v=0.21.0"></script>
 <script>window.CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();</script>
 <script>
 {
@@ -498,14 +501,14 @@ function render(){
   const cls=ty==='ddx'?(pressed?'opt st':'opt'):'opt';
   return `<button class="${cls}" data-i="${i}" aria-pressed="${pressed}" ${dis?'disabled':''}><span class="k">${ty==='ddx'?(pressed?'✕':'○'):String.fromCharCode(65+i)}</span><span>${esc(o[0])}</span></button>`}).join('');
  app.innerHTML=`<div class="gbar"><button class="x" id="ex" aria-label="Vakadan çık">×</button><div><h2>${esc(c.title)}</h2><div class="ph">${esc(n.ph)} · ${R.log.length+1}. karar</div></div><div class="tempo">tempo<b>${tempo}</b></div></div>
- <div class="mon" id="mon">${VKEYS.map(([k,l,u])=>`<div class="vt" id="vt-${k}"><small><span>${l}</span><span>${u}</span></small><div class="v" id="v-${k}">--</div><canvas id="c-${k}" width="120" height="30"></canvas></div>`).join('')}
+ <div class="sl"><div class="mon" id="mon">${VKEYS.map(([k,l,u])=>`<div class="vt" id="vt-${k}"><small><span>${l}</span><span>${u}</span></small><div class="v" id="v-${k}">--</div><canvas id="c-${k}" width="120" height="30"></canvas></div>`).join('')}
  <div class="chips">${(c.nodes.slice(0,R.ni+1).reverse().find(x=>x.chips)||c).chips.map(x=>`<span class="chip">${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div></div>
- <div class="scene"><p class="s">${esc(n.s)}</p>${n.d?`<ul class="data">${n.d.map((x,i)=>`<li style="animation-delay:${i*0.35}s">${esc(x)}</li>`).join('')}</ul>`:''}</div>
- <div class="timer ${R.total?'':'off'}" id="tm"><i id="tmi"></i></div>
+ <div class="scene"><p class="s">${esc(n.s)}</p>${n.d?`<ul class="data">${n.d.map((x,i)=>`<li style="animation-delay:${i*0.35}s">${esc(x)}</li>`).join('')}</ul>`:''}</div></div>
+ <div class="sg"><div class="timer ${R.total?'':'off'}" id="tm"><i id="tmi"></i></div>
  <div class="q">${esc(n.q)}</div>
  <div class="opts">${opts}</div>
  ${ty!=='choice'?`<button class="go" id="ok">${ty==='ddx'?'Kalan tanıyı onayla':'Order\'ı onayla'}</button>`:''}
- ${(R.f<=-1&&!R.hinted&&ty==='choice'&&!S.set.train)||(S.set.train&&!R.hinted&&ty==='choice')?'<button class="hint" id="hint">İpucu: bir yanlışı ele</button>':''}`;
+ ${(R.f<=-1&&!R.hinted&&ty==='choice'&&!S.set.train)||(S.set.train&&!R.hinted&&ty==='choice')?'<button class="hint" id="hint">İpucu: bir yanlışı ele</button>':''}</div>`;
  $('#ex').onclick=()=>{if(R)home()};
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  const ok=$('#ok');if(ok)ok.onclick=submitMulti;

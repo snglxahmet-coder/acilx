@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AcilX</title>
-<meta name="claude:search" content="AcilX, acil tıp için nöbet başucu uygulaması. Arama kutusu, kategori düğmeleri, kılavuz kaynaklı hap bilgi kartları ve skor/doz hesaplayıcıları var; zeytin yeşili bant ve taş rengi zemin, altın rakamlı sade kartlar, telefonda tek elle kullanılacak şekilde. Klinik referans uygulaması, cep kılavuzu, PWA.">
-<meta name="theme-color" content="#F4F4F2">
-<script>try{const r=document.documentElement,t=JSON.parse(localStorage.getItem("acilx:theme")||'""');if(t)r.dataset.theme=t;if(JSON.parse(localStorage.getItem("acilx:palette")||'""')!=="zeytin")r.dataset.palette="sade"}catch(e){document.documentElement.dataset.palette="sade"}</script>
+<meta name="claude:search" content="AcilX, acil tıp için nöbet başucu uygulaması. Arama kutusu, kategori düğmeleri, kılavuz kaynaklı hap bilgi kartları ve skor/doz hesaplayıcıları var; yamaç manzaralı başlık, sade liste ve kartlar; açık ve koyu; dozlar yeşil ve büyük, telefonda tek elle kullanılacak şekilde. Klinik referans uygulaması, cep kılavuzu, PWA.">
+<meta name="theme-color" content="#33471F">
+<script>try{const r=document.documentElement,g=k=>JSON.parse(localStorage.getItem("acilx:"+k)||'""'),p=g("palette"),t=g("theme");if(t)r.dataset.theme=t;if(p!=="zeytin")r.dataset.palette=p==="sade"?"sade":"yamac"}catch(e){document.documentElement.dataset.palette="yamac"}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,9 +15,10 @@
 <link rel="icon" href="icons/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="shell.css?v=0.19.1">
-<link rel="stylesheet" href="styles.css?v=0.19.1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;400&display=swap">
+<link rel="stylesheet" href="shell.css?v=0.21.0">
+<link rel="stylesheet" href="styles.css?v=0.21.0">
+<link rel="stylesheet" href="yamac.css?v=0.21.0">
 </head>
 <body>
 <header><div class="bar">
@@ -31,15 +32,16 @@
   <a href="#sinav" data-tab="sinav"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m8 13 2.5 2.5L16 10"/></svg>Sınav</a>
   <a href="#ben" data-tab="ben"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Ben</a>
 </nav>
-<script src="data.js?v=0.19.1"></script>
-<script src="algos.js?v=0.19.1"></script>
-<script src="sorular.js?v=0.19.1"></script>
-<script src="konular.js?v=0.19.1"></script>
-<script src="yeni-sorular.js?v=0.19.1"></script>
-<script src="kaynaklar.js?v=0.19.1"></script>
-<script src="yapi.js?v=0.19.1"></script>
-<script src="ust.js?v=0.19.1"></script>
-<script src="arama.js?v=0.19.1"></script>
-<script src="app.js?v=0.19.1"></script>
+<script src="data.js?v=0.21.0"></script>
+<script src="algos.js?v=0.21.0"></script>
+<script src="sorular.js?v=0.21.0"></script>
+<script src="konular.js?v=0.21.0"></script>
+<script src="yeni-sorular.js?v=0.21.0"></script>
+<script src="kaynaklar.js?v=0.21.0"></script>
+<script src="yapi.js?v=0.21.0"></script>
+<script src="ust.js?v=0.21.0"></script>
+<script src="arama.js?v=0.21.0"></script>
+<script src="yamac.js?v=0.21.0"></script>
+<script src="app.js?v=0.21.0"></script>
 </body>
 </html>
