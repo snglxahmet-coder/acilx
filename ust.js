@@ -2,6 +2,39 @@
    Her sayı kartın kendi bölümlerinde de geçer. Kartta doz değişirse burası da değişir; yeni bilgi önce karta girer.
    zaman: adım numarası yerine süre. dozlar: [başlık, [[ilaç, doz, not]]]. */
 window.ACILX_UST = {
+  "saha-triyaj": {
+    adimlar: [
+      "Kapasiteyi sor: yetiyorsa <b>en ağır hasta</b>, aşılıyorsa <b>kısa bir işle kurtulacak</b> olan önce.",
+      "Adını ve ne olduğunu sor: <b>10 saniyede</b> havayolu, solunum ve bilinç. Dış kanamayı ayrıca ara.",
+      "Bası kol ya da bacak kanamasını tutmuyorsa <b>turnike</b>: yaranın 5-8 cm üstüne, uçtaki nabız kaybolana kadar, saatiyle.",
+      "Devirde <b>20-30 saniye eller çekilir</b>. Yaralanma, turnike ve TXA saatini yaz.",
+      "Uzun sırt tahtasını erken çıkar; omurga koruması sürer."
+    ],
+    dozlar: [],
+    uyari: "Boyun, kasık ve koltuk altına turnike konmaz. Kanayan yere görmeden klemp atılmaz."
+  },
+  "oh-arrest": {
+    adimlar: [
+      "Bilinci yok ve normal solumuyorsa <b>arrest kabul et</b>. Horlama ve kısa kasılma yanıltır.",
+      "Telefonda erişkine <b>yalnız kompresyon</b>, bebek ve çocuğa <b>kompresyon ve soluk</b> tarif et.",
+      "Kalıcı ROSC'a kadar <b>olay yerinde</b> kal. Yalnız sahada verilemeyecek tedavi için taşı.",
+      "Sahadan gelen tüpü <b>kapnografi dalgasıyla</b> yeniden doğrula.",
+      "ROSC sonrası ST elevasyonu varsa <b>PKG merkezi</b>, ekip yoldan çağrılır."
+    ],
+    dozlar: [],
+    uyari: "Entübe olmayan hastada ETCO2 eşiğiyle sonlandırma yapılmaz."
+  },
+  sevk: {
+    adimlar: [
+      "Kesin tedavisi sende yoksa <b>resüsitasyon sürerken ara</b>, stabil olmasını bekleme.",
+      "Şimdiki tedaviyi ya da hedefi değiştirmeyecek görüntüleme için <b>bekletme</b>.",
+      "Riskli havayolunu, büyüyebilecek pnömotoraksı ve kanamayı <b>çıkmadan çöz</b>.",
+      "Hekim hekimi arar: <b>S-xABCDE-BAR</b>, son cümle ne istediğin.",
+      "Çıkmadan <b>xABCDE'yi yinele</b>, bütün hat ve tüpleri sabitle, ısıt."
+    ],
+    dozlar: [],
+    uyari: "Antibiyotik ve tetanos araç gelene kadar yapılır; araç onları beklemez. İnmede kapıdan giriş ile çıkış arası hedef en fazla 120 dakika."
+  },
   arrest: {
     adimlar: [
       "Nabza <b>en fazla 10 saniye</b> bak, kesin nabız yoksa kompresyona başla.",

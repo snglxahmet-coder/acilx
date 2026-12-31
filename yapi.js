@@ -1,5 +1,5 @@
 /* AcilX Başucu düzeni: iki giriş.
-   1) Konular (sistem): kitap bölüm sırasıyla 14 bölüm; her kart yalnız bir bölümde.
+   1) Konular (sistem): kitap bölüm sırasıyla 15 bölüm; her kart yalnız bir bölümde.
    2) Yakınmalar (semptom): hastanın başvuru yakınmasına göre kısa yol; kart birden çok yakınmada olabilir.
    Var olmayan kart, algoritma ya da hesaplayıcı gösterilmez. Boş bölüm gösterilmez.
    "yakinda": plan sırasında olan ama henüz kartı olmayan konular. */
@@ -16,14 +16,15 @@ window.ACILX_YAPI = {
       algos: [], cards: ["sss-enf", "isk", "sepsis", "pnomoni", "yde", "transplant", "ensefalit-apse", "ampiyem", "hipertermi"], calcs: [] },
     { id: "bilinc", ad: "Bilinç değişikliği", ikon: "◐",
       algos: [], cards: ["sss-enf", "inme", "isk", "status", "dka", "toks", "cevre", "senkop", "elektrolit", "adrenal", "deliryum", "hbot", "hepatik-ens", "hhs", "ensefalit-apse", "kardiyotoks", "organofosfat", "kokain", "antidot", "hipertermi", "bogulma"], calcs: [] },
-    { id: "arrest", ad: "Kardiyak arrest", ikon: "⚡", algos: [], cards: ["arrest", "cevre", "gebe-resus", "cocuk-resus", "ani-kardiyak-olum", "vt", "elektrik", "bogulma", "kardiyotoks"], calcs: [] },
+    { id: "arrest", ad: "Kardiyak arrest", ikon: "⚡", algos: [], cards: ["arrest", "oh-arrest", "cevre", "gebe-resus", "cocuk-resus", "ani-kardiyak-olum", "vt", "elektrik", "bogulma", "kardiyotoks"], calcs: [] },
     { id: "carpinti", ad: "Çarpıntı ve ritim bozukluğu", ikon: "∿", algos: [], cards: ["tasiaritmi", "bradikardi", "dalblok", "senkop", "elektrolit", "ani-kardiyak-olum", "vt", "af", "ca-mg", "kokain"], calcs: [] },
     { id: "nobet", ad: "Nöbet", ikon: "※", algos: [], cards: ["status", "ensefalit-apse", "kardiyotoks"], calcs: [] },
     { id: "fokal", ad: "Fokal nörolojik defisit", ikon: "◧", algos: ["aort"], cards: ["inme", "isk", "aort"], calcs: ["addrs"] },
     { id: "karin", ad: "Karın ve sırt ağrısı", ikon: "◎", algos: ["aort"], cards: ["aort", "gis-kanama", "akut-karin", "kostik", "akut-agri", "alt-gis"], calcs: ["addrs"] },
-    { id: "travma", ad: "Travma", ikon: "✚", algos: [], cards: ["travma", "fast", "psa", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak", "el", "el-bilegi", "dirsek", "omuz-cikik", "humerus", "kalca-cikik", "femur", "tibia", "elektrik"], calcs: [] }
+    { id: "travma", ad: "Travma", ikon: "✚", algos: [], cards: ["travma", "fast", "psa", "txa", "kompartman", "travmatik-sok", "yasli-travma", "gebe-travma", "pelvis", "ekstremite", "omuz", "kalca", "diz-bacak", "el", "el-bilegi", "dirsek", "omuz-cikik", "humerus", "kalca-cikik", "femur", "tibia", "elektrik", "saha-triyaj", "sevk"], calcs: [] }
   ],
   sistem: [
+    { id: "hastaneoncesi", ad: "Hastane öncesi bakım", algos: [], cards: ["hastane-oncesi", "saha-triyaj", "oh-arrest", "hedef-hastane", "sevk"], calcs: [], yakinda: ["Ambulans donanımı", "Hava yoluyla nakil", "Kitlesel etkinlikte sağlık planı"] },
     { id: "resus", ad: "Resüsitasyon ve havayolu", algos: [], cards: ["arrest", "rsi", "oksijen", "anafilaksi", "elektrolit", "ca-mg"], calcs: [], yakinda: ["Kardiyoversiyon ve pacing"] },
     { id: "analjezi", ad: "Ağrı ve sedasyon", algos: [], cards: ["akut-agri", "psa"], calcs: [] },
     { id: "kardiyo", ad: "Kardiyoloji", algos: ["gogus", "stemi", "pe"], cards: ["gogus-agrisi", "aks", "aky", "perikardit", "tamponad", "pe", "tasiaritmi", "vt", "af", "bradikardi", "dalblok", "senkop", "ani-kardiyak-olum"], calcs: ["stemi-litik", "spesi", "pe-kategori", "perikardit-tani", "perikardit-doz"], yakinda: ["Kardiyojenik şok"] },

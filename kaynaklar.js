@@ -9,6 +9,13 @@ window.ACILX_KUNYE = {
     WALLS6: { name: "Walls Manual of Emergency Airway Management, 6. baskı", ref: "Wolters Kluwer, 2023", year: 2023, tur: "kitap" },
     TINTEL: { name: "Tintinalli Acil Tıp El Kitabı", ref: "Baskısı kaynakta belirtilmemiş", tur: "kitap" },
     ATLS11: { name: "ATLS, 11. baskı", ref: "American College of Surgeons, 2025", year: 2025, tur: "kitap" },
+    ATLS10: { name: "ATLS, 10. baskı", ref: "American College of Surgeons, 2018", year: 2018, tur: "kitap" },
+    LIN12: { name: "Lin ve ark.: inmede ambulansın önceden haber vermesi", ref: "Circ Cardiovasc Qual Outcomes 2012", year: 2012 },
+    RACECAT: { name: "RACECAT çalışması ve beyin kanaması alt grubu", ref: "JAMA 2022; JAMA Neurol 2023", year: 2022 },
+    INTER4: { name: "INTERACT4: ambulansta kan basıncı düşürme", ref: "N Engl J Med 2024", year: 2024 },
+    MRASAP: { name: "MR ASAP: ambulansta nitrogliserin bandı", ref: "Lancet Neurol 2022", year: 2022 },
+    BESTMSU: { name: "BEST-MSU: mobil inme ünitesi", ref: "N Engl J Med 2021", year: 2021 },
+    DIDO23: { name: "İnme sevkinde kapıdan giriş-çıkış süresi", ref: "JAMA 2023", year: 2023 },
     G01: { name: "2021 AHA/ACC Göğüs Ağrısı Kılavuzu", ref: "Circulation 2021;144:e368–e454", year: 2021 },
     G03: { name: "2025 ACC/AHA Akut Koroner Sendrom Kılavuzu", ref: "Circulation 2025;151:e771–e862", year: 2025 },
     ESCACS23: { name: "2023 ESC Akut Koroner Sendrom Kılavuzu", ref: "European Society of Cardiology, 2023", year: 2023 },
@@ -61,6 +68,8 @@ window.ACILX_KUNYE = {
     CJEM: { name: "Netherton ve ark.: eFAST meta-analizi", ref: "CJEM 2019/2020", year: 2020 }
   },
   kart: {
+    "hastane-oncesi": ["AHA25", "ERC25", "G03", "LIN12", "ATLS11", "ATLS10", "?"], "saha-triyaj": ["ATLS11", "ATLS10"],
+    "oh-arrest": ["AHA25", "ERC25"], "hedef-hastane": ["G03", "INME26", "SSC26", "RACECAT", "INTER4", "MRASAP", "BESTMSU", "ATLS11"], sevk: ["ATLS11", "ATLS10", "INME26", "DIDO23"],
     perikardit: ["E03"], tamponad: ["E03"], "sss-enf": ["W25m", "W25", "N24", "W22"], "ensefalit-apse": ["ESCM24", "IDSA17", "ABN12"],
     pe: ["G05", "ESC19"], aort: ["G06"], aks: ["G03"], "gogus-agrisi": ["G01", "G03", "ESCACS23", "TINT9"],
     arrest: ["AHA25", "ERC25", "LONG25"], sepsis: ["SSC26"],

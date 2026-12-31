@@ -17,7 +17,7 @@ window.ACILX_ARAMA = (function () {
     ["kpr", "cpr"], ["koah", "kopd"], ["inme", "svo", "stroke"], ["intraserebral", "intraparankimal", "ich"], ["af", "afib"], ["pe", "pte"], ["entubasyon", "rsi"], ["sepsis", "septik"]
   ];
   // Kısaltmanın ana kartı
-  const ANA = { mi: "aks", stemi: "aks", nstemi: "aks", dka: "dka", hhs: "hhs", hhd: "hhs", svt: "tasiaritmi", wpw: "af", vt: "vt", cpr: "arrest", kpr: "arrest", rsi: "rsi", txa: "txa", ich: "isk", isk: "isk" };
+  const ANA = { mi: "aks", stemi: "aks", nstemi: "aks", dka: "dka", hhs: "hhs", hhd: "hhs", svt: "tasiaritmi", wpw: "af", vt: "vt", cpr: "arrest", kpr: "arrest", rsi: "rsi", txa: "txa", ich: "isk", isk: "isk", ohca: "oh-arrest", mist: "saha-triyaj", triyaj: "saha-triyaj", transfer: "sevk", ems: "hastane-oncesi" };
   const BOS = new Set(["doz", "dozu", "dozlari", "dozaj", "kac", "nedir", "ne", "nasil", "kadar", "icin", "ve", "ile", "mg", "tedavisi", "tedavi"]);
   const DOZ = /\d\s*(mg|mcg|µg|μg|g|gr|gram|ml|mEq|mmol|Ü|ünite|U|IU|J|puf)(?![a-zçğıöşü])/i;
 

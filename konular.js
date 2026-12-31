@@ -10,6 +10,277 @@
     (o.extra || []).forEach(e => { const c = D.cards.find(x => x.id === e.card); if (c) c.sections.push(...e.sections); });
     (o.sorular || []).forEach(q => { if (!Q.some(x => x.id === q.id)) Q.push(q); });
   }
+// 00-hastane-oncesi.js
+T({
+  cats: [{ id: "hastaneoncesi", name: "Hastane öncesi", hint: "112, saha triyajı, sevk" }],
+  card: {
+    id: "hastane-oncesi",
+    title: "Hastane öncesi sistem ve tıbbi yönlendirme",
+    cat: "hastaneoncesi",
+    src: "AHA25",
+    checked: "29 Aralık 2026",
+    tags: "112 ambulans ems hastane öncesi prehospital çağrı merkezi komuta kontrol tıbbi yönlendirme danışman hekim paramedik att als bls kalite önceden haber prenotifikasyon ön bildirim istasyon yönetmelik",
+    lead: "Acil hekiminin sahadaki üç işi: ekibe uzaktan karar desteği vermek, gelecek hastaya hazırlanmak, sonra geri bildirimle sistemi düzeltmek. Önceden haber verilen hasta daha hızlı tedavi alır.",
+    sections: [
+      { h: "Çağrı merkezinin işi", items: [
+        "<b>İlk soru adrestir.</b> Hasta soruları konum alındıktan sonra gelir; hat düşse bile ekip yola çıkar.",
+        "Yanıtsız ve solunumu yok ya da anormal olan hasta <b>arrest kabul edilir</b>, arayana hemen kompresyon tarif edilir (bkz. Hastane dışı arrest).",
+        "Göğüs ağrısında özel araçla gelmek önerilmez. Yolda aritmi ya da arrest olursa bunu yalnız ambulans yakalar ve tedavi eder.",
+        "Görüntülü çağrı arrestte makul olabilir, ama kanıtı zayıf (2b)."
+      ] },
+      { h: "Ekip: kim gidiyor", items: [
+        "Arrestte sahada ileri yaşam desteği verebilen bir klinisyen olması ve rolleri dağıtacak kadar kişi bulunması makul (2a). Ekip için kesin bir ideal sayı yok.",
+        "Kritik bakım eğitimi almış hekim ya da paramedik ekipleri, standart ileri yaşam desteğine göre daha iyi sonuçla ilişkili: taburculuk için OR 1,34; 30. gün iyi nörolojik sonuç için OR 1,56. Kanıt gözlemsel, öneri zayıf ve kaynağı yeterli sistemler için.",
+        "<b>Deneyim sonucu değiştirir.</b> Son üç yılda 17'den fazla arreste girmiş paramedikle taburculuk oranı, en fazla 6 arreste girmiş olana göre daha yüksek (aOR 1,50). Az vaka gören ekip simülasyonla ya da deneyimli biriyle desteklenir."
+      ] },
+      { h: "Hekimin uzaktan yönlendirmesi", items: [
+        "<b>Önceden yazılı protokol</b> ekibin sormadan yapacaklarını belirler; <b>anlık danışma</b> protokole uymayan hastada devreye girer. İkisi birbirinin yerini tutmaz.",
+        "Hastanın doğru hastaneye gitmesinden yalnız ekip değil, sistemi yöneten hekim de sorumludur."
+      ] },
+      { h: "Önceden haber gelince acilde ne değişir", items: [
+        "<b>STEMI:</b> kateter ekibi hasta yoldayken çağrılır; uygun hasta acile uğramadan laboratuvara alınabilir.",
+        "<b>İnme:</b> BT boşaltılır. ABD kayıtlarında haber verilen hastanın görüntülemesi kapıdan sonra 31 yerine 26, trombolizi 80 yerine 78 dakikada başladı. Asıl kazanç görüntülemede.",
+        "<b>Travma:</b> ekip toplanır, roller verilir, oda ve sıvılar ısıtılır, havayolu ve göğüs tüpü malzemesi açılır, gerekirse masif transfüzyon haberi verilir.",
+        "Haber gelmesi hazırlık yapılması demek değildir. Haberi alan kişi ekibi toplamıyorsa kazanç kaybolur."
+      ] },
+      { h: "Kalite: neyi ölçeceksin", items: [
+        "Çağrıda arrestin tanınması ve telefonla KPR'ye başlanması, sistemin kalite kayıtlarının parçasıdır (1).",
+        "Sahada entübasyon yapan sistem genel başarı oranını sürekli izlemek zorundadır (1). Oran düşükse supraglottik havayolu daha doğru seçimdir.",
+        "Arrest sonrası hemen yapılan kısa değerlendirme ile sonradan veriyle yapılan değerlendirme farklı eksikleri gösterir; ikisi birlikte makul (2a).",
+        "Travmada ambulans kaydı hastane dosyasıyla yan yana konur; ambulans, acil ve cerrahi aynı masada bakar."
+      ] },
+      { h: "Türkiye'de çerçeve", items: [
+        "Ambulans hizmeti 112 üzerinden yürür; ekip hastayı stabilize edip hastaneye taşır. Hekimin sahada uzun tedavi verdiği Fransız-Alman modelinden bu yönüyle ayrılır.",
+        "Temel metinler: Acil Sağlık Hizmetleri Yönetmeliği (2000) ve Ambulanslar ile Ambulans Hizmetleri Yönetmeliği (2006). İkisi de sonradan değişti; istasyon tipi, personel ve sevk kuralı için yürürlükteki metne bakılır.",
+        "Acil servisler I, II ve III. seviye olarak ayrılır. Bu seviyeler, ABD'nin travma merkezi düzeyleriyle aynı şey değildir; numaralar eşleştirilmez."
+      ] }
+    ]
+  },
+  sorular: []
+});
+
+T({
+  card: {
+    id: "saha-triyaj",
+    title: "Saha triyajı ve ambulanstan devir",
+    cat: "hastaneoncesi",
+    src: "ATLS11",
+    checked: "29 Aralık 2026",
+    tags: "triyaj saha triyajı kitlesel yaralanma çok yaralılı afet mist imist-ambo devir teslim handover travma merkezi kırmızı sarı kriter turnike sırt tahtası omurga pelvik kuşak adli delil",
+    lead: "Triyajda iki soru var: önce kim, sonra nereye. Kaynak yetiyorsa en ağır hasta öne geçer; yetmiyorsa kısa bir işle kurtulacak olan. Devir tek kişiden, kısa ve sessizlikte alınır.",
+    sections: [
+      { h: "Önce kim", html:
+          "<p>Kapıda tek soru sorulur: <b>şu anki ekip ve malzeme hepsine yeter mi?</b></p>" +
+          "<table class='stack'><thead><tr><th>Cevap</th><th>Olayın adı</th><th>Kimden başlanır</th></tr></thead><tbody>" +
+          "<tr><td>Yeter</td><td>Çok yaralılı olay</td><td>Ölüme en yakın olandan</td></tr>" +
+          "<tr><td>Yetmez</td><td>Kitlesel yaralanma</td><td>Kısa bir işle kurtulacak olandan. Çok uğraş isteyip şansı az olan bekler</td></tr>" +
+          "</tbody></table>" +
+          "<p>Sabit bir hasta sayısı yok. Beş ağır yaralı, gece tek hekimli bir hastanede kitlesel olaydır; büyük bir merkezde değildir.</p>" +
+          "<p>Yeni hasta ya da yeni ekip geldiğinde sıra baştan kurulur.</p>" },
+      { h: "İlk on saniye", items: [
+        "\"Adın ne, ne oldu?\" diye sor. Cümle kurup olayı anlatan hasta, o an havayolunu, nefesini ve bilincini idare ediyordur.",
+        "Cevap gelmiyorsa ya da anlamsızsa, nedenini bulmadan başka işe geçme.",
+        "Bu soru <b>dış kanamayı göstermez</b>. Konuşan hastanın da altına ve giysisinin içine bakılır."
+      ] },
+      { h: "Turnike: beş karar", html:
+          "<table class='stack'><thead><tr><th>Soru</th><th>Cevap</th></tr></thead><tbody>" +
+          "<tr><td>Takayım mı?</td><td>Kol ya da bacak kanıyor ve bası tutmuyorsa evet. Kan fışkırıyorsa ya da uzuv koptu kopacaksa bekleme</td></tr>" +
+          "<tr><td>Nereye?</td><td>Giysiyi aç, yaranın 5-8 cm üstüne tak. Orası diz ya da dirsekse daha yukarı çık</td></tr>" +
+          "<tr><td>Ne kadar sıkı?</td><td>Uçtaki nabız kaybolana kadar. Canı yanacaktır: ağrı kesici ver, gevşetme</td></tr>" +
+          "<tr><td>Hâlâ kanıyor</td><td>İkincisini birincinin yukarısına ekle</td></tr>" +
+          "<tr><td>Ne kadar kalsın?</td><td>Saatini üstüne yaz. İlk iki saatte komplikasyon artışı görülmedi. Birincil bakı bitince sor: bu işi bası ya da cerrahi devralabilir mi?</td></tr>" +
+          "</tbody></table>" +
+          "<p>Boyun, kasık ve koltuk altı turnike tutmaz: yara gazlı bezle doldurulup elle bastırılır. Kanayan yere görmeden klemp atılmaz.</p>" },
+      { h: "Sahada kalan ve yola kalan işler", items: [
+        "Olay yerinde yalnız beklemeyecek iş yapılır: kanamayı durdurmak, havayolunu açmak, şoka müdahale etmek, omurgayı korumak. Damar yolu ve ayrıntılı muayene için oyalanılmaz.",
+        "<b>Pelvik kuşak</b> bel hizasına değil, büyük trokanterlerin üstüne gelir. Yukarıda kalmışsa acilde ilk işlerden biri indirmektir.",
+        "<b>Uzun sırt tahtası</b> hastayı taşımak içindir. Omurgayı sabitlemez, bası yarası yapar; acilde erkenden çıkarılır, omurga koruması sürer.",
+        "Adli olayda giysi, mermi ve kesici cisim atılmaz, tutanakla kolluğa verilir."
+      ] },
+      { h: "Hangi travma merkezine", items: [
+        "<b>Kırmızı ölçüt</b>, yani ciddi fizyolojik bozulma: bölgede en çok olanağı olan travma merkezi.",
+        "<b>Sarı ölçüt</b>, yani orta risk: uygun bir travma merkezi yeter. Örneğin kabinin yolcu tarafında 30 cm'den, herhangi bir yerde 45 cm'den fazla içeri çökmesi.",
+        "Hiçbir ölçüt tutmasa da ekibin içine sinmeyen hasta üst merkeze götürülebilir. Yaşlı, çocuk ve gebede daha kolay karar verilir.",
+        "<b>Düzeyler ABD düzenidir.</b> Amerikan Cerrahlar Birliği I. düzey için yılda en az 1200 travma hastası ya da ISS'si 15'in üstünde 240 hasta ister. Türkiye'deki acil servis seviyeleri bu ölçütle belirlenmez."
+      ] },
+      { h: "Hasta gelmeden", items: [
+        "Gelen haber herkesin göreceği yere yazılır: yaş, mekanizma, en kötü tansiyon, yapılanlar, tahmini varış.",
+        "Lider yüksek sesle dağıtır: havayolu kimde, kanama kimde, kaydı kim tutuyor. İlk beş dakikada ne yapılacağı konuşulur.",
+        "Isıtıcı açılır, laringoskop ve aspiratör denenir, herkes giyinir. Şok haberi geldiyse kan bankası ve cerrah şimdi aranır."
+      ] },
+      { h: "Devir: MIST ve IMIST-AMBO", html:
+          "<p>Hayatı o an tehdit eden bir durum yoksa <b>eller 20-30 saniye hastadan çekilir</b>, göz teması kurulur, tek kişi konuşur, ekip dinler. Kompresyon yapılan hasta önce sedyeye alınır, devir basıya ara vermeden dinlenir.</p>" +
+          "<table class='stack'><thead><tr><th>Harf</th><th>İçerik</th></tr></thead><tbody>" +
+          "<tr><td>I</td><td>Kimlik: ad, yaş, cinsiyet</td></tr>" +
+          "<tr><td>M</td><td>Mekanizma ve <b>saati</b>; travma dışında ana yakınma</td></tr>" +
+          "<tr><td>I</td><td>Bulunan ve şüphelenilen yaralanmalar</td></tr>" +
+          "<tr><td>S</td><td>Bulgular: vital değerler, GKS, en kötü değer ve gidişi</td></tr>" +
+          "<tr><td>T</td><td>Yapılanlar: turnike saati, TXA saati, sıvı ve kan, havayolu</td></tr>" +
+          "<tr><td>AMBO</td><td>Alerji, ilaçlar (özellikle antikoagülan), özgeçmiş, diğer (aile, eşya, adli durum)</td></tr>" +
+          "</tbody></table>" +
+          "<p>Saati olan üç bilgi ayrıca yazılır: yaralanma, turnike ve TXA.</p>" }
+    ]
+  },
+  sorular: []
+});
+
+T({
+  card: {
+    id: "oh-arrest",
+    title: "Hastane dışı arrest: çağrıdan nakile",
+    cat: "hastaneoncesi",
+    src: "AHA25",
+    checked: "29 Aralık 2026",
+    tags: "hastane dışı kardiyak arrest ohca telefonla kpr t-cpr dispeç agonal gasping aed sahada resüsitasyon nakil mekanik kpr sonlandırma tor utor ecpr arrest merkezi nalokson dnacpr yavaş kod slow code",
+    lead: "Yanıtsız ve normal solumuyorsa arresttir, telefonda kompresyon başlatılır. Resüsitasyon kalıcı ROSC'a kadar olay yerinde sürer; KPR altında taşımak yalnız sahada verilemeyecek bir tedavi varsa anlamlıdır.",
+    sections: [
+      { h: "Telefonda tanı: iki soru", items: [
+        "<b>Bilinci açık mı? Normal soluyor mu?</b> İkisine de hayırsa arrest kabul edilir. Bu iki soru hastane dışı arrestlerin %92'sini yakalar.",
+        "En sık iki tuzak: agonal solunumu nefes saymak ve arrestin başındaki kasılmayı nöbet sanmak. \"Garip soluyor\" ya da \"horluyor\" cevabı agonal solunumu düşündürür.",
+        "Çocukta telefonda tanıma oranı daha düşüktür."
+      ] },
+      { h: "Telefonla KPR", items: [
+        "<b>Erişkinde yalnız kompresyon</b> tarif edilir (1, A). Üç randomize çalışmanın birleşik analizinde sağkalım soluklu tarife göre daha iyi (RR 1,22; bir ek yaşam için 41 hasta).",
+        "<b>Bebek ve çocukta soluk da eklenir</b> (1): arrest çoğunlukla asfiksiye bağlıdır.",
+        "Hasta sert zemine yatırılır, ekip gelene kadar hat açık tutulur, yakındaki AED getirtilir.",
+        "Halka açık alanda defibrilatör programı sağkalımı iki katına çıkardı (RR 2,0); kullanım oranı hâlâ düşük.",
+        "Opioid şüphesinde nalokson verilir ama KPR'yi geciktirmez."
+      ] },
+      { h: "Sahada kal mı, taşı mı", items: [
+        "Çoğu erişkin ve çocukta <b>kalıcı ROSC sağlanana kadar olay yerinde</b> resüsitasyon yapılır (2a). Yolda KPR'nin kalitesi düşer, ekip için de tehlikelidir.",
+        "27.705 hastalık eşleştirilmiş kayıt karşılaştırmasında taburculuk, KPR altında taşınanlarda %4,0, sahada tedavi edilenlerde %8,5. ERC derlemesinde ise iki yaklaşım arasında anlamlı fark yok ve kanıt kesinliği çok düşük.",
+        "<b>Erken taşımayı düşündüren tek soru:</b> hastanede verip sahada veremeyeceğim ne var? Örnek: deneyimli merkezde, dikkatle seçilmiş hastada ECPR (2b); ağır hipotermide ECLS yapabilen merkez.",
+        "Mekanik KPR cihazı rutin kullanılmaz (3: Yarar yok); taşıma sırasında olduğu gibi elle basının zor ya da tehlikeli olduğu durumda düşünülür."
+      ] },
+      { h: "Sahada havayolu", items: [
+        "İleri havayolu kompresyonu kesecekse ertelenir. Balon-maske kabul edilir bir başlangıçtır.",
+        "Entübasyon başarısı düşük ya da eğitimi az olan sistemde <b>supraglottik havayolu</b> seçilir (2a).",
+        "Çocukta sahada balon-maske, ileri havayolu yerine makul seçimdir (2a).",
+        "Sahada takılan her tüp acilde <b>kapnografi dalgasıyla yeniden</b> doğrulanır. Tanınmamış yanlış yerleşim, çalışmalarda ekibe göre %0,5-17 arasında."
+      ] },
+      { h: "Başlamamak ve sonlandırmak", items: [
+        "KPR'ye başlanmayacak üç durum: kurtarıcı için ciddi tehlike, geri dönüşsüz ölümün nesnel bulguları, geçerli resüsitasyon istemiyorum belgesi. Kuşku varsa başlanır; sonradan durdurulabilir.",
+        "Kural ekibe göre seçilir: ileri yaşam desteği yok ya da gecikecekse <b>BLS kuralı</b> (1), sahada varsa <b>ALS kuralı</b> (2a), ikisi kademeli çalışıyorsa <b>evrensel kural</b> (2a).",
+        "Kural, yerelde sınanmadan uygulanmaz. Hastane içi arrestte tek başına sonlandırma gerekçesi olmaz.",
+        "Entübe hastada 20 dakikalık ileri yaşam desteğine rağmen ETCO2'nin 10 mmHg'yi geçmemesi kararın <b>bir parçası</b> olabilir (2b). Entübe olmayanda ETCO2 eşiği kullanılmaz (3: Zarar). Tek başına 20'nin üstünde olması da sonlandırmayı engellemez.",
+        "Göstermelik, yavaş KPR etik değildir.",
+        "Sahada sonlandıran ekip ölüm haberi verme eğitimi almış olmalıdır (1)."
+      ] },
+      { h: "ROSC sonrası nereye", items: [
+        "ST elevasyonu varsa PKG yapabilen merkez.",
+        "Diğer hastada <b>arrest merkezine taşımak 2b'ye geriledi</b>: ARREST çalışmasında en yakın acile göre 30 günlük ölüm farkı çıkmadı. Yerelde arrest sonrası bakım verilemiyorsa makul olabilir.",
+        "ERC 2025 travma dışı arrestte yerel protokole göre arrest merkezini düşünmeyi öneriyor. İki kılavuz burada aynı güçte konuşmuyor.",
+        "Sahada soğuk sıvıyla soğutma yapılmaz."
+      ] }
+    ]
+  },
+  sorular: []
+});
+
+T({
+  card: {
+    id: "hedef-hastane",
+    title: "Zaman kritik hastada hedef hastane",
+    cat: "hastaneoncesi",
+    src: "G03",
+    checked: "29 Aralık 2026",
+    tags: "hedef hastane doğru hastane stemi pkg primer pci fibrinolitik inme trombektomi lvo racecat mobil inme ünitesi travma merkezi kardiyojenik şok sepsis hastane öncesi antibiyotik bypass önceden haber dido",
+    lead: "En yakın hastane her zaman en doğru hastane değildir. STEMI'de sınır ilk temastan cihaza 120 dakika. İyi işleyen inme ağında ise uzak trombektomi merkezine uğramadan gitmek kazandırmaz.",
+    sections: [
+      { h: "Tek tabloda", html:
+          "<table class='stack'><thead><tr><th>Hasta</th><th>Nereye</th><th>Süre</th></tr></thead><tbody>" +
+          "<tr><td>STEMI</td><td>PKG yapabilen merkez, kateter ekibi yoldan çağrılır</td><td>İlk temastan cihaza ≤90 dakika; sevk varsa ≤120</td></tr>" +
+          "<tr><td>STEMI, PKG gecikmesi &gt;120 dakika</td><td>Fibrinolitik verilir, sonra hemen PKG merkezine</td><td>Semptom &lt;12 saat ve kontrendikasyon yoksa</td></tr>" +
+          "<tr><td>Kardiyojenik şoklu enfarktüs</td><td>PKG ve tercihen mekanik destek olan merkez</td><td>Şok gecikme nedeni değil, acele nedeni</td></tr>" +
+          "<tr><td>İnme</td><td>Tromboliz verebilen en yakın uygun merkez</td><td>Önceden haber her hastada</td></tr>" +
+          "<tr><td>Ağır travma</td><td>Kırmızı ölçütte bölgede en çok olanağı olan travma merkezi</td><td>Olay yerinde süre en aza iner</td></tr>" +
+          "</tbody></table>" },
+      { h: "STEMI", items: [
+        "İlk tıbbi temas, <b>EKG çekip yorumlayabilen ve defibrilasyon yapabilen</b> kişinin hastaya ulaştığı andır. Kapı değil, bu an sayılır.",
+        "EKG ilk temastan sonra <b>10 dakika içinde</b> çekilir ve okunur. Tanısal değilse ve kuşku sürüyorsa tekrarlanır.",
+        "Doğrudan PKG merkezine gitmek, önce en yakın hastaneye uğramaktan daha kısa reperfüzyon süresi ve daha düşük ölümle ilişkili. 90 dakika tutmuyorsa 120 dakikaya kadar doğrudan taşıma düşünülebilir.",
+        "Her 30 dakikalık gecikme, bir yıllık ölüm riskini göreceli olarak %7,5 artırır.",
+        "Üç adım süreyi kısaltır: yoldan kateter aktivasyonu, tek telefonla sevk, acile uğramadan laboratuvar."
+      ] },
+      { h: "İnme", items: [
+        "Ambulansta kısa bir inme ölçeği yapılır. RACECAT'te büyük damar tıkanıklığı kuşkusu sahada RACE puanının 4'ü geçmesiyle kondu. Son normal görüldüğü saat ve antikoagülan adı yolda öğrenilir.",
+        "<b>İyi işleyen sevk ağında</b> yakın merkezi atlayıp uzaktaki trombektomi merkezine gitmek sonucu iyileştirmez. RACECAT'te trombektomi merkezine tahmini yol ortanca 61, yakın merkeze 17 dakikaydı; trombektomi arttı (%48,8'e karşı %39,4) ama tromboliz azaldı (%47,5'e karşı %60,4).",
+        "Aynı çalışmada son tanısı beyin kanaması olan hasta uzun taşımadan zarar gördü. Sahada kanama ile iskemi ayrılamaz.",
+        "<b>Ağ zayıfsa</b> doğrudan en yakın trombektomi merkezi düşünülebilir. Uzun yol tromboliz şansını azaltır; saati baştan hesapla.",
+        "<b>Sahada tansiyon düşürülmez.</b> 130-140 hedefi bütün hastalarda fark yaratmadı; sonradan kanama çıkanlarda yararlı, iskemi çıkanlarda zararlıydı. Ambulans ikisini ayıramaz.",
+        "Nitrogliserin bandı da takılmaz: iki çalışmada yarar yok, biri beyin kanamalı hastalardaki güvenlik kaygısıyla erken durduruldu.",
+        "<b>Mobil inme ünitesi</b> varsa çağrıya o gönderilir. ABD çalışmasında tromboliz, belirti başlangıcından 108 yerine 72 dakika sonra verildi ve üç aylık sonuç daha iyiydi."
+      ] },
+      { h: "Sepsis", items: [
+        "Ambulansta standart bir tarama aracı kullanılır ve hastaneye sepsis kuşkusuyla haber verilir.",
+        "Sahada antibiyotik yalnız <b>septik şok ya da hipotansiyon</b> varsa ve hastaneye varış <b>60 dakikadan uzun</b> sürecekse düşünülür. Önce tarama sistemi kurulmuş olmalıdır."
+      ] },
+      { h: "Bölgede önceden yazılacaklar", items: [
+        "Hangi hasta hangi merkeze gider, kim arar, kim kabul eder: karar gece üçte değil, önceden verilir.",
+        "Her merkezin yapabildiği yazılıdır: PKG, trombektomi, nöroşirürji, mekanik dolaşım desteği, travma düzeyi.",
+        "Süre hedefleri ölçülür: STEMI'de ilk temastan cihaza, inmede kapıdan girip sevkle çıkışa kadar."
+      ] }
+    ]
+  },
+  sorular: []
+});
+
+T({
+  card: {
+    id: "sevk",
+    title: "Hastaneler arası sevk ve nakil",
+    cat: "hastaneoncesi",
+    src: "ATLS11",
+    checked: "29 Aralık 2026",
+    tags: "sevk nakil transfer hastaneler arası helikopter kara ambulansı hava ambulansı s-xabcde-bar sbar dido kapıdan kapıya stabilizasyon refakat üst merkez yoğun bakım nakli",
+    lead: "İhtiyaç kapasiteyi aştığı anda sevk başlar, birincil bakının ortasında bile. Yola çıkmadan yolda öldürecek sorun çözülür; kararı değiştirmeyecek tetkik için beklenmez.",
+    sections: [
+      { h: "Ne zaman", html:
+          "<p>Soru \"stabil mi?\" değil, <b>\"kesin tedavisi burada var mı?\"</b> Yoksa telefon, resüsitasyon sürerken açılır. Havayolu ve göğüsteki basınç burada çözülür, gerisi için yola çıkılır.</p>" +
+          "<table class='stack'><thead><tr><th>Sende yoksa</th><th>Bekletme</th></tr></thead><tbody>" +
+          "<tr><td>Cerrah, ameliyathane</td><td>Şokta olan; pelvisten ya da gövde içine kanayan; boynu, göğsü ya da karnı delinmiş hasta</td></tr>" +
+          "<tr><td>Damar cerrahı</td><td>Kırık ya da çıkıkla birlikte ayağı soğuk, nabzı alınamayan hasta</td></tr>" +
+          "<tr><td>Beyin cerrahı</td><td>GKS'si izlemde düşen, yeni taraf bulgusu çıkan hasta</td></tr>" +
+          "<tr><td>Yoğun bakım</td><td>Yelken göğüs; solunumu yorulan çoklu kaburga kırığı</td></tr>" +
+          "<tr><td>Göz, yüz, el, boyun cerrahisi</td><td>Göz delinmesi, parçalı yüz kırığı, el yaralanması, boyunda büyüyen şişlik ya da cilt altı hava</td></tr>" +
+          "</tbody></table>" +
+          "<p>Yanık, gebe, çocuk ve yaşlıda telefon daha erken açılır.</p>" +
+          "<p><b>İnmede</b> kapıdan giriş ile sevkle çıkış arası en fazla 120 dakika olmalıdır. Bu süre ancak hastaneler arasında önceden yazılmış protokolle tutar.</p>" },
+      { h: "Tetkik için bekleme", items: [
+        "Şu anki tedaviyi değiştirmeyecek görüntüleme için sevk bekletilmez.",
+        "Kendine tek soru sor: bu sonuç <b>şimdi</b> yapacağımı ya da hastanın gideceği yeri değiştirir mi? Hayırsa yola çıkılır."
+      ] },
+      { h: "Yola çıkmadan", items: [
+        "<b>Araçta yapılması en zor işi burada yap.</b> Havayolundan kuşkun varsa şimdi entübe et. Ventilatöre bağlanacak hastada pnömotoraks varsa tüpü şimdi tak.",
+        "<b>Kanamayı yola bırakma.</b> Turnikenin saati okunuyor mu, kuşak yerinde mi, kan araca kondu mu?",
+        "<b>Her hattı elinle izle.</b> Çalışıyor mu, bantlı mı? Sedyeye geçerken çıkabilir. Entübe hastada kapnografi bağlı gider.",
+        "GKS'yi sedasyondan önce yaz. Hastayı ört, aracın ısıtıcısını açtır.",
+        "Antibiyotik ve tetanos, araç gelene kadar yapılır; araç onları beklemez.",
+        "Kapıda <b>xABCDE bir kez daha</b>, ezberden değil listeden."
+      ] },
+      { h: "Hangi araç, kiminle", items: [
+        "<b>Yolda ne gerekecek?</b> Ekibi bu belirler. Pompa ve ventilatörle giden hasta yoğun bakım nakli ister; hasta, burada aldığından daha azıyla yola çıkmaz.",
+        "<b>Ne kadar sürer, yol açık mı?</b> Kar, trafik ve arazi kilometreden önemlidir.",
+        "<b>Uçacaksa nereye inecek, hava nasıl?</b> İkisinin cevabı yoksa helikopter seçenek değildir.",
+        "<b>Araç gidince bölgede kim kalıyor?</b> Tek ambulansı üç saatliğine göndermek de bir karardır.",
+        "Yol için yazılı talimat verilir: süren ilaçlar, tansiyon ve solutma hedefi, aranacak numara."
+      ] },
+      { h: "Telefon: S-xABCDE-BAR", html:
+          "<p>Hekim hekimi arar. Harfler sırayı tutar; konuşma üç parçadır.</p>" +
+          "<p><b>Açılış (S).</b> \"İlçe hastanesinden acil uzmanıyım. 34 yaşında, motosiklet kazası, pelvis kırığı, şokta. Ameliyathanem yok, size göndermek istiyorum.\"</p>" +
+          "<p><b>Gövde (x, A, B, C, D, E).</b> \"Kuşak bağlı, üç ünite kan gitti, hâlâ kanıyor. Entübe, satürasyon 97, göğüs temiz. Tansiyon 88/50, iki geniş damar yolu var, TXA 14.20'de verildi. Uyutmadan önce GKS 14, pupiller eşit. Isısı 35,1.\"</p>" +
+          "<p><b>Kapanış (B, A, R).</b> \"Apiksaban kullanıyor, son doz bu sabah. Beni kaygılandıran pelvis. Kapıda cerrahi ekip ve hazır ameliyathane istiyorum.\"</p>" +
+          "<p>Kanama havayolundan önce, istek en sonda söylenir. Epikriz, görüntüler, laboratuvar ve ilaç saatleri hastayla gider.</p>" },
+      { h: "Sevk gecikirse", items: [
+        "Araç gelmediyse hasta hâlâ senindir. Birincil bakıyı belirli aralıkla yinele, ısıtmayı ve kanama kontrolünü sürdür, karşı merkeze değişikliği bildir.",
+        "Kurtulma olasılığı çok düşükse yola çıkmadan önce hasta ve yakınlarıyla ne beklendiği ve ne istendiği konuşulur.",
+        "Her sevk sonradan yeniden açılır: telefon kaçta edildi, hasta kaçta çıktı, arada ne bekletti?"
+      ] }
+    ]
+  },
+  sorular: []
+});
+
   // 01-arrest.js
 T({
   cats: [{ id: "resus", name: "Resüsitasyon", hint: "Arrest, şok, tamponad" }],

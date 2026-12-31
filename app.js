@@ -17,7 +17,7 @@
   const isPro = () => !!store.get("pro", false) || !locksOn();
   const vakaFor = (kind, id) => Object.entries(VAKA).filter(([, v]) => (v[kind] || []).includes(id));
   const vakaBtns = (kind, id) => vakaFor(kind, id).map(([k, v]) => `<a class="btn ghost" href="vaka.html#vaka-${k}">▶ Vaka: ${esc(v.title)}</a>`).join("");
-  const SHELL = "0.21.1";
+  const SHELL = "0.22.0";
 
   // ---------- küçük depolama (olmayabilir) ----------
   const store = {
@@ -357,8 +357,8 @@
   const ustHTML = u => `
       <div class="sol"><h2 class="ust-h">Şimdi yap</h2>
       <ol class="ust-adim${u.zaman ? " zaman" : ""}">${u.adimlar.map((t, i) => `<li><i>${u.zaman ? u.zaman[i] : i + 1}</i><span>${t}</span></li>`).join("")}</ol></div>
-      <div class="yan"><h2 class="ust-h">Dozlar</h2>
-      ${u.dozlar.map(([h, r]) => `<section class="ust-doz"><h3>${h}</h3>${r.map(([n, d, s]) => `<div><p><span>${n}</span><b${d.length > 11 ? ` class="uz"` : ""}>${birlik(d)}</b></p>${s ? `<small>${s}</small>` : ""}</div>`).join("")}</section>`).join("")}</div>
+      ${u.dozlar.length ? `<div class="yan"><h2 class="ust-h">Dozlar</h2>` : ""}
+      ${u.dozlar.map(([h, r]) => `<section class="ust-doz"><h3>${h}</h3>${r.map(([n, d, s]) => `<div><p><span>${n}</span><b${d.length > 11 ? ` class="uz"` : ""}>${birlik(d)}</b></p>${s ? `<small>${s}</small>` : ""}</div>`).join("")}</section>`).join("")}${u.dozlar.length ? "</div>" : ""}
       <div class="alt"><div class="critbox" role="note">${u.uyari}</div>`;
   function showCard(id) {
     const c = card(id);

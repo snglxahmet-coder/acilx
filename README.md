@@ -82,3 +82,7 @@ Dr. Ahmet Şengül
 - Hareket yalnız dokunuşa cevap verir, yarıda kesilebilir. "Hareketi azalt" ayarında hiçbiri çalışmaz.
 - 900 px ve üstünde bilgisayar düzeni: menü solda, konular üç sütun, acil kartlarda adımlar solda, dozlar sağda.
 - İçerik dosyalarına (data, konular, sorular, algos, kaynaklar, ust) dokunulmadı.
+
+## v0.22.0: hastane öncesi bakım
+- Kitap sırasının ilk kısmı: 5 yeni konu, 73 soru. Kaynak: AHA 2025, ERC 2025, ACC/AHA 2025 AKS, AHA/ASA 2026 inme, SSC 2026, ATLS.
+- Kitabın ilk kısmındaki ambulans donanımı, hava nakli ve kitlesel etkinlik başlıkları kaynak gelene kadar "yakında" listesinde.
