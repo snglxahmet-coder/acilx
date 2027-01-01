@@ -8,6 +8,7 @@ window.ACILX_KUNYE = {
     ROSEN10: { name: "Rosen's Emergency Medicine, 10. baskı", ref: "Elsevier, 2023", year: 2023, tur: "kitap" },
     WALLS6: { name: "Walls Manual of Emergency Airway Management, 6. baskı", ref: "Wolters Kluwer, 2023", year: 2023, tur: "kitap" },
     TINTEL: { name: "Tintinalli Acil Tıp El Kitabı", ref: "Baskısı kaynakta belirtilmemiş", tur: "kitap" },
+    BTS23: { name: "BTS 2023 Plevra Hastalıkları Kılavuzu", ref: "British Thoracic Society, Thorax 2023", year: 2023 },
     ATLS11: { name: "ATLS, 11. baskı", ref: "American College of Surgeons, 2025", year: 2025, tur: "kitap" },
     ATLS10: { name: "ATLS, 10. baskı", ref: "American College of Surgeons, 2018", year: 2018, tur: "kitap" },
     LIN12: { name: "Lin ve ark.: inmede ambulansın önceden haber vermesi", ref: "Circ Cardiovasc Qual Outcomes 2012", year: 2012 },
@@ -68,6 +69,7 @@ window.ACILX_KUNYE = {
     CJEM: { name: "Netherton ve ark.: eFAST meta-analizi", ref: "CJEM 2019/2020", year: 2020 }
   },
   kart: {
+    "spontan-ptx": ["BTS23", "TINT9"], sak: ["TINT9", "?"], "hipertansif-acil": ["TINT9", "ICH26", "INME26", "?"],
     "hastane-oncesi": ["AHA25", "ERC25", "G03", "LIN12", "ATLS11", "ATLS10", "?"], "saha-triyaj": ["ATLS11", "ATLS10"],
     "oh-arrest": ["AHA25", "ERC25"], "hedef-hastane": ["G03", "INME26", "SSC26", "RACECAT", "INTER4", "MRASAP", "BESTMSU", "ATLS11"], sevk: ["ATLS11", "ATLS10", "INME26", "DIDO23"],
     perikardit: ["E03"], tamponad: ["E03"], "sss-enf": ["W25m", "W25", "N24", "W22"], "ensefalit-apse": ["ESCM24", "IDSA17", "ABN12"],
@@ -85,7 +87,7 @@ window.ACILX_KUNYE = {
     "hepatik-ens": ["HEKIL"], txa: ["TATD24"], antikoag: ["THD", "TINTEL", "ICH26"], hit: ["THD", "TINTEL"], hhs: ["ADASOC", "ISPADG", "UMP"],
     fast: ["ATLS11", "CJEM", "STATP"],
     // Bir bölümü kılavuzla karşılaştırıldı, kalanı teyit bekliyor
-    senkop: ["SENK18", "SENK17", "?"], pnomotoraks: ["ATLS11", "?"], kompartman: ["ATLS11", "?"], "travmatik-sok": ["ATLS11", "?"],
+    senkop: ["SENK18", "SENK17", "?"], pnomotoraks: ["ATLS11", "BTS23", "TINT9", "?"], kompartman: ["ATLS11", "?"], "travmatik-sok": ["ATLS11", "?"],
     "gebe-resus": ["AHA25", "?"], elektrolit: ["AHA25", "?"], "cocuk-resus": ["AHA25", "?"],
     // Tamamı teyit bekliyor
     "alt-gis": ["?"], dalblok: ["?"], psa: ["?"], "ca-mg": ["?"], adrenal: ["?"], deliryum: ["?"], pnomoni: ["?"], yde: ["?"], hbot: ["?"],

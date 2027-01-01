@@ -2,6 +2,50 @@
    Her sayı kartın kendi bölümlerinde de geçer. Kartta doz değişirse burası da değişir; yeni bilgi önce karta girer.
    zaman: adım numarası yerine süre. dozlar: [başlık, [[ilaç, doz, not]]]. */
 window.ACILX_UST = {
+  "spontan-ptx": {
+    adimlar: [
+      "Hipotansiyon ya da ağır hipoksi varsa <b>tansiyon pnömotoraks</b> say, grafiyi bekleme.",
+      "<b>Belirti yok ya da çok az:</b> boyuta bakmadan gözlem.",
+      "<b>Yüksek risk</b> (hipoksi, iki taraf, akciğer hastalığı, 50 yaş üstü sigaracı, hemopnömotoraks): girişim güvenliyse göğüs dreni, değilse BT.",
+      "<b>Belirtili, yüksek risk yok:</b> aralık 2 cm ve üstüyse aspirasyon, ayaktan dren cihazı ya da gözlem; hastayla seç.",
+      "Kadın hastada <b>son adet tarihini ve önceki atakların zamanını</b> sor."
+    ],
+    dozlar: [],
+    uyari: "Büle dren takma: kenar içe bakıyor ve tek lobu izliyorsa önce BT."
+  },
+  sak: {
+    adimlar: [
+      "Ağrı <b>saniyeler içinde</b> doruğa çıktıysa saati yaz ve <b>kontrastsız BT</b> iste.",
+      "BT normal ve <b>6 saat geçtiyse</b> BT anjiyo ya da lomber ponksiyon.",
+      "Kanama varsa <b>nöroşirürji</b>, yoğun bakım, damar görüntüleme.",
+      "Ağrıyı ve kusmayı düzelt, sonra <b>SKB 120-160</b>.",
+      "<b>GKS 1 puan düşerse</b> BT'yi yinele."
+    ],
+    dozlar: [
+      ["İlaç", [
+        ["Nimodipin","60 mg ağızdan","4 saatte bir, ilk 96 saatte başla. Tansiyon ilacı olarak değil."]
+      ]]
+    ],
+    uyari: "Nimodipin damardan verilmez. Nitrogliserin ve nitroprussid kafa içi basıncı artırır."
+  },
+  "hipertansif-acil": {
+    adimlar: [
+      "Dinlendir, iki koldan yinele. <b>Yeni organ hasarı var mı?</b>",
+      "<b>Yoksa:</b> damardan ilaç verme. Eski ilacı başlat ya da artır, kontrol günü ver.",
+      "<b>Varsa:</b> monitör, damardan titre edilen ilaç, ilk saatte en çok <b>%25</b> düşüş.",
+      "<b>Diseksiyon:</b> önce nabız 60, sonra SKB 100-120. <b>İnme ve gebelik:</b> kendi eşiği.",
+      "Kokain ve amfetaminde <b>önce benzodiazepin</b>."
+    ],
+    dozlar: [
+      ["Başlangıç dozu", [
+        ["Nikardipin","5 mg/saat","5-15 dakikada bir artır."],
+        ["Labetalol","20 mg IV","Dekompanse yetmezlik, astım ve ileri blokta verme."],
+        ["Nitrogliserin","5-10 mcg/dk","Akciğer ödemi ve iskemi. Nörolojik acilde verme."],
+        ["Nitroprussid","0,25-0,5 mcg/kg/dk","Diğerleri yetmezse. Gebede verme."]
+      ]]
+    ],
+    uyari: "Dil altı nifedipin verme. Belirtisiz hastada acilde hedef rakam yoktur."
+  },
   "saha-triyaj": {
     adimlar: [
       "Kapasiteyi sor: yetiyorsa <b>en ağır hasta</b>, aşılıyorsa <b>kısa bir işle kurtulacak</b> olan önce.",

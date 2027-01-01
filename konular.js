@@ -281,6 +281,179 @@ T({
   sorular: []
 });
 
+  // 00c-ders-tarama-1.js
+T({
+  card: {
+    id: "spontan-ptx",
+    title: "Spontan pnömotoraks (primer, sekonder, katamenyal)",
+    cat: "pulmoner",
+    src: "BTS23",
+    checked: "1 Ocak 2027",
+    tags: "spontan pnömotoraks ptx pnx primer sekonder katamenyal adet mens menstrüasyon endometriozis bül bleb aspirasyon ambulatuvar heimlich göğüs dreni göğüs tüpü gözlem konservatif plörodezis plörektomi uçuş dalış gebelik birt-hogg-dube lam marfan kistik fibrozis nüks yineleme",
+    lead: "Kararı boyut değil hasta verir: belirti var mı, yüksek risk özelliği var mı, girişim güvenli mi? Belirtisi az primer pnömotoraks büyük de olsa izlenebilir. Yineleyen sağ pnömotorakslı kadına adetle ilişkisini sor.",
+    sections: [
+      { h: "Önce türünü belirle", items: [
+        "<b>Primer:</b> bilinen ya da şüphelenilen akciğer hastalığı yok. Apikal bleb ya da bül yırtılır. Sigara, erkek cinsiyet, Marfan ve mitral prolapsus riski artırır.",
+        "<b>Sekonder:</b> altta akciğer hastalığı var, en sık KOAH. <b>50 yaş üstü ve sigara öyküsü</b> olan da tanısı konmamış olsa bile sekonder sayılır (BTS 2023).",
+        "Ani nefes darlığı ve aynı tarafta plöritik ağrı. En sık muayene bulgusu sinüs taşikardisidir; solunum sesleri normal duyulabilir.",
+        "Hipotansiyon, ağır hipoksi ya da trakea kayması varsa bu kartı bırak: <b>tansiyon pnömotoraks</b>, grafi beklenmez."
+      ]},
+      { h: "Karar yolu: üç soru", html:
+          "<p>BTS 2023'te boyut artık girişim endikasyonu değildir. Yalnız iğnenin güvenle girip giremeyeceğini söyler.</p>" +
+          "<table class='stack'><thead><tr><th>Soru</th><th>Yanıt</th><th>Yapılacak</th></tr></thead><tbody>" +
+          "<tr><td>1. Belirti var mı?</td><td>Yok ya da çok az</td><td>Boyuta bakmadan gözlem</td></tr>" +
+          "<tr><td>2. Yüksek risk özelliği var mı?</td><td>Var</td><td>Girişim güvenliyse göğüs dreni; değilse BT ve yeniden değerlendirme</td></tr>" +
+          "<tr><td>3. Girişim güvenli mi?</td><td>Güvenli, yüksek risk yok</td><td>Hastayla seç: gözlem, ayaktan dren cihazı ya da iğne aspirasyonu</td></tr>" +
+          "<tr><td></td><td>Güvenli değil, yüksek risk yok</td><td>Gözlem</td></tr>" +
+          "</tbody></table>" +
+          "<p><b>Yüksek risk özellikleri (biri yeter):</b> dolaşım bozukluğu (tansiyon), belirgin hipoksi, iki taraflı pnömotoraks, altta akciğer hastalığı, 50 yaş ve üstünde belirgin sigara öyküsü, hemopnömotoraks.</p>" +
+          "<p><b>Güvenli aralık:</b> grafide yanda ya da apekste 2 cm ve üstü; ya da BT'de güvenle ulaşılabilen herhangi bir boyut.</p>" },
+      { h: "Seçenekler ve izlem", items: [
+        "<b>Gözlem:</b> primer olan taburcu edilip 2-4 günde bir görülür, sekonder olan yatarak izlenir. Belirti çıkarsa ya da pnömotoraks büyürse dren ve yatış.",
+        "<b>İğne aspirasyonu:</b> başarı, belirtinin geçmesi ve grafide kalıcı düzelmedir. Olmazsa dren. 4 litreden fazla hava geliyorsa kaçak sürüyordur, çekmeye devam etme.",
+        "<b>Ayaktan dren cihazı (tek yönlü valf):</b> yalnız destek, deneyim ve kontrol yolu olan merkezde; 2-3 günde bir görülür.",
+        "<b>Göğüs dreni:</b> nontravmatik olguda çoğu kez 10-14F yeter; mekanik ventilasyon ya da büyük kaçakta daha geniş. Her gün değerlendirilir.",
+        "Gözlemle yineleme daha az: 1000 hastada 111, girişimle 179 (BTS 2023 derlemesi).",
+        "<b>Oksijen</b> (%28 üstü) emilimi 3-4 kat hızlandırır. KOAH'ta hedefli ver, karbondioksite dikkat.",
+        "Süren kaçakta negatif emmenin yararını gösteren kanıt yok. 5-7 gün drene rağmen kaçak sürüyorsa göğüs cerrahisi."
+      ]},
+      { h: "Katamenyal pnömotoraks: adetle gelen", items: [
+        "<b>Ne zaman:</b> adetten önceki ya da sonraki <b>72 saat</b> içinde göğüs ağrısı, nefes darlığı, bazen hemoptizi. Çoğunlukla <b>sağ</b> tarafta ve adetle birlikte yineler.",
+        "<b>Kimde:</b> pelvik endometriozis öyküsü olabilir. Yineleyen pnömotoraks nedeniyle ameliyat edilen kadınların <b>%25'e varanında</b> saptanmış; gözden kaçıyor.",
+        "<b>Neden:</b> diyaframdaki küçük deliklerden karın ve genital yoldan hava geçmesi en çok kabul gören açıklama. Visseral plevradaki endometriyal odakların aşındırması da olası.",
+        "<b>Acildeki drenaj kararı aynıdır:</b> belirti, yüksek risk, güvenli girişim. Bül ya da KOAH olmaması tanıyı zayıflatmaz, tersine düşündürür.",
+        "BTS 2023 katamenyal tipi yüksek risk listesinde ayrıca saymaz; alttaki plevra hastalığı nedeniyle <b>sekonder gibi davranmak</b>, yani yatırarak izlemek daha güvenlidir.",
+        "<b>Acilde yazılacak cümle:</b> son adet tarihi, önceki ataklar ve tarihleri, hangi taraf, endometriozis öyküsü. Gebelik testi iste.",
+        "<b>Sonrası:</b> göğüs cerrahisi ve kadın hastalıkları birlikte: hormon tedavisi, VATS ile diyafram ve plevranın görülmesi, ameliyat sonrası over baskılanması."
+      ]},
+      { h: "Özel hastalar", items: [
+        "<b>Gebe:</b> nefes darlığı ve fetal sıkıntı yoksa ve 2 cm'den küçükse gözlem; değilse aspirasyon ya da dren. Doğum planı göğüs hastalıkları, cerrahi ve kadın doğumla birlikte yapılır.",
+        "<b>Aile öyküsü (yaklaşık %10):</b> Birt-Hogg-Dubé, tuberoskleroz, lenfanjiyoleyomiyomatozis, Marfan, Ehlers-Danlos. BT ve ileri inceleme için yönlendir.",
+        "<b>Kistik fibrozis:</b> küçük ve belirtisizse gözlem ya da aspirasyon, büyükse dren.",
+        "<b>HIV ve pneumocystis:</b> akciğer nekrozu nedeniyle kaçak sürer, basit aspirasyon tutmaz; dren.",
+        "<b>Büllü akciğer:</b> bülün kenarı içe bakar ve tek lobu izler. Ayırt edemiyorsan BT; büle dren takmak bronkoplevral fistül yapar."
+      ]},
+      { h: "Taburculuk, uçuş, dalış, yineleme", items: [
+        "Nefes darlığı artarsa hemen dönmesini yaz. Gözlem ya da aspirasyon sonrası grafi <b>2-4 haftada</b>.",
+        "<b>Uçuş:</b> grafide tam düzelme görüldükten <b>7 gün</b> sonra. Kapalı pnömotoraks sürerken uçmaz.",
+        "<b>Tüplü dalış</b> kalıcı olarak önerilmez; istisna cerrahi plörektomi gibi kesin bir önlem.",
+        "Sigarayı bırakmak yinelemeyi azaltır. İlk ataktan sonra yineleme primerde %32, sekonderde %13-39.",
+        "<b>Cerrahiye yönlendir:</b> aynı tarafta ikinci atak, karşı tarafta ilk atak, eşzamanlı iki taraflı, süren kaçak, spontan hemotoraks. Pilot ve dalgıçta ilk atakta bile."
+      ]}
+    ]
+  },
+  sorular: []
+});
+
+T({
+  card: {
+    id: "sak",
+    title: "Subaraknoid kanama",
+    cat: "noro",
+    src: "TINT9",
+    checked: "1 Ocak 2027",
+    tags: "subaraknoid kanama sak gök gürültüsü baş ağrısı ani baş ağrısı anevrizma ottawa ksantokromi lomber ponksiyon lp bt anjiyo nimodipin vazospazm hidrosefali yeniden kanama ense sertliği hayatının en kötü baş ağrısı sentinel",
+    lead: "Saniyeler içinde doruğa çıkan baş ağrısı aksi gösterilene kadar subaraknoid kanamadır. Saat belirleyicidir: ilk 6 saatte normal BT çok güçlüdür, sonra duyarlılık düşer. Tanı konduysa iş yeniden kanamayı önlemektir.",
+    sections: [
+      { h: "Kimde düşün", items: [
+        "<b>Gök gürültüsü:</b> saniyeler içinde en şiddetli hâline ulaşan ağrı. Bu yakınmayla gelenlerin %11-25'inde subaraknoid kanama çıkar.",
+        "En kötü ağrısı olmasa da <b>eskilerinden farklı</b> karakter ve şiddette ağrı yeter.",
+        "Bilinç kaybı, nöbet, çift görme, ense sertliği, kusma ya da odak bulgu eşlik edebilir. Yaklaşık beşte biri ıkınma, egzersiz ya da cinsel ilişkiyle başlar.",
+        "Hastaların <b>yarısında bilinç normaldir</b>; en çok bunlar atlanır.",
+        "<b>Ağrı kesiciyle geçmesi tanıyı dışlatmaz.</b>",
+        "Olguların %75'i anevrizma yırtığıdır; %20'sinde neden bulunamaz. Anevrizması olanların beşte birinde ikincisi vardır."
+      ]},
+      { h: "Ottawa kuralı: kimi görüntülemeden bırakabilirim", items: [
+        "Yalnız bilinci açık, odak bulgusu ve bilinen anevrizması olmayan, travmasız yeni baş ağrılı erişkinde kullan.",
+        "<b>Biri varsa ileri inceleme:</b> 40 yaş ve üstü, boyun ağrısı ya da sertliği, tanıklı bilinç kaybı, eforla başlama, gök gürültüsü tarzı başlangıç, muayenede boyun fleksiyonunda kısıtlılık.",
+        "Duyarlılığı %100, özgüllüğü düşüktür: <b>dışlamak için</b> kullanılır, pozitif çıkması tanı koydurmaz."
+      ]},
+      { h: "Saate göre tanı", html:
+          "<table class='stack'><thead><tr><th>Başlangıçtan beri</th><th>Kontrastsız BT</th><th>Normalse</th></tr></thead><tbody>" +
+          "<tr><td>6 saatten az</td><td>Duyarlılık en yüksek</td><td>Muayene normal, cihaz yeni ve filmi deneyimli radyolog okuduysa anevrizma kanaması pratikte dışlanır</td></tr>" +
+          "<tr><td>6-12 saat</td><td>Yaklaşık %98</td><td>BT anjiyo ya da lomber ponksiyon</td></tr>" +
+          "<tr><td>24 saat</td><td>%91-93</td><td>BT anjiyo ya da lomber ponksiyon</td></tr>" +
+          "<tr><td>1 hafta</td><td>Yaklaşık %50</td><td>BT'ye güvenme; lomber ponksiyon ve damar görüntüleme</td></tr>" +
+          "</tbody></table>" +
+          "<p>BT ile BT anjiyo birlikte normalse dışlama olasılığı %99,4. BT anjiyo rastlantısal anevrizma da gösterebilir.</p>" +
+          "<p><b>Lomber ponksiyon:</b> ksantokromi kanamadan yaklaşık 12 saat sonra gelişir, erken örnekte yokluğu dışlatmaz. Ksantokromi yoksa ve son tüpte eritrosit 5×10⁶/L'nin altındaysa kanama dışlanır. Menenjiti de gösterir. Koagülopati ve trombositopenide sakıncalı olabilir.</p>" },
+      { h: "Tanı konduktan sonra", items: [
+        "Monitörlü yatak, sık GKS ve pupil. <b>GKS'de 1 puanlık düşüş</b> komplikasyonun ilk işareti olabilir: BT'yi yinele.",
+        "<b>Yeniden kanama</b> en çok ilk 2-12 saatte. Ağrıyı, kusmayı ve tansiyonu düzelt.",
+        "<b>Tansiyon:</b> SKB 120-160 mmHg arası, titre edilen ilaçla. Labetalol ya da nikardipin. <b>Nitrogliserin ve nitroprussid verme</b>, kafa içi basıncı artırır.",
+        "<b>Nimodipin 60 mg ağızdan 4 saatte bir</b>, ilk 96 saat içinde başlanır. Amacı tansiyon değil, vazospazma bağlı iskemiyi önlemektir.",
+        "Antifibrinolitik rutin verilmez; iskemi riskini artırır. Statin ve magnezyum ölümü azaltmadı.",
+        "Nöbet %5-20. Profilaksi tartışmalı, kararı nöroşirürji ya da yoğun bakımla ver.",
+        "Ateşi, hipotermiyi ve yüksek şekeri düzelt: gecikmiş iskemiyle ilişkili.",
+        "Her hasta nöroşirürjiye danışılır ve yoğun bakıma yatar."
+      ]},
+      { h: "Kötüleşen hastada ne ara", items: [
+        "<b>İlk saatler:</b> yeniden kanama, akut hidrosefali, nöbet, kardiyak hasar ve akciğer ödemi.",
+        "<b>2. gün ile 3. hafta arası:</b> vazospazm ve gecikmiş serebral iskemi.",
+        "Her zaman: hiponatremi, hipoksi, tromboemboli, sepsis."
+      ]}
+    ]
+  },
+  sorular: []
+});
+
+T({
+  card: {
+    id: "hipertansif-acil",
+    title: "Hipertansif acil ve belirtisiz yüksek tansiyon",
+    cat: "kardiyo",
+    src: "TINT9",
+    checked: "1 Ocak 2027",
+    tags: "hipertansiyon hipertansif acil emergency urgency ivedi yüksek tansiyon tansiyon 180/120 hipertansif kriz ensefalopati pres labetalol esmolol nikardipin nitrogliserin nitroprussid fentolamin feokromositoma preeklampsi klonidin organ hasarı dil altı",
+    lead: "Rakam değil organ hasarı acil yapar. Hasar varsa damardan titre edilen ilaç ve hedef, hasar yoksa ağızdan tedavi ve kontrol. Belirtisiz hastada tansiyonu acilde hızla indirmek yarar sağlamaz, zarar verebilir.",
+    sections: [
+      { h: "İlk soru: organ hasarı var mı", items: [
+        "Eşik: SKB <b>180</b> ya da DKB <b>120</b> mmHg'nin üstü. Hasta dinlenirken, doğru manşonla, <b>iki koldan</b> yinele; yüksek olan kolu izle.",
+        "<b>Hipertansif acil:</b> bu değerle birlikte beyin, kalp, aort, böbrek, retina ya da gebelikle ilgili <b>yeni</b> hasar.",
+        "Sor ve ara: göğüs ya da sırt ağrısı, nefes darlığı, bilinç değişikliği, görme kaybı, odak bulgu, idrar azalması, gebelik, bırakılan ilaç, kokain ve amfetamin.",
+        "Şüpheye göre: EKG, troponin, kreatinin, idrar, grafi, göz dibi, BT. Kollar arası 20 mmHg ve üstü fark aort diseksiyonunu düşündürür, yokluğu dışlatmaz.",
+        "Ağrı, panik ve dolu mesane tansiyonu yükseltir: önce onları düzelt."
+      ]},
+      { h: "Ne kadar ve ne hızla", items: [
+        "<b>Genel kural:</b> ilk saatte en çok <b>%25</b> düşüş, sonraki 2-6 saatte 160/100 civarı, 24-48 saatte olağan değere.",
+        "Daha hızlısı beyin, kalp ve böbrek iskemisi yapar: kronik hipertansifte akım eğrisi yukarı kaymıştır.",
+        "<b>Kurala uymayanlar:</b> aort diseksiyonu, ağır preeklampsi ve eklampsi, feokromositoma krizi (daha hızlı); iskemik inme (daha yavaş ya da hiç)."
+      ]},
+      { h: "Organa göre hedef ve ilaç", html:
+          "<table class='stack'><thead><tr><th>Tablo</th><th>Hedef</th><th>İlaç</th></tr></thead><tbody>" +
+          "<tr><td>Aort diseksiyonu</td><td>İlk saatte SKB 100-120, nabız 60 ve altı</td><td>Opioid, <b>önce</b> esmolol ya da labetalol; yetmezse sonra nikardipin ya da nitroprussid</td></tr>" +
+          "<tr><td>Akut akciğer ödemi</td><td>Nefes darlığı düzelene kadar hızlı ön yük ve ard yük azaltma</td><td>NIV ve nitrogliserin; diüretik ikinci sırada</td></tr>" +
+          "<tr><td>Akut koroner sendrom</td><td>İskemi ağrısı ve tansiyon</td><td>Nitrogliserin; yetmezlik yoksa beta bloker</td></tr>" +
+          "<tr><td>Hipertansif ensefalopati</td><td>İlk saatte ortalama basınçta en çok %20-25 düşüş</td><td>Nikardipin ya da labetalol; nitrogliserin verme</td></tr>" +
+          "<tr><td>İskemik inme</td><td>Tromboliz öncesi &lt;185/110, sonrasında 24 saat &lt;180/105; reperfüzyon yoksa 220/120'ye kadar dokunma</td><td>Labetalol ya da nikardipin</td></tr>" +
+          "<tr><td>İntraserebral kanama</td><td>SKB 130-140, 130'un altına inme</td><td>Nikardipin ya da labetalol</td></tr>" +
+          "<tr><td>Subaraknoid kanama</td><td>SKB 120-160</td><td>Labetalol ya da nikardipin</td></tr>" +
+          "<tr><td>Ağır preeklampsi, eklampsi</td><td>160/110 ve üstü 15 dakika sürerse 30-60 dakika içinde tedavi</td><td>Labetalol, nikardipin ya da ağızdan nifedipin; nöbet için magnezyum</td></tr>" +
+          "<tr><td>Kokain, amfetamin</td><td>Ajitasyon ve tansiyon</td><td><b>Önce benzodiazepin</b>, sonra fentolamin ya da nitrogliserin</td></tr>" +
+          "<tr><td>Feokromositoma krizi</td><td>Hızlı kontrol</td><td>Fentolamin; beta bloker ancak alfa blokajdan sonra</td></tr>" +
+          "<tr><td>Akut böbrek hasarı</td><td>Genel kural</td><td>Nikardipin</td></tr>" +
+          "</tbody></table>" },
+      { h: "İlaçlar", items: [
+        "<b>Nikardipin:</b> 5 mg/saat ile başla, 5-15 dakikada bir artır. Nörolojik acillerde iyi seçenek. Diseksiyonda tek başına verme: refleks taşikardi yapar.",
+        "<b>Labetalol:</b> 20 mg IV ile başla. Alfa ve beta bloker. Dekompanse kalp yetmezliği, astım, ileri blok ve bradikardide verme.",
+        "<b>Esmolol:</b> yarı ömrü yaklaşık 9 dakika; kesince etkisi hızla geçer. Dozu kurum protokolünden.",
+        "<b>Nitrogliserin:</b> 5-10 mcg/dk ile başla; akciğer ödeminde daha yüksek dozlar için akut kalp yetmezliği kartı. Son PDE5 inhibitörü kullanımı, sağ ventrikül infarktı ve ağır aort darlığında verme.",
+        "<b>Nitroprussid:</b> 0,25-0,5 mcg/kg/dk ile başla, diğerleri yetmezse. Siyanür birikir (böbrek ve karaciğer yetmezliği), kafa içi basıncı artırır, gebede verilmez.",
+        "<b>Klonidin kesilmesi:</b> klonidini yeniden başlat (0,2-0,3 mg ağızdan); saf beta bloker tansiyonu daha da yükseltebilir.",
+        "Gebede ACE inhibitörü, ARB ve nitroprussid verilmez."
+      ]},
+      { h: "Organ hasarı yoksa", items: [
+        "180/120 üstü olsa bile <b>damardan ilaç yok, hedef rakam yok</b>. Akut tedavi kısa dönemde ölüm ve hastalığı azaltmaz.",
+        "Belirtisiz hastalarda rutin testlerin %6'sından azında tansiyona bağlı anormallik çıkar; testi öyküye göre iste.",
+        "Bıraktığı ilacı yeniden başlat ya da tedaviyi güçlendir. Düşüş günler ve haftalar içinde olur.",
+        "<b>Dil altı nifedipin verme:</b> denetlenemeyen düşüş inme ve infarkt yapar.",
+        "Taburcu ederken yaz: hangi ilacı alacak, ne zaman kontrole gidecek, hangi belirtide dönecek."
+      ]}
+    ]
+  },
+  sorular: []
+});
+
   // 01-arrest.js
 T({
   cats: [{ id: "resus", name: "Resüsitasyon", hint: "Arrest, şok, tamponad" }],
@@ -2577,17 +2750,16 @@ T({
 T({
   card: {
     id: "pnomotoraks",
-    title: "Pnömotoraks",
+    title: "Tansiyon ve travmatik pnömotoraks",
     cat: "pulmoner",
-    src: "PNX",
-    checked: "22 Aralık 2026",
-    tags: "pnömotoraks spontan primer sekonder tansiyon iğne dekompresyonu aspirasyon göğüs tüpü pigtail derin sulkus usg akciğer kayması bül cilt kıvrımı reekspansiyon dalış uçuş",
-    lead: "Tansiyon pnömotoraks klinik tanıdır, grafiyi bekleme. Belirtisi az primer pnömotoraksta boyuta bakılmadan gözlem düşünülebilir; sekonder ya da belirtili büyükte tüp ve yatış.",
+    src: "ATLS11",
+    checked: "1 Ocak 2027",
+    tags: "pnömotoraks ptx pnx tansiyon travmatik iyatrojenik iğne dekompresyonu göğüs tüpü pigtail derin sulkus usg akciğer kayması bül cilt kıvrımı reekspansiyon uçuş",
+    lead: "Tansiyon pnömotoraks klinik tanıdır, grafiyi bekleme: iğne, ardından göğüs tüpü. Travma yoksa Spontan pnömotoraks kartına geç; orada karar boyuta değil hastaya göredir.",
     sections: [
       { h: "Tipler ve klinik", items: [
-        "<b>Primer spontan:</b> belirgin akciğer hastalığı yok, apikal bül rüptürü; sigara, erkek cinsiyet, Marfan, mitral prolapsus risk.",
-        "<b>Sekonder:</b> altta akciğer hastalığı var; en sık KOAH. HIV/pneumocystiste nekroz nedeniyle basit aspirasyon başarısız.",
-        "Ani dispne ve aynı tarafta plöritik ağrı; en sık muayene bulgusu sinüs taşikardisi.",
+        "<b>Travmatik:</b> künt ya da delici yaralanma. <b>İyatrojenik:</b> santral kateter, torasentez, biyopsi ya da pozitif basınçlı ventilasyon sonrası.",
+        "Travma ve girişim yoksa <b>spontandır</b>: primer, sekonder ya da katamenyal. Karar yolu Spontan pnömotoraks kartında.",
         "<b>Tansiyon:</b> tek yönlü kapak; trakeanın karşı tarafa kayması, hiperrezonans, hipotansiyon, ağır dispne. Tanı klinik; grafide şift olmasa da klinik belirleyicidir."
       ]},
       { h: "Görüntüleme", items: [
@@ -2595,16 +2767,12 @@ T({
         "Sırtüstü grafide duyarlılık yaklaşık %75; <b>derin sulkus belirtisi</b> aranır.",
         "Taklitçiler: cilt kıvrımı (çizgi göğüs dışına taşar, ötesinde akciğer işareti vardır, çizgi kalındır) ve büller (medial konkav, tek lobu izler). Büle tüp takmak bronkoplevral fistül yapar; şüphede BT.",
         "<b>USG:</b> travmada duyarlılık yaklaşık %98, özgüllük %99; akciğer kayması ve kuyruklu yıldız artefaktı kaybolur. Adezyon ve bül yanıltabilir.",
-        "BT grafide görülmeyen pnömotoraksların %25-40'ını ek olarak yakalar.",
-        "<b>Boyut</b> tek başına girişim endikasyonu değildir; girişimin güvenle yapılıp yapılamayacağını belirler (BTS 2023)."
+        "BT grafide görülmeyen pnömotoraksların %25-40'ını ek olarak yakalar."
       ]},
       { h: "Tedavi seçenekleri", items: [
         "Oksijen (>%28) plevral hava emilimini 3-4 kat artırır; oksijensiz %25'lik pnömotoraks yaklaşık 20 günde emilir. KOAH'ta hiperkapniye dikkat.",
-        "<b>Belirtisi az primer</b> (belirgin ağrı ya da dispne yok, fizyolojik bozulma yok): boyuta bakılmadan gözlem düşünülebilir (BTS 2023). Oksijenle ≥3-4 saat gözlem, kontrol grafi; ya da küçük kateterle aspirasyon. Değişmezse taburcu, 2-4 haftada kontrol grafisi.",
-        "<b>Küçük sekonder:</b> küçük kateter/göğüs tüpü (Heimlich valf veya su altı drenaj) ve yatış.",
         "<b>Belirtili büyük ya da bilateral:</b> orta çaplı tüp (16-22F) ve yatış; sıvı veya hemotoraks varsa geniş tüp.",
         "<b>Tansiyon:</b> hemen iğne dekompresyonu, ardından göğüs tüpü ve yatış.",
-        "Aspirasyonda 4 L'den fazla hava gelmesi süren kaçağı ve başarısızlığı gösterir.",
         "Nontravmatik pnömotoraksta çoğu kılavuz 10-14F tüp önerir; mekanik ventilasyon veya büyük kaçakta daha geniş."
       ]},
       { h: "Stabil hasta ölçütleri", items: [
@@ -2612,11 +2780,11 @@ T({
         "Nabız 60-120, KB hastanın normali, oda havasında SpO2 >%90, hemotoraks yok."
       ]},
       { h: "İğne dekompresyonu ve komplikasyonlar", items: [
-        "Erişkinde en az 5 cm uzunlukta 14G iğne; 51 mm iğneyle başarı yaklaşık %65, daha uzunu gerekebilir.",
+        "Erişkinde en az 5 cm uzunlukta 14G iğne; 51 mm iğneyle başarı yaklaşık %65. Kalın göğüs duvarında ya da yanıt yoksa daha uzun iğne ya da parmak torakostomi.",
         "Yer: ATLS 11'e göre 5. aralık ön aksiller hat (göğüs duvarı daha ince). Orta klavikula hattının medialine girilirse mediasten damarları yaralanabilir.",
         "Reekspansiyon ödemi: kollaps >72 saat, büyük pnömotoraks, hızlı açılma, >20 cmH2O negatif emme ile daha sık.",
         "İyatrojenik pnömotoraksta uzun dönem tekrarlama sorun değildir; çoğu gözlem veya aspirasyonla düzelir.",
-        "Grafide tam düzelme görüldükten 7 gün sonra uçabilir; o zamana kadar uçmaz (BTS 2023). Spontan pnömotoraks öyküsü, cerrahi plörektomi yapılmadıkça dalış için kontrendikasyondur."
+        "Grafide tam düzelme görüldükten 7 gün sonra uçabilir; o zamana kadar uçmaz (BTS 2023)."
       ]}
     ]
   },

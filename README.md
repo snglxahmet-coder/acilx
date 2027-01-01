@@ -86,3 +86,6 @@ Dr. Ahmet Şengül
 ## v0.22.0: hastane öncesi bakım
 - Kitap sırasının ilk kısmı: 5 yeni konu, 73 soru. Kaynak: AHA 2025, ERC 2025, ACC/AHA 2025 AKS, AHA/ASA 2026 inme, SSC 2026, ATLS.
 - Kitabın ilk kısmındaki ambulans donanımı, hava nakli ve kitlesel etkinlik başlıkları kaynak gelene kadar "yakında" listesinde.
+
+## v0.24.0: spontan pnömotoraks, subaraknoid kanama, hipertansif acil
+- 3 yeni konu, 60 yeni soru. Pnömotoraks kartı ikiye ayrıldı: spontan (katamenyal dahil) ve tansiyon/travmatik.
