@@ -89,3 +89,6 @@ Dr. Ahmet Şengül
 
 ## v0.24.0: spontan pnömotoraks, subaraknoid kanama, hipertansif acil
 - 3 yeni konu, 60 yeni soru. Pnömotoraks kartı ikiye ayrıldı: spontan (katamenyal dahil) ve tansiyon/travmatik.
+
+## v0.25.0: yenidoğan resüsitasyonu, kardiyoversiyon ve pacing
+- 2 yeni konu, 40 soru. Kaynak: AHA/AAP 2025 yenidoğan, AHA 2025 erişkin ileri yaşam desteği, ERC 2025.

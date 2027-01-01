@@ -17,7 +17,7 @@ window.ACILX_ARAMA = (function () {
     ["kpr", "cpr"], ["koah", "kopd"], ["inme", "svo", "stroke"], ["intraserebral", "intraparankimal", "ich"], ["af", "afib"], ["pe", "pte"], ["pnomotoraks", "ptx", "pnx"], ["katamenyal", "adet", "mens"], ["entubasyon", "rsi"], ["sepsis", "septik"]
   ];
   // Kısaltmanın ana kartı
-  const ANA = { ptx: "spontan-ptx", pnx: "spontan-ptx", pnomotoraks: "spontan-ptx", katamenyal: "spontan-ptx", sak: "sak", sah: "sak", urgency: "hipertansif-acil", emergency: "hipertansif-acil", mi: "aks", stemi: "aks", nstemi: "aks", dka: "dka", hhs: "hhs", hhd: "hhs", svt: "tasiaritmi", wpw: "af", vt: "vt", cpr: "arrest", kpr: "arrest", rsi: "rsi", txa: "txa", ich: "isk", isk: "isk", ohca: "oh-arrest", mist: "saha-triyaj", triyaj: "saha-triyaj", transfer: "sevk", ems: "hastane-oncesi" };
+  const ANA = { ptx: "spontan-ptx", pnx: "spontan-ptx", pnomotoraks: "spontan-ptx", katamenyal: "spontan-ptx", sak: "sak", sah: "sak", urgency: "hipertansif-acil", emergency: "hipertansif-acil", mi: "aks", stemi: "aks", nstemi: "aks", dka: "dka", hhs: "hhs", hhd: "hhs", svt: "tasiaritmi", wpw: "af", vt: "vt", cpr: "arrest", kpr: "arrest", rsi: "rsi", txa: "txa", ich: "isk", isk: "isk", ohca: "oh-arrest", mist: "saha-triyaj", triyaj: "saha-triyaj", transfer: "sevk", ems: "hastane-oncesi", nrp: "yenidogan-resus", yenidogan: "yenidogan-resus", pacing: "kardiyoversiyon", kardiyoversiyon: "kardiyoversiyon" };
   const BOS = new Set(["doz", "dozu", "dozlari", "dozaj", "kac", "nedir", "ne", "nasil", "kadar", "icin", "ve", "ile", "mg", "tedavisi", "tedavi"]);
   const DOZ = /\d\s*(mg|mcg|µg|μg|g|gr|gram|ml|mEq|mmol|Ü|ünite|U|IU|J|puf)(?![a-zçğıöşü])/i;
 

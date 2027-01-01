@@ -454,6 +454,127 @@ T({
   sorular: []
 });
 
+  // 00b-kisim4.js
+T({
+  card: {
+    id: "yenidogan-resus",
+    title: "Yenidoğan resüsitasyonu: doğum anı",
+    cat: "resus",
+    src: "AHA25",
+    checked: "31 Aralık 2026",
+    tags: "yenidoğan bebek doğum acilde doğum hızlı doğum apne gasping mekonyum kordon klempleme göbek ven kateteri 3:1 kompresyon balon maske ppv larengeal maske epinefrin spo2 preduktal hipotermi hie soğutma nrp prematüre term nls apgar",
+    lead: "Yenidoğanda sorun neredeyse her zaman akciğerdedir: kalp hızı düşükse önce havalandır. Solumayan, iç çeken ya da kalp hızı 100'ün altında kalan bebekte ventilasyon doğumdan sonraki 60 saniye içinde başlar. Kompresyon ancak göğsü kaldıran 30 saniyelik ventilasyona rağmen hız 60'ın altındaysa gelir.",
+    sections: [
+      { h: "Doğum acilde olacaksa", items: [
+        "<b>Bir kişi yalnız bebeğindir.</b> Annenin ekibinden ayrı, ilk basamakları ve ventilasyonu yapabilen biri (1).",
+        "Bebek çıkmadan risk sorulur, malzeme listeden denetlenir (1): ısıtıcı, havlu, uygun boy maske ve balon, oksimetre, EKG elektrodu, laringoskop, tüp ya da larengeal maske, göbek kateteri, epinefrin.",
+        "Riskli doğumda roller önceden paylaşılır: kim lider, kim havayolunda, kim göbek veninde.",
+        "Yenidoğanların <b>%5-10'u</b> soluması için yardım ister. Çoğu ventilasyonla düzelir."
+      ] },
+      { h: "İlk 60 saniye", items: [
+        "<b>Kordon:</b> hemen resüsitasyon gerekmiyorsa en az 60 saniye bekle; 37 haftanın altında öneri daha güçlü (1), termde 2a. 28 haftanın altında kordon sağılmaz (zararlı, kafa içi kanama).",
+        "<b>Isı:</b> hedef 36,5-37,5 °C. 36'nın altı da 38'in üstü de zararlı. İyi bebek anne göğsüne; erken doğanda plastik örtü, şapka, ısıtıcı ve sıcak oda (23 °C ve üstü).",
+        "<b>Uyar:</b> kurula, sırtını ve ayak tabanını ov. Yanıt yoksa uyarmayı uzatma, ventilasyona geç.",
+        "<b>Aspirasyon rutin değildir</b>, mekonyumlu sıvıda da (yararsız). Yalnız ventilasyon gerekirken yol tıkalı görünüyorsa ağız ve burun; tüpten sonra bile hava geçmiyorsa trakea aspire edilir."
+      ] },
+      { h: "Kalp hızı kararı verir", html:
+          "<table class='stack'><thead><tr><th>Bulgu</th><th>Yapılacak</th></tr></thead><tbody>" +
+          "<tr><td>Soluyor, hız 100 ve üstü</td><td>Isıt, izle. Erken doğan zorlanıyorsa CPAP.</td></tr>" +
+          "<tr><td>Apne, iç çekme ya da hız 100'ün altı</td><td>60 saniye dolmadan ventilasyon</td></tr>" +
+          "<tr><td>Ventilasyonla hız yükselmiyor</td><td>Göğüs kalkıyor mu? Düzeltici basamaklar</td></tr>" +
+          "<tr><td>Göğsü kaldıran 30 sn ventilasyon, hız hâlâ 60'ın altı</td><td>Kompresyon 3:1, ileri havayolu, %100 oksijen</td></tr>" +
+          "<tr><td>60 sn kompresyon, hız hâlâ 60'ın altı</td><td>Epinefrin, tercihen göbek veninden</td></tr>" +
+          "</tbody></table>" +
+          "<p>Hızı en çabuk ve doğru EKG verir; oskültasyon ve oksimetre yedektir. Kompresyon sırasında EKG kullanılır (1). Ekranda ritim varken nabız olmayabilir (NEA): kalp sesini ya da nabzı da yokla.</p>" },
+      { h: "Ventilasyon: asıl tedavi", items: [
+        "Başlangıç tepe basıncı <b>20-30 cmH2O</b>, dakikada <b>30-60</b>, her şişirme 0,5-1 saniye. Göğüs kalkınca basıncı azaltmayı unutma; fazla hacim zararlı.",
+        "28 haftanın altında 5 saniyeden uzun şişirme yapılmaz (zararlı).",
+        "<b>İşe yaradığının ölçüsü kalp hızının yükselmesidir.</b> Yükselmiyorsa: başı yeniden konumla, maskeyi oturt ya da iki elle tut, ağzı aç ve gerekiyorsa aspire et, basıncı artır, sonra tüp ya da larengeal maske.",
+        "Larengeal maske 34 hafta ve üstünde, maske yetmediğinde entübasyona makul seçenek (2a). Entübasyonda video laringoskop yararlı (2a).",
+        "Her 30 saniyelik gecikme ölüm ya da uzamış yatış riskini %16 artırıyor (gözlemsel)."
+      ] },
+      { h: "Oksijen: havayla başla, sağ elden ölç", html:
+          "<p>Başlangıç: 35 hafta ve üstü %21; 32-34 hafta %21-30; 32 haftanın altı %30-100. Sonra oksimetreye göre ayarla. Prob <b>sağ el ya da bileğe</b> takılır (duktus öncesi).</p>" +
+          "<table class='stack'><thead><tr><th>Doğumdan sonra</th><th>Hedef SpO2</th></tr></thead><tbody>" +
+          "<tr><td>2 dakika</td><td>%65-70</td></tr><tr><td>3 dakika</td><td>%70-75</td></tr><tr><td>4 dakika</td><td>%75-80</td></tr>" +
+          "<tr><td>5 dakika</td><td>%80-85</td></tr><tr><td>10 dakika</td><td>%85-95</td></tr></tbody></table>" +
+          "<p>İlk dakikalarda %70 olağandır; rakama değil kalp hızına ve gidişe bak.</p>" },
+      { h: "Kompresyon ve ilaç", items: [
+        "<b>3 bası 1 soluk</b>: dakikada 90 bası ve 30 soluk, eşzamanlı. İki başparmak önde, eller göğsü sarar; sternumun alt üçte biri, ksifoidin üstü; derinlik ön-arka çapın üçte biri. Basan kişi 2-5 dakikada bir, hız bakılırken değişir.",
+        "<b>Damar yolu göbek venidir</b> (1). Olmuyorsa intraosseöz (2a).",
+        "Endotrakeal epinefrin, damar yolu hazırlanırken verilebilir ama dozu yüksektir. Göbek yolu açılınca <b>3-5 dakikayı bekleme</b>, damar dozunu hemen ver (2a).",
+        "Soluk, nabzı zayıf, kan kaybı öyküsü olan ve epinefrine yanıtsız bebekte hacim: SF ya da 0 Rh negatif kan. Kan kaybı yoksa sıvı verme. Tansiyon pnömotoraksı da düşün."
+      ] },
+      { h: "Sonrası ve durma kararı", items: [
+        "Uzun ventilasyon, kompresyon ya da epinefrin alan bebek yakın izlenir; <b>kan şekerine erken bak</b>, normalde kalana kadar yinele.",
+        "36 hafta ve üstünde orta-ağır hipoksik iskemik ensefalopatide <b>tedavi edici hipotermi</b> (1): ilk 6 saatte başlar, 33,5-34,5 °C, 72 saat. Acilin işi saati yazmak, erken aramak ve ateşi önlemek. 36 haftanın altında yarar gösterilmedi, zarar olabilir.",
+        "İstenmeden 36 °C altına düşen bebek ısıtılır; hızlı ya da yavaş ısıtma arasında fark gösterilmedi.",
+        "Bütün basamaklar yapıldığı hâlde kalp atımı yoksa durma, doğumdan <b>yaklaşık 20 dakika</b> sonra ekip ve aileyle konuşulur (1). 10. dakikada Apgar 0 tek başına karar verdirmez."
+      ] }
+    ]
+  },
+  sorular: []
+});
+T({
+  card: {
+    id: "kardiyoversiyon",
+    title: "Kardiyoversiyon ve geçici pacing",
+    cat: "resus",
+    src: "AHA25",
+    src2: "ERC25",
+    checked: "31 Aralık 2026",
+    tags: "kardiyoversiyon senkronize şok enerji joule senkron r dalgası sedasyon ped yerleşimi anteroposterior anterolateral icd kalıcı pil transkütan pacing transvenöz pacing yakalama capture perküsyon pacing yumruk pacing atropin aminofilin kalp nakli flutter af vt svt",
+    lead: "İnstabilitenin nedeni ritimse ilaç beklenmez: hızlıysa senkronize şok, yavaşsa atropin, yanıt yoksa pacing. İki işlemde de en sık hata cihazın ekranına inanmaktır: şoktan önce senkron işaretini, pacingden sonra nabzı kontrol et.",
+    sections: [
+      { h: "Önce soru: suçlu ritim mi?", items: [
+        "Hipotansiyon, bilinç değişikliği, şok, iskemik göğüs ağrısı ya da akut kalp yetmezliği <b>taşikardiden kaynaklanıyorsa</b> hemen senkronize kardiyoversiyon (1).",
+        "Hızlı ventrikül yanıtı sepsis, kanama ya da hipovoleminin sonucuysa şok sorunu çözmez; önce nedeni tedavi et.",
+        "Nabız yoksa bu kart değil: defibrilasyon ve arrest algoritması.",
+        "ERC: yapısal kalp hastalığı olan ya da kalbi bilinmeyen <b>stabil</b> monomorfik VT'de de kardiyoversiyon önerilir."
+      ] },
+      { h: "Hangi ritme kaç joule (bifazik)", html:
+          "<table class='stack'><thead><tr><th>Ritim</th><th>AHA 2025</th><th>ERC 2025</th></tr></thead><tbody>" +
+          "<tr><td>AF</td><td>En az 200 J (2a)</td><td>Cihazın en yükseği</td></tr>" +
+          "<tr><td>Flutter</td><td>200 J düşünülebilir (2b)</td><td>70-120 J, artır</td></tr>" +
+          "<tr><td>Dar QRS düzenli</td><td>100 J</td><td>70-120 J, artır</td></tr>" +
+          "<tr><td>Monomorfik VT, nabızlı</td><td>100 J</td><td>120-150 J, artır</td></tr>" +
+          "<tr><td>Polimorfik VT, sürüyor</td><td>Senkronsuz, yüksek enerji</td><td>Senkronize edilemiyorsa senkronsuz</td></tr>" +
+          "</tbody></table>" +
+          "<p>İki kılavuz flutter ve VT'de ayrışır; biri yanlış değil, bölümün protokolü hangisiyse o. Çocukta 0,5-1 J/kg, sonra 2 J/kg.</p>" +
+          "<p>360 J'a kadar bifazik şokta kalp hasarında artış gösterilmedi. Yüksek başlamak daha az şok ve daha kısa sedasyon demektir.</p>" },
+      { h: "Şoktan önce", items: [
+        "<b>Senkronu aç, işaretin her R dalgasına düştüğünü gözle.</b> T dalgasını sayıyorsa derivasyonu ya da genliği değiştir. T'ye denk gelen şok VF yapabilir.",
+        "Senkron tutmuyor ve hasta kötüyse <b>oyalanma, senkronsuz ver</b>.",
+        "Bilinci açık hastaya sedasyon ve analjezi; tansiyonu düşürebileceğini hesaba kat. Ağır instabilitede sedasyon şoku geciktirmez.",
+        "Pil ya da ICD varsa ped cihazdan en az <b>8 cm</b> uzağa. AF'de ön-yan ve ön-arka yerleşim arasında gösterilmiş fark yok.",
+        "Her şoktan sonra ritme, nabza ve <b>senkronun hâlâ açık olup olmadığına</b> bak. Hasta VF'ye girdiyse senkronu kapat, defibrile et."
+      ] },
+      { h: "Şok tutmadıysa", items: [
+        "AF'de önce işlemi düzelt: pedin üstüne bastırmak başarıyı %87'den 93'e, pedin yerini değiştirmek 96'ya çıkardı. İkili senkron şokun eklediği azdır, yararı belirsiz (2b).",
+        "Dönüp hemen bozulan ritim başka bir sorundur: enerji değil, neden ve antiaritmik gerekir.",
+        "ERC: hâlâ instabilse amiodaron <b>300 mg IV, 10-20 dakikada</b> (ya da prokainamid 10-15 mg/kg, 20 dakikada), sonra yeniden şok.",
+        "AF 48 saatten uzun ya da süresi belirsizse acil şok gecikmez, ama antikoagülasyon unutulmaz (bkz. Atriyal fibrilasyon)."
+      ] },
+      { h: "Yavaş ve instabil: pacing ne zaman", items: [
+        "Geri döndürülebilir nedeni aynı anda ara: hipoksi, iskemi, potasyum, ilaç, hipotermi. <b>Hipoksik hastada pacing başarısızlığı ve ölüm daha sık.</b>",
+        "Atropin ilk basamaktır (2a). Geniş QRS'li ileri blokta işe yaramaz, bloğu artırabilir. <b>Kalp nakillide verme:</b> ileri blok ya da sinüs durması yapabilir; aminofilin kullanılır.",
+        "Atropin yetmediyse adrenalin ya da dopamin infüzyonu ile transkütan pacing eşdeğer köprülerdir (2b): elindekini ve bildiğini seç. Dopaminle pacingi karşılaştıran çalışmada taburculuk farksızdı.",
+        "Sürüyorsa geçici transvenöz pil (2a). Damar yolu yoksa ve ileri blok varsa damar yolunu beklemeden transkütan pacing düşünülebilir (2b).",
+        "<b>Asistolide P dalgası ara.</b> P varsa pacinge yanıt olabilir. P yoksa ve yerleşmiş arrestte pacing yararsızdır, kompresyonu böler (3)."
+      ] },
+      { h: "Transkütan pacing: yakaladı mı?", items: [
+        "Pedleri tak, hızı 70/dk'ya ayarla, akımı yakalayana kadar artır. Uyanık hastada ağrılıdır; analjezi ve sedasyon ver.",
+        "<b>Elektriksel yakalama:</b> her uyarıdan sonra geniş QRS ve T dalgası. Yalnız uyarı çizgisi ya da kas titremesi yakalama değildir; ekran seni yanıltabilir.",
+        "<b>Mekanik yakalama:</b> ayarladığın hızda nabız, oksimetre dalgası ya da ultrasonda kasılma, yükselen tansiyon. Boyun nabzı kas kasılmasıyla karışır, femorali yokla.",
+        "Yakalamıyorsa akımı artır, pedin yerini değiştir, hipoksi, asidoz ve potasyumu düzelt.",
+        "Cihaz gelene kadar bilinci açık hastada <b>yumrukla pacing</b> denenebilir: sternum alt ucunun soluna, dakikada 50-70 ritmik vuruş; etkinliği kanıtlanmamış.",
+        "Hepsi köprüdür: transvenöz pili çalıştığı anda ara, durmasını bekleme."
+      ] }
+    ]
+  },
+  sorular: []
+});
+
   // 01-arrest.js
 T({
   cats: [{ id: "resus", name: "Resüsitasyon", hint: "Arrest, şok, tamponad" }],
@@ -737,7 +858,7 @@ T({
         "Nabızsız VT/VF arrest algoritmasıyla yönetilir."
       ]},
       { h: "Kardiyoversiyon enerjisi", items: [
-        "<b>AHA 2025:</b> AF ve flutter en az <b>200 J</b> bifazik (2a); dar QRS düzenli taşikardi ve monomorfik VT 100 J.",
+        "<b>AHA 2025:</b> AF en az <b>200 J</b> bifazik (2a), flutter 200 J (2b); dar QRS düzenli taşikardi ve monomorfik VT 100 J.",
         "<b>ERC 2025:</b> AF'de cihazın maksimum enerjisiyle başlamak makul; flutter, SVT ve monomorfik VT'de düşük başla, kademeli artır. Sedasyon altında en fazla 3 deneme.",
         "<b>Polimorfik VT senkronize edilemez:</b> nabızlı olsa da yüksek enerjili senkronize olmayan şok (defibrilasyon).",
         "ERC: kardiyoversiyon başarısız ve hasta instabilse amiodaron 300 mg 10-20 dakikada (ya da prokainamid 10-15 mg/kg 20 dakikada), sonra yeniden kardiyoversiyon; ardından 24 saatte 900 mg amiodaron.",
@@ -804,7 +925,7 @@ T({
       exp: "Polimorfik VT'de QRS morfolojisi değiştiği için cihaz senkronize olamaz; senkronizasyon denemesi gecikmeye yol açar. VF gibi yüksek enerjili senkronize olmayan şok verilir." },
     { id: "ta9", card: "tasiaritmi", stem: "AF'li hastada hipotansiyon ve akciğer ödemi var; senkronize kardiyoversiyon yapılacak. AHA 2025'e göre bifazik ilk enerji hangisidir?",
       opts: ["50 J", "100 J", "120 J", "En az 200 J", "360 J zorunlu"], ans: 3,
-      exp: "AHA 2025 AF ve flutterde en az 200 J ile başlamayı önerir (2a); düşük başlangıç şokları daha düşük başarıyla ilişkili. ERC 2025 AF'de cihazın maksimum enerjisini makul görür." },
+      exp: "AHA 2025 AF'de en az 200 J ile başlamayı önerir (2a), flutterde 200 J düşünülebilir (2b); düşük başlangıç şokları daha düşük başarıyla ilişkili. ERC 2025 AF'de cihazın maksimum enerjisini makul görür." },
     { id: "ta10", card: "tasiaritmi", stem: "AHA 2025 ile ERC 2025'in kardiyoversiyon enerji yaklaşımı için hangisi doğrudur?",
       opts: ["İkisi de AF'de 120 J önerir", "AHA AF'de 200 J; ERC AF'de cihaz maksimumu, diğer ritimlerde düşük başlayıp artırma", "ERC tüm ritimlerde 360 J önerir", "AHA monomorfik VT'de 200 J önerir", "İkisi de polimorfik VT'de senkronize şok önerir"], ans: 1,
       exp: "AHA sabit değer verir (AF/flutter 200 J, SVT ve monomorfik VT 100 J). ERC AF'de maksimum enerji, flutter, SVT ve VT'de düşük başlayıp kademeli artırma önerir. Polimorfik VT her ikisinde de senkronize edilmez." },

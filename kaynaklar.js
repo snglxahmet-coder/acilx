@@ -69,6 +69,7 @@ window.ACILX_KUNYE = {
     CJEM: { name: "Netherton ve ark.: eFAST meta-analizi", ref: "CJEM 2019/2020", year: 2020 }
   },
   kart: {
+    "yenidogan-resus": ["AHA25"], kardiyoversiyon: ["AHA25", "ERC25"],
     "spontan-ptx": ["BTS23", "TINT9"], sak: ["TINT9", "?"], "hipertansif-acil": ["TINT9", "ICH26", "INME26", "?"],
     "hastane-oncesi": ["AHA25", "ERC25", "G03", "LIN12", "ATLS11", "ATLS10", "?"], "saha-triyaj": ["ATLS11", "ATLS10"],
     "oh-arrest": ["AHA25", "ERC25"], "hedef-hastane": ["G03", "INME26", "SSC26", "RACECAT", "INTER4", "MRASAP", "BESTMSU", "ATLS11"], sevk: ["ATLS11", "ATLS10", "INME26", "DIDO23"],

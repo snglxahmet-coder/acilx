@@ -2,6 +2,53 @@
    Her sayı kartın kendi bölümlerinde de geçer. Kartta doz değişirse burası da değişir; yeni bilgi önce karta girer.
    zaman: adım numarası yerine süre. dozlar: [başlık, [[ilaç, doz, not]]]. */
 window.ACILX_UST = {
+  "yenidogan-resus": {
+    adimlar: [
+      "Kurula, ısıt, sırtını ov. İyiyse kordon <b>en az 60 saniye</b> bekler. Rutin aspirasyon yok.",
+      "Solumuyor, iç çekiyor ya da hız <b>100'ün altı</b>: 60 saniye dolmadan <b>ventilasyon</b>, 20-30 cmH2O, 30-60/dk.",
+      "Hız yükselmiyorsa <b>göğüs kalkıyor mu?</b> Başı konumla, maskeyi oturt, basıncı artır, larengeal maske ya da tüp.",
+      "Göğsü kaldıran 30 saniyeden sonra hız <b>60'ın altı</b>: kompresyon <b>3:1</b>, %100 oksijen, göbek veni.",
+      "60 saniye kompresyondan sonra hâlâ 60'ın altı: <b>epinefrin</b>. Soluk ve kan kaybı varsa hacim."
+    ],
+    dozlar: [
+      ["Epinefrin (0,1 mg/mL)", [
+        ["Göbek veni ya da IO","0,01-0,03 mg/kg","0,1-0,3 mL/kg; ardından 3 mL SF. 3 kg bebekte 0,3-0,9 mL. 3-5 dakikada bir."],
+        ["Endotrakeal","0,05-0,1 mg/kg","0,5-1 mL/kg; yalnız damar yolu hazırlanırken. Yol açılınca damar dozunu beklemeden ver."]
+      ]],
+      ["Hacim", [
+        ["SF ya da 0 Rh negatif kan","10-20 mL/kg","5-10 dakikada. Yalnız kan kaybı bulgusu varken."]
+      ]],
+      ["Oksijen", [
+        ["Başlangıç","%21","35 hafta ve üstü. 32-34 hafta %21-30, 32 haftanın altı %30-100."]
+      ]]
+    ],
+    uyari: "1 mg/mL ampul sulandırılmadan on kat derişiktir: 1 mL ampul 9 mL SF ile 0,1 mg/mL olur. Ampulün üstündeki mg'yi oku."
+  },
+  kardiyoversiyon: {
+    adimlar: [
+      "Bozulmanın nedeni <b>ritim mi?</b> Sepsis ya da kanama ise önce onu tedavi et.",
+      "Hızlı ve instabil: <b>senkronu aç, işareti R dalgalarında gör</b>, kısa sedasyon, şok.",
+      "Senkron tutmuyor, polimorfik VT ya da nabız yok: <b>senkronsuz, yüksek enerji</b>.",
+      "Yavaş ve instabil: <b>atropin</b>; geniş QRS'li ileri blokta ve kalp nakillide ona güvenme.",
+      "Transkütan pacing: 70/dk, yakalayana kadar akım. <b>Femoral nabız 70 değilse yakalamamıştır.</b> Transvenöz pili ara."
+    ],
+    dozlar: [
+      ["Senkronize şok (bifazik)", [
+        ["AF","En az 200 J","ERC 2025: cihazın en yüksek enerjisi."],
+        ["Flutter","200 J (AHA)","ERC 2025: 70-120 J, artır."],
+        ["Dar QRS düzenli","100 J (AHA)","ERC 2025: 70-120 J, artır."],
+        ["Monomorfik VT, nabızlı","100 J (AHA)","ERC 2025: 120-150 J, artır."],
+        ["Çocuk","0,5-1 J/kg","Tutmazsa 2 J/kg."]
+      ]],
+      ["Yavaş ritim", [
+        ["Atropin","1 mg IV","3-5 dakikada bir, toplam 3 mg. ERC 2025: 0,5 mg."],
+        ["Adrenalin infüzyonu","2-10 µg/dk"],
+        ["Dopamin infüzyonu","5-20 µg/kg/dk"],
+        ["Aminofilin","100-200 mg yavaş IV","Kalp nakillide atropin yerine (ERC 2025)."]
+      ]]
+    ],
+    uyari: "Her şoktan sonra senkronu yeniden kontrol et. Hasta VF'ye girdiyse senkron açıkken cihaz boşalmaz."
+  },
   "spontan-ptx": {
     adimlar: [
       "Hipotansiyon ya da ağır hipoksi varsa <b>tansiyon pnömotoraks</b> say, grafiyi bekleme.",
