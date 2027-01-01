@@ -5496,7 +5496,7 @@ T({
       ]},
       { h: "Açık kırık ve acil durumlar", items: [
         "Açık kırığın başlıca komplikasyonu osteomiyelittir; parenteral antibiyotik hemen başlanır, ancak tek başına yetmez: bol irrigasyon ve debridman şarttır.",
-        "Genel şema: tip 1'de birinci kuşak sefalosporin (sefazolin); tip 2'de birinci kuşak sefalosporin ve aminoglikozit. Toprak bulaşında penisilin ya da metronidazol, MRSA'da vankomisin eklenebilir.",
+        "Antibiyotik ideal olarak ilk saatte (ATLS 11): tip 1 ve 2'de <b>sefazolin</b>; tip 3'te sefazolin ya da seftriaksona <b>gentamisin</b> eklenir. Toprak, dışkı, çiftlik kirlenmesinde ayrıca yüksek doz penisilin G ya da metronidazol. MRSA'da vankomisin eklenebilir.",
         "Çıkık ne kadar uzun kalırsa ödem ve spazm nedeniyle redüksiyon o kadar zorlaşır; kalça çıkığı femur başı avasküler nekrozu yapabilir.",
         "Dolaşım bozukluğu yoksa redüksiyondan önce grafi; redüksiyon öncesi ve sonrası nörovasküler muayene ve grafi.",
         "Acil ortopedi: kompartman sendromu, redükte edilemeyen çıkık, dolaşım bozukluğu, açık kırık, cerrahi gerektiren yaralanma.",
@@ -5535,7 +5535,7 @@ T({
       exp: "Açık kırıkta başlıca komplikasyon osteomiyelittir. Parenteral antibiyotik hemen başlanır; ancak tek başına yetersizdir, kontaminasyonu azaltmak için bol irrigasyon ve yeterli debridman gerekir." },
     { id: "ex2", card: "ekstremite", stem: "Tarlada traktör kazasıyla oluşan, toprak bulaşı olan açık kırıkta temel antibiyotiğe hangisinin eklenmesi düşünülür?",
       opts: ["Klindamisin tek başına", "Penisilin ya da metronidazol", "Florokinolon", "Azitromisin", "Antifungal"], ans: 1,
-      exp: "Birinci kuşak sefalosporin temeldir; tip 2'de aminoglikozit eklenir. Toprakla kontamine yaralarda anaerop ve klostridyum için penisilin ya da metronidazol, MRSA şüphesinde vankomisin düşünülür." },
+      exp: "Birinci kuşak sefalosporin (sefazolin) temeldir; aminoglikozit (gentamisin) tip 3'te eklenir. Toprakla kontamine yaralarda anaerop ve klostridyum için penisilin ya da metronidazol, MRSA şüphesinde vankomisin düşünülür." },
     { id: "ex3", card: "ekstremite", stem: "Düşme sonrası bilek ağrısı olan hastada anatomik enfiye çukurunda hassasiyet var, grafiler normal. Doğru yaklaşım hangisidir?",
       opts: ["Kırık yok, bandajla taburcu", "Skafoid kırığı varsayılarak immobilizasyon ve 7-10 gün sonra yeniden değerlendirme ya da ileri görüntüleme", "Hemen cerrahi", "Steroid enjeksiyonu", "Yalnız NSAİİ"], ans: 1,
       exp: "Skafoid kırığı ilk gün hiçbir yöntemle görünmeyebilir; kemik rezorpsiyonu sonrası 7-10. günde belirginleşir. Proksimal parçada avasküler nekroz riski nedeniyle şüphede immobilize edilir; BT-MR erken tanı sağlayabilir." },

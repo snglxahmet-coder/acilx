@@ -92,3 +92,6 @@ Dr. Ahmet Şengül
 
 ## v0.25.0: yenidoğan resüsitasyonu, kardiyoversiyon ve pacing
 - 2 yeni konu, 40 soru. Kaynak: AHA/AAP 2025 yenidoğan, AHA 2025 erişkin ileri yaşam desteği, ERC 2025.
+
+## v0.25.1: açık kırık antibiyotiği
+- Ekstremite kartı ve iki soru travma kartına (ATLS 11) eşitlendi: gentamisin tip 3'te eklenir.
